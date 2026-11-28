@@ -108,9 +108,11 @@
         "05": "chaises vides sur la terrasse, voile de pellicule",
         "06": "deux femmes assises, ombres sur le mur",
         "07": "interprète en châle, page de scénario sur les genoux",
-        "08": "perche au-dessus, lumière sur son visage",
-        "09": "riant les yeux fermés, fenêtre à contre-jour",
-        "10": "Une personne tient un chat dans l’obscurité"
+        "08": "un visage entre des tiges suspendues, le regard tourné vers nous",
+        "09": "profil sous un chapeau, mer grise au-delà du hayon ouvert",
+        "10": "perche au-dessus, lumière sur son visage",
+        "11": "riant les yeux fermés, fenêtre à contre-jour",
+        "12": "Une personne tient un chat dans l’obscurité"
       },
       "caption": {
         "01": "01 / film instantané · travail personnel",
@@ -120,9 +122,11 @@
         "05": "05 / pellicule 35 mm · travail personnel",
         "06": "06 / numérique · contexte de tournage",
         "07": "07 / numérique · contexte de tournage",
-        "08": "08 / numérique · contexte de tournage",
+        "08": "08 / pellicule 35 mm · travail personnel · dans le Pénétrable BBL Jaune de Jesús Rafael Soto",
         "09": "09 / pellicule 35 mm · travail personnel",
-        "10": "10 / instantané · œuvre personnelle"
+        "10": "10 / numérique · contexte de tournage",
+        "11": "11 / pellicule 35 mm · travail personnel",
+        "12": "12 / instantané · œuvre personnelle"
       }
     },
     "writing": {

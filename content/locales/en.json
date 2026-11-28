@@ -109,9 +109,11 @@
         "05": "empty chairs on the terrace, film fog",
         "06": "two seated women, shadows on the wall",
         "07": "actor in a shawl, script page in her lap",
-        "08": "boom mic overhead, light across her face",
-        "09": "laughing with eyes shut, backlit window",
-        "10": "a person holding a cat in the dark"
+        "08": "a face inside a curtain of hanging rods, looking back",
+        "09": "profile beneath a hat, grey sea past the open boot",
+        "10": "boom mic overhead, light across her face",
+        "11": "laughing with eyes shut, backlit window",
+        "12": "a person holding a cat in the dark"
       },
       "caption": {
         "01": "01 / instant film · personal work",
@@ -121,9 +123,11 @@
         "05": "05 / 35 mm film · personal work",
         "06": "06 / digital · production context",
         "07": "07 / digital · production context",
-        "08": "08 / digital · production context",
+        "08": "08 / 35 mm film · personal work · inside Jesús Rafael Soto’s Pénétrable BBL Jaune",
         "09": "09 / 35 mm film · personal work",
-        "10": "10 / instant film · personal work"
+        "10": "10 / digital · production context",
+        "11": "11 / 35 mm film · personal work",
+        "12": "12 / instant film · personal work"
       }
     },
     "writing": {

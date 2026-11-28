@@ -108,9 +108,11 @@
         "05": "leere Stühle auf der Terrasse, Filmschleier",
         "06": "zwei sitzende Frauen, Schatten an der Wand",
         "07": "Darstellerin im Schal, eine Drehbuchseite auf dem Schoß",
-        "08": "Tonangel über ihr, Licht auf ihrem Gesicht",
-        "09": "lachend mit geschlossenen Augen, Fenster im Gegenlicht",
-        "10": "Eine Person hält im Dunkeln eine Katze"
+        "08": "ein Gesicht zwischen herabhängenden Stäben, der Blick zurück",
+        "09": "Profil unter einem Hut, graues Meer hinter der offenen Heckklappe",
+        "10": "Tonangel über ihr, Licht auf ihrem Gesicht",
+        "11": "lachend mit geschlossenen Augen, Fenster im Gegenlicht",
+        "12": "Eine Person hält im Dunkeln eine Katze"
       },
       "caption": {
         "01": "01 / Sofortbild · freie Arbeit",
@@ -120,9 +122,11 @@
         "05": "05 / 35-mm-Film · freie Arbeit",
         "06": "06 / digital · Produktionskontext",
         "07": "07 / digital · Produktionskontext",
-        "08": "08 / digital · Produktionskontext",
+        "08": "08 / 35-mm-Film · freie Arbeit · in Jesús Rafael Sotos „Pénétrable BBL Jaune“",
         "09": "09 / 35-mm-Film · freie Arbeit",
-        "10": "10 / Sofortbild · persönliche Arbeit"
+        "10": "10 / digital · Produktionskontext",
+        "11": "11 / 35-mm-Film · freie Arbeit",
+        "12": "12 / Sofortbild · persönliche Arbeit"
       }
     },
     "writing": {
