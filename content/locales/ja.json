@@ -192,6 +192,11 @@
         "caption": "紙に墨",
         "alt": "木、水、岩、小さな亭を描いた墨の風景画"
       },
+      "tools": {
+        "title": "小さなツール",
+        "lumendisplay": "Apple Silicon Mac のディスプレイを管理するツール。",
+        "phosignal": "MacBook のキーボードバックライトと MagSafe の LED で、ChatGPT、Codex、Claude Code の状態を知らせる。"
+      },
       "hardware": {
         "title": "ハードウェア",
         "note": "古いサーバーハードウェアを実際に整備した記録。"

@@ -4975,6 +4975,32 @@ html[data-reading-simple] .contexts-page .contexts-date {
   background: var(--paper-soft);
 }
 
+/* Text-only entries continue the ink article's text column. */
+.site-home .other-work-tools {
+  grid-column: 2 / 10;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: var(--gap);
+  margin-top: clamp(28px, 3.5vw, 52px);
+}
+
+.site-home .other-work-tools > div {
+  grid-column: 2;
+}
+
+.site-home .other-work-tools dl {
+  font-size: 1rem;
+  line-height: 1.68;
+}
+
+.site-home .other-work-tools dd {
+  color: var(--muted);
+}
+
+.site-home .other-work-tools dl > div + div {
+  margin-top: .9rem;
+}
+
 .site-home .other-work h3 {
   margin: .7rem 0 .8rem;
   font-size: clamp(21px, 1.9vw, 28px);
@@ -4985,7 +5011,7 @@ html[data-reading-simple] .contexts-page .contexts-date {
   border-top: 1px solid var(--line);
 }
 
-html[data-reading-simple] .site-home :is(.process-note, .photo-city-intro, .photo-city-grid, .other-work-head, .other-work-grid, .other-work-ink) {
+html[data-reading-simple] .site-home :is(.process-note, .photo-city-intro, .photo-city-grid, .other-work-head, .other-work-grid, .other-work-ink, .other-work-tools) {
   display: block;
 }
 
@@ -5019,7 +5045,8 @@ html[data-reading-simple] .site-home .other-work-grid > article + article {
   .site-home .photo-city-grid,
   .site-home .other-work-head,
   .site-home .other-work-grid,
-  .site-home .other-work-ink {
+  .site-home .other-work-ink,
+  .site-home .other-work-tools {
     display: block;
   }
 

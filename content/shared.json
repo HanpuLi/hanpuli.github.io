@@ -17,6 +17,16 @@
       "stack": "Python · OAuth 2.1 · macOS Seatbelt · Accessibility"
     }
   },
+  "other_tools": {
+    "lumendisplay": {
+      "title": "LumenDisplay",
+      "url": "https://github.com/HanpuLi/LumenDisplay"
+    },
+    "phosignal": {
+      "title": "PhoSignal",
+      "url": "https://github.com/HanpuLi/phosignal"
+    }
+  },
   "writing": {
     "first_love_verification_url": "https://github.com/HanpuLi/first-love-verification",
     "first_love_data": {

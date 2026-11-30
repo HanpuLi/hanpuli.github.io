@@ -192,6 +192,11 @@
         "caption": "Tusche auf Papier",
         "alt": "Tuschelandschaft mit Bäumen, Wasser, Felsen und einem kleinen Pavillon"
       },
+      "tools": {
+        "title": "Kleine Werkzeuge",
+        "lumendisplay": "Ein Display-Manager für Macs mit Apple Silicon.",
+        "phosignal": "Eine Statusleuchte für ChatGPT, Codex und Claude Code, die Tastaturbeleuchtung und MagSafe-LED eines MacBooks nutzt."
+      },
       "hardware": {
         "title": "Hardware",
         "note": "Praktische Wartung älterer Serverhardware."

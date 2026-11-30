@@ -192,6 +192,11 @@
         "caption": "encre sur papier",
         "alt": "paysage à l’encre avec arbres, eau, rochers et petit pavillon"
       },
+      "tools": {
+        "title": "Petits outils",
+        "lumendisplay": "Un gestionnaire d’écrans pour Mac Apple Silicon.",
+        "phosignal": "Un voyant d’état pour ChatGPT, Codex et Claude Code, qui utilise le rétroéclairage du clavier et la LED MagSafe d’un MacBook."
+      },
       "hardware": {
         "title": "Matériel",
         "note": "Entretien concret d’ancien matériel serveur."

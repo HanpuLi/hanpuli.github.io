@@ -192,6 +192,11 @@
         "caption": "ink on paper",
         "alt": "ink landscape with trees, water, rocks and a small pavilion"
       },
+      "tools": {
+        "title": "Small tools",
+        "lumendisplay": "A display manager for Apple Silicon Macs.",
+        "phosignal": "A status light for ChatGPT, Codex and Claude Code, using a MacBook’s keyboard backlight and MagSafe LED."
+      },
       "hardware": {
         "title": "Hardware",
         "note": "Hands-on maintenance of older server hardware."
