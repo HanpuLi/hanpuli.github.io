@@ -192,6 +192,11 @@
         "caption": "紙本水墨",
         "alt": "有樹、水、石與小亭的水墨山水"
       },
+      "tools": {
+        "title": "小工具",
+        "lumendisplay": "Apple Silicon Mac 上的顯示器管理工具。",
+        "phosignal": "把 MacBook 的鍵盤背光與 MagSafe 指示燈變成 ChatGPT、Codex 與 Claude Code 的狀態燈。"
+      },
       "hardware": {
         "title": "硬件",
         "note": "舊伺服器硬件的實際維護。"

@@ -1126,6 +1126,10 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "SCOPERAIL_URL": html.escape(SHARED["projects"]["scoperail"]["url"], quote=True),
         "SCOPERAIL_TITLE": html.escape(SHARED["projects"]["scoperail"]["title"]),
         "SCOPERAIL_STACK": html.escape(SHARED["projects"]["scoperail"]["stack"]),
+        "LUMENDISPLAY_URL": html.escape(SHARED["other_tools"]["lumendisplay"]["url"], quote=True),
+        "LUMENDISPLAY_TITLE": html.escape(SHARED["other_tools"]["lumendisplay"]["title"]),
+        "PHOSIGNAL_URL": html.escape(SHARED["other_tools"]["phosignal"]["url"], quote=True),
+        "PHOSIGNAL_TITLE": html.escape(SHARED["other_tools"]["phosignal"]["title"]),
         "FIRST_LOVE_VERIFY_URL": html.escape(
             SHARED["writing"]["first_love_verification_url"], quote=True
         ),
