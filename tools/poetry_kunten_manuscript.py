@@ -140,6 +140,19 @@ def main(write: bool = False) -> None:
             persisted[tid] = expected
         elif persisted[tid] != expected:
             raise ValueError("Stale or different compiled annotations: " + tid)
+    # A work-level preface (library work 'preface', 2026-12-06) is marked in
+    # the manuscript and compiled here as a check; the viewer shows only the
+    # texts, so the page carries the preface's 書き下し, not its 返り点.
+    prefaces = read(root / "content/poetry/kunten-manuscripts.json").get("prefaces", {})
+    if set(prefaces) != set(Kundoku(lib).prefaces):
+        raise ValueError("Every read work preface needs manuscript marks")
+    for wid, entry in prefaces.items():
+        phrase = lib.works[wid]["preface"]["zh"]
+        marks = compile_manuscript(phrase, entry["annotated"])
+        points = {m["position"]: m["kaeriten"] for m in marks if "kaeriten" in m}
+        gofu = frozenset(m["position"] for m in marks if m.get("gofu"))
+        if wid == "feiwu-20261206" and trace_simple_returns(phrase, points, gofu) != "臘日藏彄，例奇人以飛烏為":
+            raise ValueError("Wrong preface return order for " + wid)
     if write:
         path = root / "content/poetry/kunten.json"
         data = read(path)
@@ -209,6 +222,14 @@ def main(write: bool = False) -> None:
                  if mark["position"] == root_position), {})
     if root.get("okurigana") != "ヲ":
         raise ValueError("痴根 / 草 boundary must not be collapsed into 痴根草")
+    # 2026-12-06: 上下曹 is the topic of 爭侶 (上下の曹は侶を争う), so 曹 takes ハ.
+    tid = "feiwu-20261206-qishi"
+    source = lib.edition(tid, "zh")["body"]
+    cao_position = source.index("上下曹") + 2
+    cao = next((mark for mark in persisted[tid]["marks"]
+                if mark["position"] == cao_position), {})
+    if cao.get("okurigana") != "ハ":
+        raise ValueError("上下曹 must be read as the topic of 爭侶 (曹ハ)")
 
     special = "linjiangxianyin-20191028-revised-202610"
     source = lib.edition(special, "zh")["body"]
@@ -283,9 +304,9 @@ def main(write: bool = False) -> None:
         ("mantingfang-20191219-revised-202610", "驚散夢中弦", "夢中弦驚散"),
         ("linjiangxian-20260909-text", "垂到地", "地垂到"),
         ("linjiangxianyin-2018-revised-202611", "掙挫一筆", "一筆掙挫"),
-        ("duoli-20261206-text", "推牽櫥畔", "櫥畔推牽"),
-        ("duoli-20261206-fenghuangtai", "歸隱吾廬", "吾廬歸隱"),
-        ("duoli-20261206-qishi", "歸隱吾廬暮", "吾廬暮歸隱"),
+        ("feiwu-20261206-duoli", "推牽櫥畔", "櫥畔推牽"),
+        ("feiwu-20261206-fenghuangtai", "歸隱吾廬", "吾廬歸隱"),
+        ("feiwu-20261206-qishi", "歸隱吾廬暮", "吾廬暮歸隱"),
     ):
         source = lib.edition(tid, "zh")["body"]
         start = source.index(phrase)

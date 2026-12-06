@@ -357,9 +357,32 @@ class Pages:
         rows.append(self.sequence_nav(wid,locale))
         return '\n'.join(rows)
 
+    def work_preface(self, wid: str, locale: str) -> str:
+        """A work-level preface under the overall title: original, translation, ja reading."""
+        work = self.lib.works[wid]
+        if 'preface' not in work:
+            return ''
+        preface = work['preface']
+        original_locale = 'zh-hans' if locale == 'zh-hans' else 'zh'
+        tag = 'zh-Hans' if locale == 'zh-hans' else 'zh-Hant-HK'
+        rows = [f'<p class="poetry-work-preface source" lang="{tag}" data-poetry-preface="{esc(wid)}">'
+                f'{esc(preface[original_locale])}</p>']
+        if locale not in ('zh', 'zh-hans'):
+            rows.append(f'<p class="poetry-work-preface translation" lang="{self.base.LANG_BY_ID[locale]["html_lang"]}">'
+                        f'{esc(preface[locale])}</p>')
+        reading = self.kundoku.preface(wid) if locale == 'ja' else None
+        if reading:
+            notes = reading.get('notes', [])
+            note_html = ('<ul class="kundoku-notes">' + ''.join(f'<li>{esc(n)}</li>' for n in notes)
+                         + '</ul>') if notes else ''
+            rows.append(f'<details class="poetry-kundoku-preface" lang="ja" data-poetry-kundoku-preface="{esc(wid)}">'
+                        f'<summary>{esc(self.kundoku.label)}</summary><div class="poem-version kundoku">'
+                        f'<div class="body">{esc(reading["body"])}</div>{note_html}</div></details>')
+        return ''.join(rows)
+
     def work_page(self, wid: str, locale: str, copy: dict[str, Any]) -> str:
         work, ui = self.lib.works[wid],self.ui[locale]
-        intro = '<p>'+esc(ui[work['form']])+'</p>'
+        intro = self.work_preface(wid, locale) + '<p>'+esc(ui[work['form']])+'</p>'
         return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class='poetry-reader poetry-single')
 
     def collection_page(self, cid: str, locale: str, copy: dict[str, Any]) -> str:
