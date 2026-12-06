@@ -81,6 +81,16 @@ class Library:
             for related in work['related']:
                 if related not in self.works or related == work['id']:
                     raise ValueError('Invalid related work: ' + related)
+            # A work may carry its own overall title and preface above several
+            # texts (each text then keeps only its tune name). Both are full
+            # seven-language records; a preface needs an overall title.
+            for key in ('title', 'preface'):
+                if key in work and (not isinstance(work[key], dict) or set(work[key]) != set(LANGS)
+                                    or any(not isinstance(v, str) or not v.strip() or '\n' in v
+                                           for v in work[key].values())):
+                    raise ValueError(f'Work {key} must be a non-empty one-line value in every language: ' + work['id'])
+            if 'preface' in work and 'title' not in work:
+                raise ValueError('A work preface needs a work title: ' + work['id'])
         for version in self.versions.values():
             if not version['parts']:
                 raise ValueError('Version without text: ' + version['id'])
@@ -189,6 +199,8 @@ class Library:
     def title(self, wid: str, locale: str) -> str:
         if wid == 'roof-splits':
             return self.data['roof_title'][locale]
+        if 'title' in self.works[wid]:
+            return self.works[wid]['title'][locale]
         tid = self.first_text(wid)
         return (self.edition(tid, locale) or self.edition(tid, 'zh'))['title']
 

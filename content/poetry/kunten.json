@@ -10073,6 +10073,1835 @@
         "「寒燈秋影秋涼」は名詞の並置として返読しない。",
         "題「竟不復得當時之情」は「竟に復た当時の情を得ず」。不は三点で得の後に返る。"
       ]
+    },
+    "feiwu-20261206-duoli": {
+      "source_body_sha256": "57e2fc0cf3d9920abbef55708057ec460002be117f37ca36c05ba85d40a086fc",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 2,
+          "char": "喧",
+          "furigana": "かまびす",
+          "okurigana": "シク"
+        },
+        {
+          "position": 6,
+          "char": "半",
+          "okurigana": "バ"
+        },
+        {
+          "position": 7,
+          "char": "入",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 8,
+          "char": "吾",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 9,
+          "char": "廬",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 12,
+          "char": "勸",
+          "okurigana": "ムルモ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 14,
+          "char": "餐",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 17,
+          "char": "人",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 23,
+          "char": "只",
+          "okurigana": "ダ"
+        },
+        {
+          "position": 24,
+          "char": "念",
+          "okurigana": "フ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 26,
+          "char": "菰",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 29,
+          "char": "恰",
+          "furigana": "あたか",
+          "okurigana": "モ"
+        },
+        {
+          "position": 34,
+          "char": "含",
+          "okurigana": "ミテ"
+        },
+        {
+          "position": 35,
+          "char": "未",
+          "furigana": "いま",
+          "okurigana": "ダ",
+          "saidoku_furigana": "ず",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 36,
+          "char": "吐",
+          "okurigana": "カ"
+        },
+        {
+          "position": 38,
+          "char": "縱",
+          "furigana": "たと",
+          "okurigana": "ヒ"
+        },
+        {
+          "position": 40,
+          "char": "緩",
+          "okurigana": "ストモ"
+        },
+        {
+          "position": 42,
+          "char": "終",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 43,
+          "char": "待",
+          "okurigana": "ツ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 44,
+          "char": "春",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 45,
+          "char": "敷",
+          "okurigana": "クヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 49,
+          "char": "裏",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 50,
+          "char": "藏",
+          "okurigana": "ス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 51,
+          "char": "鈎",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 53,
+          "char": "開",
+          "okurigana": "クコト"
+        },
+        {
+          "position": 54,
+          "char": "應",
+          "furigana": "まさ",
+          "okurigana": "ニ",
+          "saidoku_furigana": "べ",
+          "saidoku_okurigana": "シ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 56,
+          "char": "晚",
+          "okurigana": "ナル",
+          "kaeriten": "一"
+        },
+        {
+          "position": 60,
+          "char": "猶",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 61,
+          "char": "自",
+          "okurigana": "ラ"
+        },
+        {
+          "position": 62,
+          "char": "握",
+          "okurigana": "ルコト"
+        },
+        {
+          "position": 63,
+          "char": "如",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 64,
+          "char": "初",
+          "okurigana": "メノ"
+        },
+        {
+          "position": 67,
+          "char": "灑",
+          "okurigana": "ギ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 68,
+          "char": "翠",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 69,
+          "char": "罷",
+          "furigana": "や",
+          "okurigana": "ミテ"
+        },
+        {
+          "position": 73,
+          "char": "還",
+          "okurigana": "タ"
+        },
+        {
+          "position": 74,
+          "char": "滯",
+          "okurigana": "リ"
+        },
+        {
+          "position": 76,
+          "char": "探",
+          "okurigana": "レバ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 77,
+          "char": "底",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 78,
+          "char": "咽",
+          "okurigana": "ブ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 80,
+          "char": "渠",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 83,
+          "char": "淹",
+          "furigana": "ひた",
+          "okurigana": "リテ"
+        },
+        {
+          "position": 85,
+          "char": "著",
+          "furigana": "つ",
+          "okurigana": "キ"
+        },
+        {
+          "position": 88,
+          "char": "年",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 92,
+          "char": "不",
+          "okurigana": "ズ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 93,
+          "char": "復",
+          "okurigana": "タ"
+        },
+        {
+          "position": 95,
+          "char": "殊",
+          "okurigana": "セ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 99,
+          "char": "卻",
+          "okurigana": "ツテ"
+        },
+        {
+          "position": 100,
+          "char": "殊",
+          "okurigana": "ニシ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 101,
+          "char": "塗",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 103,
+          "char": "推",
+          "kaeriten": "二",
+          "gofu": true
+        },
+        {
+          "position": 104,
+          "char": "牽",
+          "okurigana": "シ"
+        },
+        {
+          "position": 106,
+          "char": "畔",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 110,
+          "char": "都",
+          "okurigana": "テ"
+        },
+        {
+          "position": 111,
+          "char": "鋸",
+          "okurigana": "ナリ"
+        },
+        {
+          "position": 112,
+          "char": "誰",
+          "okurigana": "カ"
+        },
+        {
+          "position": 113,
+          "char": "扶",
+          "okurigana": "ケン"
+        },
+        {
+          "position": 116,
+          "char": "記",
+          "furigana": "き",
+          "okurigana": "ス",
+          "kaeriten": "二"
+        },
+        {
+          "position": 118,
+          "char": "歡",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 122,
+          "char": "雙",
+          "furigana": "なら",
+          "okurigana": "ビ"
+        },
+        {
+          "position": 123,
+          "char": "汲",
+          "okurigana": "ミ"
+        },
+        {
+          "position": 125,
+          "char": "汲",
+          "okurigana": "ミテ"
+        },
+        {
+          "position": 126,
+          "char": "到",
+          "okurigana": "ルモ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 127,
+          "char": "竭",
+          "okurigana": "クルニ"
+        },
+        {
+          "position": 129,
+          "char": "何",
+          "okurigana": "ゾ"
+        },
+        {
+          "position": 130,
+          "char": "礙",
+          "okurigana": "ゲン",
+          "kaeriten": "二"
+        },
+        {
+          "position": 132,
+          "char": "娛",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 136,
+          "char": "下",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 137,
+          "char": "堪",
+          "okurigana": "ヘ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 138,
+          "char": "歸",
+          "okurigana": "スルニ"
+        },
+        {
+          "position": 140,
+          "char": "歸",
+          "okurigana": "ル",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 141,
+          "char": "巢",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 143,
+          "char": "倦",
+          "okurigana": "ミ"
+        },
+        {
+          "position": 146,
+          "char": "經",
+          "furigana": "かつ",
+          "okurigana": "テ"
+        },
+        {
+          "position": 147,
+          "char": "張",
+          "okurigana": "リ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 148,
+          "char": "手",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 149,
+          "char": "落",
+          "okurigana": "トス",
+          "kaeriten": "二"
+        },
+        {
+          "position": 151,
+          "char": "珠",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 154,
+          "char": "偏",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 155,
+          "char": "是",
+          "okurigana": "レ"
+        },
+        {
+          "position": 159,
+          "char": "前",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 163,
+          "char": "聊",
+          "okurigana": "カ"
+        },
+        {
+          "position": 164,
+          "char": "且",
+          "furigana": "しばら",
+          "okurigana": "ク"
+        },
+        {
+          "position": 165,
+          "char": "作",
+          "furigana": "な",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 167,
+          "char": "烏",
+          "okurigana": "ト",
+          "kaeriten": "一"
+        },
+        {
+          "position": 172,
+          "char": "去",
+          "okurigana": "ル"
+        },
+        {
+          "position": 175,
+          "char": "氈",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 176,
+          "char": "莫",
+          "okurigana": "カレ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 177,
+          "char": "卷",
+          "okurigana": "クコト"
+        },
+        {
+          "position": 180,
+          "char": "處",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 181,
+          "char": "仍",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 182,
+          "char": "鋪",
+          "okurigana": "ケリ"
+        }
+      ],
+      "title": [
+        []
+      ],
+      "notes": [
+        "「勸加餐」は「加餐を勧むるも」。勧は二字の「加餐」から二一点で返る。",
+        "「開應早晚」は「開くこと応に早晩なるべし」。応は再読文字で、二字の「早晩」から二一点で返る。",
+        "「推牽櫥畔」は「櫥畔に推牽し」。推牽は二字の述語なので合符で結び、二点を推に付けて「櫥畔」から返す（「掙挫一筆」と同じ扱い）。",
+        "「兩端都鋸」の鋸は名詞として「鋸なり」と読み、他動詞に取らない。",
+        "「淹相著」の著は付着の意（zhuó）で「つく」と訓む。",
+        "「曾經」は二字で「かつて」と訓むので、振り仮名を「經」にまとめて付ける（「人間（じんかん）」の先例）。"
+      ]
+    },
+    "feiwu-20261206-fenghuangtai": {
+      "source_body_sha256": "053a9224ddd5e713161d8c54b93e5040bf790bcfd7c2182b26e2e1ec10ed8fd8",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 1,
+          "char": "裏",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 2,
+          "char": "藏",
+          "okurigana": "ス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 3,
+          "char": "鈎",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 5,
+          "char": "開",
+          "okurigana": "クコト"
+        },
+        {
+          "position": 6,
+          "char": "應",
+          "furigana": "まさ",
+          "okurigana": "ニ",
+          "saidoku_furigana": "べ",
+          "saidoku_okurigana": "シ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 8,
+          "char": "晚",
+          "okurigana": "ナル",
+          "kaeriten": "一"
+        },
+        {
+          "position": 10,
+          "char": "此",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 12,
+          "char": "猶",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 13,
+          "char": "握",
+          "okurigana": "ルコト"
+        },
+        {
+          "position": 14,
+          "char": "如",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 15,
+          "char": "初",
+          "okurigana": "メノ"
+        },
+        {
+          "position": 18,
+          "char": "恰",
+          "furigana": "あたか",
+          "okurigana": "モ"
+        },
+        {
+          "position": 21,
+          "char": "還",
+          "okurigana": "タ"
+        },
+        {
+          "position": 22,
+          "char": "緩",
+          "okurigana": "ク"
+        },
+        {
+          "position": 24,
+          "char": "蕊",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 25,
+          "char": "待",
+          "okurigana": "ツ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 26,
+          "char": "春",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 27,
+          "char": "敷",
+          "okurigana": "クヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 30,
+          "char": "牽",
+          "okurigana": "キ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 31,
+          "char": "鋸",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 32,
+          "char": "推",
+          "okurigana": "シ"
+        },
+        {
+          "position": 33,
+          "char": "回",
+          "furigana": "かへ",
+          "okurigana": "スモ"
+        },
+        {
+          "position": 34,
+          "char": "亦",
+          "okurigana": "タ"
+        },
+        {
+          "position": 35,
+          "char": "割",
+          "okurigana": "ク"
+        },
+        {
+          "position": 37,
+          "char": "探",
+          "okurigana": "リテ"
+        },
+        {
+          "position": 38,
+          "char": "到",
+          "okurigana": "レバ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 39,
+          "char": "底",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 41,
+          "char": "暗",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 42,
+          "char": "咽",
+          "okurigana": "ブ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 44,
+          "char": "渠",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 47,
+          "char": "淹",
+          "furigana": "ひた",
+          "okurigana": "リテ"
+        },
+        {
+          "position": 49,
+          "char": "著",
+          "furigana": "つ",
+          "okurigana": "キ"
+        },
+        {
+          "position": 52,
+          "char": "年",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 56,
+          "char": "不",
+          "okurigana": "ズ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 57,
+          "char": "復",
+          "okurigana": "タ"
+        },
+        {
+          "position": 59,
+          "char": "殊",
+          "okurigana": "セ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 63,
+          "char": "殊",
+          "okurigana": "ニス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 64,
+          "char": "塗",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 69,
+          "char": "久",
+          "okurigana": "シク"
+        },
+        {
+          "position": 70,
+          "char": "盼",
+          "furigana": "のぞ",
+          "okurigana": "ミ"
+        },
+        {
+          "position": 72,
+          "char": "任",
+          "okurigana": "セ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 74,
+          "char": "下",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 75,
+          "char": "堪",
+          "okurigana": "フルニ",
+          "kaeriten": "一レ"
+        },
+        {
+          "position": 76,
+          "char": "歸",
+          "okurigana": "スルニ"
+        },
+        {
+          "position": 78,
+          "char": "歸",
+          "kaeriten": "二",
+          "gofu": true
+        },
+        {
+          "position": 79,
+          "char": "隱",
+          "okurigana": "ス"
+        },
+        {
+          "position": 80,
+          "char": "吾",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 81,
+          "char": "廬",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 84,
+          "char": "念",
+          "okurigana": "フ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 86,
+          "char": "時",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 87,
+          "char": "張",
+          "okurigana": "リシヲ",
+          "kaeriten": "一レ"
+        },
+        {
+          "position": 88,
+          "char": "手",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 90,
+          "char": "落",
+          "okurigana": "ツルコト"
+        },
+        {
+          "position": 91,
+          "char": "似",
+          "okurigana": "タリ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 93,
+          "char": "珠",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 96,
+          "char": "方",
+          "furigana": "はじ",
+          "okurigana": "メテ"
+        },
+        {
+          "position": 97,
+          "char": "覺",
+          "okurigana": "ユ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 99,
+          "char": "前",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 101,
+          "char": "數",
+          "okurigana": "ナルヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 103,
+          "char": "偏",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 104,
+          "char": "是",
+          "okurigana": "レ"
+        },
+        {
+          "position": 107,
+          "char": "聊",
+          "okurigana": "カ"
+        },
+        {
+          "position": 108,
+          "char": "作",
+          "furigana": "な",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 110,
+          "char": "烏",
+          "okurigana": "ト",
+          "kaeriten": "一"
+        },
+        {
+          "position": 115,
+          "char": "去",
+          "okurigana": "ル"
+        },
+        {
+          "position": 118,
+          "char": "氈",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 119,
+          "char": "莫",
+          "okurigana": "カレ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 120,
+          "char": "卷",
+          "okurigana": "クコト"
+        },
+        {
+          "position": 123,
+          "char": "處",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 124,
+          "char": "仍",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 125,
+          "char": "鋪",
+          "okurigana": "ケリ"
+        }
+      ],
+      "title": [
+        []
+      ],
+      "notes": [
+        "「任上下堪歸」は「上下に帰するに堪うるに任せ」。上下は帰する先なので「ニ」を送る（正稿「上下に帰するに堪え」と同じ）。堪は帰からレ点で返り、同時に一点として任（二点）に返る（一レ点）。",
+        "「歸隱吾廬」は「吾が廬に帰隠す」。帰隠は二字の述語なので合符で結び、二点を帰に付ける。",
+        "「念曩時張手」は「曩時に手を張りしを念う」。張は手からレ点で返り、一レ点として念に返る。",
+        "「殊塗」は換頭の二字句で、「塗を殊にす」と訓む。"
+      ]
+    },
+    "feiwu-20261206-qishi": {
+      "source_body_sha256": "b59cb86b42668fbc45f39373e528651b46b78e7d49bd56193fab0f1949564a1d",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 2,
+          "char": "孤",
+          "okurigana": "ナリ"
+        },
+        {
+          "position": 6,
+          "char": "鈎",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 8,
+          "char": "裏",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 9,
+          "char": "有",
+          "okurigana": "ルカ"
+        },
+        {
+          "position": 10,
+          "char": "還",
+          "okurigana": "タ"
+        },
+        {
+          "position": 11,
+          "char": "虛",
+          "okurigana": "ナルカ"
+        },
+        {
+          "position": 16,
+          "char": "應",
+          "furigana": "まさ",
+          "okurigana": "ニ",
+          "saidoku_furigana": "べ",
+          "saidoku_okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 17,
+          "char": "開",
+          "okurigana": "ク"
+        },
+        {
+          "position": 19,
+          "char": "此",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 21,
+          "char": "猶",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 22,
+          "char": "握",
+          "okurigana": "ルコト"
+        },
+        {
+          "position": 23,
+          "char": "恰",
+          "furigana": "あたか",
+          "okurigana": "モ"
+        },
+        {
+          "position": 24,
+          "char": "如",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 25,
+          "char": "初",
+          "okurigana": "メノ"
+        },
+        {
+          "position": 28,
+          "char": "提",
+          "furigana": "さ",
+          "okurigana": "グ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 29,
+          "char": "壺",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 33,
+          "char": "微",
+          "okurigana": "カニ"
+        },
+        {
+          "position": 34,
+          "char": "蘇",
+          "okurigana": "ル"
+        },
+        {
+          "position": 39,
+          "char": "稍",
+          "okurigana": "ヤ"
+        },
+        {
+          "position": 40,
+          "char": "緩",
+          "okurigana": "ク"
+        },
+        {
+          "position": 41,
+          "char": "待",
+          "okurigana": "ツ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 42,
+          "char": "春",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 43,
+          "char": "敷",
+          "okurigana": "クヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 47,
+          "char": "殘",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 49,
+          "char": "咽",
+          "okurigana": "シテ"
+        },
+        {
+          "position": 50,
+          "char": "遲",
+          "okurigana": "ク"
+        },
+        {
+          "position": 51,
+          "char": "泄",
+          "furigana": "も",
+          "okurigana": "リ"
+        },
+        {
+          "position": 53,
+          "char": "俯",
+          "okurigana": "シテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 54,
+          "char": "身",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 56,
+          "char": "覓",
+          "okurigana": "シ"
+        },
+        {
+          "position": 57,
+          "char": "到",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 59,
+          "char": "渠",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 63,
+          "char": "底",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 65,
+          "char": "著",
+          "furigana": "つ",
+          "okurigana": "キ"
+        },
+        {
+          "position": 68,
+          "char": "年",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 72,
+          "char": "漬",
+          "furigana": "つ",
+          "okurigana": "カリ"
+        },
+        {
+          "position": 73,
+          "char": "成",
+          "okurigana": "リテ"
+        },
+        {
+          "position": 74,
+          "char": "不",
+          "okurigana": "ズ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 75,
+          "char": "復",
+          "okurigana": "タ"
+        },
+        {
+          "position": 77,
+          "char": "殊",
+          "okurigana": "セ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 80,
+          "char": "對",
+          "okurigana": "シテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 81,
+          "char": "櫥",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 82,
+          "char": "推",
+          "okurigana": "シ"
+        },
+        {
+          "position": 83,
+          "char": "又",
+          "okurigana": "タ"
+        },
+        {
+          "position": 84,
+          "char": "掣",
+          "furigana": "ひ",
+          "okurigana": "キ"
+        },
+        {
+          "position": 88,
+          "char": "皆",
+          "okurigana": "ナ"
+        },
+        {
+          "position": 89,
+          "char": "鋸",
+          "okurigana": "ナリ"
+        },
+        {
+          "position": 91,
+          "char": "鋸",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 92,
+          "char": "滯",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 94,
+          "char": "途",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 99,
+          "char": "漢",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 103,
+          "char": "紆",
+          "okurigana": "タリ"
+        },
+        {
+          "position": 106,
+          "char": "填",
+          "okurigana": "メ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 107,
+          "char": "河",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 108,
+          "char": "架",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 109,
+          "char": "渡",
+          "okurigana": "シヲ"
+        },
+        {
+          "position": 112,
+          "char": "禿",
+          "okurigana": "ゲ"
+        },
+        {
+          "position": 114,
+          "char": "都",
+          "okurigana": "テ"
+        },
+        {
+          "position": 115,
+          "char": "枯",
+          "okurigana": "ル"
+        },
+        {
+          "position": 118,
+          "char": "曾",
+          "okurigana": "テ"
+        },
+        {
+          "position": 119,
+          "char": "張",
+          "okurigana": "リ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 120,
+          "char": "手",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 122,
+          "char": "笑",
+          "okurigana": "ヒテ"
+        },
+        {
+          "position": 123,
+          "char": "求",
+          "okurigana": "メ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 124,
+          "char": "連",
+          "okurigana": "ヌルヲ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 125,
+          "char": "臂",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 127,
+          "char": "落",
+          "okurigana": "ツルコト"
+        },
+        {
+          "position": 128,
+          "char": "似",
+          "okurigana": "タリ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 130,
+          "char": "珠",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 133,
+          "char": "勸",
+          "okurigana": "ム",
+          "kaeriten": "二"
+        },
+        {
+          "position": 134,
+          "char": "同",
+          "furigana": "とも",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 135,
+          "char": "徂",
+          "furigana": "ゆ",
+          "okurigana": "カンコトヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 139,
+          "char": "日",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 140,
+          "char": "贈",
+          "okurigana": "リ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 141,
+          "char": "扇",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 143,
+          "char": "情",
+          "furigana": "まこと",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 144,
+          "char": "知",
+          "okurigana": "ルモ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 145,
+          "char": "意",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 146,
+          "char": "厚",
+          "okurigana": "キヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 148,
+          "char": "未",
+          "furigana": "いま",
+          "okurigana": "ダ",
+          "saidoku_furigana": "ず",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 149,
+          "char": "若",
+          "okurigana": "カ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 150,
+          "char": "依",
+          "okurigana": "ルニ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 151,
+          "char": "閭",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 154,
+          "char": "伴",
+          "furigana": "ともな",
+          "okurigana": "ヒ"
+        },
+        {
+          "position": 155,
+          "char": "行",
+          "okurigana": "クコト"
+        },
+        {
+          "position": 159,
+          "char": "送",
+          "okurigana": "リ"
+        },
+        {
+          "position": 160,
+          "char": "罷",
+          "furigana": "や",
+          "okurigana": "ミテ"
+        },
+        {
+          "position": 162,
+          "char": "然",
+          "okurigana": "タリ"
+        },
+        {
+          "position": 164,
+          "char": "倘",
+          "furigana": "も",
+          "okurigana": "シ"
+        },
+        {
+          "position": 165,
+          "char": "遇",
+          "okurigana": "ハバ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 167,
+          "char": "會",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 169,
+          "char": "鳧",
+          "okurigana": "タラン"
+        },
+        {
+          "position": 174,
+          "char": "鼓",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 176,
+          "char": "將",
+          "furigana": "まさ",
+          "okurigana": "ニ",
+          "saidoku_furigana": "す",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 177,
+          "char": "近",
+          "okurigana": "カラント"
+        },
+        {
+          "position": 179,
+          "char": "君",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 181,
+          "char": "久",
+          "okurigana": "シク"
+        },
+        {
+          "position": 182,
+          "char": "盼",
+          "furigana": "のぞ",
+          "okurigana": "ミ"
+        },
+        {
+          "position": 184,
+          "char": "屈",
+          "okurigana": "スルコト",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 185,
+          "char": "指",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 187,
+          "char": "晡",
+          "okurigana": "ナリ"
+        },
+        {
+          "position": 190,
+          "char": "或",
+          "furigana": "あるい",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 191,
+          "char": "恐",
+          "okurigana": "レ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 193,
+          "char": "賓",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 194,
+          "char": "占",
+          "okurigana": "ムルヲ",
+          "kaeriten": "一レ"
+        },
+        {
+          "position": 195,
+          "char": "席",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 197,
+          "char": "替",
+          "okurigana": "ハリテ"
+        },
+        {
+          "position": 198,
+          "char": "填",
+          "okurigana": "メ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 199,
+          "char": "河",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 201,
+          "char": "斂",
+          "furigana": "をさ",
+          "okurigana": "メ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 202,
+          "char": "翅",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 203,
+          "char": "更",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 204,
+          "char": "休",
+          "okurigana": "ム",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 205,
+          "char": "呼",
+          "okurigana": "ブヲ"
+        },
+        {
+          "position": 208,
+          "char": "望",
+          "okurigana": "ミテ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 209,
+          "char": "儂",
+          "furigana": "われ",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 210,
+          "char": "入",
+          "okurigana": "リテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 211,
+          "char": "舞",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 212,
+          "char": "齊",
+          "okurigana": "シク"
+        },
+        {
+          "position": 213,
+          "char": "歡",
+          "okurigana": "ブヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 217,
+          "char": "遞",
+          "furigana": "たが",
+          "okurigana": "ヒニ"
+        },
+        {
+          "position": 218,
+          "char": "過",
+          "okurigana": "ギ"
+        },
+        {
+          "position": 221,
+          "char": "下",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 222,
+          "char": "曹",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 223,
+          "char": "爭",
+          "okurigana": "フ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 224,
+          "char": "侶",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 227,
+          "char": "任",
+          "okurigana": "セ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 228,
+          "char": "所",
+          "okurigana": "ニ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 229,
+          "char": "歸",
+          "okurigana": "スル"
+        },
+        {
+          "position": 231,
+          "char": "歸",
+          "kaeriten": "二",
+          "gofu": true
+        },
+        {
+          "position": 232,
+          "char": "隱",
+          "okurigana": "ス"
+        },
+        {
+          "position": 233,
+          "char": "吾",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 234,
+          "char": "廬",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 235,
+          "char": "暮",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 238,
+          "char": "偏",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 239,
+          "char": "是",
+          "okurigana": "レ"
+        },
+        {
+          "position": 243,
+          "char": "匝",
+          "okurigana": "シテ"
+        },
+        {
+          "position": 244,
+          "char": "難",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 245,
+          "char": "居",
+          "furigana": "を",
+          "okurigana": "リ"
+        },
+        {
+          "position": 248,
+          "char": "覺",
+          "okurigana": "エ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 249,
+          "char": "數",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 250,
+          "char": "奇",
+          "okurigana": "ナルヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 252,
+          "char": "暫",
+          "okurigana": "ク"
+        },
+        {
+          "position": 253,
+          "char": "作",
+          "furigana": "な",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 255,
+          "char": "烏",
+          "okurigana": "ト",
+          "kaeriten": "一"
+        },
+        {
+          "position": 260,
+          "char": "去",
+          "okurigana": "リ"
+        },
+        {
+          "position": 262,
+          "char": "且",
+          "furigana": "しばら",
+          "okurigana": "ク"
+        },
+        {
+          "position": 263,
+          "char": "讓",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 265,
+          "char": "堂",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 266,
+          "char": "娛",
+          "okurigana": "シミニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 269,
+          "char": "但",
+          "okurigana": "ダ"
+        },
+        {
+          "position": 270,
+          "char": "容",
+          "furigana": "ゆる",
+          "okurigana": "セ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 272,
+          "char": "宿",
+          "okurigana": "スルヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 275,
+          "char": "氈",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 276,
+          "char": "莫",
+          "okurigana": "カレ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 277,
+          "char": "卷",
+          "okurigana": "クコト"
+        },
+        {
+          "position": 280,
+          "char": "處",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 281,
+          "char": "仍",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 282,
+          "char": "鋪",
+          "okurigana": "ケリ"
+        }
+      ],
+      "title": [
+        []
+      ],
+      "notes": [
+        "「求連臂」は「臂を連ぬるを求め」。レ点を重ねて臂・連・求の順に返る。",
+        "「未若依閭」は「未だ閭に依るに若かず」。未は再読文字で、レ点を三つ重ねて閭・依・若・未の順に返る。",
+        "「或恐佳賓占席」は「佳賓の席を占むるを恐れ」。占は席からレ点で返り、一レ点として恐（二点）に返る。",
+        "「歸隱吾廬暮」は「吾が廬の暮に帰隠す」。帰隠は合符で結び、二点を帰に付ける。",
+        "「上下曹爭侶」「任所歸、歸隱吾廬暮」の侶・暮は仄声の叶韻（柳永体の後段「限」「絆」の位置）。",
+        "「上下曹爭侶」は「上下の曹は侶を争う」。曹に「ハ」を送り、「曹侶」と一語に読まれないようにする。"
+      ]
     }
   }
 }

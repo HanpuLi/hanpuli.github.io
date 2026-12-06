@@ -53,6 +53,9 @@ ISSUED_RECEIPT_CODES = (
     ('ZHEGUTIAN 2026.10.17', 'zhegutian-20261017-text', 'dated'),
     ('HUANXISHA 2026.10.20', 'huanxisha-20261020-text', 'dated'),
     ('PUSAMAN 2026.10.21', 'pusaman-20261021-text', 'dated'),
+    ('FEIWU 2026.12.06 1', 'feiwu-20261206-duoli', 'dated'),
+    ('FEIWU 2026.12.06 2', 'feiwu-20261206-fenghuangtai', 'dated'),
+    ('FEIWU 2026.12.06 3', 'feiwu-20261206-qishi', 'dated'),
 )
 
 def main() -> None:
@@ -79,6 +82,8 @@ def main() -> None:
         errors.append('The confirmed Queqiaoxian date was lost')
     if len(library.works['roof-splits']['versions'])!=2 or any(len(library.versions[v]['parts'])!=2 for v in library.works['roof-splits']['versions']):
         errors.append('Roof is a two-part work in two retained drafts')
+    if library.works['feiwu-20261206'].get('title',{}).get('zh')!='飛烏' or len(library.works['feiwu-20261206']['versions'])!=3:
+        errors.append('飛烏 is one titled work in three drafts (多麗, 鳳凰臺上憶吹簫, 戚氏)')
     if library.versions['manjianghong-2022-sewn-202610']['work']!=library.versions['manjianghong-2022-echo-202610']['work']:
         errors.append('Two rewritings of Manjianghong lost their common work')
     if library.versions['manjianghong-rereading-202610-text']['work']=='manjianghong-2022':
@@ -173,6 +178,31 @@ def main() -> None:
             page=(ROOT/target.partition('#')[0].strip('/')/'index.html').read_text(encoding='utf-8')
             if f'id="{target.partition("#")[2]}" data-poetry-text="{library.versions[vid]["parts"][0]}"' not in page:
                 errors.append('Moved reading address points nowhere: '+target)
+        # A work with its own overall title (2026-12-06, 飛烏): the title is the
+        # page heading, the preface stands under it in every language (with its
+        # 書き下し on ja), and each text keeps only its tune name.
+        for work in library.works.values():
+            if 'title' not in work:
+                continue
+            page=ROOT/library.path(work['route'],locale).strip('/')/'index.html'
+            document=page.read_text(encoding='utf-8') if page.is_file() else ''
+            if f'>{html.escape(work["title"][locale])}</h1>' not in document:
+                errors.append('Work title is not the page heading: '+str(page.relative_to(ROOT)))
+            if not re.search(r'<body class="[^"]*\bpoetry-titled\b',document):
+                errors.append('Overall work title must not be hidden like a repeated poem title: '+str(page.relative_to(ROOT)))
+            if 'preface' in work:
+                original=work['preface']['zh-hans' if locale=='zh-hans' else 'zh']
+                if f'data-poetry-preface="{work["id"]}">{html.escape(original)}</p>' not in document:
+                    errors.append('Work preface missing under the title: '+str(page.relative_to(ROOT)))
+                if locale not in ('zh','zh-hans') and f'>{html.escape(work["preface"][locale])}</p>' not in document:
+                    errors.append('Work preface translation missing: '+str(page.relative_to(ROOT)))
+                reading=kundoku.preface(work['id'])
+                if locale=='ja' and reading and f'data-poetry-kundoku-preface="{work["id"]}"' not in document:
+                    errors.append('Work preface reading missing: '+str(page.relative_to(ROOT)))
+            for vid in work['versions']:
+                for tid in library.versions[vid]['parts']:
+                    if '·' in library.edition(tid,'zh')['title']:
+                        errors.append('A text under a work title keeps only its tune name: '+tid)
         index=(ROOT/library.path('',locale).strip('/')/'index.html').read_text()
         for group in library.collections.values():
             if f'href="{library.path(group["route"],locale)}"' not in index:
