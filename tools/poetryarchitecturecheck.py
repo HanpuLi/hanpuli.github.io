@@ -188,6 +188,8 @@ def main() -> None:
             document=page.read_text(encoding='utf-8') if page.is_file() else ''
             if f'>{html.escape(work["title"][locale])}</h1>' not in document:
                 errors.append('Work title is not the page heading: '+str(page.relative_to(ROOT)))
+            if not re.search(r'<body class="[^"]*\bpoetry-titled\b',document):
+                errors.append('Overall work title must not be hidden like a repeated poem title: '+str(page.relative_to(ROOT)))
             if 'preface' in work:
                 original=work['preface']['zh-hans' if locale=='zh-hans' else 'zh']
                 if f'data-poetry-preface="{work["id"]}">{html.escape(original)}</p>' not in document:

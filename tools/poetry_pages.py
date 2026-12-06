@@ -383,7 +383,9 @@ class Pages:
     def work_page(self, wid: str, locale: str, copy: dict[str, Any]) -> str:
         work, ui = self.lib.works[wid],self.ui[locale]
         intro = self.work_preface(wid, locale) + '<p>'+esc(ui[work['form']])+'</p>'
-        return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class='poetry-reader poetry-single')
+        # A work's own overall title is not a repeat of the poem's title, so it stays visible.
+        page_class = 'poetry-reader poetry-single' + (' poetry-titled' if 'title' in work else '')
+        return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
 
     def collection_page(self, cid: str, locale: str, copy: dict[str, Any]) -> str:
         group, ui = self.lib.collections[cid],self.ui[locale]

@@ -164,18 +164,18 @@ One work under the overall title 飛烏, with its preface 臘日藏彄，例以�
 
 - The overall title is the game's name for the odd player, the same 飛烏 as in the poems: The Flying Crow; Die fliegende Krähe; Le Corbeau volant; Летящая ворона; Japanese keeps 飛烏. Use the same words for 飛烏 in the title, the preface and the poems.
 - Tune names are transliterated (Duoli; Fenghuangtai Shang Yi Chuixiao; Qishi). Japanese keeps them in kanji.
-- The preface reports a custom: in the hook-hiding game of La day, the odd player over makes the flying crow. Translate it as the custom it states and add nothing.
+- The preface states a custom of the game: in the hook-hiding game of La day, the odd player over makes the flying crow. Translate it as stated.
 - 臘日 is La day, the winter sacrificial day. Transliterate La (La day; La-Tag; jour de La; день Ла).
 - 藏鈎 / 藏彄 is the game of the hidden hook. 鈎 is a hook (Haken; crochet; крючок); 彄 is a ring (Ring; anneau; кольцо), the token's older name. Keep the two words distinct.
 - 拳裏藏鈎，開應早晚: a hook hidden in a fist, which must open sooner or later.
 - 上下 and 上下曹 are the game's two sides, upper and lower (teams).
 - 飛烏 is the game's name for the odd player: flying crow (fliegende Krähe; corbeau volant; летящая ворона; Japanese 飛烏). Keep it as a name.
-- 奇 is read jī, odd in number. 數奇 in 《戚氏》 is the Li Guang phrase; translate the count as odd and do not explain the idiom in the text.
+- 奇 is read jī, odd in number. 數奇 in 《戚氏》 is the Li Guang phrase; translate the count as odd.
 - 青氈 is blue felt, after Wang Xianzhi's 青氊我家故物. Keep the object.
 - 殊塗 is "different roads" (繫辭下). In 《鳳凰臺上憶吹簫》 it stands alone as the two-character first line of the second stanza; keep it a separate short line.
 - 著 in 淹相著 is zhuó: soaked and stuck together, so that the shed hair can no longer be told apart. 墮髮 is hair that has fallen out.
 - 蓴菰 is water shield and wild rice, after Zhang Han. Keep both plants.
 - 遺珠 is a lost pearl, something dropped when the hand opened.
-- 《戚氏》: 雪日贈扇 is a fan given on a snowy day (compare 以夏進爐，以冬奏扇 in 《論衡·逢遇》); translate it literally. 依閭 is leaning at the lane gate (倚閭); translate the leaning. 雙鳧 is a pair of wild ducks. 填河 and 頂禿 are the magpies that fill the river and lose the feathers on their heads. 三匝 is circling the tree three times (Cao Cao). 侶 is a partner in the game; use a word without gender (teammate; eine Begleitung; une recrue; пару). 儂 is I; 君 is you.
+- 《戚氏》: 雪日贈扇 is a fan given on a snowy day (compare 以夏進爐，以冬奏扇 in 《論衡·逢遇》); translate it literally. 依閭 is leaning at the lane gate (倚閭); translate the leaning. 雙鳧 is a pair of wild ducks. 填河 and 頂禿 are the magpies that fill the river and lose the feathers on their heads. 三匝 is circling the tree three times (Cao Cao). 侶 is a partner in the game, a teammate (teammate; eine Begleitung; une recrue; пару). 儂 is I; 君 is you.
 - Translate each image as what it says.
 - No question marks are added. The speaker's gender is not stated; French and Russian avoid gendered agreement for the speaker.
