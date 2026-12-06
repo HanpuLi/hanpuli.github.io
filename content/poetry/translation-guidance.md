@@ -157,3 +157,24 @@ The cycle becomes weaker if translation decides the dispute between its two voic
 - 只差人一氣: 差 is level-tone chā, to lack. What is missing is one breath of a person; 一 counts the breath, not the person. Do not render it as popularity (人氣) or vigour.
 - 竟 in the preface marks the outcome as contrary to expectation.
 - The speaker's gender is not stated. French and Russian must avoid gendered agreement for the speaker.
+
+## 《多麗》 with two further drafts, 6 December 2026
+
+One work in three versions, all written on the same day: the main text 《多麗 · 臘日藏彄，例以奇人為飛烏》, then 《鳳凰臺上憶吹簫》 (又稿一) and 《戚氏》 (又稿二), each set to a different tune. Many lines and images recur across the three. In each language, keep the shared wording identical across the versions.
+
+- Tune names are transliterated (Duoli; Fenghuangtai Shang Yi Chuixiao; Qishi). Japanese keeps them in kanji.
+- The preface reports a custom: in the hook-hiding game of La day, the odd player over makes the flying crow. Translate it as the custom it states and add nothing.
+- 臘日 is La day, the winter sacrificial day. Transliterate La (La day; La-Tag; jour de La; день Ла). Do not substitute Christmas, New Year or "the twelfth month".
+- 藏鈎 / 藏彄 is the game of the hidden hook. 鈎 is a hook (Haken; crochet; крючок); 彄 is a ring (Ring; anneau; кольцо), the token's older name. Keep the two words distinct.
+- 拳裏藏鈎，開應早晚: a hook hidden in a fist, which must open sooner or later. Keep the fist and the hook physical.
+- 上下 and 上下曹 are the game's two sides, upper and lower (teams). Not rank and not direction.
+- 飛烏 is the game's name for the odd player: flying crow (fliegende Krähe; corbeau volant; летящая ворона; Japanese 飛烏). Keep it as a name, not a simile.
+- 奇 is read jī, odd in number. 數奇 in 《戚氏》 is the Li Guang phrase; translate the count as odd and do not explain the idiom in the text.
+- 青氈 is blue felt, after Wang Xianzhi's 青氊我家故物. Keep the object; do not turn it into heritage or old ways.
+- 殊塗 is "different roads" (繫辭下). In 《鳳凰臺上憶吹簫》 it stands alone as the two-character first line of the second stanza; keep it a separate short line.
+- 著 in 淹相著 is zhuó: soaked and stuck together, so that the shed hair can no longer be told apart. 墮髮 is hair that has fallen out.
+- 蓴菰 is water shield and wild rice, after Zhang Han. Keep both plants.
+- 遺珠 is a lost pearl, something dropped when the hand opened. Do not use the idiom of overlooked talent.
+- 《戚氏》: 雪日贈扇 is a fan given on a snowy day (compare 夏爐冬扇 in 《論衡·逢遇》); translate it literally. 依閭 is leaning at the lane gate (Wang Sunjia's mother). 雙鳧 is a pair of wild ducks. 填河 and 頂禿 are the magpies that fill the river and lose the feathers on their heads. 三匝 is circling the tree three times (Cao Cao). 侶 here is a partner in the game. 儂 is I; 君 is you.
+- Translate each image as what it says. Do not link images to one another or to anything outside the poem in translations, notes or translator's remarks.
+- No question marks are added. The speaker's gender is not stated; French and Russian avoid gendered agreement for the speaker.

@@ -283,6 +283,9 @@ def main(write: bool = False) -> None:
         ("mantingfang-20191219-revised-202610", "驚散夢中弦", "夢中弦驚散"),
         ("linjiangxian-20260909-text", "垂到地", "地垂到"),
         ("linjiangxianyin-2018-revised-202611", "掙挫一筆", "一筆掙挫"),
+        ("duoli-20261206-text", "推牽櫥畔", "櫥畔推牽"),
+        ("duoli-20261206-fenghuangtai", "歸隱吾廬", "吾廬歸隱"),
+        ("duoli-20261206-qishi", "歸隱吾廬暮", "吾廬暮歸隱"),
     ):
         source = lib.edition(tid, "zh")["body"]
         start = source.index(phrase)

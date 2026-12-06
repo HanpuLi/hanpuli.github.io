@@ -1665,6 +1665,288 @@
     }
    ],
    "note": "當、黃屬唐韻，方、長、涼、常屬陽韻，陽唐同用。"
+  },
+  "duoli-20261206-text": {
+   "source_body_sha256": "57e2fc0cf3d9920abbef55708057ec460002be117f37ca36c05ba85d40a086fc",
+   "form": "多麗 · 晁端禮體（雙調一百三十九字，前段十四句六平韻，後段十二句五平韻）",
+   "rhyme_group": "詞林正韻：第四部平聲（魚虞模）",
+   "rhymes": [
+    {
+     "stanza": 0,
+     "line": 0,
+     "index": 9,
+     "char": "廬"
+    },
+    {
+     "stanza": 0,
+     "line": 1,
+     "index": 14,
+     "char": "菰"
+    },
+    {
+     "stanza": 0,
+     "line": 2,
+     "index": 16,
+     "char": "敷"
+    },
+    {
+     "stanza": 0,
+     "line": 3,
+     "index": 16,
+     "char": "初"
+    },
+    {
+     "stanza": 0,
+     "line": 4,
+     "index": 13,
+     "char": "渠"
+    },
+    {
+     "stanza": 0,
+     "line": 5,
+     "index": 12,
+     "char": "殊"
+    },
+    {
+     "stanza": 1,
+     "line": 0,
+     "index": 14,
+     "char": "扶"
+    },
+    {
+     "stanza": 1,
+     "line": 1,
+     "index": 16,
+     "char": "娛"
+    },
+    {
+     "stanza": 1,
+     "line": 2,
+     "index": 16,
+     "char": "珠"
+    },
+    {
+     "stanza": 1,
+     "line": 3,
+     "index": 13,
+     "char": "烏"
+    },
+    {
+     "stanza": 1,
+     "line": 4,
+     "index": 12,
+     "char": "鋪"
+    }
+   ],
+   "note": "一韻到底。前段廬、菰、敷、初、渠、殊，後段扶、娛、珠、烏、鋪，魚、虞、模三韻通押。"
+  },
+  "duoli-20261206-fenghuangtai": {
+   "source_body_sha256": "053a9224ddd5e713161d8c54b93e5040bf790bcfd7c2182b26e2e1ec10ed8fd8",
+   "form": "鳳凰臺上憶吹簫 · 李清照體（雙調九十五字，前段十句四平韻，後段十一句五平韻）",
+   "rhyme_group": "詞林正韻：第四部平聲（魚虞模）",
+   "rhymes": [
+    {
+     "stanza": 0,
+     "line": 0,
+     "index": 15,
+     "char": "初"
+    },
+    {
+     "stanza": 0,
+     "line": 1,
+     "index": 9,
+     "char": "敷"
+    },
+    {
+     "stanza": 0,
+     "line": 2,
+     "index": 14,
+     "char": "渠"
+    },
+    {
+     "stanza": 0,
+     "line": 3,
+     "index": 12,
+     "char": "殊"
+    },
+    {
+     "stanza": 1,
+     "line": 0,
+     "index": 1,
+     "char": "塗"
+    },
+    {
+     "stanza": 1,
+     "line": 1,
+     "index": 14,
+     "char": "廬"
+    },
+    {
+     "stanza": 1,
+     "line": 2,
+     "index": 9,
+     "char": "珠"
+    },
+    {
+     "stanza": 1,
+     "line": 3,
+     "index": 14,
+     "char": "烏"
+    },
+    {
+     "stanza": 1,
+     "line": 4,
+     "index": 12,
+     "char": "鋪"
+    }
+   ],
+   "note": "一韻到底。前段初、敷、渠、殊，後段塗、廬、珠、烏、鋪；換頭二字句「殊塗」藏短韻。魚、虞、模三韻通押。"
+  },
+  "duoli-20261206-qishi": {
+   "source_body_sha256": "b59cb86b42668fbc45f39373e528651b46b78e7d49bd56193fab0f1949564a1d",
+   "form": "戚氏 · 柳永體（三段二百十二字，前段九平韻，中段六平韻，後段六平韻兩叶韻）",
+   "rhyme_group": "詞林正韻：第四部平聲（魚虞模） / 第四部仄聲（語、暮）",
+   "rhymes": [
+    {
+     "stanza": 0,
+     "line": 0,
+     "index": 2,
+     "char": "孤"
+    },
+    {
+     "stanza": 0,
+     "line": 1,
+     "index": 6,
+     "char": "虛"
+    },
+    {
+     "stanza": 0,
+     "line": 2,
+     "index": 11,
+     "char": "初"
+    },
+    {
+     "stanza": 0,
+     "line": 3,
+     "index": 1,
+     "char": "壺"
+    },
+    {
+     "stanza": 0,
+     "line": 4,
+     "index": 2,
+     "char": "蘇"
+    },
+    {
+     "stanza": 0,
+     "line": 5,
+     "index": 6,
+     "char": "敷"
+    },
+    {
+     "stanza": 0,
+     "line": 6,
+     "index": 13,
+     "char": "渠"
+    },
+    {
+     "stanza": 0,
+     "line": 7,
+     "index": 15,
+     "char": "殊"
+    },
+    {
+     "stanza": 0,
+     "line": 8,
+     "index": 14,
+     "char": "途"
+    },
+    {
+     "stanza": 1,
+     "line": 0,
+     "index": 5,
+     "char": "紆"
+    },
+    {
+     "stanza": 1,
+     "line": 1,
+     "index": 9,
+     "char": "枯"
+    },
+    {
+     "stanza": 1,
+     "line": 2,
+     "index": 12,
+     "char": "珠"
+    },
+    {
+     "stanza": 1,
+     "line": 3,
+     "index": 2,
+     "char": "徂"
+    },
+    {
+     "stanza": 1,
+     "line": 4,
+     "index": 13,
+     "char": "閭"
+    },
+    {
+     "stanza": 1,
+     "line": 5,
+     "index": 15,
+     "char": "鳧"
+    },
+    {
+     "stanza": 2,
+     "line": 0,
+     "index": 14,
+     "char": "晡"
+    },
+    {
+     "stanza": 2,
+     "line": 1,
+     "index": 15,
+     "char": "呼"
+    },
+    {
+     "stanza": 2,
+     "line": 2,
+     "index": 16,
+     "char": "侶"
+    },
+    {
+     "stanza": 2,
+     "line": 3,
+     "index": 8,
+     "char": "暮"
+    },
+    {
+     "stanza": 2,
+     "line": 4,
+     "index": 7,
+     "char": "居"
+    },
+    {
+     "stanza": 2,
+     "line": 5,
+     "index": 7,
+     "char": "烏"
+    },
+    {
+     "stanza": 2,
+     "line": 6,
+     "index": 8,
+     "char": "娛"
+    },
+    {
+     "stanza": 2,
+     "line": 7,
+     "index": 13,
+     "char": "鋪"
+    }
+   ],
+   "note": "前段孤、虛、初、壺、蘇、敷、渠、殊、途，中段紆、枯、珠、徂、閭、鳧，後段晡、呼、居、烏、娛、鋪為平韻；後段侶（語韻上聲）、暮（暮韻去聲）兩處依柳永體以同部仄聲叶韻。"
   }
  }
 }

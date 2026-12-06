@@ -53,6 +53,9 @@ ISSUED_RECEIPT_CODES = (
     ('ZHEGUTIAN 2026.10.17', 'zhegutian-20261017-text', 'dated'),
     ('HUANXISHA 2026.10.20', 'huanxisha-20261020-text', 'dated'),
     ('PUSAMAN 2026.10.21', 'pusaman-20261021-text', 'dated'),
+    ('DUOLI 2026.12.06 1', 'duoli-20261206-text', 'dated'),
+    ('DUOLI 2026.12.06 2', 'duoli-20261206-fenghuangtai', 'dated'),
+    ('DUOLI 2026.12.06 3', 'duoli-20261206-qishi', 'dated'),
 )
 
 def main() -> None:
