@@ -223,6 +223,26 @@ try {
     }
   }
   assert.deepEqual([...coveredReadings].sort(), Object.keys(kundoku.texts).sort());
+  // A work's own overall title (飛烏) is visible above its preface in every
+  // locale and layout; only a repeat of a single poem's title may be hidden.
+  for (const work of library.works.filter(work => work.title)) {
+    for (const locale of Object.keys(work.title)) {
+      for (const layout of ['horizontal', 'vertical']) {
+        const prefix = locale === 'en' ? '' : '/' + locale;
+        await readingPage.goto(`${base}${prefix}/poetry/${work.route}/?layout=${layout}`, {waitUntil:'load'});
+        await settle(readingPage);
+        const heading = readingPage.locator('.poetry-intro > h1');
+        assert.equal(await heading.textContent(), work.title[locale]);
+        const box = await heading.boundingBox();
+        assert.ok(box && box.width > 20 && box.height > 20, `overall title hidden: ${locale} ${layout} ${JSON.stringify(box)}`);
+        assert.ok(await heading.evaluate(h1 => getComputedStyle(h1).clipPath === 'none' && getComputedStyle(h1).position !== 'absolute'), `overall title clipped: ${locale} ${layout}`);
+        if (work.preface) {
+          const preface = await readingPage.locator('.poetry-work-preface').first().boundingBox();
+          assert.ok(preface && preface.y >= box.y + box.height - 1, `overall title must stand above the preface: ${locale} ${layout}`);
+        }
+      }
+    }
+  }
   await plain.goto(base + '/ja/poetry/yingtianchang-20261008/', {waitUntil:'load'});
   await plain.locator('.poetry-kundoku > summary').press('Enter');
   assert.ok(await plain.locator('.kundoku .body').isVisible(), 'native disclosure works by keyboard without JavaScript');

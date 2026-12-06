@@ -681,6 +681,44 @@
         "linjiangxianyin-2018-revised-202611"
       ],
       "related": []
+    },
+    {
+      "id": "feiwu-20261206",
+      "kind": "poem",
+      "form": "ci",
+      "composed": {
+        "start": "2026-12-06",
+        "end": "2026-12-06",
+        "basis": "work-date"
+      },
+      "route": "feiwu-20261206",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "feiwu-20261206-duoli",
+        "feiwu-20261206-fenghuangtai",
+        "feiwu-20261206-qishi"
+      ],
+      "related": [],
+      "title": {
+        "en": "The Flying Crow",
+        "zh": "飛烏",
+        "zh-hans": "飞乌",
+        "ja": "飛烏",
+        "de": "Die fliegende Krähe",
+        "fr": "Le Corbeau volant",
+        "ru": "Летящая ворона"
+      },
+      "preface": {
+        "en": "Hiding the ring on La day: by custom, the odd one over becomes the flying crow",
+        "zh": "臘日藏彄，例以奇人為飛烏",
+        "zh-hans": "腊日藏彄，例以奇人为飞乌",
+        "ja": "臘日の蔵彄では、ならわしとして、数の余った一人を飛烏とする",
+        "de": "Ringverstecken am La-Tag: nach dem Brauch wird, wer bei ungerader Zahl übrig bleibt, zur fliegenden Krähe",
+        "fr": "Cacher l’anneau au jour de La ; selon l’usage, la personne en surnombre devient le corbeau volant",
+        "ru": "Прятать кольцо в день Ла: по обычаю при нечётном числе играющих один из них становится летящей вороной"
+      }
     }
   ],
   "versions": [
@@ -1388,6 +1426,63 @@
         "linjiangxian-chongzuo-revised-202611"
       ],
       "fragment": "jia-4-chongzuo"
+    },
+    {
+      "id": "feiwu-20261206-duoli",
+      "work": "feiwu-20261206",
+      "date": "2026-12-06",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "feiwu-20261206-duoli"
+      ],
+      "fragment": "duoli"
+    },
+    {
+      "id": "feiwu-20261206-fenghuangtai",
+      "work": "feiwu-20261206",
+      "date": "2026-12-06",
+      "kind": "draft",
+      "label": {
+        "en": "Another draft 1",
+        "zh": "又稿一",
+        "zh-hans": "又稿一",
+        "ja": "別稿一",
+        "de": "Weitere Fassung 1",
+        "fr": "Autre version 1",
+        "ru": "Другая редакция 1"
+      },
+      "parts": [
+        "feiwu-20261206-fenghuangtai"
+      ],
+      "fragment": "fenghuangtai"
+    },
+    {
+      "id": "feiwu-20261206-qishi",
+      "work": "feiwu-20261206",
+      "date": "2026-12-06",
+      "kind": "draft",
+      "label": {
+        "en": "Another draft 2",
+        "zh": "又稿二",
+        "zh-hans": "又稿二",
+        "ja": "別稿二",
+        "de": "Weitere Fassung 2",
+        "fr": "Autre version 2",
+        "ru": "Другая редакция 2"
+      },
+      "parts": [
+        "feiwu-20261206-qishi"
+      ],
+      "fragment": "qishi"
     }
   ],
   "texts": [
@@ -2638,6 +2733,102 @@
           "body": "В старой галерее, осенней ночью, снова зажжена свеча;\nвремя года такое же, как прежде.\nИ снова бамбуковый стул передвинут на старое место.\nПеред лампой молча сидеть в одиночестве,\nждать, когда почувствуется, как ночи начинают удлиняться.\n\nОдно за другим снова искать места, где были прежние следы:\nхолодная лампа, осенняя тень, осенняя прохлада.\nВ былой галерее опереться в одиночестве; луна чуть желтеет.\nНе хватает лишь чьего-то дыхания,\nи в конце концов ничего обычного."
         }
       }
+    },
+    {
+      "id": "feiwu-20261206-duoli",
+      "version": "feiwu-20261206-duoli",
+      "part": null,
+      "source_date": "二〇二六年十二月六日作",
+      "editions": {
+        "zh": {
+          "title": "《多麗》",
+          "body": "綺筵喧，管弦半入吾廬。\n勸加餐、他人盤饌，寸腸只念蓴菰。\n恰花期、蕊含未吐，縱遲緩、終待春敷。\n拳裏藏鈎，開應早晚，晚來猶自握如初。\n灑翠罷、微波還滯，探底咽幽渠。\n淹相著，頻年墮髮，不復分殊。\n\n卻殊塗、推牽櫥畔，兩端都鋸誰扶。\n記同歡、一源雙汲，汲到竭、何礙交娛。\n上下堪歸，歸巢翼倦，曾經張手落遺珠。\n偏是我、樽前奇數，聊且作飛烏。\n飛烏去，青氈莫卷，舊處仍鋪。"
+        },
+        "en": {
+          "title": "To the tune of Duoli",
+          "body": "The brocade feast is loud; half the pipes and strings drift into my hut.\nUrged to eat more, from other people’s dishes, this inch of heart longs only for water shield and wild rice.\nJust at the flowering season, the buds hold back, not yet open; however slow, they wait in the end for spring to unfold them.\nA hook hidden in the fist: the fist must open sooner or later; come evening, it still grips as at first.\nThe green sprinkled, the faint ripples still linger; probed to the bottom, the dark channel sobs.\nSteeped and stuck together, the hair shed over the years can no longer be told apart.\n\nYet the roads part: pushing and pulling beside the cabinet, both ends sawing, who is there to hold it steady.\nRemembering the shared joy: one spring, drawn from on two sides; drawn until it ran dry, and nothing in the way of delighting together.\nTo either side, upper or lower, one may go over; going home to the nest, the wings are tired; once a hand opened and let fall a lost pearl.\nIt is I, of all, the odd number before the wine cups, who for now becomes the flying crow.\nThe flying crow goes; do not roll up the blue felt: it still lies spread in the old place."
+        },
+        "ja": {
+          "title": "多麗の調べ",
+          "body": "華やかな宴がにぎわい、管弦の音は半ば、わが庵に入りこむ。\nもっと食べよと勧められても、それは人の皿の料理。わずかな胸のうちは、ただ蓴菜と菰を思う。\nちょうど花の時、蕊はふくんでまだ開かない。ためらい遅れても、ついには春に開くのを待つ。\n拳のなかに鉤を隠す。いずれは開くはずなのに、夕べになっても、なお初めのように握っている。\n緑に水をまき終えても、さざなみはまだとどまる。底を探ると、暗い溝がむせび泣く。\n浸かって互いにからみつき、年々抜け落ちた髪は、もう見分けがつかない。\n\nけれど道は分かれた。戸棚のそばで押しては引き、両端とも鋸をひく。誰が支えるのだろう。\n覚えている、ともに楽しんだことを。一つの源から二方で汲み、汲みつくしても、ともに楽しむのに何の妨げもなかった。\n上の組にも下の組にも帰属できる。巣に帰る翼は疲れた。かつて手を開き、珠を落としてなくした。\nよりによって私が、酒杯を前に奇数となり、しばし飛烏となる。\n飛烏は去る。青い毛氈は巻かないでおくれ。もとの場所に、今も敷かれている。"
+        },
+        "de": {
+          "title": "Nach der Melodie Duoli",
+          "body": "Das Brokatfest lärmt; Pfeifen und Saiten dringen zur Hälfte in meine Hütte.\nMan drängt mich, mehr zu essen, von fremden Schüsseln; mein zollbreites Herz denkt nur an Wasserschild und Wildreis.\nGerade zur Blütezeit halten die Knospen sich geschlossen, noch nicht aufgegangen; zögern sie auch, sie warten am Ende darauf, dass der Frühling sie öffnet.\nIn der Faust ist ein Haken versteckt; früher oder später muss sie sich öffnen; am Abend wird er noch gehalten wie zu Beginn.\nDas Grün ist besprengt, doch die leichten Wellen stocken noch; bis auf den Grund getastet, schluchzt die dunkle Rinne.\nEingeweicht und aneinanderhaftend, ist das über die Jahre ausgefallene Haar nicht mehr zu unterscheiden.\n\nDoch die Wege sind verschieden: am Schrank geschoben und gezogen, an beiden Enden wird gesägt, wer hält es fest.\nIm Gedächtnis die gemeinsame Freude: aus einer Quelle von zwei Seiten geschöpft; geschöpft bis zur Neige, und nichts hinderte das gemeinsame Vergnügen.\nDer oberen wie der unteren Seite kann man sich anschließen; die Flügel, heimkehrend zum Nest, sind müde; einst öffnete sich eine Hand und ließ eine verlorene Perle fallen.\nAusgerechnet ich bin vor den Bechern die ungerade Zahl und gebe einstweilen die fliegende Krähe.\nDie fliegende Krähe zieht fort; rollt den blauen Filz nicht ein: an der alten Stelle liegt er noch ausgebreitet."
+        },
+        "fr": {
+          "title": "Sur l’air de Duoli",
+          "body": "Le festin de brocart est bruyant ; le son des flûtes et des cordes entre pour moitié dans ma chaumière.\nOn me presse de manger davantage, aux plats d’autrui ; ce pouce de cœur ne songe qu’à la brasénie et au riz sauvage.\nJuste à la saison des fleurs, les boutons se retiennent, pas encore ouverts ; même lents, ils attendent, au bout du compte, que le printemps les déploie.\nDans le poing, un crochet caché ; tôt ou tard le poing doit s’ouvrir ; venu le soir, le crochet est encore tenu comme au début.\nLe vert aspergé, les faibles rides de l’eau s’attardent encore ; sondé jusqu’au fond, le canal obscur sanglote.\nTrempés, collés ensemble, les cheveux tombés au fil des ans ne se distinguent plus.\n\nMais distincts, les chemins : pousser et tirer près de l’armoire, scier aux deux bouts, et qui viendra soutenir.\nSe souvenir de la joie partagée : une seule source où l’on puise des deux côtés ; puiser jusqu’à la tarir, et rien n’empêche le plaisir mutuel.\nOn peut rentrer dans le camp du haut comme dans celui du bas ; les ailes qui rentrent au nid sont lasses ; jadis une main s’ouvrit et laissa tomber une perle perdue.\nC’est justement moi, devant les coupes, le nombre impair, qui fais pour l’heure le corbeau volant.\nLe corbeau volant s’en va ; ne roulez pas le feutre bleu : à l’ancienne place il reste étendu."
+        },
+        "ru": {
+          "title": "На мелодию Duoli",
+          "body": "Шумит парчовый пир; звуки флейт и струн наполовину долетают до моей хижины.\nУговаривают есть побольше, из чужих блюд; а сердце моё, величиной в вершок, тоскует лишь о бразении и диком рисе.\nКак раз пора цветения: бутоны сомкнуты, ещё не раскрылись; пусть медлят, в конце концов они ждут, чтобы весна их раскрыла.\nВ кулаке спрятан крючок; рано или поздно кулак должен раскрыться; а к вечеру он всё так же сжат, как вначале.\nЗелень полита, но лёгкая рябь всё ещё стоит; если прощупать до дна, всхлипывает тёмная канавка.\nНамокшие и слипшиеся, волосы, выпавшие за многие годы, уже не различить.\n\nНо пути различны: у шкафа толкать и тянуть, пилить с обоих концов; и кто удержит.\nПомню общую радость: из одного источника черпать с двух сторон; черпать, пока не иссякнет, и ничто не мешает радоваться вместе.\nМожно примкнуть и к верхней, и к нижней стороне; крылья, вернувшиеся к гнезду, устали; однажды раскрылась рука и уронила потерянную жемчужину.\nИменно мне выпало быть нечётным числом перед чашами и пока что стать летящей вороной.\nЛетящая ворона улетает; не сворачивайте синий войлок: на старом месте он по-прежнему расстелен."
+        }
+      }
+    },
+    {
+      "id": "feiwu-20261206-fenghuangtai",
+      "version": "feiwu-20261206-fenghuangtai",
+      "part": null,
+      "source_date": "二〇二六年十二月六日作（又稿一）",
+      "editions": {
+        "zh": {
+          "title": "《鳳凰臺上憶吹簫》",
+          "body": "拳裏藏鈎，開應早晚，此宵猶握如初。\n恰花期還緩，蕊待春敷。\n牽鋸推回亦割，探到底、暗咽幽渠。\n淹相著，頻年墮髮，不復分殊。\n\n殊塗。\n臘筵久盼，任上下堪歸，歸隱吾廬。\n念曩時張手，落似遺珠。\n方覺樽前奇數，偏是我、聊作飛烏。\n飛烏去，青氈莫卷，舊處仍鋪。"
+        },
+        "en": {
+          "title": "To the tune of Fenghuangtai Shang Yi Chuixiao",
+          "body": "A hook hidden in the fist: the fist must open sooner or later; tonight it still grips as at first.\nJust now the flowering is still slow; the buds wait for spring to unfold them.\nThe saw pulled, pushed back, either way it cuts; probed to the bottom, the dark channel sobs unseen.\nSteeped and stuck together, the hair shed over the years can no longer be told apart.\n\nThe roads part.\nThe La feast long looked forward to; whichever side, upper or lower, I might go to, I go home and withdraw into my hut.\nI think of the time a hand opened; fallen like a lost pearl.\nOnly now I see the number before the wine cups is odd: it is I, of all, who for now becomes the flying crow.\nThe flying crow goes; do not roll up the blue felt: it still lies spread in the old place."
+        },
+        "ja": {
+          "title": "鳳凰台上憶吹簫の調べ",
+          "body": "拳のなかに鉤を隠す。いずれは開くはずなのに、今宵もなお初めのように握っている。\nちょうど花の時はまだ遅く、蕊は春に開くのを待つ。\n鋸を引き、押し戻しても、やはり切れる。底まで探ると、暗い溝がひそかにむせび泣く。\n浸かって互いにからみつき、年々抜け落ちた髪は、もう見分けがつかない。\n\n道は分かれた。\n臘日の宴を長く待ち望んだ。上の組にも下の組にも帰属できるにまかせ、わが庵に帰って隠れる。\nかつて手を開いたときを思う。なくした珠のように落ちた。\nいまようやく、酒杯を前にして数が奇数だと気づく。よりによって私が、しばし飛烏となる。\n飛烏は去る。青い毛氈は巻かないでおくれ。もとの場所に、今も敷かれている。"
+        },
+        "de": {
+          "title": "Nach der Melodie Fenghuangtai Shang Yi Chuixiao",
+          "body": "In der Faust ist ein Haken versteckt; früher oder später muss sie sich öffnen; heute Nacht wird er noch gehalten wie zu Beginn.\nGerade ist die Blütezeit noch säumig; die Knospen warten darauf, dass der Frühling sie öffnet.\nDie Säge gezogen, zurückgestoßen, und auch so schneidet sie; bis auf den Grund getastet, schluchzt heimlich die dunkle Rinne.\nEingeweicht und aneinanderhaftend, ist das über die Jahre ausgefallene Haar nicht mehr zu unterscheiden.\n\nVerschiedene Wege.\nDas La-Festmahl, lange ersehnt; mag man sich der oberen wie der unteren Seite anschließen können, ich ziehe mich in meine Hütte zurück.\nIch denke an die Zeit, als sich eine Hand öffnete; gefallen wie eine verlorene Perle.\nErst jetzt merke ich, dass vor den Bechern die Zahl ungerade ist: ausgerechnet ich gebe einstweilen die fliegende Krähe.\nDie fliegende Krähe zieht fort; rollt den blauen Filz nicht ein: an der alten Stelle liegt er noch ausgebreitet."
+        },
+        "fr": {
+          "title": "Sur l’air de Fenghuangtai Shang Yi Chuixiao",
+          "body": "Dans le poing, un crochet caché ; tôt ou tard le poing doit s’ouvrir ; cette nuit, le crochet est encore tenu comme au début.\nJustement, la floraison tarde encore ; les boutons attendent que le printemps les déploie.\nTirer la scie, la repousser : de toute façon elle coupe ; sondé jusqu’au fond, le canal obscur sanglote en secret.\nTrempés, collés ensemble, les cheveux tombés au fil des ans ne se distinguent plus.\n\nChemins distincts.\nLe festin de La longtemps attendu ; qu’on puisse rentrer dans le camp du haut ou dans celui du bas, je rentre me retirer dans ma chaumière.\nJe pense au temps où une main s’ouvrit ; tomber comme une perle perdue.\nJe m’aperçois seulement que, devant les coupes, le nombre est impair : c’est justement moi qui, pour l’heure, fais le corbeau volant.\nLe corbeau volant s’en va ; ne roulez pas le feutre bleu : à l’ancienne place il reste étendu."
+        },
+        "ru": {
+          "title": "На мелодию Fenghuangtai Shang Yi Chuixiao",
+          "body": "В кулаке спрятан крючок; рано или поздно кулак должен раскрыться; а этой ночью он всё так же сжат, как вначале.\nКак раз пора цветения ещё медлит; бутоны ждут, чтобы весна их раскрыла.\nТянуть пилу, толкать обратно, и всё равно режет; если прощупать до дна, тайком всхлипывает тёмная канавка.\nНамокшие и слипшиеся, волосы, выпавшие за многие годы, уже не различить.\n\nРазличные пути.\nПир в день Ла, долгожданный; пусть можно уйти и к верхней, и к нижней стороне, я ухожу в уединение, в свою хижину.\nВспоминаю, как когда-то раскрылась рука; упав, словно потерянная жемчужина.\nЛишь теперь замечаю, что перед чашами число нечётное: именно мне выпало пока что стать летящей вороной.\nЛетящая ворона улетает; не сворачивайте синий войлок: на старом месте он по-прежнему расстелен."
+        }
+      }
+    },
+    {
+      "id": "feiwu-20261206-qishi",
+      "version": "feiwu-20261206-qishi",
+      "part": null,
+      "source_date": "二〇二六年十二月六日作（又稿二）",
+      "editions": {
+        "zh": {
+          "title": "《戚氏》",
+          "body": "凍雲孤。\n藏鈎拳裏有還虛。\n早晚應開，此宵猶握恰如初。\n提壺。\n綠微蘇。\n花期稍緩待春敷。\n澆殘哽咽遲泄，俯身尋覓到幽渠。\n渠底相著，頻年墮髮，漬成不復分殊。\n對櫥推又掣，來往皆鋸，鋸滯中途。\n\n星漢鵲路縈紆。\n填河架渡，頂禿羽都枯。\n曾張手、笑求連臂，落似遺珠。\n勸同徂。\n雪日贈扇，情知意厚，未若依閭。\n伴行竟夕，送罷陶然，倘遇良會雙鳧。\n\n臘鼓聲將近，君心久盼，屈指朝晡。\n或恐佳賓占席，替填河、斂翅更休呼。\n望儂入舞齊歡，暖彄遞過，上下曹爭侶。\n任所歸、歸隱吾廬暮。\n偏是我、三匝難居。\n覺數奇，暫作飛烏。\n飛烏去、且讓滿堂娛。\n但容投宿，青氈莫卷，舊處仍鋪。"
+        },
+        "en": {
+          "title": "To the tune of Qishi",
+          "body": "Frozen cloud, alone.\nThe hidden hook: the fist holds it, or holds nothing.\nSooner or later the fist must open; tonight it still grips, just as at first.\nA pot in hand.\nThe green faintly revives.\nThe flowering a little slow, waiting for spring to unfold it.\nThe leftover water chokes and is slow to drain; bending down, searching as far as the dark channel.\nAt the channel’s bottom, stuck together, the hair shed over the years has soaked until it can no longer be told apart.\nFacing the cabinet, pushed and pulled again, to and fro all sawing, the saw stuck halfway.\n\nAcross the Milky Way the magpie road winds.\nFilling the river to lay a crossing, crowns gone bald, feathers all withered.\nOnce: a hand opened, a laugh, a plea to link arms; fallen like a lost pearl.\nUrged to go along together.\nA fan given on a snowy day: the feeling is warm, that much is known, yet it is not like leaning at the lane gate.\nWalking alongside the whole evening, content after the seeing-off; should a good meeting come, a pair of wild ducks.\n\nThe La drums will soon be heard; your heart has long looked forward, counting on its fingers morning and evening.\nPerhaps fearing a fine guest has taken the seat, filling the river instead, folding the wings, calling no more.\nHoping I will join the dance and share the joy, the warm ring is passed across; upper and lower teams vie for a teammate.\nWherever I go, I go home and withdraw into the dusk of my hut.\nIt is I, of all: three times round the tree, and nowhere to settle.\nFinding the count odd, for now I become the flying crow.\nThe flying crow goes, and leaves the full hall to its joy.\nOnly let me lodge for the night; do not roll up the blue felt: it still lies spread in the old place."
+        },
+        "ja": {
+          "title": "戚氏の調べ",
+          "body": "凍った雲がひとつ。\n蔵鉤。拳のなかにあるのか、それとも空なのか。\nいずれは開くはずなのに、今宵もなお、ちょうど初めのように握っている。\n壺を提げる。\n緑がかすかによみがえる。\n花の時はやや遅く、春に開くのを待つ。\n注ぎ残した水はむせんで、なかなか抜けていかない。身をかがめて探し、暗い溝に行き着く。\n溝の底で互いにからみつき、年々抜け落ちた髪は、浸かって、もう見分けがつかない。\n戸棚に向かって押してはまた引き、行き来はみな鋸をひく。鋸は途中で止まる。\n\n天の川の鵲の道は曲がりくねる。\n川を埋めて渡しを架け、頭は禿げ、羽はすっかり枯れた。\nかつて手を開き、笑って腕を組もうと求めた。なくした珠のように落ちた。\nともに行こうと勧められる。\n雪の日に扇を贈る。情の厚さはよくわかっていても、里の門に寄りかかるには及ばない。\n夜もすがら連れ立って歩き、見送り終えて心は和む。もしよい出会いがあれば、二羽の野鴨。\n\n臘鼓の音がもうすぐ聞こえる。君の心は久しく待ち望み、朝夕、指を折って数える。\nあるいは、佳い客が席を占めるのを恐れ、代わりに川を埋め、翼をたたんで、もう呼ばない。\n私が舞に加わり、皆で楽しむことを望んで、温かい彄が手渡される。上の組も下の組も、伴を争う。\n帰るところにまかせ、わが庵の夕暮れに帰って隠れる。\nよりによって私が、木を三度めぐっても、とどまるところがない。\n数が奇だと気づき、しばし飛烏となる。\n飛烏は去り、満堂の楽しみに譲る。\nただ一夜の宿を許してほしい。青い毛氈は巻かないでおくれ。もとの場所に、今も敷かれている。"
+        },
+        "de": {
+          "title": "Nach der Melodie Qishi",
+          "body": "Gefrorene Wolke, allein.\nHaken verstecken: in der Faust etwas, oder doch nichts.\nFrüher oder später muss sie sich öffnen; heute Nacht wird er noch gehalten, gerade wie zu Beginn.\nDen Krug in der Hand.\nDas Grün lebt leise auf.\nDie Blütezeit ein wenig säumig, wartend, dass der Frühling sie öffnet.\nDas restliche Gießwasser würgt und fließt nur zögernd ab; gebückt suchend, bis zur dunklen Rinne.\nAm Grund der Rinne aneinanderhaftend, ist das über die Jahre ausgefallene Haar eingeweicht, bis es nicht mehr zu unterscheiden ist.\nVor dem Schrank geschoben und wieder gezogen, hin und her nur Sägen, die Säge steckt auf halbem Weg fest.\n\nÜber die Milchstraße windet sich der Elsternweg.\nDen Fluss füllen, eine Brücke schlagen, die Köpfe kahl, die Federn ganz verdorrt.\nEinst eine geöffnete Hand, ein Lachen, die Bitte, die Arme einzuhaken; gefallen wie eine verlorene Perle.\nMan drängt mich, mitzugehen.\nEin Fächer, an einem Schneetag geschenkt: die Zuneigung ist tief, das weiß man wohl, doch es kommt dem Lehnen am Gassentor nicht gleich.\nDen ganzen Abend begleitet, nach dem Abschied froh gestimmt; käme ein gutes Treffen, ein Paar Wildenten.\n\nBald werden die La-Trommeln zu hören sein; dein Herz sehnt sie lange herbei und zählt an den Fingern, morgens und abends.\nVielleicht fürchtend, ein willkommener Gast habe den Platz eingenommen, stattdessen den Fluss füllen, die Flügel falten, nicht mehr rufen.\nIn der Hoffnung, ich träte in den Tanz und alle freuten sich, wird der warme Ring weitergereicht; obere und untere Seite werben um eine Begleitung.\nWohin es auch fällt, ich ziehe mich in die Abenddämmerung meiner Hütte zurück.\nAusgerechnet ich, dreimal um den Baum, und nirgends zu bleiben.\nDie Zahl ungerade findend, gebe ich einstweilen die fliegende Krähe.\nDie fliegende Krähe zieht fort und überlässt dem vollen Saal seine Freude.\nLasst mich nur über Nacht bleiben; rollt den blauen Filz nicht ein: an der alten Stelle liegt er noch ausgebreitet."
+        },
+        "fr": {
+          "title": "Sur l’air de Qishi",
+          "body": "Nuage gelé, solitaire.\nCacher le crochet : dans le poing, quelque chose, ou bien rien.\nTôt ou tard le poing doit s’ouvrir ; cette nuit, le crochet est encore tenu, tout comme au début.\nUne cruche à la main.\nLe vert revit à peine.\nLa floraison un peu lente attend que le printemps la déploie.\nLe reste de l’arrosage s’étrangle et tarde à s’écouler ; en se penchant, chercher jusqu’au canal obscur.\nAu fond du canal, collés ensemble, les cheveux tombés au fil des ans, trempés, ne se distinguent plus.\nFace à l’armoire, pousser puis tirer, aller et retour, tout n’est que sciage, la scie bloquée à mi-course.\n\nSur la Voie lactée, le chemin des pies serpente.\nCombler la rivière pour jeter un passage, têtes devenues chauves, plumes toutes desséchées.\nJadis une main ouverte, un rire, la prière de se tenir par le bras ; tomber comme une perle perdue.\nOn me presse de partir ensemble.\nUn éventail offert un jour de neige : l’affection est profonde, on le sait bien, mais cela ne vaut pas de s’appuyer à la porte de la ruelle.\nMarcher côte à côte toute la soirée, après l’adieu le cœur content ; s’il advenait une belle rencontre, une paire de canards sauvages.\n\nLes tambours de La vont bientôt résonner ; ton cœur les attend depuis longtemps, comptant sur les doigts matin et soir.\nPeut-être craignant qu’un invité de choix n’ait pris la place, combler la rivière à la place, replier les ailes, ne plus appeler.\nDans l’espoir que j’entre dans la danse et que tous se réjouissent, l’anneau chaud passe de main en main ; camp du haut et camp du bas se disputent une recrue.\nOù que cela tombe, je me retire dans le crépuscule de ma chaumière.\nC’est justement moi : trois fois autour de l’arbre, et nulle part où demeurer.\nTrouvant le compte impair, je fais pour l’heure le corbeau volant.\nLe corbeau volant s’en va et laisse la salle pleine à sa joie.\nQu’on m’accorde seulement un gîte pour la nuit ; ne roulez pas le feutre bleu : à l’ancienne place il reste étendu."
+        },
+        "ru": {
+          "title": "На мелодию Qishi",
+          "body": "Мёрзлое облако, одинокое.\nСпрятанный крючок: в кулаке он есть или пусто.\nРано или поздно кулак должен раскрыться; а этой ночью он всё так же сжат, точно как вначале.\nВ руке кувшин.\nЗелень чуть оживает.\nПора цветения немного медлит, ждёт, чтобы весна её раскрыла.\nОстаток полива захлёбывается и медленно уходит; склонившись, искать до самой тёмной канавки.\nНа дне канавки слипшиеся волосы, выпавшие за многие годы, отмокли так, что их уже не различить.\nУ шкафа толкать и снова тянуть, туда и обратно одно пиление, пила застряла на полпути.\n\nПо Млечному Пути вьётся сорочья дорога.\nЗасыпать реку, перекинуть переправу; темя облысело, перья все иссохли.\nКогда-то раскрытая рука, смех, просьба сцепить руки; упав, словно потерянная жемчужина.\nУговаривают пойти вместе.\nВеер, подаренный в снежный день: чувство глубоко, это известно, но это не сравнится с тем, чтобы прислониться к воротам переулка.\nИдти рядом весь вечер, проводив, радоваться; если случится добрая встреча, пара диких уток.\n\nСкоро зазвучат барабаны дня Ла; твоё сердце давно ждёт, считая по пальцам с утра до вечера.\nБыть может, боясь, что место занял желанный гость, взамен засыпать реку, сложить крылья и больше не звать.\nВ надежде, что я войду в танец и все будут радоваться, передают тёплое кольцо; верхняя и нижняя стороны спорят за пару.\nКуда бы ни выпало, я ухожу в уединение, в сумерки своей хижины.\nИменно мне, трижды облетев дерево, негде поселиться.\nСочтя число нечётным, я пока что становлюсь летящей вороной.\nЛетящая ворона улетает и оставляет полному залу его радость.\nЛишь бы пустили переночевать; не сворачивайте синий войлок: на старом месте он по-прежнему расстелен."
+        }
+      }
     }
   ],
   "offers": [
@@ -2915,6 +3106,24 @@
       "id": "pusaman-20261021-text",
       "text": "pusaman-20261021-text",
       "receipt_code": "PUSAMAN 2026.10.21",
+      "legacy_ids": []
+    },
+    {
+      "id": "feiwu-20261206-duoli",
+      "text": "feiwu-20261206-duoli",
+      "receipt_code": "FEIWU 2026.12.06 1",
+      "legacy_ids": []
+    },
+    {
+      "id": "feiwu-20261206-fenghuangtai",
+      "text": "feiwu-20261206-fenghuangtai",
+      "receipt_code": "FEIWU 2026.12.06 2",
+      "legacy_ids": []
+    },
+    {
+      "id": "feiwu-20261206-qishi",
+      "text": "feiwu-20261206-qishi",
+      "receipt_code": "FEIWU 2026.12.06 3",
       "legacy_ids": []
     }
   ],
