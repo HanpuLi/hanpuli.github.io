@@ -107,7 +107,12 @@ def collect():
         # Rhyme marks repeat characters of the originals; their review notes are not published.
         if path.name == 'rhymes.json':
             continue
-        for text in strings(json.loads(path.read_text())):
+        data = json.loads(path.read_text())
+        # 入聲 marks repeat characters of the originals; the 《廣韻》 basis is a
+        # review note, and only 兩讀 explanations are published.
+        if path.name == 'layer-rusheng.json':
+            data = [entry['liangdu'] for entry in data['texts'].values()]
+        for text in strings(data):
             chars.update(c for c in text if wanted(c))
     for name in ('i18n.js', 'shop-copy.js'):
         text = (ROOT / 'content/poetry-voucher-app' / name).read_text()
