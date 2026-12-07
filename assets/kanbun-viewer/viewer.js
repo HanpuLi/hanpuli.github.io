@@ -33,7 +33,11 @@
   });
   let last = '';
   let lastWidth = 0;
+  // No size is reported until the host has sent its column width: a report
+  // measured before that is one unbanded line, wider than the frame will be.
+  let configured = false;
   function measure() {
+    if (!configured) return;
     // Measure actual painted DOM boxes, not a width guessed from the number
     // of characters or a fixed amount of pseudo-ruby padding. Reading
     // cells sit in side tracks of each .unit and are measured directly.
@@ -73,6 +77,7 @@
   }
   addEventListener('message', event => {
     if (event.source !== parent || event.data?.type !== 'hanpu-kanbun-preferences-v1') return;
+    configured = true;
     const size = event.data.fontSize;
     let relayout = false;
     if (typeof size === 'number' && size >= 18 && size <= 42 &&
