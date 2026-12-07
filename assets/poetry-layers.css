@@ -69,6 +69,7 @@ html[data-poetry-layout="vertical"] .poetry-stanza .poetry-cipu-after::before { 
 :root[data-poetry-layer-cipu="on"] .poem-version.source .poetry-rhyme {
   -webkit-text-emphasis:none; text-emphasis:none; background:none; padding:0;
 }
+html[data-poetry-layout="vertical"][data-poetry-layer-cipu="on"] .poem-version.source .poetry-stanza .poetry-rhyme { padding-right:0; }
 
 /* 入聲: a small ring at the lower right corner; pinyin as ruby (over, which
    is above in horizontal text and to the right in vertical text). */
