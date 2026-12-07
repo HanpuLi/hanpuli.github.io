@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from poetry_library import Library, LANGS, SHOP_LANGS, read
 from poetry_kundoku import Kundoku
 from poetry_kunten import Kunten
+from poetry_layers import Layers
 from poetry_reading_aids import ReadingAids
 from poetry_rhymes import Rhymes
 
@@ -38,6 +39,7 @@ class Pages:
         self.kunten = Kunten(self.lib)
         self.reading_aids = ReadingAids(self.lib)
         self.rhymes = Rhymes(self.lib)
+        self.layers = Layers(self.lib)
         self.ui = read(base.CONTENT / 'poetry/ui.json')
         self.template = (base.TEMPLATES / 'poetry.html').read_text(encoding='utf-8')
 
@@ -82,6 +84,9 @@ class Pages:
             # must not pair a fresh frame with a stale controller.
             extra_head += (f'<link rel="stylesheet" href="{self.fingerprinted("poetry-kunten-host.css")}">'
                            f'<script defer src="{self.fingerprinted("poetry-kunten-host.js")}"></script>')
+        layer_ids = self.page_layers(content)
+        if layer_ids:
+            extra_head += f'<link rel="stylesheet" href="{self.fingerprinted("poetry-layers.css")}">'
         values = {
             'HTML_LANG':b.LANG_BY_ID[locale]['html_lang'], 'LOCALE':locale,
             'POETRY_TITLE':esc(title), 'POETRY_DESCRIPTION':esc(description),
@@ -95,13 +100,21 @@ class Pages:
             'LANG_SWITCHER':self.languages(route,locale), 'READING_TOOLS':b.reading_tools(copy),
             'POETRY_BREADCRUMBS':breadcrumbs, 'POETRY_HEADING':esc(heading),
             'POETRY_INTRO':intro, 'POETRY_SWITCHER':switcher, 'POETRY_CONTENT':content,
-            'POETRY_LAYOUT_CONTROL':self.layout_controls(locale, kunten='data-poetry-kanbun-viewer=' in content) if 'data-poetry-classical' in content else '',
+            'POETRY_LAYOUT_CONTROL':self.layout_controls(locale, kunten='data-poetry-kanbun-viewer=' in content, layers=layer_ids) if 'data-poetry-classical' in content else '',
             'POETRY_INDEX':self.lib.path('',locale), 'POETRY_BACK':esc(ui['back']),
             'ABOUT_HREF':b.page_path(locale,'about'), 'ABOUT_LINK_LABEL':esc(b.ABOUT_SITE[locale]['footer_link']),
         }
         return b.render_template(self.template,copy,values)
 
-    def layout_controls(self, locale: str, *, kunten: bool = False) -> str:
+    @staticmethod
+    def page_layers(content: str) -> list[str]:
+        """Reading layers with data on this page, in a fixed order."""
+        found = set(re.findall(r'data-poetry-layer-block="(\w+)"', content))
+        if 'data-poetry-cipu=' in content: found.add('cipu')
+        if 'data-poetry-rusheng=' in content: found.add('rusheng')
+        return [lid for lid in ('cipu', 'rusheng', 'construe', 'interlinear', 'juxtalineaire', 'podstrochnik') if lid in found]
+
+    def layout_controls(self, locale: str, *, kunten: bool = False, layers: list[str] = ()) -> str:
         ui = self.ui[locale]
         return (f'<div class="poetry-layout-controls" role="group" aria-label="{esc(ui["layout_label"])}" '
                 f'data-simple-label="{esc(ui["layout_simple"])}" hidden><span>{esc(ui["layout_label"])}</span>'
@@ -112,7 +125,8 @@ class Pages:
                                                     if locale=='ja' and kunten else
                                                     [('horizontal','',ui['layout_horizontal']),('vertical','',ui['layout_vertical'])]))
                 + f'<button type="button" class="poetry-rhyme-toggle" data-poetry-rhymes-toggle aria-pressed="false">{esc(ui["layout_rhymes"])}</button>'
-                + '</div>')
+                + self.layers.toggles(list(layers))
+                + '</div>' + self.layers.page_notes(list(layers)))
 
     def presentation_title(self, title: str, code: str | None, locale: str) -> tuple[str, str]:
         """Separate sequence labels for display without changing canonical editions."""
@@ -267,7 +281,7 @@ class Pages:
         title_class = ' class="visually-hidden"' if single and not translation else ''
         with_kunten = locale == 'ja' and classical and tid in self.kunten.texts
         rows.append(f'<h2{title_class} data-poetry-title="{esc(source_title)}">'
-                    f'{esc(original["title"])}</h2><div class="body"{self.rhymes.attribute(tid) if classical else ""}>{esc(original["body"])}</div>'
+                    f'{esc(original["title"])}</h2><div class="body"{(self.rhymes.attribute(tid) + self.layers.body_attributes(tid, locale)) if classical else ""}>{esc(original["body"])}</div>'
                     + ('' if with_kunten else '</section>'))
         if with_kunten:
             digest = self.kunten.texts[tid]['source_body_sha256']
@@ -289,6 +303,9 @@ class Pages:
             _, display_title = self.presentation_title(translation['title'],code,locale)
             rows.append(f'<section class="poem-version translation" lang="{self.base.LANG_BY_ID[locale]["html_lang"]}"><h2 data-poetry-title="{esc(display_title)}">{esc(title)}</h2><div class="body">{esc(translation["body"])}</div></section>')
         rows.append('</div>')
+        layer_parts = self.layers.text_parts(tid, locale) if classical else ''
+        if layer_parts:
+            rows.append(layer_parts)
         if locale in ('zh', 'zh-hans') and classical:
             reading = self.reading_aids.edition(tid, locale)
             labels = self.reading_aids.labels[locale]

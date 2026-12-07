@@ -26,22 +26,58 @@
     const rhymes = new Set((body.dataset.poetryRhymes || '').split(',').filter(Boolean).map(Number));
     // The closing full stop is the poem's one resting vermilion point.
     const end = /[。！？]/u.test(chars.at(-1) || '') ? chars.length - 1 : -1;
-    records.push({body, title, composition, text, chars, rhymes, end,
+    // Reading layers (off by default): 標律 circles and notes, 入聲 rings, pinyin.
+    const pairs = name => (body.dataset[name] || '').split(',').filter(Boolean).map(item => item.split(':'));
+    const cipu = new Map(pairs('poetryCipu').map(([index, mark, after]) => [Number(index), {mark, after}]));
+    const rusheng = new Set(pairs('poetryRusheng').map(([index]) => Number(index)));
+    const pinyin = new Map(pairs('poetryPinyin').map(([index, reading]) => [Number(index), reading]));
+    records.push({body, title, composition, text, chars, rhymes, end, cipu, rusheng, pinyin,
       hiddenTitle:title.classList.contains('visually-hidden')});
   }
   // Rhyme and end marks wrap single characters; offsets count code points of
   // the authored body, so text, clipboard and line breaks stay unchanged.
+  const layerOn = id => root.dataset['poetryLayer' + id[0].toUpperCase() + id.slice(1)] === 'on';
   function marked(record, start, stop) {
     const nodes = [];
     let run = '';
+    const cipuOn = record.cipu.size && layerOn('cipu');
+    const rushengOn = (record.rusheng.size || record.pinyin.size) && layerOn('rusheng');
     for (let index = start; index < stop; index++) {
       const kind = record.rhymes.has(index) ? 'poetry-rhyme' : index === record.end ? 'poetry-end' : '';
-      if (!kind) { run += record.chars[index]; continue; }
+      const tone = cipuOn && record.cipu.get(index);
+      const entering = rushengOn && record.rusheng.has(index);
+      const reading = rushengOn && record.pinyin.get(index);
+      if (!kind && !tone && !entering && !reading) { run += record.chars[index]; continue; }
       if (run) { nodes.push(document.createTextNode(run)); run = ''; }
-      const span = document.createElement('span');
-      span.className = kind;
-      span.textContent = record.chars[index];
-      nodes.push(span);
+      // Innermost first: the character, its 入聲 ring, its pinyin, its 標律
+      // circle, then the rhyme mark; each paints only in its own box.
+      let node = document.createTextNode(record.chars[index]);
+      const wrap = (tag, className) => {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.append(node);
+        node = element;
+        return element;
+      };
+      if (entering) wrap('span', 'poetry-rusheng');
+      if (reading) {
+        const ruby = wrap('ruby', 'poetry-pinyin');
+        const rt = document.createElement('rt');
+        rt.textContent = reading;
+        ruby.append(rt);
+      }
+      if (tone) wrap('span', 'poetry-cipu').dataset.cipu = tone.mark;
+      if (kind) wrap('span', kind);
+      nodes.push(node);
+      if (tone && tone.after) {
+        // 句/讀/韻/叶 follow the character in small type; generated content
+        // keeps them out of the copied text.
+        const note = document.createElement('span');
+        note.className = 'poetry-cipu-after';
+        note.dataset.note = tone.after;
+        note.setAttribute('aria-hidden', 'true');
+        nodes.push(note);
+      }
     }
     if (run) nodes.push(document.createTextNode(run));
     return nodes;
@@ -62,6 +98,30 @@
       syncRhymes();
     });
     syncRhymes();
+  }
+  // Each reading layer has its own remembered switch. Text layers redraw the
+  // original; block layers show their prepared sections.
+  for (const toggle of controls.querySelectorAll('[data-poetry-layer-toggle]')) {
+    const id = toggle.dataset.poetryLayerToggle;
+    const storageKey = `hanpuli.poetryLayer.${id}.v1`;
+    const property = 'poetryLayer' + id[0].toUpperCase() + id.slice(1);
+    let on = false;
+    try { on = localStorage.getItem(storageKey) === 'on'; } catch { /* Storage is optional. */ }
+    const sync = () => {
+      root.dataset[property] = on ? 'on' : 'off';
+      toggle.setAttribute('aria-pressed', String(on));
+      for (const element of document.querySelectorAll(
+        `[data-poetry-layer-note="${id}"],[data-poetry-layer-source="${id}"],[data-poetry-layer-block="${id}"]`)) {
+        element.hidden = !on;
+      }
+    };
+    toggle.addEventListener('click', () => {
+      on = !on;
+      try { localStorage.setItem(storageKey, on ? 'on' : 'off'); } catch { /* Storage is optional. */ }
+      sync();
+      if (toggle.dataset.poetryLayerMode === 'text') apply();
+    });
+    sync();
   }
   const requested = new URL(location.href).searchParams.get('layout');
   let preferred;
