@@ -266,8 +266,18 @@ class Pages:
         """Shared navigation and paper link for a work whose body keeps its own authored layout."""
         offers = dict.fromkeys(tid for vid in self.lib.works[wid]['versions']
                                for tid in [vid, *self.lib.versions[vid]['parts']] if tid in self.lib.offers)
+        # Block reading layers sit after the authored body; the layout itself is untouched.
+        texts = dict.fromkeys(tid for vid in self.lib.works[wid]['versions']
+                              for tid in [vid, *self.lib.versions[vid]['parts']] if tid in self.lib.texts)
+        blocks = ''.join(self.layers.text_parts(tid, locale, classical=False) for tid in texts)
+        layer_ids = self.page_layers(blocks)
+        head = (f'<script defer src="/assets/poetry-flow.js"></script>'
+                f'<script defer src="/assets/poetry-layout.js"></script>'
+                f'<link rel="stylesheet" href="/assets/poetry-layout.css">'
+                f'<link rel="stylesheet" href="{self.fingerprinted("poetry-layers.css")}">') if layer_ids else ''
         return {'breadcrumbs': self.breadcrumbs(locale, wid), 'sequence': self.sequence_nav(wid, locale),
-                'paper': ''.join(self.paper_link(tid, locale) for tid in offers)}
+                'paper': ''.join(self.paper_link(tid, locale) for tid in offers),
+                'layer_head': head, 'layers': (self.layer_controls(layer_ids) + blocks) if layer_ids else ''}
 
     def text_html(self, tid: str, locale: str, *, single: bool = False) -> str:
         lib, ui = self.lib, self.ui[locale]

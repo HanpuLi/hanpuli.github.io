@@ -138,3 +138,6 @@ html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-
   .poem-version.source .poetry-kanon-kan > rt.poetry-kanon-common { text-decoration-color:CanvasText; }
 }
 .poetry-layer-controls .poetry-layer-toggle:first-child { margin-inline-start:0; }
+
+/* The 2017 summer poem keeps its own left-set column: the block follows it. */
+.summer-poem-page .poetry-layer-block { margin-inline:0; }

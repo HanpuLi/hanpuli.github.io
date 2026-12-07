@@ -680,6 +680,8 @@ def render_summer_page(locale_id: str, locale: dict[str, Any], template: str) ->
         "SUMMER_BREADCRUMBS": frame["breadcrumbs"],
         "SUMMER_SEQUENCE": frame["sequence"],
         "SUMMER_PAPER_LINK": frame["paper"],
+        "SUMMER_LAYER_HEAD": frame["layer_head"],
+        "SUMMER_LAYERS": frame["layers"],
     })
     return render_template(template, locale, shared)
 
