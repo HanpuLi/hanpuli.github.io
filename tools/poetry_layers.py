@@ -19,12 +19,16 @@ import hashlib
 import html
 import re
 from typing import Any
+from urllib.parse import quote
 
 from poetry_library import Library, read
 
 HAN = re.compile(r'[㐀-鿿\U00020000-\U0003ffff]')
 MARKS = {'P', 'Z', 'PZ', 'ZP', '?'}
 KATAKANA = re.compile(r'[ァ-ヺー]+')
+GAPS = {'illegible', 'variant', 'absent', 'unlocated'}
+ALT_PRINT = 'https://dl.ndl.go.jp/pid/991498'
+DIGITS = dict(zip('0123456789', '〇一二三四五六七八九'))
 BLOCKS = {'construe': 'en', 'interlinear': 'de', 'juxtalineaire': 'fr', 'podstrochnik': 'ru'}
 INTERLINEAR_KEY = {'construe': 'en', 'interlinear': 'de', 'juxtalineaire': 'fr', 'podstrochnik': 'ru'}
 
@@ -102,6 +106,8 @@ class Layers:
                     raise ValueError(f'漢音・呉音 mark does not match the original: {tid} {mark}')
                 if mark['common'] and mark['go'] and mark['go'] != mark['kan']:
                     raise ValueError(f'A common 漢呉音 reading has one form: {tid} {mark}')
+            if any(b['reason'] not in GAPS for b in entry['blank']):
+                raise ValueError('Unknown 漢音・呉音 gap reason: ' + tid)
             for item in entry['blank'] + entry['partial']:
                 if body[item['i']] != item['char']:
                     raise ValueError(f'漢音・呉音 gap does not match the original: {tid} {item}')
@@ -144,9 +150,12 @@ class Layers:
     def for_locale(self, locale: str) -> list[str]:
         return [lid for lid, note in self.notes['layers'].items() if note['locale'] == locale]
 
-    def present(self, tid: str, locale: str) -> list[str]:
+    def present(self, tid: str, locale: str, classical: bool = True) -> list[str]:
+        """Layers with data for this text; a modern poem takes only the block layers."""
         result = []
         for lid in self.for_locale(locale):
+            if not classical and lid not in BLOCKS:
+                continue
             if lid == 'cipu' and tid in self.cipu or lid == 'rusheng' and tid in self.rusheng \
                     or lid == 'kanon' and tid in self.kanon \
                     or lid in BLOCKS and tid in self.interlinear[BLOCKS[lid]]['texts']:
@@ -162,9 +171,13 @@ class Layers:
             attrs.append(f' data-poetry-cipu="{esc(marks)}"')
         if locale == 'zh-hans' and tid in self.rusheng:
             entry = self.rusheng[tid]
-            attrs.append(f' data-poetry-rusheng="{",".join(str(i["i"]) for i in entry["rusheng"])}"')
+            rings = ','.join(str(i['i']) for i in entry['rusheng'])
             pinyin = ','.join(f'{item["i"]}:{item["pinyin"]}' for item in entry['pinyin'])
-            attrs.append(f' data-poetry-pinyin="{esc(pinyin)}"')
+            # An empty list is left out, not written as an empty attribute.
+            if rings:
+                attrs.append(f' data-poetry-rusheng="{rings}"')
+            if pinyin:
+                attrs.append(f' data-poetry-pinyin="{esc(pinyin)}"')
         if locale == 'ja' and tid in self.kanon:
             # i:漢音:呉音[:c]; c = one reading common to both (only the 漢音 side is written).
             kanon = ','.join(f'{m["i"]}:{m["kan"]}:{"" if m["common"] else m["go"]}' + (':c' if m['common'] else '')
@@ -194,10 +207,10 @@ class Layers:
         return ''.join(f'<p class="poetry-layer-note" data-poetry-layer-note="{lid}" hidden>'
                        f'{self._note_html(self.notes["layers"][lid]["note"])}</p>' for lid in layer_ids)
 
-    def text_parts(self, tid: str, locale: str) -> str:
+    def text_parts(self, tid: str, locale: str, classical: bool = True) -> str:
         """Per-text sources and blocks, placed after the original/translation pair."""
         rows = []
-        for lid in self.present(tid, locale):
+        for lid in self.present(tid, locale, classical):
             if lid == 'cipu':
                 rows.append(self._cipu_source(tid))
             elif lid == 'rusheng':
@@ -220,25 +233,36 @@ class Layers:
             detail = '<ul class="poetry-layer-points">' + ''.join(
                 f'<li>第{sum(1 for c in body[:m["i"] + 1] if HAN.match(c))}字「{esc(m["char"])}」：{esc(m["note"])}</li>'
                 for m in notes) + '</ul>'
+        volume = re.search(r'(\d+)冊', e['djvu_file']).group(1)
+        commons = ('https://commons.wikimedia.org/w/index.php?title=File:'
+                   + quote(e['djvu_file'].replace(' ', '_')) + f'&page={pages[-1]}')
         return (f'<div class="poetry-layer-source" data-poetry-layer-source="cipu" hidden>'
                 f'<p>據《欽定詞譜》{esc(e["juan"])}〈{esc(e["tune"])}〉{esc(label)}，'
                 f'{esc(e["author"])}詞「{esc(e["first_line"])}」{esc(e["ti_desc"])}；'
-                f'<a href="{esc(self.notes["commons_page"])}{pages[-1]}">四庫本第一四九五冊 djvu 第{page_label}頁</a>'
+                f'<a href="{esc(commons)}">四庫本第{"".join(DIGITS[d] for d in volume)}冊 djvu 第{page_label}頁</a>'
                 f'（<a href="{esc(e["wikisource_url"])}">維基文庫錄文</a>）。</p>{detail}</div>')
 
     def _kanon_source(self, tid: str) -> str:
         e, src = self.kanon[tid], self.kanon_source
         dot = '・'.join
         points = []
-        illegible = [b['char'] for b in e['blank'] if b['reason'] == 'illegible']
-        absent = [b['char'] for b in e['blank'] if b['reason'] == 'absent']
-        if illegible:
-            points.append(f'{esc(dot(dict.fromkeys(illegible)))}：同書の当該条は印刷が不鮮明で仮名を読み取れないため、記さない。')
-        if absent:
-            points.append(f'{esc(dot(dict.fromkeys(absent)))}：同書に収めないため、記さない。')
+        gaps = {
+            'illegible': '同書の当該条は印刷が不鮮明で仮名を読み取れないため、記さない。',
+            'variant': '同書はこの字の条に他字に通ずることのみを記して音を載せないため、記さない。',
+            'absent': '同書に収めないため、記さない。',
+            'unlocated': '同書に当該条を見出せなかったため、記さない。',
+        }
+        for reason, sentence in gaps.items():
+            chars = [b['char'] for b in e['blank'] if b['reason'] == reason]
+            if chars:
+                points.append(f'{esc(dot(dict.fromkeys(chars)))}：{sentence}')
         sides = {'kan': '漢音', 'go': '呉音'}
         for item in e['partial']:
             points.append(f'{esc(item["char"])}：{sides[item["side"]]}の仮名が不鮮明なため、その側は記さない。')
+        alt = [m['char'] for m in e['marks'] if m.get('alt_print')]
+        if alt:
+            points.append(f'{esc(dot(dict.fromkeys(alt)))}：同書の当該条の仮名が不鮮明なため、'
+                          f'<a href="{ALT_PRINT}">同版の1909年印本</a>によって補い読む。')
         borrowed = dict.fromkeys((m['char'], m['kanwa_form']) for m in e['marks'] if m['kanwa_form'])
         if borrowed:
             points.append('・'.join(esc(c) for c, _ in borrowed) + '：同書は' + ''.join(f'「{esc(f)}」' for _, f in borrowed)
@@ -261,7 +285,12 @@ class Layers:
         entry = self.interlinear[lang]['texts'][tid]
         body = self.library.edition(tid, 'zh')['body']
         # Each block is a landmark; the poem's title keeps the names unique on the page.
-        label = f"{self.notes['layers'][lid]['label']}: {self.library.edition(tid, lang)['title']}"
+        code = self.library.work_for_text(tid)['authorial_label']
+        label = f"{self.notes['layers'][lid]['label']}: " + (f'{code} · ' if code else '') + self.library.edition(tid, lang)['title']
+        # Drafts of one work share their titles; the draft's own label tells them apart.
+        version = self.library.versions[self.library.texts[tid]['version']]
+        if len(self.library.work_for_text(tid)['versions']) > 1 and version['label'].get(lang):
+            label += f" · {version['label'][lang]}"
         rows, stanza = [], 0
         for segment in entry['segments']:
             here = body[:segment['start']].count('\n\n')

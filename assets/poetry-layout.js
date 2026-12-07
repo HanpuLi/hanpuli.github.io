@@ -147,6 +147,11 @@
     sync();
     layerSwitches.push({toggle, set, isOn:() => on});
   }
+  // A modern poem's page offers block layers only; its layout is its own.
+  if (!controls.querySelector('[data-poetry-layout]')) {
+    controls.hidden = false;
+    return;
+  }
   function setKunten(marks) {
     if (!root.dataset.poetryKuntenMarks || root.dataset.poetryKuntenMarks === marks) return;
     root.dataset.poetryKuntenMarks = marks;
