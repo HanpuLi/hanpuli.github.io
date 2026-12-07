@@ -211,7 +211,8 @@ class Layers:
         lang = BLOCKS[lid]
         entry = self.interlinear[lang]['texts'][tid]
         body = self.library.edition(tid, 'zh')['body']
-        label = self.notes['layers'][lid]['label']
+        # Each block is a landmark; the poem's title keeps the names unique on the page.
+        label = f"{self.notes['layers'][lid]['label']}: {self.library.edition(tid, lang)['title']}"
         rows, stanza = [], 0
         for segment in entry['segments']:
             here = body[:segment['start']].count('\n\n')
