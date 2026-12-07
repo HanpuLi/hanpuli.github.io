@@ -5,6 +5,11 @@ The original Chinese and each translation belong to an explicit text version in 
 
 This file records semantic constraints distilled from the author's current annotations. It is a translation/QA aid, not a substitute for the canonical Chinese editions in `library.json`.
 
+## Author clarifications, 7 December 2026
+
+- 《飛烏》又稿二《戚氏》「飛烏去、且讓滿堂娛」: 且 is 暫且, for the time being. Render it in every language (for now; しばし; einstweilen; pour l’heure; пока что); it is not the conjunction "and".
+- 九月九日《臨江仙》「手臨燈畔數迴旋」: 數 is 反覆, again and again (所角切, 頻數). Do not count the turns as "a few" or "several". The Chinese paraphrase reads 反覆迴旋.
+
 ## Author clarifications, 10 October 2026
 
 - 甲七「青幾度」 uses 青 for green and counts how many springs have returned since parting. Preserve the repeated spring greening at the west window; do not render it as blue or as an unrelated colour change. The Japanese modern translation states spring green explicitly; the kundoku retains 青 with a short note explaining this local sense.

@@ -1,0 +1,122 @@
+/* Reading layers (讀解層). Loaded only on pages that carry layer data.
+   Marks on the original are painted as backgrounds in the character's own
+   block-direction padding, which never moves the line: WebKit computes
+   text-emphasis on inline spans but paints nothing, and misplaces absolute
+   pseudo-elements on inline boxes in vertical text. */
+.poetry-layout-controls .poetry-layer-toggle { margin-inline-start:.75rem; }
+.poetry-layer-toggle::before {
+  content:""; display:inline-block; width:.42em; height:.42em; margin-inline-end:.5em;
+  border:1px solid var(--accent); border-radius:50%; box-sizing:border-box; vertical-align:.1em; opacity:.55;
+}
+.poetry-layer-toggle[aria-pressed="true"]::before { background:var(--accent); opacity:1; }
+.poetry-layer-note {
+  max-width:42rem; margin:.75rem 0 0; color:var(--muted); font-size:.8rem; line-height:1.75;
+  text-align:start; writing-mode:horizontal-tb;
+}
+.poetry-layer-note[hidden], .poetry-layer-source[hidden], .poetry-layer-block[hidden] { display:none; }
+
+/* 標律: the 詞譜 example's circle beside each character, below it in
+   horizontal text. ○ level, ● oblique, upper hollow/lower solid = level
+   that may be oblique, upper solid/lower hollow = oblique that may be level. */
+.poem-version.source .poetry-cipu {
+  --cipu-ink:var(--accent); --cipu-d:.36em; --cipu-r:.18em; --cipu-inset:.08em;
+  --cipu-ring:radial-gradient(circle closest-side, transparent 52%, var(--cipu-ink) 58% 92%, transparent 99%);
+  --cipu-half-low:radial-gradient(circle var(--cipu-r) at 50% 0, var(--cipu-ink) 93%, transparent 100%);
+  --cipu-half-high:radial-gradient(circle var(--cipu-r) at 50% 100%, var(--cipu-ink) 93%, transparent 100%);
+  padding-block-end:.52em; background-repeat:no-repeat;
+  /* Inset from the box edge: a ring flush with an edge that falls on a
+     fractional pixel is shaved by the snapped clip and reads as a C. */
+  background-image:var(--cipu-ring); background-size:var(--cipu-d) var(--cipu-d); background-position:center bottom var(--cipu-inset);
+}
+.poem-version.source .poetry-cipu[data-cipu="Z"] {
+  background-image:radial-gradient(circle closest-side, var(--cipu-ink) 93%, transparent 100%);
+}
+.poem-version.source .poetry-cipu[data-cipu="PZ"] {
+  background-image:var(--cipu-ring), var(--cipu-half-low);
+  background-size:var(--cipu-d) var(--cipu-d), var(--cipu-d) var(--cipu-r);
+  background-position:center bottom var(--cipu-inset), center bottom var(--cipu-inset);
+}
+.poem-version.source .poetry-cipu[data-cipu="ZP"] {
+  background-image:var(--cipu-ring), var(--cipu-half-high);
+  background-size:var(--cipu-d) var(--cipu-d), var(--cipu-d) var(--cipu-r);
+  background-position:center bottom var(--cipu-inset), center bottom calc(var(--cipu-r) + var(--cipu-inset));
+}
+/* An illegible circle in the print: a broken (dashed) ring, explained below
+   the poem. Pie slices are cut back to a ring by a paper-coloured disc and
+   rim; the box sits wholly in the padding, clear of the glyph. */
+.poem-version.source .poetry-cipu[data-cipu="?"] {
+  background-image:radial-gradient(circle closest-side, var(--paper) 62%, transparent 67% 93%, var(--paper) 98%),
+    repeating-conic-gradient(var(--cipu-ink) 0 22.5deg, transparent 0 45deg);
+  background-size:var(--cipu-d) var(--cipu-d), var(--cipu-d) var(--cipu-d);
+  background-position:center bottom var(--cipu-inset), center bottom var(--cipu-inset);
+}
+html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-cipu {
+  padding-block-end:0; padding-inline-start:0; padding-right:.58em;
+  background-position:right var(--cipu-inset) center;
+}
+html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-cipu:is([data-cipu="PZ"]) {
+  background-position:right var(--cipu-inset) center, right var(--cipu-inset) top calc(50% + var(--cipu-r) / 2);
+}
+html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-cipu:is([data-cipu="ZP"]) {
+  background-position:right var(--cipu-inset) center, right var(--cipu-inset) top calc(50% - var(--cipu-r) / 2);
+}
+.poetry-cipu-after::before {
+  content:attr(data-note); font-size:.5em; color:var(--muted); vertical-align:-.45em;
+  -webkit-user-select:none; user-select:none;
+}
+html[data-poetry-layout="vertical"] .poetry-stanza .poetry-cipu-after::before { vertical-align:.55em; }
+/* The rhyme slots are already named by 韻/叶. */
+:root[data-poetry-layer-cipu="on"] .poem-version.source .poetry-rhyme {
+  -webkit-text-emphasis:none; text-emphasis:none; background:none; padding:0;
+}
+html[data-poetry-layout="vertical"][data-poetry-layer-cipu="on"] .poem-version.source .poetry-stanza .poetry-rhyme { padding-right:0; }
+
+/* 入聲: a small ring at the lower right corner; pinyin as ruby (over, which
+   is above in horizontal text and to the right in vertical text). */
+.poem-version.source .poetry-rusheng {
+  padding-block-end:.28em; padding-inline-end:0;
+  background:radial-gradient(circle closest-side, transparent 58%, currentColor 66% 92%, transparent 100%) right bottom / .26em .26em no-repeat;
+}
+html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-rusheng {
+  padding-block-end:0; padding-right:.3em; background-position:right bottom;
+}
+.poem-version.source .poetry-pinyin { ruby-position:over; }
+.poem-version.source .poetry-pinyin rt {
+  font-family:"EB Garamond", Georgia, serif; font-size:.42em; letter-spacing:0; line-height:1;
+  color:var(--muted); -webkit-user-select:none; user-select:none;
+}
+
+/* Per-text sources (標律 citation, 兩讀) after the poem. */
+.poetry-layer-source { max-width:42rem; margin:1rem auto 0; color:var(--muted); font-size:.8rem; line-height:1.75; }
+.poetry-layer-source p { margin:0; }
+.poetry-layer-points { margin:.35rem 0 0; padding-inline-start:1.2em; }
+
+/* Western word-for-word layers: a horizontal block below the poem in either
+   layout of the original. */
+.poetry-layer-block {
+  max-width:46rem; margin:1.5rem auto 0; padding-block:1rem; border-block:1px solid var(--line);
+  writing-mode:horizontal-tb; text-align:start;
+}
+.poetry-il-seg { margin:0 0 1rem; }
+.poetry-il-cells { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.5rem .55rem; margin:0; }
+.poetry-il-cell { display:inline-flex; flex-direction:column; align-items:center; min-width:1.4em; }
+.poetry-il-gloss { font-size:.78rem; line-height:1.3; color:var(--muted); white-space:nowrap; }
+.poetry-il-letter { font-style:italic; color:var(--accent); }
+.poetry-il-char { font-size:1.2rem; line-height:1.5; }
+.poetry-il-keep { display:inline-flex; align-items:flex-end; }
+.poetry-il-punct { font-size:1.2rem; line-height:1.5; }
+.poetry-il-en .poetry-il-punct { margin-block-end:.7rem; }
+.poetry-il-dots { min-height:1em; font-size:.7rem; line-height:1; letter-spacing:.05em; color:var(--accent); }
+.poetry-il-construe { margin:.3rem 0 0; font-style:italic; font-size:.9rem; color:var(--ink); }
+.poetry-il-columns { display:grid; grid-template-columns:minmax(4em, max-content) 1fr; gap:.1rem 1.5rem; align-items:baseline; }
+.poetry-il-src { font-size:1.1rem; line-height:1.6; }
+.poetry-il-fr { line-height:1.6; }
+.poetry-il-line { margin:0; font-size:1.15rem; line-height:1.6; }
+.poetry-il-trot { margin:.1rem 0 0; color:var(--muted); line-height:1.55; }
+.poetry-il-stanza { border:0; border-top:1px dashed var(--line); margin:0 0 1rem; }
+
+@media (forced-colors:active) {
+  .poem-version.source .poetry-cipu { --cipu-ink:CanvasText; }
+  .poetry-layer-toggle::before { border-color:CanvasText; }
+  .poetry-layer-toggle[aria-pressed="true"]::before { background:CanvasText; }
+}

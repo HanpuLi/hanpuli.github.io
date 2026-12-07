@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "commons_page": "https://commons.wikimedia.org/w/index.php?title=File:%E6%96%87%E6%B7%B5%E9%96%A3%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8_1495%E5%86%8A.djvu&page=",
+ "layers": {
+  "cipu": {
+   "locale": "zh",
+   "mode": "text",
+   "label": "標律",
+   "note": [
+    "標律：依《欽定詞譜》（文淵閣四庫全書本，題《御定詞譜》）每調所附之圖，在每字旁畫圈：○平，●仄，上白下黑為本平可仄，上黑下白為本仄可平；「句」「讀」「韻」「叶」照原書以小字注在該字之後。凡例：「毎調一詞旁列一圖以虛實朱圏分别平仄平用虚圈仄用實圏字本平而可仄者上虚下實字本仄而可平者上實下虛」（",
+    {
+     "text": "第一四九五冊 djvu 第10頁",
+     "href": "https://commons.wikimedia.org/w/index.php?title=File:%E6%96%87%E6%B7%B5%E9%96%A3%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8_1495%E5%86%8A.djvu&page=10"
+    },
+    "）。凡例稱朱圈，景印本為墨色；此處用朱色。圈是《詞譜》例詞所定之律，逐字位對應本篇，不是本篇各字的實際字聲。開「標律」時不另加標韻朱點。"
+   ]
+  },
+  "rusheng": {
+   "locale": "zh-hans",
+   "mode": "text",
+   "label": "入声·注音",
+   "note": [
+    "入声·注音：仿古籍点发、圈发之例，于字右下角加圈以示入声。古法多用以标一字异读，本站仅借其方位。入声据《广韵》（泽存堂本，",
+    {
+     "text": "tshet-uinh-data",
+     "href": "https://github.com/nk2028/tshet-uinh-data"
+    },
+    " 数字本）；多音字按诗中字义选读，字义不能分别的两读字不标。不在《通用规范汉字表》一级字表（常用字 3500 个）内的字加注拼音，据《通用规范汉字字典》（商务印书馆，2013），该书未收者据《汉语大字典》第一版。"
+   ]
+  },
+  "construe": {
+   "locale": "en",
+   "mode": "block",
+   "label": "Construe marks",
+   "note": [
+    "Construe marks. Above each character is a word-for-word English gloss, lettered a, b, c… in the order of the characters within each phrase; the dots below give the order in which the glosses are read in English (one dot first, two dots second). A dash marks a character with no English counterpart. Each phrase is followed by its English construe; words in square brackets have no counterpart in the Chinese. The dots below the text and the glosses above it follow the glossing of Latin in Anglo-Saxon England: in the Lambeth Psalter the number of dots under each Latin word gives the Old English word order (Fred C. Robinson, “Syntactical Glosses in Latin Manuscripts of Anglo-Saxon Provenance”, ",
+    {
+     "cite": "Speculum"
+    },
+    " 48, 1973, as cited by Whitman, “The Ubiquity of the Gloss”, ",
+    {
+     "cite": "Scripta"
+    },
+    " 3, 2011, p. 114), and in the Benedictine Rule in London, British Library, Cotton Tiberius A. iii the Old English glosses above the Latin are preceded by a letter (",
+    {
+     "text": "Thijs Porck, 30 October 2017",
+     "href": "https://thijsporck.com/2017/10/30/reading-between-the-lines/"
+    },
+    "). The layer is set horizontally below each poem in either layout."
+   ]
+  },
+  "interlinear": {
+   "locale": "de",
+   "mode": "block",
+   "label": "Interlinearversion",
+   "note": [
+    "Interlinearversion. Über jedem Schriftzeichen steht ein deutsches Wort, in der Wortfolge des chinesischen Textes und ohne Umstellung; Verben stehen im Infinitiv, Mehrwortglossen sind mit Bindestrich verbunden. So steht in der althochdeutschen Interlinearversion der Benediktinerregel (St. Gallen, Stiftsbibliothek, ",
+    {
+     "text": "Cod. Sang. 916",
+     "href": "https://www.e-codices.unifr.ch/de/csg/0916/20"
+    },
+    ", S. 8–150, Anfang des 9. Jahrhunderts) das deutsche Wort klein über jedem lateinischen, in lateinischer Wortfolge. Walter Benjamin nennt „die Interlinearversion des heiligen Textes“ „das Urbild oder Ideal aller Übersetzung“ (»Die Aufgabe des Übersetzers«, in: ",
+    {
+     "text": "Charles Baudelaire, Tableaux parisiens",
+     "href": "https://archive.org/details/CharlesBaudelaireTableauxParisiens"
+    },
+    ", Heidelberg 1923, S. XVII). Die Schicht steht in beiden Satzarten waagrecht unter dem Gedicht."
+   ]
+  },
+  "juxtalineaire": {
+   "locale": "fr",
+   "mode": "block",
+   "label": "Juxtalinéaire",
+   "note": [
+    "Traduction juxtalinéaire. À gauche, le texte chinois remis dans l’ordre des mots français et coupé en membres de phrase ; à droite, en regard, la traduction mot à mot. Comme dans ",
+    {
+     "cite": "Les Auteurs latins expliqués d’après une méthode nouvelle par deux traductions françaises"
+    },
+    " (Hachette ; Virgile, ",
+    {
+     "cite": "Troisième livre des Géorgiques"
+    },
+    ", expliqué littéralement par M. Sommer, 1846, ",
+    {
+     "text": "Avis",
+     "href": "https://gallica.bnf.fr/ark:/12148/bpt6k5820217f/f9.item"
+    },
+    " et ",
+    {
+     "text": "texte",
+     "href": "https://gallica.bnf.fr/ark:/12148/bpt6k5820217f/f12.item"
+    },
+    "), les traits d’union réunissent les mots français qui traduisent un seul caractère, les italiques marquent les mots ajoutés, les parenthèses une seconde explication. Le chinois n’ayant ni cas ni articles, un caractère déterminant est rendu « de-X », sur le modèle de « du-Lycée ». Cette couche se lit horizontalement sous le poème, quelle que soit la mise en page."
+   ]
+  },
+  "podstrochnik": {
+   "locale": "ru",
+   "mode": "block",
+   "label": "Подстрочник",
+   "note": [
+    "Подстрочник. Под каждым отрезком текста (до знака препинания) дан дословный перевод, связанный по нормам русской грамматики, без отделки и рифмы; слова в квадратных скобках не соответствуют ни одному иероглифу. О подстрочнике см.: Н. Е. Никонова, ",
+    {
+     "text": "«Подстрочник поэтического текста: история, типология и роль в межкультурной коммуникации»",
+     "href": "https://fehu.philology.nsc.ru/journals/spj/pdf/2008_1/22.pdf"
+    },
+    " (2008), с. 179–189; определение «дословный перевод поэтического текста с соблюдением основных лексико-грамматических норм языка перевода» приведено там (с. 179) по словарю Л. Л. Нелюбина (2003, с. 156). Слой дан горизонтально под стихотворением при любой раскладке."
+   ]
+  }
+ }
+}
