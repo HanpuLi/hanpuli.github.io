@@ -112,6 +112,9 @@ def collect():
         # review note, and only 兩讀 explanations are published.
         if path.name == 'layer-rusheng.json':
             data = [entry['liangdu'] for entry in data['texts'].values()]
+        # 漢音・呉音 are katakana in the Japanese face; the entry choices are review notes.
+        if path.name == 'layer-kanon.json':
+            continue
         for text in strings(data):
             chars.update(c for c in text if wanted(c))
     for name in ('i18n.js', 'shop-copy.js'):
