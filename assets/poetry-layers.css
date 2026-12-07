@@ -19,12 +19,14 @@
    horizontal text. ○ level, ● oblique, upper hollow/lower solid = level
    that may be oblique, upper solid/lower hollow = oblique that may be level. */
 .poem-version.source .poetry-cipu {
-  --cipu-ink:var(--accent); --cipu-d:.36em; --cipu-r:.18em;
-  --cipu-ring:radial-gradient(circle closest-side, transparent 66%, var(--cipu-ink) 71% 93%, transparent 100%);
+  --cipu-ink:var(--accent); --cipu-d:.36em; --cipu-r:.18em; --cipu-inset:.08em;
+  --cipu-ring:radial-gradient(circle closest-side, transparent 52%, var(--cipu-ink) 58% 92%, transparent 99%);
   --cipu-half-low:radial-gradient(circle var(--cipu-r) at 50% 0, var(--cipu-ink) 93%, transparent 100%);
   --cipu-half-high:radial-gradient(circle var(--cipu-r) at 50% 100%, var(--cipu-ink) 93%, transparent 100%);
-  padding-block-end:.44em; background-repeat:no-repeat;
-  background-image:var(--cipu-ring); background-size:var(--cipu-d) var(--cipu-d); background-position:center bottom;
+  padding-block-end:.52em; background-repeat:no-repeat;
+  /* Inset from the box edge: a ring flush with an edge that falls on a
+     fractional pixel is shaved by the snapped clip and reads as a C. */
+  background-image:var(--cipu-ring); background-size:var(--cipu-d) var(--cipu-d); background-position:center bottom var(--cipu-inset);
 }
 .poem-version.source .poetry-cipu[data-cipu="Z"] {
   background-image:radial-gradient(circle closest-side, var(--cipu-ink) 93%, transparent 100%);
@@ -32,12 +34,12 @@
 .poem-version.source .poetry-cipu[data-cipu="PZ"] {
   background-image:var(--cipu-ring), var(--cipu-half-low);
   background-size:var(--cipu-d) var(--cipu-d), var(--cipu-d) var(--cipu-r);
-  background-position:center bottom, center bottom;
+  background-position:center bottom var(--cipu-inset), center bottom var(--cipu-inset);
 }
 .poem-version.source .poetry-cipu[data-cipu="ZP"] {
   background-image:var(--cipu-ring), var(--cipu-half-high);
   background-size:var(--cipu-d) var(--cipu-d), var(--cipu-d) var(--cipu-r);
-  background-position:center bottom, center bottom var(--cipu-r);
+  background-position:center bottom var(--cipu-inset), center bottom calc(var(--cipu-r) + var(--cipu-inset));
 }
 /* An illegible circle in the print: a broken (dashed) ring, explained below
    the poem. Pie slices are cut back to a ring by a paper-coloured disc and
@@ -46,17 +48,17 @@
   background-image:radial-gradient(circle closest-side, var(--paper) 62%, transparent 67% 93%, var(--paper) 98%),
     repeating-conic-gradient(var(--cipu-ink) 0 22.5deg, transparent 0 45deg);
   background-size:var(--cipu-d) var(--cipu-d), var(--cipu-d) var(--cipu-d);
-  background-position:center bottom, center bottom;
+  background-position:center bottom var(--cipu-inset), center bottom var(--cipu-inset);
 }
 html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-cipu {
-  padding-block-end:0; padding-inline-start:0; padding-right:.5em;
-  background-position:right center;
+  padding-block-end:0; padding-inline-start:0; padding-right:.58em;
+  background-position:right var(--cipu-inset) center;
 }
 html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-cipu:is([data-cipu="PZ"]) {
-  background-position:right center, right calc(50% + var(--cipu-r) / 2);
+  background-position:right var(--cipu-inset) center, right var(--cipu-inset) top calc(50% + var(--cipu-r) / 2);
 }
 html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-cipu:is([data-cipu="ZP"]) {
-  background-position:right center, right calc(50% - var(--cipu-r) / 2);
+  background-position:right var(--cipu-inset) center, right var(--cipu-inset) top calc(50% - var(--cipu-r) / 2);
 }
 .poetry-cipu-after::before {
   content:attr(data-note); font-size:.5em; color:var(--muted); vertical-align:-.45em;
