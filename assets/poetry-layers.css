@@ -86,6 +86,22 @@ html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-
   color:var(--muted); -webkit-user-select:none; user-select:none;
 }
 
+/* 漢音・呉音: 漢音 over the character (right in vertical text), 呉音 under
+   (left), katakana as printed in 漢和大字典. A reading common to both is
+   written once, over, with a vermilion side line. */
+.poem-version.source .poetry-kanon-kan { ruby-position:over; }
+.poem-version.source .poetry-kanon-go { ruby-position:under; -webkit-ruby-position:after; }
+.poem-version.source :is(.poetry-kanon-kan, .poetry-kanon-go) > rt {
+  font-size:.36em; line-height:1; letter-spacing:0; color:var(--muted);
+  -webkit-user-select:none; user-select:none;
+}
+.poem-version.source .poetry-kanon-kan > rt.poetry-kanon-common {
+  /* over: above in horizontal text, on the outer (right) side in vertical text */
+  text-decoration:overline 1px var(--accent);
+}
+/* Room for a reading on each side of every line. */
+:root[data-poetry-layer-kanon="on"] .poem-version.source .body { line-height:3.1; }
+
 /* Per-text sources (標律 citation, 兩讀) after the poem. */
 .poetry-layer-source { max-width:42rem; margin:1rem auto 0; color:var(--muted); font-size:.8rem; line-height:1.75; }
 .poetry-layer-source p { margin:0; }
@@ -119,4 +135,5 @@ html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-
   .poem-version.source .poetry-cipu { --cipu-ink:CanvasText; }
   .poetry-layer-toggle::before { border-color:CanvasText; }
   .poetry-layer-toggle[aria-pressed="true"]::before { background:CanvasText; }
+  .poem-version.source .poetry-kanon-kan > rt.poetry-kanon-common { text-decoration-color:CanvasText; }
 }
