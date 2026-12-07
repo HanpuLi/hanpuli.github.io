@@ -62,11 +62,20 @@ html[data-poetry-layout="vertical"] .locale-zh.poetry-single:not(.poetry-titled)
 .poetry-rhyme-toggle[aria-pressed="true"]::before { opacity:1; }
 .poem-version.source .poetry-end { color:var(--accent); }
 :root[data-poetry-rhymes="on"] .poem-version.source .poetry-rhyme {
-  -webkit-text-emphasis:filled dot var(--accent); text-emphasis:filled dot var(--accent);
-  -webkit-text-emphasis-position:under right; text-emphasis-position:under right;
+  --poetry-rhyme-dot:var(--accent);
+  /* Painted as a background in the span's inline padding, which never moves
+     the line: WebKit (Safari, every iOS browser) computes text-emphasis on
+     these spans but paints nothing, and misplaces absolute pseudo-elements
+     on inline boxes in vertical text. */
+  padding-block-end:.34em;
+  background:radial-gradient(circle closest-side, var(--poetry-rhyme-dot) 92%, transparent) center bottom / .2em .2em no-repeat;
+}
+html[data-poetry-layout="vertical"][data-poetry-rhymes="on"] .poem-version.source .poetry-stanza .poetry-rhyme {
+  padding-block-end:0; padding-inline-start:0;
+  padding-right:.34em; background-position:right center;
 }
 @media (forced-colors:active) {
   .poetry-rhyme-toggle::before { background:CanvasText; }
   .poem-version.source .poetry-end { color:CanvasText; }
-  :root[data-poetry-rhymes="on"] .poem-version.source .poetry-rhyme { -webkit-text-emphasis-color:CanvasText; text-emphasis-color:CanvasText; }
+  :root[data-poetry-rhymes="on"] .poem-version.source .poetry-rhyme { --poetry-rhyme-dot:CanvasText; }
 }
