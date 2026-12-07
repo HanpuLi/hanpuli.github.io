@@ -19,6 +19,7 @@ const simplified = (await read('simplified.json')).texts;
 const notes = (await read('layer-notes.json')).layers;
 const cipu = (await read('layer-cipu.json')).texts;
 const rusheng = (await read('layer-rusheng.json')).texts;
+const kanon = (await read('layer-kanon.json')).texts;
 const interlinear = (await read('layer-interlinear.json')).layers;
 const HAN = /[㐀-鿿\u{20000}-\u{3ffff}]/u;
 const texts = new Map(library.texts.map(text => [text.id, text.editions.zh.body]));
@@ -62,6 +63,17 @@ for (const [tid, entry] of Object.entries(rusheng)) {
   }
   if (entry.pinyin.some(p => !p.pinyin || !p.source)) fail(3, 'pinyin_source', tid);
 }
+const KATAKANA = /^[\u30a1-\u30fa\u30fc]+$/u;
+for (const [tid, entry] of Object.entries(kanon)) {
+  const body = original(tid, entry, 'kanon');
+  const covered = [...entry.marks, ...entry.blank].map(m => m.i).sort((a, b) => a - b);
+  if (!sameList(covered, han(body))) fail(3, 'kanon_coverage', tid);
+  for (const m of entry.marks) {
+    if (body[m.i] !== m.char || !KATAKANA.test(m.kan + m.go)) fail(3, 'kanon_char', `${tid} ${JSON.stringify(m)}`);
+    if (!m.iiif_crop_url?.startsWith('https://dl.ndl.go.jp/')) fail(3, 'kanon_evidence', `${tid} ${m.i}`);
+  }
+  for (const b of [...entry.blank, ...entry.partial]) if (body[b.i] !== b.char) fail(3, 'kanon_gap', `${tid} ${b.i}`);
+}
 for (const [lang, layer] of Object.entries(interlinear)) {
   for (const [tid, entry] of Object.entries(layer.texts)) {
     const body = original(tid, entry, `interlinear ${lang}`);
@@ -91,7 +103,7 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
-const prefix = {zh:'/zh', 'zh-hans':'/zh-hans', en:'', de:'/de', fr:'/fr', ru:'/ru'};
+const prefix = {zh:'/zh', 'zh-hans':'/zh-hans', ja:'/ja', en:'', de:'/de', fr:'/fr', ru:'/ru'};
 const BLOCK = {construe:'en', interlinear:'de', juxtalineaire:'fr', podstrochnik:'ru'};
 const route = '/poetry/feiwu-20261206/';
 
@@ -102,15 +114,16 @@ async function settle(page) {
   });
 }
 // Ink in the padding strip where a mark is drawn (the glyph never reaches it).
-async function inked(page, selector, limit = 12) {
-  const boxes = await page.evaluate(([selector, limit]) => [...document.querySelectorAll(selector)].slice(0, limit).map(el => {
+async function inked(page, selector, limit = 12, whole = false) {
+  const boxes = await page.evaluate(([selector, limit, whole]) => [...document.querySelectorAll(selector)].slice(0, limit).map(el => {
     el.scrollIntoView({block:'center'});
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    if (whole) return {x:r.left, y:r.top + scrollY, width:r.width, height:r.height};
     const vertical = document.documentElement.dataset.poetryLayout === 'vertical' && el.closest('.poetry-stanza');
     const pb = parseFloat(s.paddingBottom), pr = parseFloat(s.paddingRight);
     return vertical ? {x:r.right - pr, y:r.top + scrollY, width:pr, height:r.height}
       : {x:r.left, y:r.bottom - pb + scrollY, width:r.width, height:pb};
-  }), [selector, limit]);
+  }), [selector, limit, whole]);
   let painted = 0;
   for (const clip of boxes) {
     if (clip.width < 1 || clip.height < 1) continue;
@@ -156,7 +169,8 @@ for (const engineName of engines) {
       await settle(page);
       const toggle = page.locator(`[data-poetry-layer-toggle="${id}"]`);
       check(await toggle.getAttribute('aria-pressed') === 'false', `${label}: switch not off by default`);
-      check(await page.locator('.poetry-cipu, .poetry-rusheng, .poetry-pinyin').count() === 0, `${label}: marks drawn while off`);
+      check(await page.locator('.poetry-cipu, .poetry-rusheng, .poetry-pinyin, .poetry-kanon-kan, .poetry-kanon-go').count() === 0,
+        `${label}: marks drawn while off`);
       await toggle.click();
       await settle(page);
       check(await toggle.getAttribute('aria-pressed') === 'true', `${label}: switch does not turn on`);
@@ -192,6 +206,44 @@ for (const engineName of engines) {
         }
         const [painted, total] = await inked(page, '.poem-version.source .poetry-rusheng');
         check(total > 0 && painted === total, `${label} ${layout}: ${painted}/${total} rings painted`);
+      } else if (id === 'kanon') {
+        if (layout === 'vertical') {
+          check(await page.evaluate(() => document.documentElement.dataset.poetryKuntenMarks) === 'off',
+            `${label}: kunten still on with 漢音・呉音`);
+        }
+        for (const tid of tids.filter(t => kanon[t])) {
+          const a = `article[data-poetry-text="${tid}"] .poem-version.source`;
+          const marks = kanon[tid].marks;
+          const kan = await page.$$eval(`${a} ruby.poetry-kanon-kan > rt`, list => list.map(rt => rt.textContent));
+          const go = await page.$$eval(`${a} ruby.poetry-kanon-go > rt`, list => list.map(rt => rt.textContent));
+          check(kan.join(',') === marks.filter(m => m.kan).map(m => m.kan).join(','), `${label} ${layout}: ${tid} 漢音`);
+          check(go.join(',') === marks.filter(m => m.go && !m.common).map(m => m.go).join(','), `${label} ${layout}: ${tid} 呉音`);
+          check(await page.locator(`${a} rt.poetry-kanon-common`).count() === marks.filter(m => m.common).length,
+            `${label} ${layout}: ${tid} 漢呉共通 marks`);
+          const chars = await page.$eval(`${a} .body`, el => {
+            const copy = el.cloneNode(true); copy.querySelectorAll('rt').forEach(rt => rt.remove()); return copy.textContent;
+          });
+          check([...chars].filter(c => HAN.test(c)).join('') === [...texts.get(tid)].filter(c => HAN.test(c)).join(''),
+            `${label} ${layout}: ${tid} text altered`);
+          // 漢音 on the right (above) and 呉音 on the left (below) of their character, with ink.
+          const sides = await page.$$eval(`${a} ruby.poetry-kanon-kan`, (list, vertical) => list.slice(0, 24).map(ruby => {
+            const base = document.createRange();
+            const walker = document.createTreeWalker(ruby, NodeFilter.SHOW_TEXT,
+              {acceptNode:n => n.parentElement.closest('rt') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+            const text = walker.nextNode();
+            base.selectNodeContents(text);
+            const c = base.getBoundingClientRect(), k = ruby.querySelector(':scope > rt').getBoundingClientRect();
+            const g = ruby.querySelector('ruby.poetry-kanon-go > rt')?.getBoundingClientRect();
+            // Centres: the text range's box includes the line's half-leading.
+            const mid = box => vertical ? (box.left + box.right) / 2 : -(box.top + box.bottom) / 2;
+            const kanOk = mid(k) > mid(c) + 2;
+            const goOk = !g || mid(g) < mid(c) - 2;
+            return kanOk && goOk && k.width > 0 && k.height > 0;
+          }), layout === 'vertical');
+          check(sides.length > 0 && sides.every(Boolean), `${label} ${layout}: ${tid} readings on the wrong side`);
+        }
+        const [painted, total] = await inked(page, '.poem-version.source ruby.poetry-kanon-kan > rt', 12, true);
+        check(total > 0 && painted === total, `${label} ${layout}: ${painted}/${total} readings painted`);
       } else {
         const lang = BLOCK[id];
         for (const tid of tids.filter(t => interlinear[lang].texts[t])) {
@@ -209,11 +261,28 @@ for (const engineName of engines) {
       check(await toggle.getAttribute('aria-pressed') === 'true', `${label} ${layout}: switch not remembered`);
       await toggle.click(); await settle(page);
       check(await toggle.getAttribute('aria-pressed') === 'false', `${label} ${layout}: switch does not turn off`);
-      check(await page.locator('.poem-version.source .poetry-cipu, .poem-version.source .poetry-rusheng').count() === 0
+      check(await page.locator('.poem-version.source :is(.poetry-cipu, .poetry-rusheng, .poetry-kanon-kan, .poetry-kanon-go)').count() === 0
         && await page.locator(`[data-poetry-layer-block="${id}"]:visible`).count() === 0, `${label} ${layout}: layer remains after off`);
       check(errors.length === 0, `${label} ${layout}: page errors ${errors.join(' | ')}`);
       await context.close();
     }
+  }
+  // 漢音・呉音 and kunten exclude each other, in both directions.
+  {
+    const context = await browser.newContext({viewport:{width:1280, height:900}});
+    const page = await context.newPage();
+    await page.goto(base + '/ja' + route + '?layout=vertical&kunten=on');
+    await settle(page);
+    const kanonToggle = page.locator('[data-poetry-layer-toggle="kanon"]');
+    const kunten = page.locator('[data-poetry-layout="vertical"][data-poetry-kunten-choice="on"]');
+    check(await kunten.getAttribute('aria-pressed') === 'true', `${engineName} kanon: kunten not on at start`);
+    await kanonToggle.click(); await settle(page);
+    check(await kunten.getAttribute('aria-pressed') === 'false', `${engineName} kanon: kunten stays on with 漢音・呉音`);
+    check(await page.locator('ruby.poetry-kanon-kan').count() > 0, `${engineName} kanon: no readings after leaving kunten`);
+    await kunten.click(); await settle(page);
+    check(await kanonToggle.getAttribute('aria-pressed') === 'false', `${engineName} kanon: stays on after choosing kunten`);
+    check(await page.locator('ruby.poetry-kanon-kan').count() === 0, `${engineName} kanon: readings remain under kunten`);
+    await context.close();
   }
   await browser.close();
 }
@@ -221,4 +290,5 @@ server.close();
 failures = failures.filter(Boolean);
 if (failures.length) fail(4, 'page_behaviour', failures.join('\n'));
 console.log(`Reading layers OK: ${dataMarks} 標律 marks, ${Object.keys(rusheng).length} 入聲 texts, ` +
+  `${Object.values(kanon).reduce((n, t) => n + t.marks.length, 0)} 漢音・呉音 readings, ` +
   `${Object.keys(interlinear).length} interlinear layers; ${engines.join(' + ')}.`);

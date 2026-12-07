@@ -31,7 +31,8 @@
     const cipu = new Map(pairs('poetryCipu').map(([index, mark, after]) => [Number(index), {mark, after}]));
     const rusheng = new Set(pairs('poetryRusheng').map(([index]) => Number(index)));
     const pinyin = new Map(pairs('poetryPinyin').map(([index, reading]) => [Number(index), reading]));
-    records.push({body, title, composition, text, chars, rhymes, end, cipu, rusheng, pinyin,
+    const kanon = new Map(pairs('poetryKanon').map(([index, kan, go, common]) => [Number(index), {kan, go, common:common === 'c'}]));
+    records.push({body, title, composition, text, chars, rhymes, end, cipu, rusheng, pinyin, kanon,
       hiddenTitle:title.classList.contains('visually-hidden')});
   }
   // Rhyme and end marks wrap single characters; offsets count code points of
@@ -42,12 +43,14 @@
     let run = '';
     const cipuOn = record.cipu.size && layerOn('cipu');
     const rushengOn = (record.rusheng.size || record.pinyin.size) && layerOn('rusheng');
+    const kanonOn = record.kanon.size && layerOn('kanon');
     for (let index = start; index < stop; index++) {
       const kind = record.rhymes.has(index) ? 'poetry-rhyme' : index === record.end ? 'poetry-end' : '';
       const tone = cipuOn && record.cipu.get(index);
       const entering = rushengOn && record.rusheng.has(index);
       const reading = rushengOn && record.pinyin.get(index);
-      if (!kind && !tone && !entering && !reading) { run += record.chars[index]; continue; }
+      const sound = kanonOn && record.kanon.get(index);
+      if (!kind && !tone && !entering && !reading && !sound) { run += record.chars[index]; continue; }
       if (run) { nodes.push(document.createTextNode(run)); run = ''; }
       // Innermost first: the character, its 入聲 ring, its pinyin, its 標律
       // circle, then the rhyme mark; each paints only in its own box.
@@ -65,6 +68,20 @@
         const rt = document.createElement('rt');
         rt.textContent = reading;
         ruby.append(rt);
+      }
+      if (sound) {
+        // 呉音 under (left in vertical text), 漢音 over (right); a reading
+        // common to both is written once, over, with a vermilion side line.
+        const annotate = (className, reading, rtClass) => {
+          const ruby = wrap('ruby', className);
+          const rt = document.createElement('rt');
+          rt.textContent = reading;
+          rt.lang = 'ja';
+          if (rtClass) rt.className = rtClass;
+          ruby.append(rt);
+        };
+        if (sound.go) annotate('poetry-kanon-go', sound.go);
+        if (sound.kan) annotate('poetry-kanon-kan', sound.kan, sound.common ? 'poetry-kanon-common' : '');
       }
       if (tone) wrap('span', 'poetry-cipu').dataset.cipu = tone.mark;
       if (kind) wrap('span', kind);
@@ -101,6 +118,7 @@
   }
   // Each reading layer has its own remembered switch. Text layers redraw the
   // original; block layers show their prepared sections.
+  const layerSwitches = [];
   for (const toggle of controls.querySelectorAll('[data-poetry-layer-toggle]')) {
     const id = toggle.dataset.poetryLayerToggle;
     const storageKey = `hanpuli.poetryLayer.${id}.v1`;
@@ -115,14 +133,43 @@
         element.hidden = !on;
       }
     };
-    toggle.addEventListener('click', () => {
-      on = !on;
+    const set = value => {
+      on = value;
       try { localStorage.setItem(storageKey, on ? 'on' : 'off'); } catch { /* Storage is optional. */ }
       sync();
+    };
+    toggle.addEventListener('click', () => {
+      set(!on);
+      // 漢音・呉音 and kunten both write beside the characters: one at a time.
+      if (on && toggle.dataset.poetryLayerExclusive === 'kunten') setKunten('off');
       if (toggle.dataset.poetryLayerMode === 'text') apply();
     });
     sync();
+    layerSwitches.push({toggle, set, isOn:() => on});
   }
+  function setKunten(marks) {
+    if (!root.dataset.poetryKuntenMarks || root.dataset.poetryKuntenMarks === marks) return;
+    root.dataset.poetryKuntenMarks = marks;
+    try { localStorage.setItem('hanpuli.poetryKunten.v2', marks); } catch { /* Storage is optional. */ }
+    const url = new URL(location.href);
+    if (url.searchParams.has('kunten')) {
+      url.searchParams.set('kunten', marks);
+      history.replaceState(history.state, '', url);
+    }
+  }
+  function releaseKunten() {
+    for (const layer of layerSwitches) {
+      if (layer.toggle.dataset.poetryLayerExclusive === 'kunten' && layer.isOn()) layer.set(false);
+    }
+  }
+  // The kunten host reports its starting choice (it may come from ?kunten=on).
+  addEventListener('poetry-kunten-change', () => {
+    if (root.dataset.poetryKuntenMarks === 'on' && root.dataset.poetryLayout === 'vertical' &&
+        layerSwitches.some(layer => layer.toggle.dataset.poetryLayerExclusive === 'kunten' && layer.isOn())) {
+      releaseKunten();
+      apply();
+    }
+  });
   const requested = new URL(location.href).searchParams.get('layout');
   let preferred;
   try { preferred = localStorage.getItem(key); } catch { /* Page controls still work. */ }
@@ -180,6 +227,7 @@
     const url = new URL(location.href);
     url.searchParams.set('layout', preferred);
     const marks = button.dataset.poetryKuntenChoice;
+    if (marks === 'on') releaseKunten();
     if (marks) {
       root.dataset.poetryKuntenMarks = marks;
       try { localStorage.setItem('hanpuli.poetryKunten.v2', marks); } catch { /* Storage is optional. */ }

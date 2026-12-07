@@ -24,6 +24,7 @@ from poetry_library import Library, read
 
 HAN = re.compile(r'[㐀-鿿\U00020000-\U0003ffff]')
 MARKS = {'P', 'Z', 'PZ', 'ZP', '?'}
+KATAKANA = re.compile(r'[ァ-ヺー]+')
 BLOCKS = {'construe': 'en', 'interlinear': 'de', 'juxtalineaire': 'fr', 'podstrochnik': 'ru'}
 INTERLINEAR_KEY = {'construe': 'en', 'interlinear': 'de', 'juxtalineaire': 'fr', 'podstrochnik': 'ru'}
 
@@ -51,11 +52,13 @@ class Layers:
         self.cipu = read(content / 'layer-cipu.json')['texts']
         self.rusheng = read(content / 'layer-rusheng.json')['texts']
         self.interlinear = read(content / 'layer-interlinear.json')['layers']
+        kanon = read(content / 'layer-kanon.json')
+        self.kanon, self.kanon_source = kanon['texts'], kanon['source']
         self.simplified = read(content / 'simplified.json')['texts']
-        if set(self.notes['layers']) != {'cipu', 'rusheng', *BLOCKS}:
+        if set(self.notes['layers']) != {'cipu', 'rusheng', 'kanon', *BLOCKS}:
             raise ValueError('Reading-layer notes must describe exactly the known layers')
         for layer_id, note in self.notes['layers'].items():
-            expected = 'zh' if layer_id == 'cipu' else 'zh-hans' if layer_id == 'rusheng' else BLOCKS[layer_id]
+            expected = {'cipu': 'zh', 'rusheng': 'zh-hans', 'kanon': 'ja', **BLOCKS}[layer_id]
             if note['locale'] != expected or not note['label'].strip() or not note['note']:
                 raise ValueError('Bad reading-layer note: ' + layer_id)
             for part in note['note']:
@@ -87,6 +90,21 @@ class Layers:
                 raise ValueError('A 兩讀 character is not also marked 入聲: ' + tid)
             if any(not item['pinyin'].strip() or not item['source'] for item in entry['pinyin']):
                 raise ValueError('Pinyin requires a reading and its dictionary source: ' + tid)
+        for tid, entry in self.kanon.items():
+            body = self._body(tid, entry)
+            marked = [m['i'] for m in entry['marks']]
+            blank = [b['i'] for b in entry['blank']]
+            if sorted(marked + blank) != [i for i, c in enumerate(body) if HAN.match(c)] or set(marked) & set(blank):
+                raise ValueError('漢音・呉音 must account for every character exactly once: ' + tid)
+            for mark in entry['marks']:
+                kana = mark['kan'] + mark['go']
+                if body[mark['i']] != mark['char'] or not kana or not KATAKANA.fullmatch(kana):
+                    raise ValueError(f'漢音・呉音 mark does not match the original: {tid} {mark}')
+                if mark['common'] and mark['go'] and mark['go'] != mark['kan']:
+                    raise ValueError(f'A common 漢呉音 reading has one form: {tid} {mark}')
+            for item in entry['blank'] + entry['partial']:
+                if body[item['i']] != item['char']:
+                    raise ValueError(f'漢音・呉音 gap does not match the original: {tid} {item}')
         for layer_id, lang in INTERLINEAR_KEY.items():
             for tid, entry in self.interlinear[lang]['texts'].items():
                 body = self._body(tid, entry)
@@ -130,6 +148,7 @@ class Layers:
         result = []
         for lid in self.for_locale(locale):
             if lid == 'cipu' and tid in self.cipu or lid == 'rusheng' and tid in self.rusheng \
+                    or lid == 'kanon' and tid in self.kanon \
                     or lid in BLOCKS and tid in self.interlinear[BLOCKS[lid]]['texts']:
                 result.append(lid)
         return result
@@ -146,6 +165,11 @@ class Layers:
             attrs.append(f' data-poetry-rusheng="{",".join(str(i["i"]) for i in entry["rusheng"])}"')
             pinyin = ','.join(f'{item["i"]}:{item["pinyin"]}' for item in entry['pinyin'])
             attrs.append(f' data-poetry-pinyin="{esc(pinyin)}"')
+        if locale == 'ja' and tid in self.kanon:
+            # i:漢音:呉音[:c]; c = one reading common to both (only the 漢音 side is written).
+            kanon = ','.join(f'{m["i"]}:{m["kan"]}:{"" if m["common"] else m["go"]}' + (':c' if m['common'] else '')
+                             for m in self.kanon[tid]['marks'])
+            attrs.append(f' data-poetry-kanon="{esc(kanon)}"')
         return ''.join(attrs)
 
     def _note_html(self, parts: list[Any]) -> str:
@@ -162,7 +186,8 @@ class Layers:
     def toggles(self, layer_ids: list[str]) -> str:
         return ''.join(
             f'<button type="button" class="poetry-layer-toggle" data-poetry-layer-toggle="{lid}" '
-            f'data-poetry-layer-mode="{self.notes["layers"][lid]["mode"]}" aria-pressed="false">'
+            f'data-poetry-layer-mode="{self.notes["layers"][lid]["mode"]}"'
+            + (' data-poetry-layer-exclusive="kunten"' if lid == 'kanon' else '') + ' aria-pressed="false">'
             f'{esc(self.notes["layers"][lid]["label"])}</button>' for lid in layer_ids)
 
     def page_notes(self, layer_ids: list[str]) -> str:
@@ -177,6 +202,8 @@ class Layers:
                 rows.append(self._cipu_source(tid))
             elif lid == 'rusheng':
                 rows.append(self._rusheng_source(tid))
+            elif lid == 'kanon':
+                rows.append(self._kanon_source(tid))
             else:
                 rows.append(self._block(lid, tid))
         return ''.join(rows)
@@ -198,6 +225,28 @@ class Layers:
                 f'{esc(e["author"])}詞「{esc(e["first_line"])}」{esc(e["ti_desc"])}；'
                 f'<a href="{esc(self.notes["commons_page"])}{pages[-1]}">四庫本第一四九五冊 djvu 第{page_label}頁</a>'
                 f'（<a href="{esc(e["wikisource_url"])}">維基文庫錄文</a>）。</p>{detail}</div>')
+
+    def _kanon_source(self, tid: str) -> str:
+        e, src = self.kanon[tid], self.kanon_source
+        dot = '・'.join
+        points = []
+        illegible = [b['char'] for b in e['blank'] if b['reason'] == 'illegible']
+        absent = [b['char'] for b in e['blank'] if b['reason'] == 'absent']
+        if illegible:
+            points.append(f'{esc(dot(dict.fromkeys(illegible)))}：同書の当該条は印刷が不鮮明で仮名を読み取れないため、記さない。')
+        if absent:
+            points.append(f'{esc(dot(dict.fromkeys(absent)))}：同書に収めないため、記さない。')
+        sides = {'kan': '漢音', 'go': '呉音'}
+        for item in e['partial']:
+            points.append(f'{esc(item["char"])}：{sides[item["side"]]}の仮名が不鮮明なため、その側は記さない。')
+        borrowed = dict.fromkeys((m['char'], m['kanwa_form']) for m in e['marks'] if m['kanwa_form'])
+        if borrowed:
+            points.append('・'.join(esc(c) for c, _ in borrowed) + '：同書は' + ''.join(f'「{esc(f)}」' for _, f in borrowed)
+                          + 'の字頭のもとに音を載せる。それによって記す。')
+        detail = ('<ul class="poetry-layer-points">' + ''.join(f'<li>{p}</li>' for p in points) + '</ul>') if points else ''
+        return (f'<div class="poetry-layer-source" data-poetry-layer-source="kanon" hidden>'
+                f'<p>漢音・呉音は<a href="{esc(src["ndl_url"])}">『{esc(src["title"])}』</a>'
+                f'（{esc(src["publisher"])}、{src["year"]}年）による。</p>{detail}</div>')
 
     def _rusheng_source(self, tid: str) -> str:
         e = self.rusheng[tid]

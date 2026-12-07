@@ -112,7 +112,8 @@ class Pages:
         found = set(re.findall(r'data-poetry-layer-block="(\w+)"', content))
         if 'data-poetry-cipu=' in content: found.add('cipu')
         if 'data-poetry-rusheng=' in content: found.add('rusheng')
-        return [lid for lid in ('cipu', 'rusheng', 'construe', 'interlinear', 'juxtalineaire', 'podstrochnik') if lid in found]
+        if 'data-poetry-kanon=' in content: found.add('kanon')
+        return [lid for lid in ('cipu', 'rusheng', 'kanon', 'construe', 'interlinear', 'juxtalineaire', 'podstrochnik') if lid in found]
 
     def layout_controls(self, locale: str, *, kunten: bool = False, layers: list[str] = ()) -> str:
         ui = self.ui[locale]
