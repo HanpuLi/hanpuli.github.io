@@ -137,3 +137,4 @@ html[data-poetry-layout="vertical"] .poem-version.source .poetry-stanza .poetry-
   .poetry-layer-toggle[aria-pressed="true"]::before { background:CanvasText; }
   .poem-version.source .poetry-kanon-kan > rt.poetry-kanon-common { text-decoration-color:CanvasText; }
 }
+.poetry-layer-controls .poetry-layer-toggle:first-child { margin-inline-start:0; }

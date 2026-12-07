@@ -112,6 +112,11 @@ def collect():
         # review note, and only 兩讀 explanations are published.
         if path.name == 'layer-rusheng.json':
             data = [entry['liangdu'] for entry in data['texts'].values()]
+        # 標律: only the citation and the per-character notes are published; the
+        # example lyric's own characters and the 去聲 remarks stay review data.
+        if path.name == 'layer-cipu.json':
+            data = [[e['tune'], e['author'], e['first_line'], e['juan'], e['ti_desc'], e['ti_label'],
+                     [m.get('note', '') for m in e['marks']]] for e in data['texts'].values()]
         # 漢音・呉音 are katakana in the Japanese face; the entry choices are review notes.
         if path.name == 'layer-kanon.json':
             continue

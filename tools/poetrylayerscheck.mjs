@@ -8,7 +8,7 @@
 // 失败时 stderr 打一行 poetrylayerscheck: ok=0 code=<n> reason=<标识>。
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {chromium, webkit} from 'playwright';
 
@@ -105,7 +105,29 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 const prefix = {zh:'/zh', 'zh-hans':'/zh-hans', ja:'/ja', en:'', de:'/de', fr:'/fr', ru:'/ru'};
 const BLOCK = {construe:'en', interlinear:'de', juxtalineaire:'fr', podstrochnik:'ru'};
-const route = '/poetry/feiwu-20261206/';
+// Every generated poetry page that offers a layer is checked for counts and
+// text; the full behaviour (no-JS, both layouts, painting, memory) runs on the
+// 《飛烏》 page and on one other page per layer.
+const FULL = '/poetry/feiwu-20261206/';
+// summer-2017 keeps its author-approved mirrored page, which carries no layers.
+const UNRENDERED = new Set(['summer-2017-revised-20261008']);
+const pagesFor = {};
+for (const [id, note] of Object.entries(notes)) {
+  const dir = path.join(root, prefix[note.locale].slice(1), 'poetry');
+  const routes = [];
+  for (const name of (await readdir(dir, {withFileTypes:true})).filter(d => d.isDirectory()).map(d => d.name).sort()) {
+    const html = await readFile(path.join(dir, name, 'index.html'), 'utf8').catch(() => '');
+    if (!html.includes(`data-poetry-layer-toggle="${id}"`)) continue;
+    const tids = [...html.matchAll(/data-poetry-text="([^"]+)"/g)].map(m => m[1]);
+    routes.push({route:`/poetry/${name}/`, tids});
+  }
+  const data = id === 'cipu' ? cipu : id === 'rusheng' ? rusheng : id === 'kanon' ? kanon : interlinear[BLOCK[id]].texts;
+  const shown = new Set(routes.flatMap(r => r.tids));
+  const missing = Object.keys(data).filter(t => !shown.has(t) && !UNRENDERED.has(t));
+  if (missing.length) fail(4, 'layer_without_page', `${id}: ${missing.join(' ')}`);
+  const other = routes.find(r => r.route !== FULL && !r.route.includes('feiwu'));
+  pagesFor[id] = routes.map(r => ({...r, full:r.route === FULL || r === other}));
+}
 
 async function settle(page) {
   await page.evaluate(async () => {
@@ -149,10 +171,11 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
 const engines = process.env.POETRY_LAYERS_ENGINE ? [process.env.POETRY_LAYERS_ENGINE] : ['chromium', 'webkit'];
 for (const engineName of engines) {
   const browser = await (engineName === 'webkit' ? webkit : chromium).launch();
-  for (const [id, note] of Object.entries(notes)) {
+  for (const [id, note] of Object.entries(notes)) for (const {route, full} of pagesFor[id]) {
     const url = base + prefix[note.locale] + route;
-    const label = `${engineName} ${id}`;
+    const label = `${engineName} ${id} ${route}`;
     // Without JavaScript nothing of the layer is shown.
+    if (full) {
     const bare = await browser.newContext({javaScriptEnabled:false, viewport:{width:1280, height:900}});
     const barePage = await bare.newPage();
     await barePage.goto(url);
@@ -160,8 +183,9 @@ for (const engineName of engines) {
     check(await barePage.locator(`[data-poetry-layer-block="${id}"]:visible, [data-poetry-layer-note="${id}"]:visible`).count() === 0,
       `${label}: layer content visible without JS`);
     await bare.close();
+    }
 
-    for (const layout of id in BLOCK ? ['vertical'] : ['vertical', 'horizontal']) {
+    for (const layout of id in BLOCK || !full ? ['vertical'] : ['vertical', 'horizontal']) {
       const context = await browser.newContext({viewport:{width:1280, height:900}});
       const page = await context.newPage();
       const errors = []; page.on('pageerror', e => errors.push(String(e)));
@@ -189,7 +213,7 @@ for (const engineName of engines) {
           const chars = [...text].filter(c => HAN.test(c)).join('');
           check(chars === [...texts.get(tid)].filter(c => HAN.test(c)).join(''), `${label} ${layout}: ${tid} text altered`);
         }
-        const [painted, total] = await inked(page, '.poem-version.source .poetry-cipu');
+        const [painted, total] = full ? await inked(page, '.poem-version.source .poetry-cipu') : [1, 1];
         check(total > 0 && painted === total, `${label} ${layout}: ${painted}/${total} circles painted`);
       } else if (id === 'rusheng') {
         for (const tid of tids.filter(t => rusheng[t])) {
@@ -204,11 +228,11 @@ for (const engineName of engines) {
           check([...chars].filter(c => HAN.test(c)).join('') === [...simplified[tid].body].filter(c => HAN.test(c)).join(''),
             `${label} ${layout}: ${tid} text altered`);
         }
-        const [painted, total] = await inked(page, '.poem-version.source .poetry-rusheng');
+        const [painted, total] = full ? await inked(page, '.poem-version.source .poetry-rusheng') : [1, 1];
         check(total > 0 && painted === total, `${label} ${layout}: ${painted}/${total} rings painted`);
       } else if (id === 'kanon') {
         if (layout === 'vertical') {
-          check(await page.evaluate(() => document.documentElement.dataset.poetryKuntenMarks) === 'off',
+          check(await page.evaluate(() => document.documentElement.dataset.poetryKuntenMarks) !== 'on',
             `${label}: kunten still on with 漢音・呉音`);
         }
         for (const tid of tids.filter(t => kanon[t])) {
@@ -242,7 +266,7 @@ for (const engineName of engines) {
           }), layout === 'vertical');
           check(sides.length > 0 && sides.every(Boolean), `${label} ${layout}: ${tid} readings on the wrong side`);
         }
-        const [painted, total] = await inked(page, '.poem-version.source ruby.poetry-kanon-kan > rt', 12, true);
+        const [painted, total] = full ? await inked(page, '.poem-version.source ruby.poetry-kanon-kan > rt', 12, true) : [1, 1];
         check(total > 0 && painted === total, `${label} ${layout}: ${painted}/${total} readings painted`);
       } else {
         const lang = BLOCK[id];
@@ -257,7 +281,7 @@ for (const engineName of engines) {
         }
       }
       // Remembered across a reload, then off again.
-      await page.reload(); await settle(page);
+      if (full) { await page.reload(); await settle(page); }
       check(await toggle.getAttribute('aria-pressed') === 'true', `${label} ${layout}: switch not remembered`);
       await toggle.click(); await settle(page);
       check(await toggle.getAttribute('aria-pressed') === 'false', `${label} ${layout}: switch does not turn off`);
@@ -271,7 +295,7 @@ for (const engineName of engines) {
   {
     const context = await browser.newContext({viewport:{width:1280, height:900}});
     const page = await context.newPage();
-    await page.goto(base + '/ja' + route + '?layout=vertical&kunten=on');
+    await page.goto(base + '/ja' + FULL + '?layout=vertical&kunten=on');
     await settle(page);
     const kanonToggle = page.locator('[data-poetry-layer-toggle="kanon"]');
     const kunten = page.locator('[data-poetry-layout="vertical"][data-poetry-kunten-choice="on"]');
@@ -289,6 +313,6 @@ for (const engineName of engines) {
 server.close();
 failures = failures.filter(Boolean);
 if (failures.length) fail(4, 'page_behaviour', failures.join('\n'));
-console.log(`Reading layers OK: ${dataMarks} 標律 marks, ${Object.keys(rusheng).length} 入聲 texts, ` +
+console.log(`Reading layers OK on ${Object.values(pagesFor).reduce((n, p) => n + p.length, 0)} layer pages: ${dataMarks} 標律 marks, ${Object.keys(rusheng).length} 入聲 texts, ` +
   `${Object.values(kanon).reduce((n, t) => n + t.marks.length, 0)} 漢音・呉音 readings, ` +
   `${Object.keys(interlinear).length} interlinear layers; ${engines.join(' + ')}.`);

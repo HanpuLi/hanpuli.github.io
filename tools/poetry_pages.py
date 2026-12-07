@@ -100,7 +100,7 @@ class Pages:
             'LANG_SWITCHER':self.languages(route,locale), 'READING_TOOLS':b.reading_tools(copy),
             'POETRY_BREADCRUMBS':breadcrumbs, 'POETRY_HEADING':esc(heading),
             'POETRY_INTRO':intro, 'POETRY_SWITCHER':switcher, 'POETRY_CONTENT':content,
-            'POETRY_LAYOUT_CONTROL':self.layout_controls(locale, kunten='data-poetry-kanbun-viewer=' in content, layers=layer_ids) if 'data-poetry-classical' in content else '',
+            'POETRY_LAYOUT_CONTROL':self.layout_controls(locale, kunten='data-poetry-kanbun-viewer=' in content, layers=layer_ids) if 'data-poetry-classical' in content else self.layer_controls(layer_ids),
             'POETRY_INDEX':self.lib.path('',locale), 'POETRY_BACK':esc(ui['back']),
             'ABOUT_HREF':b.page_path(locale,'about'), 'ABOUT_LINK_LABEL':esc(b.ABOUT_SITE[locale]['footer_link']),
         }
@@ -111,7 +111,7 @@ class Pages:
         """Reading layers with data on this page, in a fixed order."""
         found = set(re.findall(r'data-poetry-layer-block="(\w+)"', content))
         if 'data-poetry-cipu=' in content: found.add('cipu')
-        if 'data-poetry-rusheng=' in content: found.add('rusheng')
+        if 'data-poetry-rusheng=' in content or 'data-poetry-pinyin=' in content: found.add('rusheng')
         if 'data-poetry-kanon=' in content: found.add('kanon')
         return [lid for lid in ('cipu', 'rusheng', 'kanon', 'construe', 'interlinear', 'juxtalineaire', 'podstrochnik') if lid in found]
 
@@ -128,6 +128,14 @@ class Pages:
                 + f'<button type="button" class="poetry-rhyme-toggle" data-poetry-rhymes-toggle aria-pressed="false">{esc(ui["layout_rhymes"])}</button>'
                 + self.layers.toggles(list(layers))
                 + '</div>' + self.layers.page_notes(list(layers)))
+
+    def layer_controls(self, layers: list[str]) -> str:
+        """A modern poem's page: block reading layers only, no layout choice."""
+        if not layers:
+            return ''
+        label = ' · '.join(self.layers.notes['layers'][lid]['label'] for lid in layers)
+        return (f'<div class="poetry-layout-controls poetry-layer-controls" role="group" aria-label="{esc(label)}" hidden>'
+                + self.layers.toggles(list(layers)) + '</div>' + self.layers.page_notes(list(layers)))
 
     def presentation_title(self, title: str, code: str | None, locale: str) -> tuple[str, str]:
         """Separate sequence labels for display without changing canonical editions."""
@@ -304,7 +312,7 @@ class Pages:
             _, display_title = self.presentation_title(translation['title'],code,locale)
             rows.append(f'<section class="poem-version translation" lang="{self.base.LANG_BY_ID[locale]["html_lang"]}"><h2 data-poetry-title="{esc(display_title)}">{esc(title)}</h2><div class="body">{esc(translation["body"])}</div></section>')
         rows.append('</div>')
-        layer_parts = self.layers.text_parts(tid, locale) if classical else ''
+        layer_parts = self.layers.text_parts(tid, locale, classical)
         if layer_parts:
             rows.append(layer_parts)
         if locale in ('zh', 'zh-hans') and classical:
