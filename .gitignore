@@ -2,4 +2,5 @@
 __pycache__/
 node_modules/
 AGENTS.md
-submissions/poetry-voucher/private/
+# Submission desk lives in a private repository; nothing under submissions/ is published.
+submissions/
