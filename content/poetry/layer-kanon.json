@@ -974,6 +974,20 @@
      "entries_ok": 1
     },
     {
+     "i": 9,
+     "char": "攜",
+     "kan": "ケイ",
+     "go": "ケ",
+     "common": false,
+     "fanqie": "懸圭切",
+     "kanwa_form": null,
+     "frame": 332,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000332/3540,2095,115,480/full/0/default.jpg",
+     "alt_print": false,
+     "entry": 0,
+     "entries_ok": 1
+    },
+    {
      "i": 10,
      "char": "花",
      "kan": "クワ",
@@ -1696,13 +1710,7 @@
      "entries_ok": 1
     }
    ],
-   "blank": [
-    {
-     "i": 9,
-     "char": "攜",
-     "reason": "unlocated"
-    }
-   ],
+   "blank": [],
    "partial": []
   },
   "jia-yi-a2-text": {
@@ -3373,7 +3381,7 @@
     {
      "i": 17,
      "char": "暝",
-     "reason": "unlocated"
+     "reason": "absent"
     }
    ],
    "partial": []
@@ -9679,6 +9687,20 @@
      "entries_ok": 1
     },
     {
+     "i": 50,
+     "char": "溉",
+     "kan": "カイ",
+     "go": "ガイ",
+     "common": false,
+     "fanqie": "古代切",
+     "kanwa_form": "漑",
+     "frame": 449,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000449/3360,1080,120,380/full/0/default.jpg",
+     "alt_print": false,
+     "entry": 0,
+     "entries_ok": 1
+    },
+    {
      "i": 51,
      "char": "朝",
      "kan": "テウ",
@@ -9949,13 +9971,7 @@
      "entries_ok": 2
     }
    ],
-   "blank": [
-    {
-     "i": 50,
-     "char": "溉",
-     "reason": "unlocated"
-    }
-   ],
+   "blank": [],
    "partial": []
   },
   "jia-yi-b6-text": {
@@ -12223,7 +12239,7 @@
     {
      "i": 139,
      "char": "擱",
-     "reason": "unlocated"
+     "reason": "absent"
     }
    ],
    "partial": []
@@ -17902,6 +17918,20 @@
      "entries_ok": 1
     },
     {
+     "i": 48,
+     "char": "驄",
+     "kan": "ソウ",
+     "go": "ス",
+     "common": false,
+     "fanqie": "倉紅切",
+     "kanwa_form": null,
+     "frame": 897,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000897/2490,2150,140,430/full/0/default.jpg",
+     "alt_print": false,
+     "entry": 0,
+     "entries_ok": 1
+    },
+    {
      "i": 49,
      "char": "且",
      "kan": "シヤ",
@@ -18206,11 +18236,6 @@
      "i": 1,
      "char": "櫱",
      "reason": "absent"
-    },
-    {
-     "i": 48,
-     "char": "驄",
-     "reason": "unlocated"
     }
    ],
    "partial": []
@@ -21175,6 +21200,20 @@
      "entries_ok": 1
     },
     {
+     "i": 15,
+     "char": "彎",
+     "kan": "ワン",
+     "go": "ワン",
+     "common": true,
+     "fanqie": "烏還切",
+     "kanwa_form": null,
+     "frame": 258,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000258/1700,990,115,360/full/0/default.jpg",
+     "alt_print": false,
+     "entry": 0,
+     "entries_ok": 1
+    },
+    {
      "i": 18,
      "char": "一",
      "kan": "イツ",
@@ -22319,13 +22358,7 @@
      "entries_ok": 1
     }
    ],
-   "blank": [
-    {
-     "i": 15,
-     "char": "彎",
-     "reason": "unlocated"
-    }
-   ],
+   "blank": [],
    "partial": []
   },
   "manjianghong-2022-sewn-202610": {
@@ -27916,6 +27949,20 @@
      "entries_ok": 1
     },
     {
+     "i": 9,
+     "char": "驄",
+     "kan": "ソウ",
+     "go": "ス",
+     "common": false,
+     "fanqie": "倉紅切",
+     "kanwa_form": null,
+     "frame": 897,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000897/2490,2150,140,430/full/0/default.jpg",
+     "alt_print": false,
+     "entry": 0,
+     "entries_ok": 1
+    },
+    {
      "i": 10,
      "char": "待",
      "kan": "タイ",
@@ -28546,11 +28593,6 @@
    ],
    "blank": [
     {
-     "i": 9,
-     "char": "驄",
-     "reason": "unlocated"
-    },
-    {
      "i": 45,
      "char": "欹",
      "reason": "variant"
@@ -28608,6 +28650,21 @@
      "alt_print": false,
      "entry": 0,
      "entries_ok": 1
+    },
+    {
+     "i": 3,
+     "char": "鶵",
+     "kan": "ス",
+     "go": "ス",
+     "common": true,
+     "fanqie": "仕于切",
+     "kanwa_form": "雛",
+     "frame": 856,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000856/570,1050,130,420/full/0/default.jpg",
+     "alt_print": false,
+     "entry": 0,
+     "entries_ok": 2,
+     "basis": "鵷鶵，鳳屬（《莊子·秋水》）；「久餓鵷鶵練實空」；雛「ひな」條仕于切（從遇切條為人名顏濁雛）"
     },
     {
      "i": 4,
@@ -29146,13 +29203,7 @@
      "entries_ok": 2
     }
    ],
-   "blank": [
-    {
-     "i": 3,
-     "char": "鶵",
-     "reason": "unlocated"
-    }
-   ],
+   "blank": [],
    "partial": []
   },
   "pusaman-20261021-text": {
