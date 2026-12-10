@@ -40,7 +40,7 @@
     "lede": "Ich schaue Filme. Ich schreibe auch Ci.",
     "lede_note": "",
     "intro": "Vieles beginnt bei mir mit Schreiben: Kritik, Forschung, Lyrik. Ich fotografiere auch und baue Software, wenn eine Methode ein Werkzeug braucht.",
-    "method": "Vieles davon hängt daran, was aufgezeichnet wird und ob die Belege die Behauptung tragen, die man auf sie stützt.",
+    "method": "Mich interessiert, was aufgezeichnet wird, was herausfällt und ob die Belege die Behauptung tragen, die man auf sie stützt.",
     "sections": {
       "work": {
         "title": "Forschung / Editionen / Systeme",
@@ -131,10 +131,10 @@
     },
     "writing": {
       "first_love_title": "Zu Takashi Miikes <em>First Love</em>",
-      "first_love_description": "Eine ausführliche Studie zu Geschlecht, Verpflichtung und Genreform in Takashi Miikes <em>First Love</em>, mit formaler Nahlektüre und einem veröffentlichten Datensatz zu Einstellungslängen.",
+      "first_love_description": "Eine ausführliche Studie mit der These, dass der Konflikt zwischen giri und ninjō in Takashi Miikes <em>First Love</em> auf einem Ausschluss beruht, den keiner der beiden Begriffe benennt: Frauen stehen außerhalb der moralischen Ordnung, die männliche Pflicht bestimmt.",
       "first_love_meta": "Forschungsmanuskript · Zusammenfassung",
       "film_essays_title": "Zu <em>Trainspotting</em>",
-      "film_essays_description": "Ein Essay über Voice-over, Raum, Subjektivierung und das Versagen der Fürsorge.",
+      "film_essays_description": "Ein Essay über das Versagen der Fürsorge, verfolgt über Voice-over, Raum und Subjektivierung.",
       "film_essays_meta": "Essay lesen",
       "first_love_verify": "Methoden- und Prüfmaterial",
       "first_love_data": "Prüfdaten · DOI",
@@ -194,7 +194,7 @@
       },
       "hardware": {
         "title": "Hardware",
-        "note": "Praktische Wartung älterer Serverhardware."
+        "note": "Praktische Wartung älterer Serverhardware: Laufwerke, Staub und ein Schraubendreher."
       }
     }
   },

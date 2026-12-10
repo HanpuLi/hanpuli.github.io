@@ -3,7 +3,7 @@
     "title": "Poetry Voucher",
     "type": "an artist’s publication · a fictional poetry shop",
     "subtitle": "A poem, issued on receipt paper.",
-    "description": "My poems, offered by the piece. Choose a version and complete a fictional purchase, priced by a real formula, to obtain one continuous receipt-and-poem edition.",
+    "description": "My poems, offered by the piece. A formula counts letters, lines and stanzas to set the price: cut a draft and the price can drop, whatever the cut does to the poem. Choose a version and complete a fictional purchase to obtain one continuous receipt-and-poem edition.",
     "make": "Enter the shop",
     "read": "Read the poems",
     "receipt": "01 / The receipt",
@@ -13,7 +13,7 @@
     "process_body": "Choose a poem, typeface and translations, then check out without paying. One receipt records the order; separately numbered vouchers carry the poems. Download the image proofs or a complete, offline-readable text copy.",
     "privacy": "Made on your device",
     "privacy_body": "Files are prepared in your browser. Catalogue selections are saved on this device; completed orders stay in the current tab. Nothing is uploaded and no money is taken. Ordinary browser use does not contact a printer. On the paired H10S terminal, printing starts only after an explicit local action.",
-    "hardware": "A physical constraint",
+    "hardware": "Made for paper",
     "hardware_body": "The work is meant for paper. Below are scans of two thermal-paper editions, B3 and B4; the digital specimen above is a separate re-render.",
     "back": "Project overview",
     "edit": "Browse the editions",
@@ -58,7 +58,7 @@
           "Espeland and Stevens describe commensuration as comparison through a common metric. [[commensuration]] PV3 is a small instance of it: unlike poems become comparable sums once selected textual features are counted. The formula has no term for difficulty, revision, attachment or literary force.",
           "Only Unicode letters and numbers count as characters. Non-empty source lines and stanzas add to the base amount; automatic wrapping on the narrow paper does not. The base is raised to the lowest .99 price not below that amount. Extras are added afterwards, so the final total need not end in .99.",
           "The Roof Splits Open costs £12.99 in its first draft and £9.99 in its second. The source changes from 380 to 225 counted characters while its lines and stanzas stay constant. Deletion becomes a price reduction, whatever it does to the poem.",
-          "The steps also hide differences and exaggerate thresholds. A non-literary test of forty x characters is £1.99 as one line and £2.99 as two, while other added breaks leave the displayed price unchanged. The rounding follows retail convention."
+          "The steps also hide differences and exaggerate thresholds. A non-literary test of forty x characters is £1.99 as one line and £2.99 as two, while other added breaks leave the displayed price unchanged. These jumps come from rounding up to the next .99, a retail convention."
         ]
       },
       {
@@ -68,9 +68,9 @@
         "dek": "Presentation is part of the offer.",
         "feature": "",
         "body": [
-          "Pixel type is the included edition. The website typefaces are an optional upgrade, like a product whose advertised appearance depends on an extra configuration. The basic edition is complete; the upgrade changes only how the poem looks.",
-          "The storefront is part of this arrangement. Its serif display type, space and alignment make the offer attractive while it sells typography as an extra, so the project both uses that appeal and puts it on display.",
-          "A translation adds another linguistic and cultural reading, and a physical print would use more paper; the fixed surcharge takes no account of paper length, energy or a translator’s working time. Everything in the catalogue can be read free on the site; the charge applies to the issued edition. Traditional and Simplified Chinese are two scripts of the original at the same base price."
+          "Pixel type is the included edition. The website typefaces are an optional upgrade, like a product whose advertised appearance depends on an extra configuration. The basic edition is complete; the upgrade changes only how the poem looks. Making it worse on purpose would turn the question into a rigged demonstration.",
+          "The storefront is part of this arrangement. Its serif display type, space and alignment make the offer attractive while it sells typography as an extra. An austere receipt does not make its surrounding website innocent of the prestige that design can confer.",
+          "A translation adds another linguistic and cultural reading, and a physical print would use more paper; the fixed surcharge takes no account of paper length, energy or the time a translation takes. Everything in the catalogue can be read free on the site; the charge applies to the issued edition. Traditional and Simplified Chinese are two scripts of the original at the same base price."
         ]
       },
       {
@@ -82,7 +82,7 @@
         "body": [
           "The receipt records the order, its quantities, extras, amounts and simulated payment. The poem voucher carries the text, byline, source and identifying number, without repeating its price. These are two kinds of document on one continuous strip, and one order may contain several separately numbered poem copies.",
           "CUT HERE offers a separation once receipt and poem have been seen together. Someone can keep the whole strip, cut it, fold it or pass on a part. Numbering lets each part be traced back to its order.",
-          "The till’s British wording, columns, tax analysis and payment details supply a familiar administrative rhythm, and the printed notice that the purchase is fictional belongs to the same form."
+          "The till’s British wording, columns, tax analysis and payment details supply a familiar administrative rhythm, so even the printed notice that the purchase is fictional reads as till routine."
         ]
       },
       {
@@ -93,8 +93,8 @@
         "feature": "",
         "body": [
           "B3 repeatedly delays an act of delivery: the writing stops, the unsealed paper is folded again, and host and guest do not become equal parties in a settled exchange. Read after a receipt, those actions may make the certainty of a completed transaction feel inadequate.",
-          "Other relations belong to the source publications: B6 responds across the A/B sequence, and The Roof Splits Open keeps its dated drafts. A single poem can be issued alone; its source link leads back to the poem’s page, where any sequence or drafts are shown.",
-          "Drucker’s account shifts materiality towards what occurs in use. [[drucker]] For this work, choosing, waiting, reading, cutting and giving are things to observe as they happen. A pocketable poem can be a gift, a joke, a keepsake or waste."
+          "Other relations belong to the source publications: B6 responds across the A and B sequence, and The Roof Splits Open keeps its dated drafts. A single poem can be issued alone; its source link leads back to the poem’s page, where any sequence or drafts are shown.",
+          "Drucker’s account shifts materiality towards what occurs in use. [[drucker]] For this work, choosing, waiting, reading, cutting and giving are things to observe as they happen. A pocketable poem can be a gift, a joke, a keepsake or waste. Some fields on the receipt are just fields."
         ]
       },
       {
@@ -128,7 +128,7 @@
         "dek": "Different rules, different consequences.",
         "feature": "",
         "body": [
-          "Short Édition offers free scroll literature selected by reading duration. [[short-edition]] The comparison separates a distribution medium from a work’s mechanism: Poetry Voucher asks for a poem and a configured edition, then assigns a fictional amount, and its interest lies in what that purchasing routine adds to reading.",
+          "Short Édition offers free scroll literature selected by reading duration. [[short-edition]] PV3 prices a poem by its letters, lines and stanzas. Both turn a text into a countable quantity; in Poetry Voucher the quantity becomes a price.",
           "In Broodthaers’s Pense-Bête, plaster obstructs access to the embedded books; readable copies were also exhibited nearby. [[broodthaers]] Here the relation is reversed: the printed text is meant to leave its apparatus. The risk is shared, though. An intriguing object can draw attention away from the writing, and a more convincing receipt helps only if people still reach the poem."
         ]
       },
@@ -140,8 +140,9 @@
         "feature": "",
         "body": [
           "The catalogue, pricing and digital issuing work now; the early prints were material trials. The idea of carrying a poem to give away came from an early reader.",
-          "The next test is modest: issue a few chosen editions, let people read and handle them without a theory lesson first, and record what changes or fails. The results may keep the receipt as it is, change the order of presentation, or drop an interpretation offered here.",
-          "Personal saving, printing and giving printed copies are permitted. I wrote the poems. AI tools helped draft the translations offered here, write the shop’s code and its interface copy in seven languages, design the receipt layout and write these notes; I reviewed the results and made the final decisions."
+          "The next test is modest: issue a few chosen editions, let people read and handle them without a theory lesson first, and record what changes or fails. The results may keep the receipt as it is, change the order of presentation, or drop an interpretation offered here. Adding features cannot stand in for that test.",
+          "Personal saving, printing and giving printed copies are permitted.",
+          "I wrote the poems. AI tools helped draft the translations offered here, write the shop’s code and its interface copy in seven languages, design the receipt layout and write these notes; I reviewed the results and made the final decisions."
         ]
       }
     ],
@@ -196,7 +197,7 @@
     "title": "詩券",
     "type": "藝術家出版物 · 虛構詩歌商店",
     "subtitle": "把一首詩，開在小票上。",
-    "description": "將我的詩逐件上架。選擇版本，按一套真實的公式計價，完成一次虛構購買，取得一份連續的小票與詩券。",
+    "description": "將我的詩逐件上架。一套公式按字數、行數與詩節數定價：刪短一份稿，價格就可能下降，不管刪削對詩做了什麼。選擇版本，完成一次虛構購買，取得一份連續的小票與詩券。",
     "make": "進入商店",
     "read": "閱讀原作",
     "receipt": "01 / 小票",
@@ -210,8 +211,8 @@
     "hardware_body": "這件作品原是為紙而作。下方是乙三、乙四兩份熱敏紙印本的掃描；上方的數碼樣本是另行重新渲染的。",
     "back": "作品介紹",
     "edit": "瀏覽架上作品",
-    "preview_alt": "乙三連續數位樣本：同一條紙上依次為虛構現金小票、CUT HERE 分隔線與中文詩券。",
-    "editorial_sample": "乙三 · 網站字體＋英譯 · 數位樣本",
+    "preview_alt": "乙三連續數碼樣本：同一條紙上依次為虛構現金小票、CUT HERE 分隔線與中文詩券。",
+    "editorial_sample": "乙三 · 網站字體＋英譯 · 數碼樣本",
     "editorial_preview_alt": "乙三詩券編輯樣本：刷卡小票，以及載有原文與站上英譯的詩券",
     "tariff_base": "基本費",
     "tariff_char": "字母／數字",
@@ -222,9 +223,9 @@
     "tariff_translation": "附加譯文",
     "tariff_rounding": "不低於加權基本額的最低 .99 價位",
     "toc_label": "關於這件作品",
-    "specimen_open": "打開完整數位樣本",
+    "specimen_open": "打開完整數碼樣本",
     "specimen_label": "一張訂單，一條紙",
-    "specimen_body": "小票在前，接着是一條切割線，紙條可以在那裏分開。每份詩都有自己的編號，與訂單關聯。",
+    "specimen_body": "小票在前，接着是一條切割線，紙條可以在那裏分開。每份詩券都有自己的編號，與訂單關聯。",
     "read_shi": "閲讀《屋頂裂開》的兩稿",
     "references_title": "參照與比較",
     "references_intro": "這些來源幫助辨析計量、閲讀與材料形式中的具體問題。",
@@ -251,7 +252,7 @@
           "Espeland 與 Stevens 將通約化描述為借共同尺度來比較。[[commensuration]] PV3 是其中一個小例子：本不相同的詩，一旦計算若干選定的文本特徵，便化為可比較的金額。公式裏沒有難度、修訂、依戀或文學強度這一項。",
           "字符只計 Unicode 字母與數字。非空的源文本行與詩節增加基本金額，窄紙上的自動折行不參與計價。基本金額向上取不低於它的最低 .99 價位，附加項隨後加入，因此最終合計不一定以 .99 結尾。",
           "《屋頂裂開》稿一為 £12.99，稿二為 £9.99。計費字符從380減至225，行數與詩節不變。不管刪削對詩做了什麼，在這裏都變成降價。",
-          "階梯也會遮蔽差別，或放大臨界點。用四十個 x 做非作品測試，寫成一行是 £1.99，分成兩行變為 £2.99；另外一些新增分行則不改變標價。這種取整方式沿用零售慣例。"
+          "階梯也會遮蔽差別，或放大臨界點。用四十個 x 做非作品測試，寫成一行是 £1.99，分成兩行變為 £2.99；另外一些新增分行則不改變標價。這些跳變來自把金額向上取到下一個 .99 價位，這是零售的慣例。"
         ]
       },
       {
@@ -261,9 +262,9 @@
         "dek": "呈現本身屬於售賣的內容。",
         "feature": "",
         "body": [
-          "點陣體包含在基本版本中，網站字體是可選升級，類似某件商品需要加購配置才能達到廣告中的外觀。基本版是完整的；升級改變的只是詩的樣子。",
-          "商店頁面也屬於這套安排。它用襯線大字、留白與對齊讓售賣顯得誘人，而它所賣的附加項正是排印；所以作品既利用這種吸引力，也把它展示出來。",
-          "譯文帶來另一份語言與文化中的閲讀，實際打印也會佔用更多紙；固定附加費卻不核算紙長、耗能或譯者工時。目錄裏的一切都可以在站上免費閲讀；費用只針對發行出來的版本。繁體與簡體是原文的兩種字形，基本價相同。"
+          "點陣體包含在基本版本中，網站字體是可選升級，類似某件商品需要加購配置才能達到廣告中的外觀。基本版是完整的；升級改變的只是詩的樣子。故意把它做差，只會把問題變成一場安排好結論的演示。",
+          "商店頁面也屬於這套安排。它用襯線大字、留白與對齊讓售賣顯得誘人，而它所賣的附加項正是排印。小票樸素，不意味着包圍它的網站就與設計所賦予的聲望無關。",
+          "譯文帶來另一份語言與文化中的閲讀，實際打印也會佔用更多紙；固定附加費卻不核算紙長、耗能或翻譯所需的時間。目錄裏的一切都可以在站上免費閲讀；費用只針對發行出來的版本。繁體與簡體是原文的兩種字形，基本價相同。"
         ]
       },
       {
@@ -275,7 +276,7 @@
         "body": [
           "小票記錄整單、數量、附加項、金額和模擬付款；詩券保留文字、署名、來源與編號，不重複標價。它們是一條連續紙上的兩種文書，同一訂單也可以有多份各自編號的詩。",
           "CUT HERE 在小票與詩被一併看過之後，提供分開的可能。拿到的人可以整條保存、切開、摺疊，或把一部分送人。編號讓每一部分都能追溯回所屬的訂單。",
-          "英式收銀措辭、欄目、税額分析和付款字段形成熟悉的行政節奏，票上聲明購買為虛構的字樣，也屬於同一形式。"
+          "英式收銀措辭、欄目、税額分析和付款欄位形成熟悉的行政節奏，連票上聲明購買為虛構的字樣，讀起來也像收銀的例行字句。"
         ]
       },
       {
@@ -286,8 +287,8 @@
         "feature": "",
         "body": [
           "乙三反覆推遲一次交付：書寫停住，未封的紙又被折起，主客關係也未變成兩方對等而結清的交換。放在小票之後讀，這些動作可能讓「交易完成」的確定性顯得不足。",
-          "另一些關係屬於原有出版：乙六在甲乙序列中回應，《屋頂裂開》則保留有日期的修訂稿。單首詩可以單獨發行；它的來源鏈接引回這首詩的頁面，如有所屬序列或修訂稿，都在該頁呈現。",
-          "Drucker 的論述把物質性引向使用中發生的事。[[drucker]] 對這件作品而言，選擇、等待、閲讀、切開與贈送，都是要在發生時觀察的事。一首放進口袋的詩可以是禮物、笑話、紀念物，也可以被丟棄。"
+          "另一些關係屬於原有出版：乙六在甲乙序列中回應，《屋頂裂開》則保留有日期的修訂稿。單首詩可以單獨發行；它的來源連結引回這首詩的頁面，如有所屬序列或修訂稿，都在該頁呈現。",
+          "Drucker 的論述把物質性引向使用中發生的事。[[drucker]] 對這件作品而言，選擇、等待、閲讀、切開與贈送，都是要在發生時觀察的事。一首放進口袋的詩可以是禮物、笑話、紀念物，也可以被丟棄。小票上有些欄位就只是欄位。"
         ]
       },
       {
@@ -321,7 +322,7 @@
         "dek": "不同規則，產生不同後果。",
         "feature": "",
         "body": [
-          "Short Édition 提供免費的捲紙文學，讀者按閲讀時長選取。[[short-edition]] 這個比較把傳播媒介與作品的機制分開：詩券要求選擇作品與發行配置，再計算一個虛構金額；它有意思的地方，在於這套購買程序為閲讀增添了什麼。",
+          "Short Édition 提供免費的捲紙文學，讀者按閲讀時長選取。[[short-edition]] PV3 則按字數、行數與詩節數為一首詩定價。兩者都把文本換算成可以計數的量；在詩券裏，這個量變成了價格。",
           "Broodthaers 的《Pense-Bête》中，石膏阻礙了被嵌入書本的閲讀；展覽附近也陳列過可讀的書。[[broodthaers]] 這裏反過來，希望文字能夠離開裝置。不過風險相通。引人好奇的物件可能把注意力從寫作上引開；小票做得更逼真，也要人們仍然讀到詩，才算有幫助。"
         ]
       },
@@ -333,8 +334,9 @@
         "feature": "",
         "body": [
           "目錄、計價與數碼發行現已可用；早期打印件是材料試驗。把一首詩帶在身上、隨手送人的想法，來自一位早期讀者。",
-          "下一次測試規模不大：發行少量選定版本，讓人閲讀、拿在手裏，不先上理論課，再記錄發生了什麼、哪裏失敗。結果可能讓小票保持原樣，可能調整呈現順序，也可能放棄這裏提出的某種解釋。",
-          "允許個人保存、打印與贈送打印件。詩由我創作。AI 工具協助起草這裏提供的譯文，編寫商店的程式碼與七種語言的界面文案，設計小票版式，並撰寫這些札記；我審閲了結果，並作出最終決定。"
+          "下一次測試規模不大：發行少量選定版本，讓人閲讀、拿在手裏，不先上理論課，再記錄發生了什麼、哪裏失敗。結果可能讓小票保持原樣，可能調整呈現順序，也可能放棄這裏提出的某種解釋。增加功能代替不了這次測試。",
+          "允許個人保存、打印與贈送打印件。",
+          "詩由我創作。AI 工具協助起草這裏提供的譯文，編寫商店的程式碼與七種語言的介面文案，設計小票版式，並撰寫這些札記；我審閲了結果，並作出最終決定。"
         ]
       }
     ],
@@ -357,15 +359,15 @@
     "aesthetic_bridge_label": "字體升級 · +£1.99",
     "aesthetic_bridge_note": "可選網站字體把商店頁面的視覺權威帶進實際發行的詩。",
     "physical_label": "紙上版本",
-    "physical_heading": "收據結束。\n詩繼續。",
+    "physical_heading": "小票結束。\n詩繼續。",
     "physical_body": "乙三與乙四的兩份實體印本。交易與詩共處一張紙條；裁切線留下一個可以將它們分開的位置。",
     "physical_material": "熱敏紙 · 2026 年 9 月 26 日",
     "physical_configuration": "中文原文 · 網站字體",
     "physical_open": "放大查看印本",
     "physical_read": "閱讀原詩",
     "physical_provenance": "印本掃描，已校正角度並裁邊。",
-    "physical_b3_alt": "乙三實體印本：同一張熱敏紙上的收據、裁切線與完整中文詩作",
-    "physical_b4_alt": "乙四實體印本：同一張熱敏紙上的收據、裁切線與完整中文詩作",
+    "physical_b3_alt": "乙三實體印本：同一張熱敏紙上的小票、裁切線與完整中文詩作",
+    "physical_b4_alt": "乙四實體印本：同一張熱敏紙上的小票、裁切線與完整中文詩作",
     "implementation_flow_label": "從詩作到發行",
     "implementation_build_label": "現行公開渲染器",
     "implementation_paper_label": "紙張模型",
@@ -379,7 +381,7 @@
     "implementation_freeze": "凍結",
     "implementation_freeze_note": "文字 · 價格 · 付款場景 · 訂單識別",
     "implementation_render": "渲染",
-    "implementation_render_note": "連續的收據與詩券",
+    "implementation_render_note": "連續的小票與詩券",
     "implementation_keep": "閲讀／保存",
     "implementation_keep_note": "圖像 PDF · 離線 HTML",
     "implementation_print": "打印",
@@ -389,7 +391,7 @@
     "title": "诗券",
     "type": "艺术家出版物 · 虚构诗歌商店",
     "subtitle": "把一首诗，开在小票上。",
-    "description": "将我的诗逐件上架。选择版本，按一套真实的公式计价，完成一次虚构购买，取得一份连续的小票与诗券。",
+    "description": "将我的诗逐件上架。一套公式按字数、行数与诗节数定价：删短一份稿，价格就可能下降，不管删削对诗做了什么。选择版本，完成一次虚构购买，取得一份连续的小票与诗券。",
     "make": "进入商店",
     "read": "阅读原作",
     "receipt": "01 / 小票",
@@ -417,7 +419,7 @@
     "toc_label": "关于这件作品",
     "specimen_open": "打开完整数字样本",
     "specimen_label": "一张订单，一条纸",
-    "specimen_body": "小票在前，接着是一条切割线，纸条可以在那里分开。每份诗都有自己的编号，与订单关联。",
+    "specimen_body": "小票在前，接着是一条切割线，纸条可以在那里分开。每份诗券都有自己的编号，与订单关联。",
     "read_shi": "阅读《屋顶裂开》的两稿",
     "references_title": "参照与比较",
     "references_intro": "这些来源帮助辨析计量、阅读与材料形式中的具体问题。",
@@ -444,7 +446,7 @@
           "Espeland 与 Stevens 将通约化描述为借共同尺度来比较。[[commensuration]] PV3 是其中一个小例子：本不相同的诗，一旦计算若干选定的文本特征，便化为可比较的金额。公式里没有难度、修订、依恋或文学强度这一项。",
           "字符只计 Unicode 字母与数字。非空的源文本行与诗节增加基本金额，窄纸上的自动折行不参与计价。基本金额向上取不低于它的最低 .99 价位，附加项随后加入，因此最终合计不一定以 .99 结尾。",
           "《屋顶裂开》稿一为 £12.99，稿二为 £9.99。计费字符从380减至225，行数与诗节不变。不管删削对诗做了什么，在这里都变成降价。",
-          "阶梯也会遮蔽差别，或放大临界点。用四十个 x 做非作品测试，写成一行是 £1.99，分成两行变为 £2.99；另外一些新增分行则不改变标价。这种取整方式沿用零售惯例。"
+          "阶梯也会遮蔽差别，或放大临界点。用四十个 x 做非作品测试，写成一行是 £1.99，分成两行变为 £2.99；另外一些新增分行则不改变标价。这些跳变来自把金额向上取到下一个 .99 价位，这是零售的惯例。"
         ]
       },
       {
@@ -454,9 +456,9 @@
         "dek": "呈现本身属于售卖的内容。",
         "feature": "",
         "body": [
-          "点阵体包含在基本版本中，网站字体是可选升级，类似某件商品需要加购配置才能达到广告中的外观。基本版是完整的；升级改变的只是诗的样子。",
-          "商店页面也属于这套安排。它用衬线大字、留白与对齐让售卖显得诱人，而它所卖的附加项正是排印；所以作品既利用这种吸引力，也把它展示出来。",
-          "译文带来另一份语言与文化中的阅读，实际打印也会占用更多纸；固定附加费却不核算纸长、耗能或译者工时。目录里的一切都可以在站上免费阅读；费用只针对发行出来的版本。繁体与简体是原文的两种字形，基本价相同。"
+          "点阵体包含在基本版本中，网站字体是可选升级，类似某件商品需要加购配置才能达到广告中的外观。基本版是完整的；升级改变的只是诗的样子。故意把它做差，只会把问题变成一场安排好结论的演示。",
+          "商店页面也属于这套安排。它用衬线大字、留白与对齐让售卖显得诱人，而它所卖的附加项正是排印。小票朴素，不意味着包围它的网站就与设计所赋予的声望无关。",
+          "译文带来另一份语言与文化中的阅读，实际打印也会占用更多纸；固定附加费却不核算纸长、耗能或翻译所需的时间。目录里的一切都可以在站上免费阅读；费用只针对发行出来的版本。繁体与简体是原文的两种字形，基本价相同。"
         ]
       },
       {
@@ -468,7 +470,7 @@
         "body": [
           "小票记录整单、数量、附加项、金额和模拟付款；诗券保留文字、署名、来源与编号，不重复标价。它们是一条连续纸上的两种文书，同一订单也可以有多份各自编号的诗。",
           "CUT HERE 在小票与诗被一并看过之后，提供分开的可能。拿到的人可以整条保存、切开、折叠，或把一部分送人。编号让每一部分都能追溯回所属的订单。",
-          "英式收银措辞、栏目、税额分析和付款字段形成熟悉的行政节奏，票上声明购买为虚构的字样，也属于同一形式。"
+          "英式收银措辞、栏目、税额分析和付款字段形成熟悉的行政节奏，连票上声明购买为虚构的字样，读起来也像收银的例行字句。"
         ]
       },
       {
@@ -480,7 +482,7 @@
         "body": [
           "乙三反复推迟一次交付：书写停住，未封的纸又被折起，主客关系也未变成两方对等而结清的交换。放在小票之后读，这些动作可能让“交易完成”的确定性显得不足。",
           "另一些关系属于原有出版：乙六在甲乙序列中回应，《屋顶裂开》则保留有日期的修订稿。单首诗可以单独发行；它的来源链接引回这首诗的页面，如有所属序列或修订稿，都在该页呈现。",
-          "Drucker 的论述把物质性引向使用中发生的事。[[drucker]] 对这件作品而言，选择、等待、阅读、切开与赠送，都是要在发生时观察的事。一首放进口袋的诗可以是礼物、笑话、纪念物，也可以被丢弃。"
+          "Drucker 的论述把物质性引向使用中发生的事。[[drucker]] 对这件作品而言，选择、等待、阅读、切开与赠送，都是要在发生时观察的事。一首放进口袋的诗可以是礼物、笑话、纪念物，也可以被丢弃。小票上有些字段就只是字段。"
         ]
       },
       {
@@ -514,7 +516,7 @@
         "dek": "不同规则，产生不同后果。",
         "feature": "",
         "body": [
-          "Short Édition 提供免费的卷纸文学，读者按阅读时长选取。[[short-edition]] 这个比较把传播媒介与作品的机制分开：诗券要求选择作品与发行配置，再计算一个虚构金额；它有意思的地方，在于这套购买程序为阅读增添了什么。",
+          "Short Édition 提供免费的卷纸文学，读者按阅读时长选取。[[short-edition]] PV3 则按字数、行数与诗节数为一首诗定价。两者都把文本换算成可以计数的量；在诗券里，这个量变成了价格。",
           "Broodthaers 的《Pense-Bête》中，石膏阻碍了被嵌入书本的阅读；展览附近也陈列过可读的书。[[broodthaers]] 这里反过来，希望文字能够离开装置。不过风险相通。引人好奇的物件可能把注意力从写作上引开；小票做得更逼真，也要人们仍然读到诗，才算有帮助。"
         ]
       },
@@ -526,8 +528,9 @@
         "feature": "",
         "body": [
           "目录、计价与数字发行现已可用；早期打印件是材料试验。把一首诗带在身上、随手送人的想法，来自一位早期读者。",
-          "下一次测试规模不大：发行少量选定版本，让人阅读、拿在手里，不先上理论课，再记录发生了什么、哪里失败。结果可能让小票保持原样，可能调整呈现顺序，也可能放弃这里提出的某种解释。",
-          "允许个人保存、打印与赠送打印件。诗由我创作。AI 工具协助起草这里提供的译文，编写商店的代码与七种语言的界面文案，设计小票版式，并撰写这些札记；我审阅了结果，并作出最终决定。"
+          "下一次测试规模不大：发行少量选定版本，让人阅读、拿在手里，不先上理论课，再记录发生了什么、哪里失败。结果可能让小票保持原样，可能调整呈现顺序，也可能放弃这里提出的某种解释。增加功能代替不了这次测试。",
+          "允许个人保存、打印与赠送打印件。",
+          "诗由我创作。AI 工具协助起草这里提供的译文，编写商店的代码与七种语言的界面文案，设计小票版式，并撰写这些札记；我审阅了结果，并作出最终决定。"
         ]
       }
     ],
@@ -550,15 +553,15 @@
     "aesthetic_bridge_label": "字体升级 · +£1.99",
     "aesthetic_bridge_note": "可选网站字体把商店页面的视觉权威带进实际发行的诗。",
     "physical_label": "纸上版本",
-    "physical_heading": "收据结束。\n诗继续。",
+    "physical_heading": "小票结束。\n诗继续。",
     "physical_body": "乙三与乙四的两份实体印本。交易与诗共处一张纸条；裁切线留下一个可以将它们分开的位置。",
     "physical_material": "热敏纸 · 2026 年 9 月 26 日",
     "physical_configuration": "中文原文 · 网站字体",
     "physical_open": "放大查看印本",
     "physical_read": "阅读原诗",
     "physical_provenance": "印本扫描，已校正角度并裁边。",
-    "physical_b3_alt": "乙三实体印本：同一张热敏纸上的收据、裁切线与完整中文诗作",
-    "physical_b4_alt": "乙四实体印本：同一张热敏纸上的收据、裁切线与完整中文诗作",
+    "physical_b3_alt": "乙三实体印本：同一张热敏纸上的小票、裁切线与完整中文诗作",
+    "physical_b4_alt": "乙四实体印本：同一张热敏纸上的小票、裁切线与完整中文诗作",
     "implementation_flow_label": "从诗作到发行",
     "implementation_build_label": "当前公开渲染器",
     "implementation_paper_label": "纸张模型",
@@ -572,7 +575,7 @@
     "implementation_freeze": "冻结",
     "implementation_freeze_note": "文字 · 价格 · 付款场景 · 订单标识",
     "implementation_render": "渲染",
-    "implementation_render_note": "连续的收据与诗券",
+    "implementation_render_note": "连续的小票与诗券",
     "implementation_keep": "阅读／保存",
     "implementation_keep_note": "图像 PDF · 离线 HTML",
     "implementation_print": "打印",
@@ -582,7 +585,7 @@
     "title": "詩の券",
     "type": "アーティスト出版 · 架空の詩のショップ",
     "subtitle": "レシート用紙に、一篇の詩を。",
-    "description": "私の詩を一篇ずつ並べます。版を選び、実際の計算式で値付けされた架空の購入を終えると、レシートと詩券が一続きになった版を取得できます。",
+    "description": "私の詩を一篇ずつ並べます。価格は文字、行、連の数から計算式で決まります。稿を削れば、削った箇所が詩に何をもたらしたかにかかわらず、値段が下がることがあります。版を選んで架空の購入を終えると、レシートと詩券が一続きになった版を取得できます。",
     "make": "ショップへ",
     "read": "原作を読む",
     "receipt": "01 / レシート",
@@ -592,7 +595,7 @@
     "process_body": "詩、書体、翻訳を選び、支払いのない会計へ。一枚のレシートに注文を記録し、各券には個別の番号を付けます。画像の校正か、オフラインで読める全文テキスト版を保存できます。",
     "privacy": "端末の中で完結",
     "privacy_body": "ファイルはブラウザー内で作成します。カタログの選択は端末に保存され、完了した注文は現在のタブに残ります。詩のアップロードも課金もありません。通常のブラウザー利用ではプリンターに接続しません。ペアリング済みの H10S 端末では、明示的なローカル印刷操作の後にだけ印刷が始まります。",
-    "hardware": "紙という制約",
+    "hardware": "紙を想定して",
     "hardware_body": "この作品は紙を想定しています。下には感熱紙に印刷した二つの版、乙三と乙四のスキャンを掲載しています。上のデジタル見本は別個の再描画です。",
     "back": "作品について",
     "edit": "作品を見る",
@@ -637,7 +640,7 @@
           "EspelandとStevensは、通約化を共通の尺度による比較として述べています。[[commensuration]] PV3はその小さな一例です。選んだ文章の特徴を数えると、異なる詩が比較可能な金額になります。式には難しさ、改稿、愛着、文学的な強さの項目がありません。",
           "文字として数えるのはUnicodeの字母と数字だけです。空でない原文の行と連は基本額に加算され、狭い紙で自動的に折り返す行は加算されません。基本額を下回らない最小の .99 価格まで引き上げ、その後で追加項目を足します。合計が .99 で終わるとは限りません。",
           "The Roof Splits Openは第一稿で£12.99、第二稿で£9.99です。計測文字は380から225へ減りますが、行数と連の数は変わりません。削除が詩に何をもたらしたかにかかわらず、値下げになります。",
-          "段階式の価格は差異を隠す一方、境界を大きく見せます。文学作品ではない四十個のxの試験では、一行なら£1.99、二行なら£2.99ですが、ほかに改行を足しても表示価格は変わりません。価格の丸め方は小売の慣例に従っています。"
+          "段階式の価格は差異を隠す一方、境界を大きく見せます。文学作品ではない四十個のxの試験では、一行なら£1.99、二行なら£2.99ですが、ほかに改行を足しても表示価格は変わりません。こうした段差は、小売の慣例である .99 価格への切り上げから生じます。"
         ]
       },
       {
@@ -647,9 +650,9 @@
         "dek": "見せ方も売り物の一部です。",
         "feature": "",
         "body": [
-          "基本版にはドット書体を含み、サイト書体を追加仕様として扱います。広告どおりの外観にするには追加の構成が必要な商品に似ています。基本版も全文が揃っています。追加仕様が変えるのは詩の見た目だけです。",
-          "ショップの画面もこの仕組みの一部です。セリフ体の大きな題字、余白、整列で魅力的な売り場を作りながら、組版を追加料金にしています。そのため作品は、その魅力を利用すると同時に、それ自体を展示してもいます。",
-          "翻訳は別の言語と文化による読解を加え、実際の印刷では紙も長くなりますが、固定の追加料金は紙の長さ、エネルギー、翻訳者の労働時間を考慮しません。カタログにあるものは、すべてサイトで無料で読めます。料金がかかるのは、発行する版です。繁体字と簡体字は原文の二つの表記で、基本価格は同じです。"
+          "基本版にはドット書体を含み、サイト書体を追加仕様として扱います。広告どおりの外観にするには追加の構成が必要な商品に似ています。基本版も全文が揃っています。追加仕様が変えるのは詩の見た目だけです。わざと質を落とせば、問いは結論を仕込んだ実演に変わってしまいます。",
+          "ショップの画面もこの仕組みの一部です。セリフ体の大きな題字、余白、整列で魅力的な売り場を作りながら、組版を追加料金にしています。レシートが素朴でも、周囲のサイトがデザインの与える威信と無関係になるわけではありません。",
+          "翻訳は別の言語と文化による読解を加え、実際の印刷では紙も長くなりますが、固定の追加料金は紙の長さ、エネルギー、翻訳にかかる時間を考慮しません。カタログにあるものは、すべてサイトで無料で読めます。料金がかかるのは、発行する版です。繁体字と簡体字は原文の二つの表記で、基本価格は同じです。"
         ]
       },
       {
@@ -661,7 +664,7 @@
         "body": [
           "レシートは注文、数量、追加仕様、金額、模擬の支払いを記録します。詩券は本文、署名、出典、番号を載せ、価格は繰り返しません。これらは一続きの紙に載る二種類の文書で、一件の注文に、別々の番号を持つ複数の詩のコピーを含められます。",
           "CUT HEREは、レシートと詩が一緒に目に入った後で、切り離す選択肢を差し出します。全体を残すことも、切ることも、折ることも、一部を渡すこともできます。番号があるので、どの部分も元の注文までたどれます。",
-          "英国のレジの言葉、欄、税額一覧、支払い情報は、馴染みある事務的なリズムを作ります。購入が架空であることを示す印字も、同じ形式の一部です。"
+          "英国のレジの言葉、欄、税額一覧、支払い情報は、馴染みある事務的なリズムを作ります。そのため、購入が架空であることを示す印字さえ、レジのいつもの文言として読めてしまいます。"
         ]
       },
       {
@@ -673,7 +676,7 @@
         "body": [
           "乙三では引き渡す動作が繰り返し遅れます。書く手が止まり、封じる前の紙をまた折り、主客は清算を終えた対等な交換相手にはなりません。レシートの後で読むと、その動作は完了した取引の確かさを足りないものに見せるかもしれません。",
           "他の関係は元の出版物に属します。乙六は甲乙の連作の中で応答し、The Roof Splits Openは日付のある稿本を保っています。一篇だけを発行することもできます。その出典リンクは詩のページへ戻り、連作や稿本があればそこに示されます。",
-          "Druckerは物質性を使用時に起こることへ向けます。[[drucker]] この作品では、選ぶ、待つ、読む、切る、贈るといった行為を、起きるその場で観察します。携帯できる詩は贈り物、冗談、記念品、不要物にもなります。"
+          "Druckerは物質性を使用時に起こることへ向けます。[[drucker]] この作品では、選ぶ、待つ、読む、切る、贈るといった行為を、起きるその場で観察します。携帯できる詩は贈り物、冗談、記念品、不要物にもなります。レシートのいくつかの欄は、ただの欄です。"
         ]
       },
       {
@@ -707,7 +710,7 @@
         "dek": "規則が違えば、結果も違います。",
         "feature": "",
         "body": [
-          "Short Éditionは読書時間で選ぶ無料の巻紙文学を提供します。[[short-edition]] この比較は配布の媒体と作品の仕組みを切り分けます。Poetry Voucherでは詩と版の仕様を選び、架空の金額を割り当てます。この作品の眼目は、その購入手順が読書に何を加えるかにあります。",
+          "Short Éditionは読書時間で選ぶ無料の巻紙文学を提供します。[[short-edition]] PV3は詩の文字、行、連を数えて値段をつけます。どちらもテキストを数えられる量に置き換えますが、Poetry Voucherではその量が価格になります。",
           "BroodthaersのPense-Bêteでは石膏が埋め込まれた本への読書を妨げ、その近くには読める本も展示されました。[[broodthaers]] ここでは関係を反転させ、印刷された文章が装置から離れることを目指します。ただし危険は共通しています。興味を引く物体は文章から注意をそらすこともあり、レシートをより本物らしくしても、意味があるのは人がなお詩までたどり着く場合に限られます。"
         ]
       },
@@ -719,8 +722,9 @@
         "feature": "",
         "body": [
           "カタログ、料金計算、デジタル発行は現在動いています。初期印刷物は素材の試験でした。詩を持ち歩いて人に贈るという考えは初期の読者から出たものです。",
-          "次の試験は小規模なものです。少数の版を発行し、理論を先に教えずに読んで扱ってもらい、変化や失敗を記録する。その結果はレシートの現状維持、提示順序の変更、ここで示した解釈の放棄につながるかもしれません。",
-          "個人での保存、印刷、印刷物の贈与を認めます。詩は私が書きました。ここで提供する翻訳の下書き、ショップのコードと七つの言語による画面の文言の作成、レシートのレイアウトのデザイン、そしてこのノートの執筆にはAIツールの助けを借り、その結果は私が確認して最終的な決定を下しました。"
+          "次の試験は小規模なものです。少数の版を発行し、理論を先に教えずに読んで扱ってもらい、変化や失敗を記録する。その結果はレシートの現状維持、提示順序の変更、ここで示した解釈の放棄につながるかもしれません。機能を増やしても、この試験の代わりにはなりません。",
+          "個人での保存、印刷、印刷物の贈与を認めます。",
+          "詩は私が書きました。ここで提供する翻訳の下書き、ショップのコードと七つの言語による画面の文言の作成、レシートのレイアウトのデザイン、そしてこのノートの執筆にはAIツールの助けを借り、その結果は私が確認して最終的な決定を下しました。"
         ]
       }
     ],
@@ -775,7 +779,7 @@
     "title": "Poetry Voucher",
     "type": "Künstlerpublikation · fiktiver Lyrikshop",
     "subtitle": "Ein Gedicht auf Kassenpapier.",
-    "description": "Meine Gedichte, einzeln angeboten. Eine Fassung wählen und einen fiktiven Kauf zu einem nach echter Formel berechneten Preis abschließen, um eine zusammenhängende Bon-und-Gedicht-Ausgabe zu erhalten.",
+    "description": "Meine Gedichte, einzeln angeboten. Eine Formel zählt Buchstaben, Zeilen und Strophen und setzt danach den Preis: Wird ein Entwurf gekürzt, kann der Preis sinken, gleich was das Kürzen mit dem Gedicht macht. Eine Fassung wählen und einen fiktiven Kauf abschließen, um eine zusammenhängende Bon-und-Gedicht-Ausgabe zu erhalten.",
     "make": "Zum Shop",
     "read": "Gedichte lesen",
     "receipt": "01 / Kassenbon",
@@ -785,7 +789,7 @@
     "process_body": "Gedicht, Schrift und Übersetzungen wählen, dann ohne Zahlung zur Kasse gehen. Ein Beleg hält die Bestellung fest; jeder Gedichtbon erhält eine eigene Nummer. Bildproben oder eine vollständige, offline lesbare Textfassung herunterladen.",
     "privacy": "Auf Ihrem Gerät",
     "privacy_body": "Die Dateien entstehen im Browser. Die Katalogauswahl wird auf diesem Gerät gespeichert; abgeschlossene Bestellungen bleiben im aktuellen Tab. Gedichte werden nicht hochgeladen und Geld wird nicht abgebucht. Bei gewöhnlicher Browsernutzung wird kein Drucker kontaktiert. Am gekoppelten H10S-Terminal beginnt der Druck erst nach einer ausdrücklichen lokalen Handlung.",
-    "hardware": "Papier als Rahmen",
+    "hardware": "Für Papier gedacht",
     "hardware_body": "Die Arbeit ist für Papier gedacht. Unten folgen Scans zweier Ausgaben auf Thermopapier, B3 und B4; das digitale Muster oben ist ein eigenständiger Neurender.",
     "back": "Projektübersicht",
     "edit": "Ausgaben ansehen",
@@ -830,7 +834,7 @@
           "Espeland und Stevens beschreiben Kommensurierung als Vergleich durch einen gemeinsamen Maßstab. [[commensuration]] PV3 ist ein kleines Beispiel dafür: Verschiedene Gedichte werden zu vergleichbaren Summen, sobald ausgewählte Textmerkmale gezählt werden. Schwierigkeit, Überarbeitung, Bindung und literarische Kraft kommen in der Formel nicht vor.",
           "Als Zeichen zählen nur Unicode-Buchstaben und Zahlen. Nicht leere Quellzeilen und Strophen erhöhen den Grundbetrag; automatische Umbrüche auf schmalem Papier zählen nicht. Die Basis steigt auf den niedrigsten .99-Preis, der nicht unter diesem Betrag liegt. Extras kommen danach hinzu, weshalb die Endsumme nicht auf .99 enden muss.",
           "The Roof Splits Open kostet in Fassung eins £12.99, in Fassung zwei £9.99. Die gezählten Zeichen sinken von 380 auf 225; Zeilen und Strophen bleiben gleich. Streichen wird zur Preissenkung, unabhängig davon, was es mit dem Gedicht macht.",
-          "Die Stufen verdecken zugleich Unterschiede und vergrößern Schwellen. Vierzig x als nichtliterarischer Test kosten einzeilig £1.99, zweizeilig £2.99, während andere zusätzliche Umbrüche den sichtbaren Preis unverändert lassen. Die Rundung folgt den Gepflogenheiten des Einzelhandels."
+          "Die Stufen verdecken zugleich Unterschiede und vergrößern Schwellen. Vierzig x als nichtliterarischer Test kosten einzeilig £1.99, zweizeilig £2.99, während andere zusätzliche Umbrüche den sichtbaren Preis unverändert lassen. Diese Sprünge entstehen durch das Aufrunden auf den nächsten .99-Preis, eine Gepflogenheit des Einzelhandels."
         ]
       },
       {
@@ -840,8 +844,8 @@
         "dek": "Die Präsentation gehört zum Angebot.",
         "feature": "",
         "body": [
-          "Pixelschrift ist in der Grundausgabe enthalten. Die Website-Schriften sind ein Upgrade, wie bei einem Produkt, dessen beworbene Erscheinung eine Zusatzkonfiguration verlangt. Die Grundausgabe ist vollständig; das Upgrade ändert nur, wie das Gedicht aussieht.",
-          "Der Shop gehört selbst zu diesem Gefüge. Serifentitel, Raum und Ausrichtung machen sein Angebot attraktiv, während Typografie als Extra verkauft wird. So nutzt das Projekt diesen Reiz und stellt ihn zugleich aus.",
+          "Pixelschrift ist in der Grundausgabe enthalten. Die Website-Schriften sind ein Upgrade, wie bei einem Produkt, dessen beworbene Erscheinung eine Zusatzkonfiguration verlangt. Die Grundausgabe ist vollständig; das Upgrade ändert nur, wie das Gedicht aussieht. Die Grundausgabe absichtlich zu verschlechtern, würde aus der Frage eine manipulierte Vorführung machen.",
+          "Der Shop gehört selbst zu diesem Gefüge. Serifentitel, Raum und Ausrichtung machen sein Angebot attraktiv, während Typografie als Extra verkauft wird. Ein nüchterner Bon befreit die umgebende Website nicht vom Prestige, das Gestaltung verleihen kann.",
           "Eine Übersetzung bietet eine weitere sprachliche und kulturelle Lesart und würde gedruckt mehr Papier beanspruchen; der feste Zuschlag berücksichtigt weder Papierlänge noch Energie oder Übersetzungsstunden. Alles im Katalog ist auf der Website frei lesbar; der Aufpreis gilt für das ausgegebene Exemplar. Traditionelles und vereinfachtes Chinesisch sind zwei Schriftfassungen des Originals zum selben Grundpreis."
         ]
       },
@@ -854,7 +858,7 @@
         "body": [
           "Der Kassenbon verzeichnet Bestellung, Mengen, Extras, Beträge und simulierte Zahlung. Der Gedichtbon trägt Text, Autorschaft, Quelle und Nummer, ohne den Preis zu wiederholen. Es sind zwei Dokumentarten auf einem durchgehenden Streifen, und eine Bestellung kann mehrere einzeln nummerierte Gedichtexemplare enthalten.",
           "CUT HERE bietet eine Trennung an, nachdem Bon und Gedicht zusammen zu sehen waren. Man kann den ganzen Streifen behalten, ihn schneiden, falten oder einen Teil weitergeben. Über die Nummern lässt sich jeder Teil seiner Bestellung zuordnen.",
-          "Britische Kassensprache, Spalten, Steuerübersicht und Zahlungsfelder erzeugen einen vertrauten administrativen Rhythmus; der aufgedruckte Hinweis, dass der Kauf fiktiv ist, gehört zur selben Form."
+          "Britische Kassensprache, Spalten, Steuerübersicht und Zahlungsfelder erzeugen einen vertrauten administrativen Rhythmus, sodass selbst der aufgedruckte Hinweis, dass der Kauf fiktiv ist, wie Kassenroutine wirkt."
         ]
       },
       {
@@ -865,8 +869,8 @@
         "feature": "",
         "body": [
           "B3 verzögert wiederholt eine Übergabe: Das Schreiben stockt, das unverschlossene Papier wird erneut gefaltet, und Gastgeber und Gast werden nicht zu gleichberechtigten Parteien eines abgeschlossenen Tauschs. Nach einem Kassenbon gelesen, können diese Vorgänge dessen Gewissheit unzureichend erscheinen lassen.",
-          "Andere Beziehungen gehören zu den Quellpublikationen: B6 antwortet innerhalb der A/B-Folge, und The Roof Splits Open bewahrt seine datierten Entwürfe. Ein einzelnes Gedicht kann allein ausgegeben werden; sein Quellenlink führt zurück zur Seite des Gedichts, auf der gegebenenfalls die Folge oder die Entwürfe gezeigt werden.",
-          "Drucker richtet Materialität auf das Geschehen im Gebrauch. [[drucker]] Bei dieser Arbeit sind Auswählen, Warten, Lesen, Schneiden und Schenken deshalb zu beobachten, während sie geschehen. Ein Gedicht für die Tasche kann Geschenk, Scherz, Andenken oder Abfall werden."
+          "Andere Beziehungen gehören zu den Quellpublikationen: B6 antwortet innerhalb der Folge „A und B“, und The Roof Splits Open bewahrt seine datierten Entwürfe. Ein einzelnes Gedicht kann allein ausgegeben werden; sein Quellenlink führt zurück zur Seite des Gedichts, auf der gegebenenfalls die Folge oder die Entwürfe gezeigt werden.",
+          "Drucker richtet Materialität auf das Geschehen im Gebrauch. [[drucker]] Bei dieser Arbeit sind Auswählen, Warten, Lesen, Schneiden und Schenken deshalb zu beobachten, während sie geschehen. Ein Gedicht für die Tasche kann Geschenk, Scherz, Andenken oder Abfall werden. Manche Felder des Bons sind einfach Felder."
         ]
       },
       {
@@ -900,7 +904,7 @@
         "dek": "Andere Regeln, andere Folgen.",
         "feature": "",
         "body": [
-          "Short Édition bietet kostenlose Rollenliteratur nach Lesedauer an. [[short-edition]] Der Vergleich trennt das Verteilungsmedium vom Mechanismus einer Arbeit: Poetry Voucher verlangt die Wahl eines Gedichts und seiner Ausstattung und berechnet dann einen fiktiven Betrag. Interessant daran ist, was dieser Einkaufsvorgang dem Lesen hinzufügt.",
+          "Short Édition bietet kostenlose Rollenliteratur nach Lesedauer an. [[short-edition]] PV3 bepreist ein Gedicht nach Buchstaben, Zeilen und Strophen. Beide machen aus einem Text eine zählbare Menge; bei Poetry Voucher wird diese Menge zum Preis.",
           "Bei Broodthaers’ Pense-Bête erschwert Gips das Lesen der eingebetteten Bücher; daneben wurden auch lesbare Exemplare gezeigt. [[broodthaers]] Hier kehrt sich die Beziehung um: Der Text soll seinen Apparat verlassen können. Das Risiko bleibt verwandt. Ein faszinierendes Objekt kann vom Schreiben ablenken, und ein überzeugenderer Kassenbon hilft nur, wenn man trotzdem beim Gedicht ankommt."
         ]
       },
@@ -912,8 +916,9 @@
         "feature": "",
         "body": [
           "Katalog, Berechnung und digitale Ausgabe funktionieren bereits; die frühen Drucke waren Materialversuche. Der Gedanke, ein Gedicht zum Verschenken bei sich zu tragen, kam von einer frühen lesenden Person.",
-          "Der nächste Versuch ist bescheiden: wenige ausgewählte Ausgaben herstellen, Menschen ohne vorausgehende Theorieeinführung lesen und in die Hand nehmen lassen und festhalten, was sich verändert oder scheitert. Die Ergebnisse können dafür sprechen, den Bon so zu lassen, wie er ist, die Reihenfolge der Darstellung zu ändern oder eine hier angebotene Deutung aufzugeben.",
-          "Persönliches Speichern, Drucken und Verschenken gedruckter Exemplare sind erlaubt. Die Gedichte habe ich geschrieben. KI-Werkzeuge halfen, die hier angebotenen Übersetzungen zu entwerfen, den Code des Shops und seine Oberflächentexte in sieben Sprachen zu schreiben, das Layout des Bons zu gestalten und diese Notizen zu schreiben; ich habe die Ergebnisse geprüft und die endgültigen Entscheidungen getroffen."
+          "Der nächste Versuch ist bescheiden: wenige ausgewählte Ausgaben herstellen, Menschen ohne vorausgehende Theorieeinführung lesen und in die Hand nehmen lassen und festhalten, was sich verändert oder scheitert. Die Ergebnisse können dafür sprechen, den Bon so zu lassen, wie er ist, die Reihenfolge der Darstellung zu ändern oder eine hier angebotene Deutung aufzugeben. Zusätzliche Funktionen können diesen Versuch nicht ersetzen.",
+          "Persönliches Speichern, Drucken und Verschenken gedruckter Exemplare sind erlaubt.",
+          "Die Gedichte habe ich geschrieben. KI-Werkzeuge halfen, die hier angebotenen Übersetzungen zu entwerfen, den Code des Shops und seine Oberflächentexte in sieben Sprachen zu schreiben, das Layout des Bons zu gestalten und diese Notizen zu schreiben; ich habe die Ergebnisse geprüft und die endgültigen Entscheidungen getroffen."
         ]
       }
     ],
@@ -936,7 +941,7 @@
     "aesthetic_bridge_label": "SCHRIFT-UPGRADE · +£1.99",
     "aesthetic_bridge_note": "Die optionale Website-Schrift trägt die visuelle Autorität des Storefronts in das ausgegebene Gedicht.",
     "physical_label": "Auf Papier",
-    "physical_heading": "Der Beleg endet.\nDas Gedicht geht weiter.",
+    "physical_heading": "Der Kassenbon endet.\nDas Gedicht geht weiter.",
     "physical_body": "Zwei gedruckte Ausgaben, B3 und B4. Transaktion und Gedicht teilen einen Papierstreifen; eine Schnittlinie bietet eine Stelle, sie zu trennen.",
     "physical_material": "Thermopapier · 26. September 2026",
     "physical_configuration": "Chinesisches Original · Website-Schriften",
@@ -968,7 +973,7 @@
     "title": "Poetry Voucher",
     "type": "publication d’artiste · boutique fictive de poésie",
     "subtitle": "Un poème sur papier de caisse.",
-    "description": "Mes poèmes, proposés à la pièce. Choisissez une version et terminez un achat fictif, dont le prix est calculé selon une formule réelle, pour obtenir une édition continue réunissant ticket et poème.",
+    "description": "Mes poèmes, proposés à la pièce. Une formule compte les lettres, les lignes et les strophes pour fixer le prix : couper dans un brouillon peut faire baisser le prix, quel que soit l’effet de la coupe sur le poème. Choisissez une version et terminez un achat fictif pour obtenir une édition continue réunissant ticket et poème.",
     "make": "Entrer dans la boutique",
     "read": "Lire les poèmes",
     "receipt": "01 / Le ticket",
@@ -978,7 +983,7 @@
     "process_body": "Choisissez un poème, une police et des traductions, puis passez en caisse sans payer. Un reçu consigne la commande ; chaque bon porte son propre numéro. Téléchargez les épreuves en image ou une version textuelle intégrale lisible hors ligne.",
     "privacy": "Sur votre appareil",
     "privacy_body": "Les fichiers sont préparés dans le navigateur. Les choix du catalogue sont enregistrés sur cet appareil ; les commandes achevées restent dans l’onglet courant. Les poèmes ne sont pas téléversés et aucun paiement n’est prélevé. L’usage ordinaire du navigateur ne contacte aucune imprimante. Sur le terminal H10S appairé, l’impression ne commence qu’après une action locale explicite.",
-    "hardware": "La contrainte du papier",
+    "hardware": "Destiné au papier",
     "hardware_body": "L’œuvre est destinée au papier. Ci-dessous, les scans de deux éditions sur papier thermique, B3 et B4 ; le spécimen numérique ci-dessus est un nouveau rendu distinct.",
     "back": "Présentation du projet",
     "edit": "Voir les éditions",
@@ -1023,7 +1028,7 @@
           "Espeland et Stevens décrivent la commensuration comme une comparaison par une mesure commune. [[commensuration]] PV3 en donne un petit exemple : des poèmes différents deviennent des sommes comparables dès que l’on compte certaines caractéristiques textuelles. La formule ne possède aucun terme pour la difficulté, la révision, l’attachement ou la force littéraire.",
           "Seules les lettres et les nombres Unicode sont comptés comme caractères. Lignes sources non vides et strophes augmentent la base ; les retours automatiques sur papier étroit ne comptent pas. La base atteint le plus petit prix en .99 qui ne lui soit pas inférieur. Les options s’ajoutent ensuite : le total ne finit donc pas nécessairement en .99.",
           "The Roof Splits Open coûte £12.99 dans sa première version, £9.99 dans sa seconde. Le poème passe de 380 à 225 caractères comptés, en gardant ses lignes et ses strophes. Supprimer devient une baisse de prix, quel que soit l’effet sur le poème.",
-          "Les paliers cachent aussi des différences et amplifient des seuils. Quarante x, comme test non littéraire, coûtent £1.99 sur une ligne et £2.99 sur deux, tandis que d’autres sauts de ligne ne changent pas le prix affiché. L’arrondi suit l’usage du commerce de détail."
+          "Les paliers cachent aussi des différences et amplifient des seuils. Quarante x, comme test non littéraire, coûtent £1.99 sur une ligne et £2.99 sur deux, tandis que d’autres sauts de ligne ne changent pas le prix affiché. Ces sauts viennent de l’arrondi au prix en .99 supérieur, un usage du commerce de détail."
         ]
       },
       {
@@ -1033,8 +1038,8 @@
         "dek": "La présentation fait partie de l’offre.",
         "feature": "",
         "body": [
-          "La police pixel est comprise dans l’édition de base. Les polices du site sont une option supérieure, comme un produit dont l’allure publicitaire dépend d’une configuration supplémentaire. L’édition de base est complète ; l’option ne change que l’apparence du poème.",
-          "La vitrine fait elle-même partie de cet agencement. Ses grands caractères à empattements, ses espaces et ses alignements rendent l’offre séduisante, alors même que la vitrine vend la typographie en supplément ; le projet emploie donc cet attrait tout en l’exposant.",
+          "La police pixel est comprise dans l’édition de base. Les polices du site sont une option supérieure, comme un produit dont l’allure publicitaire dépend d’une configuration supplémentaire. L’édition de base est complète ; l’option ne change que l’apparence du poème. Dégrader volontairement l’édition de base transformerait la question en démonstration truquée.",
+          "La vitrine fait elle-même partie de cet agencement. Ses grands caractères à empattements, ses espaces et ses alignements rendent l’offre séduisante, alors même que la vitrine vend la typographie en supplément. La sobriété du ticket n’innocente pas le site du prestige que peut conférer le design.",
           "Une traduction apporte une autre lecture linguistique et culturelle, et un tirage physique occuperait davantage de papier ; le supplément fixe ne tient compte ni de la longueur du papier, ni de l’énergie, ni des heures de traduction. Tout le contenu du catalogue est librement lisible sur le site ; le supplément porte sur l’édition émise. Chinois traditionnel et simplifié sont deux graphies de l’original au même prix de base."
         ]
       },
@@ -1047,7 +1052,7 @@
         "body": [
           "Le ticket consigne commande, quantités, options, sommes et paiement simulé. Le bon poétique porte texte, signature, source et numéro, sans répéter son prix. Ce sont deux types de document sur une bande continue, et une commande peut comprendre plusieurs exemplaires numérotés séparément.",
           "CUT HERE propose une séparation une fois que ticket et poème ont été vus ensemble. On peut garder toute la bande, la couper, la plier ou en transmettre une partie. La numérotation permet de rattacher chaque partie à sa commande.",
-          "Le vocabulaire britannique de caisse, les colonnes, le détail fiscal et les champs de paiement donnent un rythme administratif familier, et la mention imprimée indiquant que l’achat est fictif appartient à la même forme."
+          "Le vocabulaire britannique de caisse, les colonnes, le détail fiscal et les champs de paiement donnent un rythme administratif familier, si bien que même la mention imprimée indiquant que l’achat est fictif se lit comme une formule de caisse."
         ]
       },
       {
@@ -1058,8 +1063,8 @@
         "feature": "",
         "body": [
           "B3 retarde plusieurs fois une remise : l’écriture s’arrête, le papier non scellé est replié et hôte et invité ne deviennent pas deux parties égales d’un échange réglé. Après un ticket, ces gestes peuvent faire paraître insuffisante la certitude d’une transaction achevée.",
-          "D’autres rapports appartiennent aux publications sources : B6 répond dans la séquence A/B, et The Roof Splits Open conserve ses états datés. Un poème peut être émis seul ; son lien source ramène à la page du poème, où figurent, le cas échéant, la séquence ou les états.",
-          "Drucker ramène la matérialité vers ce qui arrive dans l’usage. [[drucker]] Pour cette œuvre, choisir, attendre, lire, couper et donner sont donc des gestes à observer au moment où ils ont lieu. Un poème de poche peut devenir cadeau, plaisanterie, souvenir ou déchet."
+          "D’autres rapports appartiennent aux publications sources : B6 répond dans la séquence « A et B », et The Roof Splits Open conserve ses états datés. Un poème peut être émis seul ; son lien source ramène à la page du poème, où figurent, le cas échéant, la séquence ou les états.",
+          "Drucker ramène la matérialité vers ce qui arrive dans l’usage. [[drucker]] Pour cette œuvre, choisir, attendre, lire, couper et donner sont donc des gestes à observer au moment où ils ont lieu. Un poème de poche peut devenir cadeau, plaisanterie, souvenir ou déchet. Certains champs du ticket ne sont que des champs."
         ]
       },
       {
@@ -1093,7 +1098,7 @@
         "dek": "D’autres règles, d’autres conséquences.",
         "feature": "",
         "body": [
-          "Short Édition propose une littérature gratuite sur rouleau, choisie par durée de lecture. [[short-edition]] La comparaison distingue un support de diffusion du mécanisme d’une œuvre : Poetry Voucher demande de choisir un poème et sa configuration, puis attribue un montant fictif, et son intérêt tient à ce que cette procédure d’achat ajoute à la lecture.",
+          "Short Édition propose une littérature gratuite sur rouleau, choisie par durée de lecture. [[short-edition]] PV3 fixe le prix d’un poème d’après ses lettres, ses lignes et ses strophes. Les deux font d’un texte une quantité dénombrable ; dans Poetry Voucher, cette quantité devient un prix.",
           "Dans Pense-Bête de Broodthaers, le plâtre gêne l’accès aux livres incorporés ; des exemplaires lisibles étaient également exposés à proximité. [[broodthaers]] Le rapport s’inverse ici : le texte imprimé doit pouvoir quitter son dispositif. Le risque reste commun. Un objet intrigant peut détourner l’attention de l’écriture, et un ticket plus convaincant n’aide que si l’on parvient encore jusqu’au poème."
         ]
       },
@@ -1105,8 +1110,9 @@
         "feature": "",
         "body": [
           "Catalogue, calcul et émission numérique fonctionnent déjà ; les premiers tirages étaient des essais matériels. L’idée de porter un poème pour le donner est venue d’un premier lecteur.",
-          "Le prochain essai est modeste : émettre quelques éditions choisies, laisser les gens lire et manipuler sans cours théorique préalable, puis noter ce qui change ou échoue. Les résultats pourront conduire à garder le ticket tel quel, à modifier l’ordre de présentation ou à abandonner une interprétation proposée ici.",
-          "Sauvegarde personnelle, impression et don des exemplaires imprimés sont permis. J’ai écrit les poèmes. Des outils d’IA ont aidé à ébaucher les traductions proposées ici, à écrire le code de la boutique et les textes de son interface en sept langues, à concevoir la mise en page du ticket et à écrire ces notes ; j’ai examiné les résultats et pris les décisions finales."
+          "Le prochain essai est modeste : émettre quelques éditions choisies, laisser les gens lire et manipuler sans cours théorique préalable, puis noter ce qui change ou échoue. Les résultats pourront conduire à garder le ticket tel quel, à modifier l’ordre de présentation ou à abandonner une interprétation proposée ici. Ajouter des fonctions ne remplace pas cet essai.",
+          "Sauvegarde personnelle, impression et don des exemplaires imprimés sont permis.",
+          "J’ai écrit les poèmes. Des outils d’IA ont aidé à ébaucher les traductions proposées ici, à écrire le code de la boutique et les textes de son interface en sept langues, à concevoir la mise en page du ticket et à écrire ces notes ; j’ai examiné les résultats et pris les décisions finales."
         ]
       }
     ],
@@ -1161,7 +1167,7 @@
     "title": "Poetry Voucher",
     "type": "авторское издание · вымышленный магазин поэзии",
     "subtitle": "Стихотворение на кассовой ленте.",
-    "description": "Мои стихи предлагаются поштучно. Выберите версию и завершите вымышленную покупку с ценой, рассчитанной по реальной формуле, чтобы получить единое издание из чека и стихотворения.",
+    "description": "Мои стихи предлагаются поштучно. Формула считает буквы, строки и строфы и по ним назначает цену: если сократить черновик, цена может снизиться, что бы сокращение ни сделало со стихом. Выберите версию и завершите вымышленную покупку, чтобы получить единое издание из чека и стихотворения.",
     "make": "Войти в магазин",
     "read": "Читать стихи",
     "receipt": "01 / Чек",
@@ -1171,7 +1177,7 @@
     "process_body": "Выберите стихотворение, шрифт и переводы, затем оформите заказ без оплаты. Один чек фиксирует заказ; каждый талон получает отдельный номер. Скачайте изображения или полную текстовую версию для чтения без сети.",
     "privacy": "На вашем устройстве",
     "privacy_body": "Файлы готовятся в браузере. Выбор из каталога сохраняется на этом устройстве; завершённые заказы остаются в текущей вкладке. Стихи не загружаются на сервер, деньги не списываются. При обычном использовании браузер не обращается к принтеру. На сопряжённом терминале H10S печать начинается только после явного локального действия.",
-    "hardware": "В рамках бумаги",
+    "hardware": "Рассчитано на бумагу",
     "hardware_body": "Работа рассчитана на бумагу. Ниже показаны сканы двух выпусков на термобумаге, B3 и B4; цифровой образец выше получен отдельным повторным рендером.",
     "back": "О проекте",
     "edit": "Посмотреть издания",
@@ -1216,7 +1222,7 @@
           "Espeland и Stevens описывают соизмерение как сравнение через общую меру. [[commensuration]] PV3 служит его небольшим примером: несхожие стихи превращаются в сопоставимые суммы, как только подсчитаны выбранные признаки текста. В формуле нет слагаемого для сложности, переработки, привязанности или литературной силы.",
           "Символами считаются только буквы и числа Unicode. Непустые строки исходника и строфы прибавляются к базе; автоматические переносы на узкой бумаге не учитываются. База поднимается до наименьшей отметки .99, которая не ниже исходной суммы. Дополнения прибавляются после этого, поэтому итог не обязательно заканчивается на .99.",
           "The Roof Splits Open стоит £12.99 в первом варианте и £9.99 во втором. Число учтённых символов падает с 380 до 225 при неизменном числе строк и строф. Удаление становится снижением цены независимо от того, что оно делает со стихом.",
-          "Ступени также скрывают различия и усиливают пороги. Нелитературный тест из сорока x стоит £1.99 в одной строке и £2.99 в двух, а другие добавленные переносы не меняют видимой цены. Округление следует принятым в рознице правилам."
+          "Ступени также скрывают различия и усиливают пороги. Нелитературный тест из сорока x стоит £1.99 в одной строке и £2.99 в двух, а другие добавленные переносы не меняют видимой цены. Эти скачки возникают из-за округления вверх до следующей отметки .99, как принято в рознице."
         ]
       },
       {
@@ -1226,9 +1232,9 @@
         "dek": "Представление входит в предложение.",
         "feature": "",
         "body": [
-          "Пиксельный шрифт включён в базовое издание. Шрифты сайта являются дополнительной опцией, как у товара, рекламный вид которого требует отдельной комплектации. Базовое издание полное; эта опция меняет лишь внешний вид стихотворения.",
-          "Витрина входит в ту же схему. Крупные заголовки с засечками, пространство и выравнивание делают предложение привлекательным, пока типографика продаётся за доплату, так что работа одновременно пользуется этой привлекательностью и выставляет её напоказ.",
-          "Перевод приносит ещё одно языковое и культурное прочтение и при печати занял бы больше бумаги; фиксированная доплата не учитывает ни длину бумаги, ни энергию, ни рабочее время переводчика. Всё, что есть в каталоге, можно бесплатно читать на сайте; доплата относится к выпущенному изданию. Оригинал доступен в традиционной и упрощённой китайской записи по одной базовой цене."
+          "Пиксельный шрифт включён в базовое издание. Шрифты сайта являются дополнительной опцией, как у товара, рекламный вид которого требует отдельной комплектации. Базовое издание полное; эта опция меняет лишь внешний вид стихотворения. Намеренно ухудшить базовое издание значило бы подменить вопрос демонстрацией с заранее заданным результатом.",
+          "Витрина входит в ту же схему. Крупные заголовки с засечками, пространство и выравнивание делают предложение привлекательным, пока типографика продаётся за доплату. Строгий чек не освобождает окружающий сайт от престижа, который способен придавать дизайн.",
+          "Перевод приносит ещё одно языковое и культурное прочтение и при печати занял бы больше бумаги; фиксированная доплата не учитывает ни длину бумаги, ни энергию, ни время, которое занимает перевод. Всё, что есть в каталоге, можно бесплатно читать на сайте; доплата относится к выпущенному изданию. Оригинал доступен в традиционной и упрощённой китайской записи по одной базовой цене."
         ]
       },
       {
@@ -1240,7 +1246,7 @@
         "body": [
           "Чек записывает заказ, количество, опции, суммы и симулированную оплату. Поэтический талон несёт текст, подпись, источник и номер, не повторяя цену. Это два типа документа на одной непрерывной ленте, и один заказ может включать несколько отдельно пронумерованных экземпляров стихов.",
           "CUT HERE предлагает разрезать ленту, когда чек и стихотворение уже увидели вместе. Можно оставить всю ленту, разрезать, сложить или передать часть другому. Номера позволяют проследить каждую часть до её заказа.",
-          "Британская кассовая лексика, колонки, налоговая сводка и платёжные поля дают знакомый административный ритм, и напечатанное указание на то, что покупка вымышлена, входит в ту же форму."
+          "Британская кассовая лексика, колонки, налоговая сводка и платёжные поля дают знакомый административный ритм, так что даже напечатанное указание на то, что покупка вымышлена, читается как обычная кассовая формула."
         ]
       },
       {
@@ -1251,8 +1257,8 @@
         "feature": "",
         "body": [
           "B3 несколько раз задерживает передачу: письмо останавливается, незапечатанная бумага складывается вновь, хозяин и гость не становятся равными сторонами завершённого обмена. После чека эти действия могут сделать недостаточной уверенность в оконченной транзакции.",
-          "Другие связи принадлежат исходным публикациям: B6 отвечает внутри цикла A/B, а The Roof Splits Open сохраняет датированные варианты. Одно стихотворение можно выпустить отдельно; ссылка на источник ведёт обратно на страницу стихотворения, где показаны цикл или варианты, если они есть.",
-          "Drucker направляет материальность к происходящему в использовании. [[drucker]] В этой работе за выбором, ожиданием, чтением, разрезанием и дарением наблюдают по мере того, как они происходят. Карманный стих может быть подарком, шуткой, памятной вещью или мусором."
+          "Другие связи принадлежат исходным публикациям: B6 отвечает внутри цикла «А и Б», а The Roof Splits Open сохраняет датированные варианты. Одно стихотворение можно выпустить отдельно; ссылка на источник ведёт обратно на страницу стихотворения, где показаны цикл или варианты, если они есть.",
+          "Drucker направляет материальность к происходящему в использовании. [[drucker]] В этой работе за выбором, ожиданием, чтением, разрезанием и дарением наблюдают по мере того, как они происходят. Карманный стих может быть подарком, шуткой, памятной вещью или мусором. Некоторые поля чека остаются просто полями."
         ]
       },
       {
@@ -1286,7 +1292,7 @@
         "dek": "Другие правила, другие последствия.",
         "feature": "",
         "body": [
-          "Short Édition предлагает бесплатную литературу на рулоне с выбором по времени чтения. [[short-edition]] Это сравнение отделяет носитель распространения от механизма работы: Poetry Voucher предлагает выбрать стих и его комплектацию, затем назначает вымышленную сумму, и интересен он тем, что эта процедура покупки добавляет к чтению.",
+          "Short Édition предлагает бесплатную литературу на рулоне с выбором по времени чтения. [[short-edition]] PV3 назначает стиху цену по числу букв, строк и строф. Оба превращают текст в исчисляемую величину; в Poetry Voucher эта величина становится ценой.",
           "В Pense-Bête Broodthaers гипс затрудняет чтение заключённых в нём книг; рядом также выставлялись читаемые экземпляры. [[broodthaers]] Здесь отношение обращено: текст должен покинуть свой аппарат. Но риск общий. Любопытный предмет может отвлечь от письма, и более убедительный чек помогает лишь тогда, когда люди всё же доходят до стихотворения."
         ]
       },
@@ -1298,8 +1304,9 @@
         "feature": "",
         "body": [
           "Каталог, расчёт цены и цифровая выдача уже работают. Ранние отпечатки были материальными пробами. Предложение носить стих с собой и дарить его поступило от раннего читателя.",
-          "Следующая проверка будет небольшой: выдать несколько выбранных версий, дать людям читать и обращаться с ними без предварительной лекции и записать изменения или неудачи. Результаты могут привести к сохранению чека в нынешнем виде, смене порядка подачи или отказу от предложенной здесь интерпретации.",
-          "Личное сохранение, печать и дарение отпечатков разрешены. Стихи написала я. Инструменты ИИ помогали готовить черновики предлагаемых здесь переводов, писать код магазина и тексты его интерфейса на семи языках, разрабатывать макет чека и писать эти заметки; я проверила результаты и приняла окончательные решения."
+          "Следующая проверка будет небольшой: выдать несколько выбранных версий, дать людям читать и обращаться с ними без предварительной лекции и записать изменения или неудачи. Результаты могут привести к сохранению чека в нынешнем виде, смене порядка подачи или отказу от предложенной здесь интерпретации. Новые функции эту проверку не заменят.",
+          "Личное сохранение, печать и дарение отпечатков разрешены.",
+          "Стихи написала я. Инструменты ИИ помогали готовить черновики предлагаемых здесь переводов, писать код магазина и тексты его интерфейса на семи языках, разрабатывать макет чека и писать эти заметки; я проверила результаты и приняла окончательные решения."
         ]
       }
     ],

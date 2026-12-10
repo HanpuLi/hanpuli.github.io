@@ -33,7 +33,7 @@
   },
   "home": {
     "meta_title": "Hanpu Li 李函璞 · 寫作、電影評論、攝影與系統",
-    "meta_description": "Hanpu Li（李函璞）——現居倫敦的寫作者與研究者；寫電影評論、研究與詩詞，也做攝影、空間證據與小型軟件系統。",
+    "meta_description": "Hanpu Li（李函璞），現居倫敦的寫作者與研究者；寫電影評論、研究與詩詞，也做攝影、空間證據與小型軟件系統。",
     "eyebrow": "寫作 / 電影評論 / 攝影 / 程式 · 倫敦",
     "location": "倫敦",
     "alias": "",
@@ -41,7 +41,7 @@
     "lede": "看電影的，也寫寫詞。",
     "lede_note": "",
     "intro": "我的工作多半從寫開始：評論、研究、詩詞。我也拍照；方法需要工具時，便寫軟件。",
-    "method": "我的工作，很多都取決於甚麼被記下，以及證據能不能撐住由它得出的主張。",
+    "method": "我在意的是：甚麼被記下，甚麼被漏掉，證據能不能撐住由它得出的主張。",
     "sections": {
       "work": {
         "title": "研究／版本／系統",
@@ -84,7 +84,7 @@
       },
       "scoperail": {
         "type": "開源 · 本機執行 · MCP",
-        "description": "macOS 上供 MCP 客戶端使用的範圍受限本機執行層：工作區限定檔案、沙盒程序、瀏覽器與原生介面、明示 Git 授權，以及完整的審計與來源紀錄。",
+        "description": "macOS 上供 MCP 客戶端使用的範圍受限本機執行層：工作區限定檔案、沙盒程序、瀏覽器與原生介面、明示 Git 授權，以及審計與來源紀錄。",
         "flow": [
           "客戶端意圖",
           "OAuth + 傳輸",
@@ -132,10 +132,10 @@
     },
     "writing": {
       "first_love_title": "論三池崇史《<em>初戀</em>》",
-      "first_love_description": "一篇關於三池崇史《<em>初戀</em>》中性別、義務與類型形式的長篇研究，包含形式細讀，並附一份已公開的鏡頭數據集。",
+      "first_love_description": "一篇長篇研究，論證三池崇史《<em>初戀</em>》中義理與人情的衝突建基於兩個概念都未説出的排除：女性被置於界定男性義務的道德經濟之外。",
       "first_love_meta": "研究稿 · 摘要",
       "film_essays_title": "論《<em>猜火車</em>》",
-      "film_essays_description": "從旁白、空間與自我規訓，寫到照護的失敗。",
+      "film_essays_description": "寫照護的失敗，從旁白、空間與自我規訓一路追索。",
       "film_essays_meta": "讀全文",
       "first_love_verify": "方法／核驗附錄",
       "first_love_data": "核驗數據 · DOI",
@@ -194,7 +194,7 @@
       },
       "hardware": {
         "title": "硬件",
-        "note": "舊伺服器硬件的實際維護。"
+        "note": "舊伺服器硬件的實際維護：硬碟、灰塵和螺絲刀。"
       }
     }
   },
