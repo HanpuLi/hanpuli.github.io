@@ -1,37 +1,37 @@
 {
   "en": {
     "display_title": "How Final <em>e</em> Made Different Histories Look Alike",
-    "meta_description": "A nine-lexel PLAEME study showing how final e regularised different vowel histories into one useful modern spelling pattern.",
+    "meta_description": "A count of nine words in the PLAEME corpus shows final e crossing the historical division between short and inherited long vowels, so the modern reading rule cannot be projected back onto these written forms.",
     "language_note": ""
   },
   "zh": {
     "display_title": "詞尾 <em>e</em> 如何讓不同的演變史看起來相同",
-    "meta_description": "一項九詞項 PLAEME 研究，說明詞尾 e 如何把不同元音歷史規整為同一套現代拼寫規律。正文為英文。",
+    "meta_description": "在 PLAEME 語料中統計九個詞，發現詞尾 e 跨越了短元音與繼承而來的長元音之間的歷史分界，因此現代的讀音規則不能倒推到這些書寫形式上。正文為英文。",
     "language_note": "正文為英文；此頁保留繁體中文站內導覽。"
   },
   "zh-hans": {
     "display_title": "词尾 <em>e</em> 如何让不同的演变史看起来相同",
-    "meta_description": "一项九词项 PLAEME 研究，说明词尾 e 如何把不同元音历史规整为同一套现代拼写规律。正文为英文。",
+    "meta_description": "在 PLAEME 语料中统计九个词，发现词尾 e 跨越了短元音与继承而来的长元音之间的历史分界，因此现代的读音规则不能倒推到这些书写形式上。正文为英文。",
     "language_note": "正文为英文；此页保留简体中文站内导航。"
   },
   "ja": {
     "display_title": "語末 <em>e</em> はいかに異なる歴史を同じに見せたか",
-    "meta_description": "9語彙素のPLAEME調査から、語末eが異なる母音史を一つの有用な現代綴字パターンへ整えた過程を論じる。本文は英語。",
+    "meta_description": "PLAEMEコーパスで9語を数えると、語末eは短母音と古英語由来の長母音という歴史的区分をまたいで現れる。現代の読みの規則をこれらの綴りにさかのぼって当てはめることはできない。本文は英語。",
     "language_note": "本文は英語です。このページでは日本語版サイトのナビゲーションを表示しています。"
   },
   "de": {
     "display_title": "Wie finales <em>e</em> unterschiedliche Vokalgeschichten gleich aussehen ließ",
-    "meta_description": "Eine PLAEME-Studie zu neun Lexemen: finales e ordnete verschiedene Vokalgeschichten zu einem nützlichen modernen Schreibmuster. Der Text ist auf Englisch.",
+    "meta_description": "Eine Zählung von neun Wörtern im PLAEME-Korpus zeigt, dass finales e die historische Grenze zwischen kurzen und ererbten langen Vokalen überschreitet; die moderne Leseregel lässt sich daher nicht auf diese Schreibformen zurückprojizieren. Der Text ist auf Englisch.",
     "language_note": "Der Essay selbst ist auf Englisch; diese Seite verwendet die deutsche Navigation der Website."
   },
   "fr": {
     "display_title": "Comment le <em>e</em> final a donné le même visage à des histoires vocaliques différentes",
-    "meta_description": "Une étude PLAEME de neuf lexèmes montrant comment le e final a regroupé différentes histoires vocaliques en un schéma moderne utile. Le texte est en anglais.",
+    "meta_description": "Un comptage de neuf mots dans le corpus PLAEME montre que le e final franchit la frontière historique entre voyelles brèves et voyelles longues héritées ; la règle de lecture moderne ne peut donc pas être projetée sur ces formes écrites. Le texte est en anglais.",
     "language_note": "Le texte de l’essai est en anglais ; cette page conserve la navigation française du site."
   },
   "ru": {
     "display_title": "Как конечная <em>e</em> сделала разные истории гласных похожими",
-    "meta_description": "Исследование девяти лексем PLAEME о том, как конечная e объединила разные истории гласных в полезную современную модель письма. Основной текст на английском.",
-    "language_note": "Основной текст эссе — на английском; на этой странице сохранена русская навигация сайта."
+    "meta_description": "Подсчёт девяти слов в корпусе PLAEME показывает, что конечная e пересекает историческую границу между краткими и унаследованными долгими гласными, поэтому современное правило чтения нельзя переносить назад на эти письменные формы. Основной текст на английском.",
+    "language_note": "Основной текст эссе на английском; на этой странице сохранена русская навигация сайта."
   }
 }

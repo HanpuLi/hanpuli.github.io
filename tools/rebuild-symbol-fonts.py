@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FONTS=ROOT/'assets/fonts'
 COMMIT='23e54b51ddffbc7713c583748e3bd86f62b1fa4a'
 SPECS=[
- ('site-serif-symbols.woff2',f'https://raw.githubusercontent.com/google/fonts/{COMMIT}/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf','ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027','₂Δ≈'),
+ ('site-serif-symbols.woff2',f'https://raw.githubusercontent.com/google/fonts/{COMMIT}/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf','ef9512f92f6d579e5dc75af59a5a4b1b8b47d2eda89e00b954d44520e5369027','₂Δ≈ɜɪɾˈːθ'),
  ('site-mono-symbols.woff2',f'https://raw.githubusercontent.com/google/fonts/{COMMIT}/ofl/cousine/Cousine-Regular.ttf','1da22250675fc4c42fcf3a9736c44bc0570516105331443b663fd5cfbd1412fe','Δ≈'),
 ]
 for name,url,expected,text in SPECS:
