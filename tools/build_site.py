@@ -22,6 +22,8 @@ from poetry_library import Library, materialize as materialize_poetry
 from poetry_pages import Pages as PoetryPages
 from poetry_kunten import Kunten
 from poetry_kunten_manuscript import main as verify_kunten_manuscripts
+import zi_layout as ZI
+from home_zi import HomeZi
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -252,22 +254,15 @@ def portfolio_nav_html(
 ) -> str:
     home = page_path(locale_id, "index")
     rows = []
-    for number, key, anchor in PORTFOLIO_NAV_ITEMS:
+    for _number, key, anchor in PORTFOLIO_NAV_ITEMS:
         label = locale["common"]["nav"][key]
-        number_html = f'<span class="nav-no">{number}</span>'
-        if key == current:
-            rows.append(
-                f'<span aria-current="page">{number_html} {label}</span>'
-            )
-            continue
-
         if key == "ci":
             href = "#ci" if home_page else POETRY.path("", locale_id)
         elif key == "other":
             href = "#other-work" if home_page else f"{home}#other-work"
         else:
             href = f"#{anchor}" if home_page else f"{home}#{anchor}"
-        rows.append(f'<a href="{html.escape(href, quote=True)}">{number_html} {label}</a>')
+        rows.append(ZI.nav_item(key, label, locale_id, href, key == current))
     return "\n      ".join(rows)
 
 
@@ -483,23 +478,24 @@ def structured_data_html(
 
 def about_toc_html(locale_id: str) -> str:
     about = ABOUT_SITE[locale_id]
-    items = [
-        f'<li><a href="#{html.escape(section["id"], quote=True)}">'
-        f'<span>{html.escape(section["number"])}</span> {html.escape(section["title"])}</a></li>'
-        for section in about["sections"]
-    ]
-    items.append(
-        '<li><a href="#principles"><span>07</span> '
-        + html.escape(about["scope_title"])
-        + "</a></li>"
-    )
+    items = [ZI.contents_item(section["number"], "#" + section["id"], html.escape(section["title"]),
+                              html.escape(section["dek"]), locale_id)
+             for section in about["sections"]]
+    items.append(ZI.contents_item("07", "#principles", html.escape(about["scope_title"]), "", locale_id))
+    label = html.escape(about["toc_label"])
     return (
-        f'<nav class="about-toc" aria-label="{html.escape(about["toc_label"], quote=True)}">\n'
-        f'  <p>{html.escape(about["toc_label"])}</p>\n'
-        '  <ol>\n    '
+        f'<nav class="z-wrow z-atoc-row" aria-label="{html.escape(about["toc_label"], quote=True)}">\n'
+        f'  <p class="z-mg">{label}</p>\n'
+        '  <ol class="z-atoc">\n    '
         + "\n    ".join(items)
         + "\n  </ol>\n</nav>"
     )
+
+
+def about_head_html(locale_id: str) -> str:
+    about = ABOUT_SITE[locale_id]
+    return ZI.section_head("about", locale_id, "about-title", html.escape(about["title"]),
+                           html.escape(about["eyebrow"]), level_tag="h1")
 
 
 def lookup(data: dict[str, Any], key: str) -> Any:
@@ -689,7 +685,7 @@ def render_summer_page(locale_id: str, locale: dict[str, Any], template: str) ->
 
 def about_sections_html(locale_id: str) -> str:
     copy = ABOUT_SITE[locale_id]
-    return editorial_sections(copy["sections"], copy)
+    return editorial_sections(copy["sections"], copy, locale_id=locale_id)
 
 
 def about_scope_body_html(locale_id: str) -> str:
@@ -697,6 +693,14 @@ def about_scope_body_html(locale_id: str) -> str:
         f'        <p>{html.escape(paragraph)}</p>'
         for paragraph in ABOUT_SITE[locale_id]["scope_body"]
     )
+
+
+def contexts_numbers(label: str) -> str:
+    """Record labels are notes in the serif; an identifier such as a DOI number stays monospaced."""
+    m = re.match(r"^(DOI\s+)(\S+)$", label)
+    if not m:
+        return html.escape(label)
+    return f'{html.escape(m.group(1))}<span class="contexts-num">{html.escape(m.group(2))}</span>'
 
 
 def contexts_sections_html(locale_id: str) -> str:
@@ -709,7 +713,7 @@ def contexts_sections_html(locale_id: str) -> str:
             if record["href"]:
                 link = (
                     f'            <p class="contexts-record-link"><a href="{html.escape(record["href"], quote=True)}">'
-                    f'{html.escape(record["link_label"])}</a></p>\n'
+                    f'{contexts_numbers(record["link_label"])}</a></p>\n'
                 )
             credit = ""
             if not (section["id"] == "public-records" and record["credit"] == "Hanpu Li"):
@@ -717,9 +721,11 @@ def contexts_sections_html(locale_id: str) -> str:
                     f'            <p class="contexts-credit"><span>{html.escape(copy["credit_label"])}</span> '
                     f'{html.escape(record["credit"])}</p>\n'
                 )
+            # A year stays in the monospaced figures; a word ("current") is a note in the serif.
+            date_cls = "contexts-date" if any(ch.isdigit() for ch in record["date"]) else "contexts-date contexts-label"
             records.append(
                 '        <article class="contexts-record">\n'
-                f'          <p class="contexts-date">{html.escape(record["date"])}</p>\n'
+                f'          <p class="{date_cls}">{html.escape(record["date"])}</p>\n'
                 '          <div class="contexts-record-main">\n'
                 f'            <h3>{html.escape(record["title"])}</h3>\n'
                 f'            <p class="contexts-detail">{html.escape(record["detail"])}</p>\n'
@@ -729,13 +735,11 @@ def contexts_sections_html(locale_id: str) -> str:
                 '        </article>'
             )
         blocks.append(
-            f'    <section class="about-section contexts-section" id="{html.escape(section["id"], quote=True)}">\n'
-            '      <div class="about-section-head">\n'
-            f'        <p class="about-section-no">{html.escape(section["number"])}</p>\n'
-            f'        <h2>{html.escape(section["title"])}</h2>\n'
-            f'        <p class="about-section-dek">{html.escape(section["dek"])}</p>\n'
-            '      </div>\n'
-            '      <div class="about-section-copy contexts-section-copy">\n'
+            f'    <section class="about-section contexts-section z-asec" id="{html.escape(section["id"], quote=True)}" '
+            f'aria-labelledby="heading-{html.escape(section["id"], quote=True)}">\n'
+            '      ' + ZI.numbered_head(section["number"], "heading-" + section["id"], html.escape(section["title"]),
+                                      html.escape(section["dek"]), locale_id) + '\n'
+            '      <div class="about-section-copy contexts-section-copy z-abody">\n'
             '        <div class="contexts-records">\n'
             + "\n".join(records)
             + '\n        </div>\n'
@@ -771,7 +775,7 @@ def font_preloads(locale_id: str, page: str) -> str:
     )
 
 
-def reading_tools(locale: dict[str, Any], *, inert: bool = False) -> str:
+def reading_tools(locale: dict[str, Any], *, inert: bool = False, locale_id: str | None = None) -> str:
     reading = locale["common"]["reading"]
     label = html.escape(reading["label"])
     title = html.escape(reading["title"])
@@ -798,7 +802,7 @@ def reading_tools(locale: dict[str, Any], *, inert: bool = False) -> str:
     return (
         f'<{container} class="reading-tools" {label_attr}="{html.escape(reading["label"], quote=True)}">\n'
         '  <details>\n'
-        f'    <summary><span class="reading-tools-mark" aria-hidden="true">Aa</span>'
+        f'    <summary><span class="reading-tools-mark" lang="{ZI.han_lang(locale_id or "zh")}" aria-hidden="true">{"读" if locale_id == "zh-hans" else "讀"}</span>'
         f'<span class="reading-tools-label" aria-hidden="true">{label}</span>'
         f'<span class="visually-hidden">{label}</span></summary>\n'
         '    <div class="reading-panel">\n'
@@ -836,17 +840,18 @@ def notfound_locale_template(locale_id: str) -> str:
     return (
         f'<template id="{template_id}" data-html-lang="{html_lang}" data-title="{title}">\n'
         f'  <a class="skip-link" href="#main">{skip}</a>\n'
-        '  <div class="page-topbar" data-notfound-header>\n'
-        f'    <a class="page-wordmark" href="{home_href}">{primary} '
-        f'<span lang="zh-Hant-HK">{chinese_name}</span></a>\n'
-        f'    <div class="page-nav" data-label="{site_nav_label}" data-notfound-nav>\n'
-        f'      {portfolio_nav_html(locale_id, locale)}\n'
-        '    </div>\n'
-        '    <div class="page-utility">\n'
-        f'      <div class="page-languages" data-label="{language_nav_label}" data-notfound-languages>\n'
+        '  <div class="z-top" data-notfound-header>\n'
+        '    <div class="z-strip">\n'
+        f'      <div class="z-langs" data-label="{language_nav_label}" data-notfound-languages>\n'
         f'        {language_switcher(locale_id, "404")}\n'
         '      </div>\n'
-        f'      {reading_tools(locale, inert=True)}\n'
+        f'      {reading_tools(locale, inert=True, locale_id=locale_id)}\n'
+        '    </div>\n'
+        '    <div class="z-bar">\n'
+        f'      {ZI.brand(page_path(locale_id, "index"), IDENTITY["primary_name"], IDENTITY["chinese_name"])}\n'
+        f'      <div class="z-nav" data-label="{site_nav_label}" data-notfound-nav>\n'
+        f'        {portfolio_nav_html(locale_id, locale)}\n'
+        '      </div>\n'
         '    </div>\n'
         '  </div>\n'
         '  <div class="notfound-shell" data-notfound-main tabindex="-1">\n'
@@ -890,14 +895,14 @@ def notfound_runtime() -> str:
         '    return element;\n'
         '  };\n'
         '  upgrade(".reading-tools", "aside", true);\n'
-        '  upgrade(".page-nav", "nav", true);\n'
-        '  const languageNav = upgrade(".page-languages", "nav", true);\n'
-        '  const topbar = upgrade(".page-topbar", "header");\n'
+        '  upgrade(".z-nav", "nav", true);\n'
+        '  const languageNav = upgrade(".z-langs", "nav", true);\n'
+        '  const topbar = upgrade(".z-top", "header");\n'
         '  const main = upgrade(".notfound-shell", "main");\n'
         '  if (main) { main.id = "main"; main.tabIndex = -1; }\n'
         '  for (const [selector, replacement] of [\n'
         '    [".skip-link", fragment.querySelector(".skip-link")],\n'
-        '    [".page-topbar", topbar],\n'
+        '    [".z-top", topbar],\n'
         '    [".notfound-shell", main],\n'
         '  ]) {\n'
         '    const current = document.querySelector(selector);\n'
@@ -1021,7 +1026,7 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "DESIGN_VOUCHER": design_voucher(locale_id),
         "PV_HREF": page_path(locale_id, "poetry-voucher"),
         "PV_TOC": project_toc(POETRY_VOUCHER[locale_id]),
-        "PV_NOTES": editorial_sections(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], project=True),
+        "PV_NOTES": editorial_sections(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], project=True, locale_id=locale_id),
         "PV_REFERENCES": editorial_references(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id]),
         "PV_SECTION_NUMBER": section_number("work"),
         "PV_PROJECT_NUMBER": project_number("poetry_voucher"),
@@ -1056,7 +1061,7 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "ICON_LINKS": icon_links(),
         "FONT_PRELOADS": font_preloads(locale_id, page),
         "NOTFOUND_RUNTIME": notfound_runtime() if page == "404" and locale_id == ROOT_LOCALE else "",
-        "READING_TOOLS": reading_tools(locale),
+        "READING_TOOLS": reading_tools(locale, locale_id=locale_id),
         "HERO_FOOTNOTE_MARK": hero_footnote_mark,
         "HERO_FOOTNOTE": hero_footnote,
         "HERO_ALIAS": (
@@ -1086,6 +1091,8 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "ABOUT_META_TITLE_ATTR": html.escape(about["meta_title"], quote=True),
         "ABOUT_META_DESCRIPTION_ATTR": html.escape(about["meta_description"], quote=True),
         "ABOUT_EYEBROW": html.escape(about["eyebrow"]),
+        "ABOUT_HEAD": about_head_html(locale_id),
+        "ABOUT_SCOPE_HEAD": ZI.numbered_head("07", "about-scope-heading", html.escape(about["scope_title"]), "", locale_id),
         "ABOUT_TITLE": html.escape(about["title"]),
         "ABOUT_LEDE": html.escape(about["lede"]),
         "ABOUT_PRINCIPLE": html.escape(about["principle"]),
@@ -1114,6 +1121,8 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "CONTEXTS_META_DESCRIPTION_ATTR": html.escape(contexts["meta_description"], quote=True),
         "CONTEXTS_EYEBROW": html.escape(contexts["eyebrow"]),
         "CONTEXTS_TITLE": html.escape(contexts["title"]),
+        "CONTEXTS_HEAD": ZI.section_head("profile", locale_id, "contexts-title", html.escape(contexts["title"]),
+                                         html.escape(contexts["eyebrow"]), level_tag="h1"),
         "CONTEXTS_LEDE": html.escape(contexts["lede"]),
         "CONTEXTS_PRINCIPLE": html.escape(contexts["principle"]),
         "CONTEXTS_SECTIONS": contexts_sections_html(locale_id),
@@ -1163,11 +1172,18 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
     }
 
 
+def home_specials(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str, Any]:
+    values = specials_for(locale_id, page, locale)
+    if page == "index":
+        values["HOME_MAIN"] = HomeZi(sys.modules[__name__]).main(locale_id, locale, values)
+    return values
+
+
 def render_page(locale_id: str, page: str, locale: dict[str, Any]) -> str:
     if page in {"ci", "shi"}:
         return PoetryPages(sys.modules[__name__]).legacy(page,locale_id,locale)
     template = (TEMPLATES / f"{page}.html").read_text(encoding="utf-8")
-    return render_template(template, locale, specials_for(locale_id, page, locale))
+    return render_template(template, locale, home_specials(locale_id, page, locale))
 
 
 def build(check: bool = False) -> list[Path]:
@@ -1345,7 +1361,7 @@ def build(check: bool = False) -> list[Path]:
                     "SOCIAL_META": essay_social,
                     "STRUCTURED_DATA": essay_structured_data,
                     "ICON_LINKS": icon_links(),
-                    "READING_TOOLS": reading_tools(locale),
+                    "READING_TOOLS": reading_tools(locale, locale_id=lid),
                     "PRIMARY_NAME": html.escape(IDENTITY["primary_name"]),
                     "CHINESE_NAME": html.escape(IDENTITY["chinese_name"]),
                     "HOME_HREF": page_path(lid, "index"),

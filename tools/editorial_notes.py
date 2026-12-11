@@ -7,6 +7,8 @@ not a second set of editable prices in a template.
 from __future__ import annotations
 
 import html
+
+import zi_layout as ZI
 import json
 import re
 from pathlib import Path
@@ -142,7 +144,7 @@ def implementation_html(copy: dict) -> str:
     )
 
 
-def sections_html(sections: list[dict], copy: dict, project: bool = False) -> str:
+def sections_html(sections: list[dict], copy: dict, project: bool = False, locale_id: str = "en") -> str:
     used = reference_ids(sections)
     blocks: list[str] = []
     for section in sections:
@@ -162,12 +164,10 @@ def sections_html(sections: list[dict], copy: dict, project: bool = False) -> st
                 '<div><dt>' + html.escape(f["label"]) + '</dt><dd>' + html.escape(f["value"]) + '</dd></div>'
                 for f in facts) + '</dl>'
         blocks.append(
-            f'<section class="about-section editorial-section" id="{sid}" aria-labelledby="heading-{sid}">'
-            '<div class="about-section-head">'
-            f'<p class="about-section-no">{html.escape(section["number"])}</p>'
-            f'<h2 id="heading-{sid}">{html.escape(section["title"])}</h2>'
-            f'<p class="about-section-dek">{html.escape(section["dek"])}</p></div>'
-            f'<div class="about-section-copy">{body}{feature}</div></section>'
+            f'<section class="about-section editorial-section z-asec" id="{sid}" aria-labelledby="heading-{sid}">'
+            + ZI.numbered_head(section["number"], f"heading-{section['id']}", html.escape(section["title"]),
+                               html.escape(section["dek"]), locale_id)
+            + f'<div class="about-section-copy z-abody">{body}{feature}</div></section>'
         )
     return "\n".join(blocks)
 

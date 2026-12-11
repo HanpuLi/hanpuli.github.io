@@ -9,8 +9,8 @@
 <link rel="canonical" href="{{POETRY_CANONICAL}}">
 {{POETRY_ALTERNATES}}
 {{SOCIAL_META}}
-<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ecf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
 {{ICON_LINKS}}
 {{FONT_PRELOADS}}
 <script src="/assets/accessibility.js"></script>
@@ -27,11 +27,19 @@
 <body class="literary-page poetry-page {{POETRY_PAGE_CLASS}} locale-{{LOCALE}}">
 <a class="skip-link" href="#poetry-main">{{common.skip_poems}}</a>
 <div class="wrap">
-<header class="page-topbar">
-  <a class="page-wordmark" href="{{HOME_HREF}}">{{PRIMARY_NAME}} <span lang="zh-Hant-HK">{{CHINESE_NAME}}</span></a>
-  <nav class="page-nav" aria-label="{{common.site_nav_label_attr}}">{{PORTFOLIO_NAV}}</nav>
-  <div class="page-utility"><nav class="page-languages" aria-label="{{common.language_nav_label_attr}}">{{LANG_SWITCHER}}</nav></div>
-  {{READING_TOOLS}}
+<header class="z-top">
+  <div class="z-strip">
+    <nav class="z-langs" aria-label="{{common.language_nav_label_attr}}">
+      {{LANG_SWITCHER}}
+    </nav>
+    {{READING_TOOLS}}
+  </div>
+  <div class="z-bar">
+    <a class="z z2 z-brand" href="{{HOME_HREF}}" aria-label="{{CHINESE_NAME}} {{PRIMARY_NAME}}"><span class="z-big" lang="zh-Hant-HK">{{CHINESE_NAME}}</span><span class="z-nt"><span class="z-label">{{PRIMARY_NAME}}</span></span></a>
+    <nav class="z-nav" aria-label="{{common.site_nav_label_attr}}">
+      {{PORTFOLIO_NAV}}
+    </nav>
+  </div>
 </header>
 <main id="poetry-main" tabindex="-1">
   <header class="page-intro poetry-intro">

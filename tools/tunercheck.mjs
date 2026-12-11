@@ -45,12 +45,12 @@ try {
   expect(await page.locator('[data-grid-col]').count() === 12, "element grid editor should render 12 visual columns");
 
   // Existing global tuning remains available.
-  const beforeGlobal = await page.$eval(".site-home .hero h1", el => getComputedStyle(el).fontSize);
+  const beforeGlobal = await page.$eval(".z-home .z-name .z-big", el => getComputedStyle(el).fontSize);
   await page.$eval('[data-control="hero-size"]', el => {
     el.value = "150";
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  expect(await page.$eval(".site-home .hero h1", el => getComputedStyle(el).fontSize) === "150px", "global hero-size control should still work");
+  expect(await page.$eval(".z-home .z-name .z-big", el => getComputedStyle(el).fontSize) === "150px", "global hero-size control should still work");
 
   const originalHTML = await page.$eval("#hero-title", el => el.innerHTML);
   await page.click("[data-pick]");
@@ -66,7 +66,7 @@ try {
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
   expect(await page.$eval("#hero-title", el => getComputedStyle(el).width) === "500px", "visual width control should yield 500px");
-  expect(await page.$eval(".hero-cover", el => getComputedStyle(el).width) !== "500px", "element width must not spill to another element");
+  expect(await page.$eval(".z-cover", el => getComputedStyle(el).width) !== "500px", "element width must not spill to another element");
 
   // Box model: numeric steppers, not CSS text.
   await page.$eval('[data-box-prop="margin-top"]', el => {
@@ -86,12 +86,11 @@ try {
   await page.click('[data-nudge="1,0"]');
   expect((await page.$eval("#hero-title", el => getComputedStyle(el).translate)).includes("1px"), "nudge control should translate selected element");
 
-  // Visual 12-column editor: drag columns 2 through 6.
-  await page.locator('[data-grid-col="2"]').dispatchEvent("pointerdown", { pointerId: 1, button: 0 });
-  await page.locator('[data-grid-col="6"]').dispatchEvent("pointerenter", { pointerId: 1, buttons: 1 });
-  await page.locator("body").dispatchEvent("pointerup", { pointerId: 1, button: 0 });
-  const gridColumn = await page.$eval("#hero-title", el => getComputedStyle(el).gridColumn);
-  expect(gridColumn.includes("2") && gridColumn.includes("7"), `visual grid editor should set columns 2 / 7, got ${gridColumn}`);
+  // The 12-column editor only acts on children of a 12-column grid. The 大字小注
+  // layout has no such grid, so on the home name it must stay disabled rather than
+  // write a grid-column that does nothing.
+  expect(await page.locator('[data-grid-col="2"]').isDisabled(), "12-column editor should be disabled where the parent is not a 12-column grid");
+  expect(await page.$eval("#hero-title", el => getComputedStyle(el).gridColumn) === "auto", "disabled grid editor must not write grid-column");
 
   // Display choices are buttons rather than a freeform text box.
   await page.click('[data-segment-prop="display"][data-segment-value="block"]');
@@ -127,16 +126,16 @@ try {
   expect(await page.$eval("#hero-title", el => getComputedStyle(el).width) !== "500px", "Reset selected should remove visual width override");
 
   await page.click("[data-reset]");
-  expect(await page.$eval(".site-home .hero h1", el => getComputedStyle(el).fontSize) === beforeGlobal, "Reset all should restore global tuning");
+  expect(await page.$eval(".z-home .z-name .z-big", el => getComputedStyle(el).fontSize) === beforeGlobal, "Reset all should restore global tuning");
 
-  const anchorLink = await page.$eval('.section-nav a[href^="#"]', el => ({
+  const anchorLink = await page.$eval('.z-nav a[href^="#"]', el => ({
     attr: el.getAttribute("href"),
     after: getComputedStyle(el, "::after").content
   }));
   expect(anchorLink.attr?.startsWith("#"), "same-page anchors should remain hash links");
   expect(!/external|外站|外部|extern|externe|внеш/.test(anchorLink.after || ""), "same-page anchors must not receive an external-link label");
 
-  const internalLink = await page.$eval('.language-nav a[href]', el => ({
+  const internalLink = await page.$eval('.z-langs a[href]', el => ({
     attr: el.getAttribute("href"),
     resolved: el.href,
     after: getComputedStyle(el, "::after").content

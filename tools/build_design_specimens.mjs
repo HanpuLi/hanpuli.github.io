@@ -19,16 +19,17 @@ try{
   await page.goto(base+route);await page.addStyleTag({content:'*{content-visibility:visible!important}'});await page.evaluate(()=>document.fonts.ready);
   const result={route,views:{},type:[]};
   for(const width of [1440,390]){
-   await page.setViewportSize({width,height:1100});const node=page.locator('.project-feature');await node.scrollIntoViewIfNeeded();
-   const data=await node.evaluate(el=>{const r=el.getBoundingClientRect(),cs=getComputedStyle(el);const box=n=>{const q=n.getBoundingClientRect();return {x:q.x-r.x,y:q.y-r.y,w:q.width,h:q.height};};return {width:r.width,height:r.height,viewport:innerWidth,gap:parseFloat(cs.columnGap),columns:(cs.gridTemplateColumns.startsWith('subgrid')?getComputedStyle(el.parentElement).gridTemplateColumns:cs.gridTemplateColumns).split(' ').map(parseFloat).filter(Number.isFinite),paddingTop:cs.paddingTop,rule:cs.borderTopWidth,parts:['.project-index','.project-main','.project-proof','.project-evidence-disclosure'].map(s=>({selector:s,...box(el.querySelector(s)),column:getComputedStyle(el.querySelector(s)).gridColumn}))};});
-   if(['zh','zh-hans'].includes(locale)){const ink=await page.evaluate(inspectTypeInk,'.project-feature h3');if(ink.failures.length)throw Error(JSON.stringify({locale,width,ink}));}
+   await page.setViewportSize({width,height:1100});const node=page.locator('.z-feature');await node.scrollIntoViewIfNeeded();
+   const data=await node.evaluate(el=>{const r=el.getBoundingClientRect(),cs=getComputedStyle(el);const box=n=>{const q=n.getBoundingClientRect();return {x:q.x-r.x,y:q.y-r.y,w:q.width,h:q.height};};return {width:r.width,height:r.height,viewport:innerWidth,gap:parseFloat(cs.columnGap)||0,columns:cs.gridTemplateColumns.split(' ').map(parseFloat).filter(Number.isFinite),paddingTop:cs.paddingTop,rule:cs.borderTopWidth,parts:[':scope > .z-mg:not(.z-mg-plates)',':scope > .z-tk',':scope > .z-tk + .z-wide',':scope > .z-mg-plates + .z-wide'].map(s=>({selector:s,...box(el.querySelector(s)),column:getComputedStyle(el.querySelector(s)).gridColumn}))};});
+   if(['zh','zh-hans'].includes(locale)){const ink=await page.evaluate(inspectTypeInk,'.z-feature .z-tt');if(ink.failures.length)throw Error(JSON.stringify({locale,width,ink}));}
    const filename=`site-${locale}-${width}.png`;await node.screenshot({path:path.join(dir,filename)});result.views[width]={...data,file:filename};
   }
   await page.setViewportSize({width:1440,height:1100});
   const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const doc=(await cdp.send('DOM.getDocument')).root.nodeId;
-  for(const selector of ['.project-feature .project-type','.project-feature h3','.project-feature .project-main > p:last-child']){
-   const item=await page.locator(selector).evaluate(el=>{const s=getComputedStyle(el);return {text:el.innerText,family:s.fontFamily,size:parseFloat(s.fontSize),leading:parseFloat(s.lineHeight),tracking:s.letterSpacing,weight:s.fontWeight,transform:s.textTransform};});
-   const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:doc,selector});item.fonts=(await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts.filter(f=>f.glyphCount).map(f=>({family:f.familyName,custom:f.isCustomFont}));result.type.push(item);
+  for(const selector of ['.z-feature > .z-mg:not(.z-mg-plates)','.z-feature .z-tt','.z-feature .z-ab > p:first-child']){
+   const item=await page.locator(selector).evaluate(el=>{const s=getComputedStyle(el);return {text:el.innerText,family:s.fontFamily,size:parseFloat(s.fontSize),leading:parseFloat(s.lineHeight),tracking:s.letterSpacing,weight:s.fontWeight,style:s.fontStyle,transform:s.textTransform};});
+   // The title's words sit inside the external-link spans; ask for the fonts painted there.
+   const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:doc,selector:selector==='.z-feature .z-tt'?'.z-feature .z-tt .z-lt':selector});item.fonts=(await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts.filter(f=>f.glyphCount).map(f=>({family:f.familyName,custom:f.isCustomFont}));result.type.push(item);
   }
   manifest.site[locale]=result;await page.close();console.log('Captured real layout:',locale);
  }

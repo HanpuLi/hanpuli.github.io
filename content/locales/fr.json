@@ -100,6 +100,11 @@
         "instant": "film instantané"
       },
       "note": "Photographie numérique, film 35 mm et film instantané · production, rues, intérieurs.",
+      "positions": {
+        "left": "à gauche",
+        "centre": "au centre",
+        "right": "à droite"
+      },
       "alt": {
         "01": "treillis du toit d’un musée, silhouette sur le parapet",
         "02": "seule au milieu des rangées, un bouquet à côté d’elle",
@@ -136,9 +141,8 @@
       "film_essays_title": "Sur <em>Trainspotting</em>",
       "film_essays_description": "Un essai sur l’échec du soin, suivi à travers la voix off, l’espace et l’assujettissement.",
       "film_essays_meta": "lire l’essai",
-      "first_love_verify": "méthodes / dossier de vérification",
-      "first_love_data": "données de vérification · DOI",
-      "first_love_read": "lire le résumé"
+      "first_love_verify": "Méthodes et dossier de vérification",
+      "first_love_data": "Données de vérification"
     },
     "poetry": {
       "recent": "deux textes récents",
@@ -202,7 +206,7 @@
     "meta_title": "Page introuvable · Hanpu Li",
     "line": "Une étendue d’eau, nette à voir. Pas de barque.",
     "description": "Cette page n’existe pas, ou elle a été déplacée.",
-    "source": "Hanpu Li · A et B · B2 · Tasuoxing",
+    "source": "Hanpu Li, A et B, B2, Tasuoxing",
     "home": "Retour à l’accueil"
   }
 }

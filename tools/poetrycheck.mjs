@@ -291,6 +291,11 @@ assert.match(studioTemplate,/<html lang="zh-Hant-HK"[^>]+data-default-locale="zh
 assert(!/maxlength="(?:160|100|1800)"|£1\.99|\bPV3\b|58 mm \/ 384 dots \/ 1 bit/.test(studioTemplate),'studio duplicated a renderer-owned numeric parameter');
 const overviewTemplate=read('templates/poetry-voucher.html'),homeTemplate=read('templates/index.html');
 assert(overviewTemplate.includes('width="{{PV_FULL_WIDTH}}"')&&overviewTemplate.includes('height="{{PV_FULL_HEIGHT}}"')&&overviewTemplate.includes('/poetry-voucher/sample-full.png'));
-assert(homeTemplate.includes('height="{{PV_EDITORIAL_HEIGHT}}"'));
+assert(homeTemplate.includes('{{HOME_MAIN}}'));
+{
+  const receipt=file('assets/projects/poetry-voucher/poetry-voucher-receipt.png');
+  const [rw,rh]=[receipt.readUInt32BE(16),receipt.readUInt32BE(20)];
+  assert(read('index.html').includes(`poetry-voucher-receipt.png" width="${rw}" height="${rh}"`),'home receipt dimensions must match the PNG');
+}
 assert(!/height="566"/.test(overviewTemplate));
 console.log(`poetrycheck: ${scenes} payment cases, pricing, ${localeRows.length} translation rows, ${data.works.length} paper editions and privacy invariants OK`);

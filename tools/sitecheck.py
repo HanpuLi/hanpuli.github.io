@@ -208,8 +208,8 @@ def check_web_app(errors: list[str]) -> None:
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#f5f2eb",
-        "theme_color": "#f5f2eb",
+        "background_color": "#ecf0ef",
+        "theme_color": "#ecf0ef",
     }
     for key, expected in expected_values.items():
         if manifest.get(key) != expected:

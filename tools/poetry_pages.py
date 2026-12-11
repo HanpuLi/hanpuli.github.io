@@ -97,7 +97,7 @@ class Pages:
             'HOME_HREF':b.page_path(locale,'index'), 'PRIMARY_NAME':esc(b.IDENTITY['primary_name']),
             'CHINESE_NAME':esc(b.IDENTITY['chinese_name']),
             'PORTFOLIO_NAV':b.portfolio_nav_html(locale,copy,current='ci',home_page=False),
-            'LANG_SWITCHER':self.languages(route,locale), 'READING_TOOLS':b.reading_tools(copy),
+            'LANG_SWITCHER':self.languages(route,locale), 'READING_TOOLS':b.reading_tools(copy, locale_id=locale),
             'POETRY_BREADCRUMBS':breadcrumbs, 'POETRY_HEADING':esc(heading),
             'POETRY_INTRO':intro, 'POETRY_SWITCHER':switcher, 'POETRY_CONTENT':content,
             'POETRY_LAYOUT_CONTROL':self.layout_controls(locale, kunten='data-poetry-kanbun-viewer=' in content, layers=layer_ids) if 'data-poetry-classical' in content else self.layer_controls(layer_ids),

@@ -33,39 +33,44 @@
   }
 
   function restoreHome(data) {
-    const heroId = document.querySelector(".hero-id");
-    if (heroId && data.alias && !heroId.querySelector("[data-regional-alias]")) {
+    const aliasSlot = document.querySelector("template[data-regional-alias]");
+    if (aliasSlot && typeof data.alias === "string" && data.alias) {
       const alias = document.createElement("p");
       alias.dataset.regionalAlias = "";
       alias.dataset.regionalIdentity = "";
       alias.textContent = data.alias;
-      const chinese = heroId.querySelector('p[lang="zh-Hant-HK"]');
-      if (chinese) chinese.insertAdjacentElement("afterend", alias);
-      else heroId.prepend(alias);
+      aliasSlot.replaceWith(alias);
     }
 
-    const educationSlot = heroId?.querySelector("template[data-regional-education]");
+    // The service sends one line ("York · … · QMUL"); each item keeps its own line,
+    // in the service's order and spelling.
+    const educationSlot = document.querySelector("template[data-regional-education]");
     if (educationSlot && typeof data.education === "string" && data.education) {
-      const education = document.createElement("p");
-      education.dataset.regionalEducation = "";
-      education.textContent = data.education;
-      educationSlot.replaceWith(education);
+      const fragment = document.createDocumentFragment();
+      for (const item of data.education.split(" · ")) {
+        if (!item.trim()) continue;
+        const line = document.createElement("p");
+        line.dataset.regionalEducation = "";
+        line.textContent = item.trim();
+        fragment.append(line);
+      }
+      educationSlot.replaceWith(fragment);
     }
 
     if (data.ledeNote) {
-      const lede = document.querySelector(".hero-copy .zh-lede");
+      const lede = document.querySelector(".z-hero .z-lede");
       if (lede && !lede.querySelector("[data-regional-footnote-mark]")) {
         const mark = document.createElement("sup");
-        mark.className = "hero-footnote-mark";
+        mark.className = "z-fn-mark";
         mark.dataset.regionalFootnoteMark = "";
         mark.setAttribute("aria-hidden", "true");
         mark.textContent = "*";
         lede.append(mark);
       }
-      const heroCopy = document.querySelector(".hero-copy");
-      if (heroCopy && !document.querySelector("[data-regional-footnote]")) {
+      const holder = document.querySelector(".z-hero .z-s3");
+      if (holder && !document.querySelector("[data-regional-footnote]")) {
         const note = document.createElement("p");
-        note.className = "hero-footnote";
+        note.className = "z-fn";
         note.dataset.regionalFootnote = "";
         note.dataset.regionalIdentity = "";
         note.setAttribute("role", "note");
@@ -73,11 +78,11 @@
         star.setAttribute("aria-hidden", "true");
         star.textContent = "*";
         note.append(star, document.createTextNode(" " + data.ledeNote));
-        heroCopy.insertAdjacentElement("afterend", note);
+        holder.append(note);
       }
     }
 
-    const footer = document.querySelector(".footer-identity");
+    const footer = document.querySelector(".z-foot-id");
     if (footer && data.altName && !footer.querySelector("[data-regional-footer-name]")) {
       const line = document.createElement("p");
       line.dataset.regionalFooterName = "";
@@ -88,12 +93,12 @@
   }
 
   function restoreChronology(data) {
-    const chronology = document.querySelector(".chronology");
+    const chronology = document.querySelector("[data-chronology]");
     if (!chronology || typeof data.time !== "string" || typeof data.text !== "string") return;
     if (chronology.querySelector("[data-conditional-profile-credit]")) return;
 
     const row = document.createElement("div");
-    row.className = "credit";
+    row.className = "z-credit";
     row.dataset.conditionalProfileCredit = "";
     row.dataset.regionalIdentity = "";
 
@@ -103,7 +108,7 @@
     copy.textContent = data.text;
     row.append(time, copy);
 
-    const rows = Array.from(chronology.querySelectorAll(":scope > .credit"));
+    const rows = Array.from(chronology.querySelectorAll(":scope > .z-credit"));
     const next = rows.find((item) => item.querySelector("time")?.textContent?.trim() === "2024");
     if (next) chronology.insertBefore(row, next);
     else chronology.append(row);
@@ -120,7 +125,8 @@
     article.dataset.regionalIdentity = "";
 
     const date = document.createElement("p");
-    date.className = "contexts-date";
+    // A year stays in the monospaced figures; a word is a note in the serif (as built by build_site.py).
+    date.className = /\d/.test(record.date || "") ? "contexts-date" : "contexts-date contexts-label";
     date.textContent = record.date || "";
 
     const main = document.createElement("div");

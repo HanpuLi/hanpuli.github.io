@@ -100,6 +100,11 @@
         "instant": "インスタントフィルム"
       },
       "note": "デジタル写真、35 mmフィルム、インスタントフィルム · 制作現場、街路、室内。",
+      "positions": {
+        "left": "左",
+        "centre": "中央",
+        "right": "右"
+      },
       "alt": {
         "01": "美術館の屋根の格子と、欄干に立つ人物",
         "02": "座席の列に一人、傍らに花束",
@@ -137,8 +142,7 @@
       "film_essays_description": "ケアの破綻を、ヴォイスオーバー、空間、主体化からたどる映画論。",
       "film_essays_meta": "全文を読む",
       "first_love_verify": "方法・検証資料",
-      "first_love_data": "検証データ · DOI",
-      "first_love_read": "要旨を読む"
+      "first_love_data": "検証データ"
     },
     "poetry": {
       "recent": "近作2首",

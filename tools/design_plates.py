@@ -13,16 +13,32 @@ def heading(s):return f'<h3>{e(s)}</h3>'
 def image(name,alt,w,h,cls=''):
  return f'<a class="plate-image-link {cls}" aria-label="{e(alt)}" href="{ASSET}{name}"><img src="{ASSET}{name}" width="{int(w)}" height="{int(h)}" alt="{e(alt)}" loading="lazy" decoding="async"></a>'
 def key(items):return '<ol class="plate-key">'+''.join(f'<li><span>{i:02}</span>{e(s)}</li>' for i,s in enumerate(items,1))+'</ol>'
+def nonzero_px(v):
+ try:return float(str(v).replace('px',''))
+ except ValueError:return 1
 def metric(label,value):return f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
 def source(c,url):return f'<a class="plate-source" href="{e(url)}">{e(c["source"])}</a>'
 def svg_start(w,h):return f'<svg aria-hidden="true" focusable="false" viewBox="0 0 {n(w)} {n(h)}" xmlns="http://www.w3.org/2000/svg">'
+def marker_position(b,parts,placed,r=10):
+ """Where a numbered circle goes: just above its box's top-left corner, outside the
+ box, as long as it touches no other box and no other circle; then above the
+ top-right corner; failing both, inside the box at its top-right corner."""
+ def clear(cx,cy):
+  for o in parts:
+   if o is b:continue
+   if cx+r>o['x'] and cx-r<o['x']+o['w'] and cy+r>o['y'] and cy-r<o['y']+o['h']:return False
+  return all((cx-px)**2+(cy-py)**2>=(2*r+2)**2 for px,py in placed)
+ for cx,cy in ((b['x']+r+1,b['y']-r-2),(b['x']+b['w']-r-1,b['y']-r-2)):
+  if clear(cx,cy):return cx,cy
+ return b['x']+b['w']-r-1,b['y']+r+1
 def site_view(v,c):
  w,h=v['width'],v['height']; lines=[];x=0
  for col in v['columns']:
   lines.append(f'<path class="plate-gridline" d="M {n(x)} 0 V {n(h)} M {n(x+col)} 0 V {n(h)}"/>');x+=col+v['gap']
+ placed=[]
  for i,b in enumerate(v['parts'],1):
   lines.append(f'<rect class="plate-outline" x="{n(b["x"]+.5)}" y="{n(b["y"])}" width="{n(b["w"]-1)}" height="{n(b["h"])}"/>')
-  cy=max(11,b['y']-12);cx=b['x']+11
+  cx,cy=marker_position(b,v['parts'],placed);placed.append((cx,cy))
   lines.append(f'<circle class="plate-dot" cx="{n(cx)}" cy="{n(cy)}" r="10"/><text class="plate-number" x="{n(cx)}" y="{n(cy+3.5)}">{i}</text>')
  title=c['desktop'] if v['viewport']==1440 else c['mobile']
  return f'<div class="plate-view"><h4>{e(title)}</h4><div class="plate-overlay">{image(v["file"],title,w,h)}{svg_start(w,h)}'+''.join(lines)+'</svg></div>'+f'<a class="plate-source" href="{ASSET}{v["file"]}">{e(c["enlarge"])}</a></div>'
@@ -33,7 +49,7 @@ def site_html(locale):
  out.append(f'<figure class="site-visual-grammar design-atlas" aria-labelledby="site-design-title"><figcaption id="site-design-title"><h2>{e(c["site_title"])}</h2></figcaption>{para(c["site_intro"])}')
  out.append('<section class="design-plate">'+heading(c['layout_title'])+para(c['layout_note']))
  out.append(site_view(d,c))
- out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+n(min(d['columns']))+'–'+n(max(d['columns']))+' CSS px')+metric(c['gap_label'],n(d['gap'])+' CSS px')+metric(c['rule_label'],d['rule'])+metric(c['padding_label'],d['paddingTop'])+'</dl>')
+ out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+n(min(d['columns']))+'–'+n(max(d['columns']))+' CSS px')+metric(c['gap_label'],n(d['gap'])+' CSS px')+''.join(metric(c[k],d[f]) for k,f in (('rule_label','rule'),('padding_label','paddingTop')) if nonzero_px(d[f]))+'</dl>')
  out.append('<div class="plate-responsive">'+site_view(m,c)+'<div>'+key(c['anchors'])+para(c['site_end'])+source(c,s['route']+'#work')+'</div></div></section>')
  out.append('<section class="design-plate">'+heading(c['type_title'])+para(c['type_intro'])+'<div class="plate-type-list">')
  for i,t in enumerate(s['type']):
@@ -76,7 +92,7 @@ def specimen_css():
  out=['/* Generated from measured browser styles by tools/build_site.py. */']
  for locale,s in measurement()['site'].items():
   for i,t in enumerate(s['type']):
-   out.append(f'.design-atlas .measured-{locale}-{i}'+'{'+f'font-family:{t["family"]};font-size:{t["size"]}px;line-height:{n(sample_leading(t))};letter-spacing:{t["tracking"]};font-weight:{t["weight"]};text-transform:{t["transform"]}'+'}')
+   out.append(f'.design-atlas .measured-{locale}-{i}'+'{'+f'font-family:{t["family"]};font-size:{t["size"]}px;line-height:{n(sample_leading(t))};letter-spacing:{t["tracking"]};font-weight:{t["weight"]};font-style:{t["style"]};text-transform:{t["transform"]}'+'}')
  return '\n'.join(out)+'\n'
 
 def column_ruler():

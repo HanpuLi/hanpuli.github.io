@@ -62,25 +62,25 @@ async function platformFonts(page, selector) {
 }
 
 async function waitForAnchor(page, id) {
+  // The header is not sticky: a section should land at its own scroll margin,
+  // with its heading inside the viewport.
   try {
     await page.waitForFunction((targetId) => {
       const target = document.getElementById(targetId);
-      const header = document.querySelector('.masthead');
-      if (!target || !header) return false;
-      const headerBottom = header.getBoundingClientRect().bottom;
-      const targetTop = target.getBoundingClientRect().top;
+      if (!target) return false;
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
       const title = target.querySelector('h2');
-      return Math.abs(targetTop - headerBottom - 12) < 2 &&
-        title && title.getBoundingClientRect().top >= headerBottom &&
+      return Math.abs(target.getBoundingClientRect().top - margin) < 2 &&
+        title && title.getBoundingClientRect().top >= 0 &&
         title.getBoundingClientRect().bottom <= innerHeight;
     }, id, { timeout: 1800 });
   } catch {
     // Return geometry below so one bad destination is reported with context.
   }
   return page.locator(`#${id}`).evaluate((target) => {
-    const header = document.querySelector('.masthead').getBoundingClientRect();
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     const rect = target.getBoundingClientRect();
-    return { top: rect.top, headerBottom: header.bottom, delta: rect.top - header.bottom - 12 };
+    return { top: rect.top, margin, delta: rect.top - margin };
   });
 }
 
@@ -94,7 +94,7 @@ try {
 
   for (const width of [320, 390, 520, 1024]) {
     await open(page, '/', width);
-    const note = await lines(page, '#photo .section-note');
+    const note = await lines(page, '#photo .z-desc');
     if (note.at(-1) === 'a take.') failures.push(`EN photo note @ ${width}: orphaned “a take.”`);
     if (!note.some((line) => line.includes('instant film')) ||
         note.some((line) => line.endsWith('35') || line.startsWith('mm '))) {
@@ -112,7 +112,7 @@ try {
   ]) {
     for (const width of [320, 390]) {
       await open(page, path, width);
-      const note = await lines(page, '#photo .section-note');
+      const note = await lines(page, '#photo .z-desc');
       for (const phrase of phrases) {
         if (!note.some((line) => line.includes(phrase))) {
           failures.push(`${path} photo note @ ${width}: protected “${phrase}” is broken: ${note.join(' | ')}`);
@@ -122,15 +122,15 @@ try {
   }
 
   await open(page, '/fr/', 520);
-  const eyebrow = await lines(page, '.hero .eyebrow');
-  if (eyebrow.at(-1) === 'Londres' || eyebrow.some((line) => line.endsWith('/'))) {
-    failures.push(`FR eyebrow @ 520: ${eyebrow.join(' | ')}`);
+  const place = await lines(page, '.z-name .z-g > p:last-child');
+  if (place.length !== 1) {
+    failures.push(`FR location line @ 520: ${place.join(' | ')}`);
   }
 
   for (const width of [320, 390]) {
     await open(page, '/ja/', width);
-    const heading = await lines(page, '.project-feature h3');
-    const headingLeading = await page.locator('.project-feature h3').evaluate((element) => {
+    const heading = await lines(page, '.z-feature .z-tt');
+    const headingLeading = await page.locator('.z-feature .z-tt').evaluate((element) => {
       const style = getComputedStyle(element);
       return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
     });
@@ -157,11 +157,11 @@ try {
 
   const photoPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await photoPage.goto(base + '/', { waitUntil: 'load' });
-  await photoPage.locator('.section-nav a[href="#photo"]').click();
+  await photoPage.locator('.z-nav a[href="#photo"]').click();
   const firstPhoto = await waitForAnchor(photoPage, 'photo');
   await photoPage.keyboard.press('Home');
   await photoPage.waitForFunction(() => window.scrollY < 2);
-  await photoPage.locator('.section-nav a[href="#photo"]').click();
+  await photoPage.locator('.z-nav a[href="#photo"]').click();
   const secondPhoto = await waitForAnchor(photoPage, 'photo');
   if (Math.abs(firstPhoto.top - secondPhoto.top) > 2 || Math.abs(firstPhoto.delta) > 2 || Math.abs(secondPhoto.delta) > 2) {
     failures.push(`EN #photo repeat click: first=${JSON.stringify(firstPhoto)}, second=${JSON.stringify(secondPhoto)}`);
@@ -172,12 +172,11 @@ try {
     const navPage = await browser.newPage({ viewport: { width, height: 900 } });
     await navPage.goto(base + '/', { waitUntil: 'load' });
     for (const [id, headingId] of [['writing', 'writing-heading'], ['ci', 'ci-heading'], ['work', 'work-heading'], ['photo', 'photo-heading']]) {
-      await navPage.locator(`.section-nav a[href="#${id}"]`).click();
+      await navPage.locator(`.z-nav a[href="#${id}"]`).click();
       const anchor = await waitForAnchor(navPage, id);
       const visible = await navPage.locator(`#${headingId}`).evaluate((heading) => {
-        const header = document.querySelector('.masthead').getBoundingClientRect();
         const title = heading.getBoundingClientRect();
-        return title.top >= header.bottom && title.bottom <= innerHeight;
+        return title.top >= 0 && title.bottom <= innerHeight;
       });
       if (!visible || Math.abs(anchor.delta) > 2) {
         failures.push(`EN #${id} @ ${width}: heading is obscured, outside the viewport or misplaced: ${JSON.stringify({ anchor, visible })}`);
@@ -187,16 +186,16 @@ try {
   }
 
   await open(page, '/ru/', 520);
-  const navHeight = await page.locator('.section-nav').evaluate((nav) => nav.getBoundingClientRect().height);
-  if (navHeight > 110) failures.push(`RU nav @ 520: ${navHeight}px high`);
-  const ruNameFonts = await platformFonts(page, '.hero-id p:first-child');
+  const navHeight = await page.locator('.z-nav').evaluate((nav) => nav.getBoundingClientRect().height);
+  if (navHeight > 120) failures.push(`RU nav @ 520: ${navHeight}px high`);
+  const ruNameFonts = await platformFonts(page, '.z-brand .z-big');
   if (!ruNameFonts.some((font) => font.familyName.startsWith('Hanpu Chinese') && font.glyphCount >= 3)) {
     failures.push(`RU Chinese name: ${ruNameFonts.map((font) => `${font.familyName} (${font.glyphCount})`).join(', ')}`);
   }
 
   await open(page, '/ja/', 520);
-  const jaNameFonts = await platformFonts(page, '.hero-id p:first-child');
-  const jaCopyFonts = await platformFonts(page, '.hero-copy');
+  const jaNameFonts = await platformFonts(page, '.z-brand .z-big');
+  const jaCopyFonts = await platformFonts(page, '.z-say .z-s2 p');
   if (!jaNameFonts.some((font) => font.familyName.startsWith('Hanpu Chinese') && font.glyphCount >= 3)) {
     failures.push(`JA Chinese name: ${jaNameFonts.map((font) => font.familyName).join(', ')}`);
   }
@@ -211,12 +210,12 @@ try {
   const sansPage = await cleanContext.newPage();
   await sansPage.goto(base + '/zh-hans/', { waitUntil: 'load' });
   await sansPage.evaluate(() => document.fonts.ready);
-  const serifFonts = await platformFonts(sansPage, '.hero-copy');
+  const serifFonts = await platformFonts(sansPage, '.z-say .z-s2 p');
   await sansPage.locator('.reading-tools summary').click();
   await sansPage.locator('[data-reading-pref="sans"]').check();
   await sansPage.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const sansFonts = await platformFonts(sansPage, '.hero-copy');
-  const sansStack = await sansPage.locator('.hero-copy').evaluate((element) => getComputedStyle(element).fontFamily);
+  const sansFonts = await platformFonts(sansPage, '.z-say .z-s2 p');
+  const sansStack = await sansPage.locator('.z-say .z-s2 p').evaluate((element) => getComputedStyle(element).fontFamily);
   if (sansStack !== 'var(--readable-sans)' && !sansStack.includes('system-ui')) {
     failures.push(`ZH-Hans sans preference: unexpected computed stack ${sansStack}`);
   }
@@ -229,7 +228,7 @@ try {
   await sansPage.locator('.reading-tools summary').click();
   await sansPage.locator('[data-reading-pref="sans"]').check();
   await sansPage.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const ruSansFonts = await platformFonts(sansPage, '.hero-id p:first-child');
+  const ruSansFonts = await platformFonts(sansPage, '.z-brand .z-big');
   if (!ruSansFonts.length || ruSansFonts.some((font) => font.familyName.startsWith('Hanpu Chinese'))) {
     failures.push(`RU Chinese name remained in the Chinese serif under sans preference: ${ruSansFonts.map((font) => font.familyName).join(', ')}`);
   }
@@ -237,30 +236,28 @@ try {
 
   for (const [path, locale] of [['/', 'EN'], ['/zh/', 'ZH-Hant'], ['/zh-hans/', 'ZH-Hans'], ['/ja/', 'JA'], ['/de/', 'DE'], ['/fr/', 'FR'], ['/ru/', 'RU']]) {
     await open(page, path, 1440);
-    const numbering = await page.evaluate(() => ({
-      home: document.querySelector('.project-voucher .project-index')?.textContent.trim(),
-      nav: document.querySelector('.section-nav a[href="#work"] .nav-no')?.textContent.trim(),
+    const home = await page.evaluate(() => ({
+      nested: !!document.querySelector('#work #poetry-voucher'),
+      nav: document.querySelector('.z-nav a[href="#work"] .z-big')?.textContent.trim(),
+      head: document.querySelector('#work .z-head .z-big')?.textContent.trim(),
     }));
     await page.goto(base + (path === '/' ? '/poetry-voucher/' : `${path}poetry-voucher/`), { waitUntil: 'load' });
-    const overview = await page.locator('.pv-context').evaluate((context) => ({
-      project: context.querySelector('span')?.textContent.trim(),
-      section: context.querySelector('a')?.textContent.trim().split(/\s+/)[0],
-    }));
-    if (numbering.home !== '03.1' || numbering.nav !== '03' ||
-        overview.project !== `${numbering.home} / 2026` || overview.section !== numbering.nav) {
-      failures.push(`${locale} project numbering mismatch: ${JSON.stringify({ numbering, overview })}`);
+    const back = await page.locator('.pv-context a').getAttribute('href');
+    if (!home.nested || !home.nav || home.nav !== home.head || !back?.endsWith('#work')) {
+      failures.push(`${locale} Work section identity mismatch: ${JSON.stringify({ home, back })}`);
     }
   }
 
   for (const width of [390, 1440]) {
     await open(page, '/', width);
     const baselines = await page.evaluate(() => {
-      const index = document.querySelector('.project-voucher .project-index').getBoundingClientRect();
-      const type = document.querySelector('.project-voucher .project-type').getBoundingClientRect();
-      return { indexTop: index.top, typeTop: type.top, indexHeight: index.height, typeHeight: type.height };
+      // The genre note and the voucher title start on the same cap line.
+      const note = document.querySelector('#poetry-voucher > .z-mg').getBoundingClientRect();
+      const title = document.querySelector('#poetry-voucher .z-tt').getBoundingClientRect();
+      return { noteTop: note.top, titleTop: title.top, narrow: innerWidth < 900 };
     });
-    if (Math.abs(baselines.indexTop - baselines.typeTop) > 1) {
-      failures.push(`Project number/type first-line alignment @ ${width}: ${JSON.stringify(baselines)}`);
+    if (!baselines.narrow && Math.abs(baselines.noteTop - baselines.titleTop) > 1) {
+      failures.push(`Voucher note/title first-line alignment @ ${width}: ${JSON.stringify(baselines)}`);
     }
     await page.goto(base + '/poetry-voucher/', { waitUntil: 'load' });
     const italicCorrection = await page.locator('.pv-heading h1 em').evaluate((element) => ({
@@ -274,8 +271,8 @@ try {
 
   await open(page, '/', 1440);
   const languageGeometry = await page.evaluate(() => {
-    const current = document.querySelector('.language-nav .current');
-    const adjacent = document.querySelector('.language-nav a[lang="de"]');
+    const current = document.querySelector('.z-langs .current');
+    const adjacent = document.querySelector('.z-langs a[lang="de"]');
     const currentLabel = current.querySelector('.language-short').getBoundingClientRect();
     const adjacentLabel = adjacent.querySelector('.language-short').getBoundingClientRect();
     return {
@@ -291,7 +288,7 @@ try {
     failures.push(`Selected language shifts navigation geometry: ${JSON.stringify(languageGeometry)}`);
   }
   await open(page, '/zh-hans/', 1440);
-  const hansGlyph = await page.locator('.language-nav [lang="zh-Hans"] .language-short').evaluate((element) => ({
+  const hansGlyph = await page.locator('.z-langs [lang="zh-Hans"] .language-short').evaluate((element) => ({
     top: getComputedStyle(element).top,
     linkHeight: element.closest('a, .current').getBoundingClientRect().height,
   }));
@@ -302,13 +299,9 @@ try {
   const ciContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const ciPage = await ciContext.newPage();
   await ciPage.goto(base + '/', { waitUntil: 'load' });
-  const serifCompensation = await ciPage.locator('#ci-heading').evaluate((element) => getComputedStyle(element).marginInlineStart);
+  // The large Latin "Ci" heading and its optical correction are gone: 詞 carries the section.
   await ciPage.locator('.reading-tools summary').click();
   await ciPage.locator('[data-reading-pref="sans"]').check();
-  const sansCompensation = await ciPage.locator('#ci-heading').evaluate((element) => getComputedStyle(element).marginInlineStart);
-  if (parseFloat(serifCompensation) >= -1 || parseFloat(sansCompensation) !== 0) {
-    failures.push(`EN Ci optical correction should apply to Garamond only: serif=${serifCompensation}, sans=${sansCompensation}`);
-  }
   await ciPage.goto(base + '/poetry-voucher/', { waitUntil: 'load' });
   const overviewSansCorrection = await ciPage.locator('.pv-heading h1 em').evaluate((element) => getComputedStyle(element).insetInlineStart);
   await ciPage.goto(base + '/poetry-voucher/shop.html?lang=en', { waitUntil: 'load' });

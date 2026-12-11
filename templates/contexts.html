@@ -9,8 +9,8 @@
 <link rel="canonical" href="{{CANONICAL_URL}}">
 {{HREFLANG_LINKS}}
 {{SOCIAL_META}}
-<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ecf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
 {{ICON_LINKS}}
 {{FONT_PRELOADS}}
 <script src="{{ASSET_PREFIX}}assets/accessibility.js"></script>
@@ -22,35 +22,40 @@
 <a class="skip-link" href="#main">{{common.skip_content}}</a>
 <div class="wrap">
 
-  <header class="page-topbar">
-    <a class="page-wordmark" href="{{HOME_HREF}}">{{PRIMARY_NAME}} <span lang="zh-Hant-HK">{{CHINESE_NAME}}</span></a>
-    <nav class="page-nav" aria-label="{{common.site_nav_label_attr}}">
-      {{PORTFOLIO_NAV}}
-    </nav>
-    <div class="page-utility">
-      <nav class="page-languages" aria-label="{{common.language_nav_label_attr}}">
+  <header class="z-top">
+    <div class="z-strip">
+      <nav class="z-langs" aria-label="{{common.language_nav_label_attr}}">
         {{LANG_SWITCHER}}
       </nav>
+      {{READING_TOOLS}}
     </div>
-    {{READING_TOOLS}}
+    <div class="z-bar">
+      <a class="z z2 z-brand" href="{{HOME_HREF}}" aria-label="{{CHINESE_NAME}} {{PRIMARY_NAME}}"><span class="z-big" lang="zh-Hant-HK">{{CHINESE_NAME}}</span><span class="z-nt"><span class="z-label">{{PRIMARY_NAME}}</span></span></a>
+      <nav class="z-nav" aria-label="{{common.site_nav_label_attr}}">
+        {{PORTFOLIO_NAV}}
+      </nav>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <header class="about-hero contexts-hero">
-      <p class="about-eyebrow">{{CONTEXTS_EYEBROW}}</p>
-      <h1>{{CONTEXTS_TITLE}}</h1>
-      <div class="about-intro">
-        <p class="about-lede">{{CONTEXTS_LEDE}}</p>
-        <p class="about-principle">{{CONTEXTS_PRINCIPLE}}</p>
+    <section class="z-about" aria-labelledby="contexts-title">
+      <div class="z-aband">
+        {{CONTEXTS_HEAD}}
+        <div class="z-asay">
+          <p class="z-alede">{{CONTEXTS_LEDE}}</p>
+          <p>{{CONTEXTS_PRINCIPLE}}</p>
+        </div>
       </div>
-    </header>
+    </section>
 
 {{CONTEXTS_SECTIONS}}
   </main>
 
-  <footer class="page-footer about-footer">
-    <p><a href="{{HOME_HREF}}">{{PRIMARY_NAME}}</a></p>
-    <p class="page-footer-context"><a href="{{ABOUT_HREF}}">{{ABOUT_LINK_LABEL}}</a></p>
+  <footer class="z-foot">
+    <div class="z-foot-id">
+      <a class="z z2 z-brand" href="{{HOME_HREF}}" aria-label="{{CHINESE_NAME}} {{PRIMARY_NAME}}"><span class="z-big" lang="zh-Hant-HK">{{CHINESE_NAME}}</span><span class="z-nt"><span class="z-label">{{PRIMARY_NAME}}</span></span></a>
+    </div>
+    <p class="z-links"><a href="{{ABOUT_HREF}}">{{ABOUT_LINK_LABEL}}</a></p>
   </footer>
 
 </div>

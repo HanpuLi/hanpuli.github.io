@@ -5,115 +5,94 @@
       "route": "/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 642.359375,
+          "width": 350,
+          "height": 1245.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.515625,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 20,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 259.71875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 30,
+              "w": 350,
+              "h": 219,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 312.3125,
-              "w": 291,
-              "h": 193.703125,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 289,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 526.015625,
-              "w": 291,
-              "h": 94.75,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 549,
+              "w": 350,
+              "h": 696.78125,
+              "column": "1"
             }
           ],
           "file": "site-en-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 386.015625,
+          "width": 1344,
+          "height": 558.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.140625,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 61.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 250.4375,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 165,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 77.6875,
-              "w": 330.96875,
-              "h": 202.703125,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 213,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 312.0625,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 309,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-en-1440.png"
@@ -121,16 +100,17 @@
       },
       "type": [
         {
-          "text": "RESEARCH · REMOTE SENSING · POLITICAL ECONOMY",
-          "family": "\"Courier Prime\", \"Cousine RU\", \"Site Mono Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "text": "research · remote sensing · political economy",
+          "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "italic",
+          "transform": "none",
           "fonts": [
             {
-              "family": "Courier Prime",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
@@ -138,10 +118,11 @@
         {
           "text": "The Material Footprint of Virtual Production",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 54,
-          "leading": 52.92,
-          "tracking": "-1.62px",
+          "size": 36,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -153,10 +134,11 @@
         {
           "text": "The completed spatial phase of an ongoing study of the Shepperton Studios expansion, testing low-carbon discourse against land-cover change, thermal evidence and the planning record.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -171,115 +153,94 @@
       "route": "/zh/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 580.6875,
+          "width": 350,
+          "height": 1192.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.515625,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 20,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 234.421875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 30,
+              "w": 350,
+              "h": 166,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 287.015625,
-              "w": 291,
-              "h": 193.703125,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 236,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 500.71875,
-              "w": 291,
-              "h": 58.375,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 496,
+              "w": 350,
+              "h": 696.78125,
+              "column": "1"
             }
           ],
           "file": "site-zh-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 338.28125,
+          "width": 1344,
+          "height": 558.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.140625,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 37.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 202.703125,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 165,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 29.953125,
-              "w": 330.96875,
-              "h": 202.703125,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 213,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 264.328125,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 309,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-zh-1440.png"
@@ -288,19 +249,20 @@
       "type": [
         {
           "text": "研究 · 遙感 · 政治經濟學",
-          "family": "\"Courier Prime\", \"Cousine RU\", \"Site Mono Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "normal",
+          "transform": "none",
           "fonts": [
             {
               "family": "Hanpu Chinese",
               "custom": true
             },
             {
-              "family": "Courier Prime",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
@@ -308,10 +270,11 @@
         {
           "text": "虛擬製作的物質足跡",
           "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti TC\", \"Songti SC\", serif",
-          "size": 54,
-          "leading": 70.2,
-          "tracking": "-1.62px",
+          "size": 30,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -323,10 +286,11 @@
         {
           "text": "一項持續研究已完成的空間階段：以 Shepperton Studios 擴建為對象，把低碳敘事與地表覆蓋變化、熱環境證據及規劃紀錄逐一對照。",
           "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti TC\", \"Songti SC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -349,115 +313,94 @@
       "route": "/zh-hans/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 580.6875,
+          "width": 350,
+          "height": 1192.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.515625,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 20,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 234.421875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 30,
+              "w": 350,
+              "h": 166,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 287.015625,
-              "w": 291,
-              "h": 193.703125,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 236,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 500.71875,
-              "w": 291,
-              "h": 58.375,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 496,
+              "w": 350,
+              "h": 696.78125,
+              "column": "1"
             }
           ],
           "file": "site-zh-hans-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 338.28125,
+          "width": 1344,
+          "height": 558.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.140625,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 37.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 202.703125,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 165,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 29.953125,
-              "w": 330.96875,
-              "h": 202.703125,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 213,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 264.328125,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 309,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-zh-hans-1440.png"
@@ -466,30 +409,32 @@
       "type": [
         {
           "text": "研究 · 遥感 · 政治经济学",
-          "family": "\"Courier Prime\", \"Cousine RU\", \"Site Mono Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", \"Songti SC\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "normal",
+          "transform": "none",
           "fonts": [
             {
               "family": "Hanpu Chinese",
               "custom": true
             },
             {
-              "family": "Courier Prime",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
         },
         {
           "text": "虚拟制作的物质足迹",
-          "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti SC\", serif",
-          "size": 54,
-          "leading": 70.2,
-          "tracking": "-1.62px",
+          "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti TC\", \"Songti SC\", serif",
+          "size": 30,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -500,11 +445,12 @@
         },
         {
           "text": "一项持续研究已完成的空间阶段：以 Shepperton Studios 扩建为对象，把低碳叙事与地表覆盖变化、热环境证据及规划记录逐一对照。",
-          "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti SC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -527,115 +473,94 @@
       "route": "/ja/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 568.3125,
+          "width": 350,
+          "height": 1265.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.515625,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 20,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 235.421875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 30,
+              "w": 350,
+              "h": 219,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 288.015625,
-              "w": 291,
-              "h": 193.703125,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 289,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 501.71875,
-              "w": 291,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 549,
+              "w": 350,
+              "h": 716.78125,
+              "column": "1"
             }
           ],
           "file": "site-ja-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 403.296875,
+          "width": 1344,
+          "height": 606.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.140625,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 61.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 267.71875,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 213,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 94.96875,
-              "w": 330.96875,
-              "h": 202.703125,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 261,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 329.34375,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 357,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-ja-1440.png"
@@ -644,19 +569,20 @@
       "type": [
         {
           "text": "研究 · リモートセンシング · 政治経済学",
-          "family": "\"Courier Prime\", \"Cousine RU\", \"Site Mono Symbols\", \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "family": "\"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "normal",
+          "transform": "none",
           "fonts": [
             {
               "family": "Shippori Mincho",
               "custom": true
             },
             {
-              "family": "Courier Prime",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
@@ -664,10 +590,11 @@
         {
           "text": "バーチャルプロダクション​の物質的​フットプリント",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", serif",
-          "size": 54,
-          "leading": 61.56,
-          "tracking": "-1.62px",
+          "size": 30,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -683,10 +610,11 @@
         {
           "text": "Shepperton Studios 拡張をめぐる継続研究のうち、完了した空間分析フェーズ。低炭素をめぐる言説を、土地被覆の変化、熱データ、計画記録と照合する。",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -705,115 +633,94 @@
       "route": "/de/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 642.359375,
+          "width": 350,
+          "height": 1288.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.515625,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 20,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 259.71875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 30,
+              "w": 350,
+              "h": 242,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 312.3125,
-              "w": 291,
-              "h": 193.703125,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 312,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 526.015625,
-              "w": 291,
-              "h": 94.75,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 572,
+              "w": 350,
+              "h": 716.78125,
+              "column": "1"
             }
           ],
           "file": "site-de-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 386.015625,
+          "width": 1344,
+          "height": 606.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.140625,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 61.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 250.4375,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 213,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 77.6875,
-              "w": 330.96875,
-              "h": 202.703125,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 261,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 312.0625,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 357,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-de-1440.png"
@@ -821,16 +728,17 @@
       },
       "type": [
         {
-          "text": "FORSCHUNG · FERNERKUNDUNG · POLITISCHE ÖKONOMIE",
-          "family": "\"Courier Prime\", \"Cousine RU\", \"Site Mono Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "text": "Forschung · Fernerkundung · politische Ökonomie",
+          "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "italic",
+          "transform": "none",
           "fonts": [
             {
-              "family": "Courier Prime",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
@@ -838,10 +746,11 @@
         {
           "text": "Der materielle Fußabdruck virtueller Produktion",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 54,
-          "leading": 52.92,
-          "tracking": "-1.62px",
+          "size": 36,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -853,10 +762,11 @@
         {
           "text": "Die abgeschlossene räumliche Phase einer laufenden Studie zur Erweiterung der Shepperton Studios; sie prüft den Low-Carbon-Diskurs an Landbedeckungsänderungen, thermischen Daten und Planungsakten.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -871,115 +781,94 @@
       "route": "/fr/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 783.234375,
+          "width": 350,
+          "height": 1288.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.515625,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 20,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 289.515625,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 30,
+              "w": 350,
+              "h": 242,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 342.109375,
-              "w": 291,
-              "h": 213.84375,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 312,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 575.953125,
-              "w": 291,
-              "h": 185.6875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 572,
+              "w": 350,
+              "h": 716.78125,
+              "column": "1"
             }
           ],
           "file": "site-fr-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 386.015625,
+          "width": 1344,
+          "height": 606.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.140625,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 61.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 250.4375,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 213,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 77.6875,
-              "w": 330.96875,
-              "h": 202.703125,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 261,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 312.0625,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 357,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-fr-1440.png"
@@ -987,16 +876,17 @@
       },
       "type": [
         {
-          "text": "RECHERCHE · TÉLÉDÉTECTION · ÉCONOMIE POLITIQUE",
-          "family": "\"Courier Prime\", \"Cousine RU\", \"Site Mono Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "text": "recherche · télédétection · économie politique",
+          "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "italic",
+          "transform": "none",
           "fonts": [
             {
-              "family": "Courier Prime",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
@@ -1004,10 +894,11 @@
         {
           "text": "L’empreinte matérielle de la production virtuelle",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 54,
-          "leading": 52.92,
-          "tracking": "-1.62px",
+          "size": 36,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -1019,10 +910,11 @@
         {
           "text": "La phase spatiale achevée d’une étude en cours sur l’agrandissement des Shepperton Studios, confrontant le discours bas carbone aux changements d’occupation des sols, aux données thermiques et au dossier d’urbanisme.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -1037,115 +929,94 @@
       "route": "/ru/",
       "views": {
         "390": {
-          "width": 335,
-          "height": 1487.328125,
+          "width": 350,
+          "height": 1308.78125,
           "viewport": 390,
-          "gap": 12,
+          "gap": 0,
           "columns": [
-            32,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312,
-            15.5312
+            350
           ],
-          "paddingTop": "21.6px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 22.59375,
-              "w": 29.546875,
-              "h": 17.828125,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 350,
+              "h": 40,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 44,
-              "y": 22.59375,
-              "w": 291,
-              "h": 320.671875,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk",
+              "x": 0,
+              "y": 50,
+              "w": 350,
+              "h": 242,
+              "column": "1"
             },
             {
-              "selector": ".project-proof",
-              "x": 44,
-              "y": 373.265625,
-              "w": 291,
-              "h": 213.84375,
-              "column": "2 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 0,
+              "y": 332,
+              "w": 350,
+              "h": 160,
+              "column": "1"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 44,
-              "y": 607.109375,
-              "w": 291,
-              "h": 858.625,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 0,
+              "y": 592,
+              "w": 350,
+              "h": 716.78125,
+              "column": "1"
             }
           ],
           "file": "site-ru-390.png"
         },
         "1440": {
-          "width": 1380.34375,
-          "height": 358.421875,
+          "width": 1344,
+          "height": 630.46875,
           "viewport": 1440,
-          "gap": 17.2545,
+          "gap": 0,
           "columns": [
-            103.516,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8125,
-            98.8281,
-            98.8281,
-            98.8125,
-            98.8125,
-            98.8125
+            240,
+            1104
           ],
-          "paddingTop": "28.96px",
-          "rule": "1px",
+          "paddingTop": "0px",
+          "rule": "0px",
           "parts": [
             {
-              "selector": ".project-index",
+              "selector": ":scope > .z-mg:not(.z-mg-plates)",
               "x": 0,
-              "y": 29.953125,
-              "w": 30.171875,
-              "h": 18.1875,
-              "column": "1 / 2"
+              "y": 0,
+              "w": 240,
+              "h": 85.1875,
+              "column": "1"
             },
             {
-              "selector": ".project-main",
-              "x": 120.765625,
-              "y": 29.953125,
-              "w": 790,
-              "h": 222.84375,
-              "column": "2 / 10"
+              "selector": ":scope > .z-tk",
+              "x": 240,
+              "y": 0,
+              "w": 720,
+              "h": 237,
+              "column": "2"
             },
             {
-              "selector": ".project-proof",
-              "x": 1049.375,
-              "y": 29.953125,
-              "w": 330.96875,
-              "h": 222.84375,
-              "column": "10 / 13"
+              "selector": ":scope > .z-tk + .z-wide",
+              "x": 240,
+              "y": 285,
+              "w": 1104,
+              "h": 48,
+              "column": "2"
             },
             {
-              "selector": ".project-evidence-disclosure",
-              "x": 120.765625,
-              "y": 284.46875,
-              "w": 1259.578125,
-              "h": 45,
-              "column": "2 / 13"
+              "selector": ":scope > .z-mg-plates + .z-wide",
+              "x": 240,
+              "y": 381,
+              "w": 1104,
+              "h": 249.46875,
+              "column": "2"
             }
           ],
           "file": "site-ru-1440.png"
@@ -1153,16 +1024,17 @@
       },
       "type": [
         {
-          "text": "ИССЛЕДОВАНИЕ · ДИСТАНЦИОННОЕ ЗОНДИРОВАНИЕ · ПОЛИТИЧЕСКАЯ ЭКОНОМИЯ",
-          "family": "\"Cousine RU\", \"Courier Prime\", \"Site Mono Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", \"Courier New\", monospace",
-          "size": 13,
-          "leading": 18.2,
-          "tracking": "0.715px",
+          "text": "исследование · дистанционное зондирование · политическая экономия",
+          "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
+          "size": 16.5,
+          "leading": 24,
+          "tracking": "normal",
           "weight": "400",
-          "transform": "uppercase",
+          "style": "italic",
+          "transform": "none",
           "fonts": [
             {
-              "family": "Cousine",
+              "family": "EB Garamond",
               "custom": true
             }
           ]
@@ -1170,10 +1042,11 @@
         {
           "text": "Материальный след виртуального производства",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 41.76,
-          "leading": 40.9248,
-          "tracking": "-1.2528px",
+          "size": 36,
+          "leading": 48,
+          "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -1185,10 +1058,11 @@
         {
           "text": "Завершённый пространственный этап продолжающегося исследования расширения Shepperton Studios: низкоуглеродная риторика сопоставляется с изменениями земного покрова, тепловыми данными и материалами планирования.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
-          "size": 16.56,
-          "leading": 27.4896,
+          "size": 16.9992,
+          "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -1325,8 +1199,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-d45f624a06947553",
-        "renderer_sha256": "d45f624a06947553e07c9d81c6e4adc978ec3ee015140729bcc1c482e7c60d02",
+        "renderer": "pv-render-921c1b0bbe9202cd",
+        "renderer_sha256": "921c1b0bbe9202cdbf6651c240a0f36c5fc965dd6fb1c78afd59efb2eb7628ba",
         "catalogue_sha256": "541aadeba266c7dc56fa4f71fbcd66e533d33bd3dd1413d464c04dc3931c5266",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1339,16 +1213,16 @@
           "assets/fonts/fusion-pixel-12px-latin.woff2": "095cfda45b63eedc1e985da815ef73c1c910e698b5632098076af83738f109e1",
           "assets/fonts/fusion-pixel-12px-zh-hans.woff2": "01559eceaa1bda8d59bf4a44ab95674c346ffd3a25582eea201947324e707a2a",
           "assets/fonts/fusion-pixel-12px-zh-hk.woff2": "573425df4584b6b6d03be5177273d8d5eeb3261aaf7b1aca9a41576b6299344c",
-          "assets/fonts/hanpu-chinese-common.woff2": "868bb45088aba0dc34eb8d6191aca43e52b0de38775ab1dd05cd7cd480fc2dfd",
-          "assets/fonts/hanpu-chinese-gap.woff2": "970f1816621a3c5b5a5736287cdf3e377e1a482313d6abbc2ab778688c6dafe5",
-          "assets/fonts/hanpu-chinese.woff2": "a12e7ec14d94a2bf2e4d0f2b8a2d64c238892bcef7bd50ee7f59ccce73132a1f",
-          "assets/fonts/hanpu-cjk-gap.woff2": "64ec0f4e9a41d4081fbe0dc53346da60dd796766268b14671d2e9c17badb834f",
+          "assets/fonts/hanpu-chinese-common.woff2": "53c1272c19e9ef70395f29a2ef924ba1c612d16346427a54022e8349b7a800ab",
+          "assets/fonts/hanpu-chinese-gap.woff2": "dc5ab9dfdbe3ceccddd2648c73c24bb7c0b951bb7016f2a833e8bcbb0edd9bd8",
+          "assets/fonts/hanpu-chinese.woff2": "d30874c535b845f5a2e71a0e29f445a30959954fec15c0e517dda5ae69712879",
+          "assets/fonts/hanpu-cjk-gap.woff2": "2aa70811c6aca3ba8623cabaa0862cd59aa9b0f57c23a48a9bb3f891c0da433e",
           "assets/fonts/noto-serif-sc-locale.woff2": "4ff651e1566c6abe69e5f7501a8c55c596b1fef8483f047ab3b6404d86c26c70",
-          "assets/fonts/noto-serif-sc-subset.woff2": "8c54cf86c7176b3a202aafec145c16d35c8aaf40583769afaeb573dba9baf168",
+          "assets/fonts/noto-serif-sc-subset.woff2": "e55836c06defe1be52fa5b75bfef8ebce2e50c9cb92f3ef6fecf5cf853d5f63c",
           "assets/fonts/shippori-mincho-common.woff2": "ffdce40cb4b6c33fe3b0dd54f42ecd63b1a62134e69c86c88094749ccecbcf38",
-          "assets/fonts/shippori-mincho-subset.woff2": "6b681bcf1bb8f62c906442fb59c445874974f20d409488f7c3acd9c561d8bfcb",
+          "assets/fonts/shippori-mincho-subset.woff2": "33c7b112a5656441272e31fc339ea9c7402b18ae3476e77f65b94efd5d7028e8",
           "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
-          "assets/fonts/site-serif-symbols.woff2": "c3dd102ffc0fcc9a88312c7fb2a1664bee53fb4e17df0f59d6655688e90cf74c",
+          "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
           "content/poetry-voucher-app/accessibility.css": "bae3f01375e791c836f606f1e32d16085413962177500c4e5ab3fe07d6ca1a14",
           "content/poetry-voucher-app/gallery.js": "d09792e10524e95bbb1b5500c639e9fd0d20b8786b040bc321e2a242a72a26b8",
           "content/poetry-voucher-app/h10-print.js": "0608cb1d261f9444b5e19b4f397477ee4a15c8bdc3644cd249f7d47acde94f79",
@@ -1358,7 +1232,7 @@
           "content/poetry-voucher-app/shop-copy.js": "f25c83b3e8534c7648de288f57198f4134ffe507f9a7d3fef4ab795be0e8307f",
           "content/poetry-voucher-app/shop.css": "b1a9b5274f01a2b2a04cdebfe60678c52695ea844abd7cd8a8e290f9b36d568b",
           "content/poetry-voucher-app/shop.js": "d8274dcbd871c9206c5d338ee3cef4f1e4249f5c661644b1a7b45891ae7b96b9",
-          "content/poetry-voucher-app/studio.css": "f0df5434fa059b61a30a95a3945beae9977a581c9deb780a0a3430b1f5a99008",
+          "content/poetry-voucher-app/studio.css": "1603e4620a1ed894b1bc0a3793a76eb2055fc3782006ead9c6a0a57366992832",
           "templates/poetry-voucher-shop.html": "7a8daa2d5ba7479cbc9607d5bfd9d487c6a61a970238c16f4c470cfff4ee8f2d"
         },
         "textSnapshotSha256": "f6e24f6ce9a034b4c44080f5784966afce008f97fafb74f9fa76617b3ab148b8"
@@ -2008,7 +1882,7 @@
     "totalY": 462
   },
   "inputs": {
-    "assets/site.css": "a3cd32ef8769124105fa4ffa494551980a9ad330b445c60f5a8e372e1a085d57",
+    "assets/site.css": "234a89d1e0fbb0e5b234216cba5b7781a6ffe3529c2917525d6ce7c791303c1e",
     "content/poetry-voucher-app/gallery.js": "d09792e10524e95bbb1b5500c639e9fd0d20b8786b040bc321e2a242a72a26b8",
     "content/poetry-voucher-app/shop.js": "d8274dcbd871c9206c5d338ee3cef4f1e4249f5c661644b1a7b45891ae7b96b9",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
@@ -2023,26 +1897,28 @@
     "assets/fonts/fusion-pixel-12px-latin.woff2": "095cfda45b63eedc1e985da815ef73c1c910e698b5632098076af83738f109e1",
     "assets/fonts/fusion-pixel-12px-zh-hans.woff2": "01559eceaa1bda8d59bf4a44ab95674c346ffd3a25582eea201947324e707a2a",
     "assets/fonts/fusion-pixel-12px-zh-hk.woff2": "573425df4584b6b6d03be5177273d8d5eeb3261aaf7b1aca9a41576b6299344c",
-    "assets/fonts/hanpu-chinese-common.woff2": "868bb45088aba0dc34eb8d6191aca43e52b0de38775ab1dd05cd7cd480fc2dfd",
-    "assets/fonts/hanpu-chinese-gap.woff2": "970f1816621a3c5b5a5736287cdf3e377e1a482313d6abbc2ab778688c6dafe5",
-    "assets/fonts/hanpu-chinese.woff2": "a12e7ec14d94a2bf2e4d0f2b8a2d64c238892bcef7bd50ee7f59ccce73132a1f",
-    "assets/fonts/hanpu-cjk-gap.woff2": "64ec0f4e9a41d4081fbe0dc53346da60dd796766268b14671d2e9c17badb834f",
+    "assets/fonts/hanpu-chinese-common.woff2": "53c1272c19e9ef70395f29a2ef924ba1c612d16346427a54022e8349b7a800ab",
+    "assets/fonts/hanpu-chinese-gap.woff2": "dc5ab9dfdbe3ceccddd2648c73c24bb7c0b951bb7016f2a833e8bcbb0edd9bd8",
+    "assets/fonts/hanpu-chinese.woff2": "d30874c535b845f5a2e71a0e29f445a30959954fec15c0e517dda5ae69712879",
+    "assets/fonts/hanpu-cjk-gap.woff2": "2aa70811c6aca3ba8623cabaa0862cd59aa9b0f57c23a48a9bb3f891c0da433e",
+    "assets/fonts/hanpu-ipa-tone.woff2": "5800fe91f9cdab91e8518157cf156596fe83fd38ed7499ba76d0971c188fd92c",
+    "assets/fonts/hanpu-ipa.woff2": "7ebc337798aa5388b8a7ee89a23ff85e234a0a20ec65b596afbf0f5c576bcca3",
     "assets/fonts/noto-serif-sc-locale.woff2": "4ff651e1566c6abe69e5f7501a8c55c596b1fef8483f047ab3b6404d86c26c70",
-    "assets/fonts/noto-serif-sc-subset.woff2": "8c54cf86c7176b3a202aafec145c16d35c8aaf40583769afaeb573dba9baf168",
+    "assets/fonts/noto-serif-sc-subset.woff2": "e55836c06defe1be52fa5b75bfef8ebce2e50c9cb92f3ef6fecf5cf853d5f63c",
     "assets/fonts/opendyslexic-bold-italic.woff2": "1aadc8fa9656c92c09c8194790d0671bcd2b4bd961ba41fb8f7e605e5c493be0",
     "assets/fonts/opendyslexic-bold.woff2": "b534a0b84ef3cca941ebdb506ce3f4e0010aa4ef881271bac8b6959dbf694fbf",
     "assets/fonts/opendyslexic-italic.woff2": "b18685dcb99b4ba903549d215c0ae2ab39a5087097614fd4100ae6d387332b47",
     "assets/fonts/opendyslexic-regular.woff2": "0441bc21071e42db57c217f93fbc48d3b55a2987c02814c94dc93621c42e8695",
     "assets/fonts/shippori-mincho-common.woff2": "ffdce40cb4b6c33fe3b0dd54f42ecd63b1a62134e69c86c88094749ccecbcf38",
-    "assets/fonts/shippori-mincho-subset.woff2": "6b681bcf1bb8f62c906442fb59c445874974f20d409488f7c3acd9c561d8bfcb",
+    "assets/fonts/shippori-mincho-subset.woff2": "33c7b112a5656441272e31fc339ea9c7402b18ae3476e77f65b94efd5d7028e8",
     "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
     "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-    "index.html": "06d52be35ed7754565705c529aec7b6d03a71a4eb016f1810eee4cd58bac5749",
-    "zh/index.html": "9eec1d4442da4e257755396e1c62db66b53f7c37282fc24e604456d69f671fed",
-    "zh-hans/index.html": "50a26fff385edc6bb80380ed55d193c3b4944a2bfa5bd59ae7ab2bcc4f387229",
-    "ja/index.html": "7506b5719468185196e264ef79dd96a9862a27cf7927615f00c59e8d8e5bb802",
-    "de/index.html": "116faf6ea06e1bffeddef0ea3d9e52bcd111820eefead932e4753ae98b23c010",
-    "fr/index.html": "fbf198851b056b47617f4680391821a2b16667e9ff500c708e8dee4f8b6fbb0f",
-    "ru/index.html": "54ed3f1a8200bb5556c5cfa6bdb05596fdfd27db5fcf5f7b7be6bd14539bc4fa"
+    "index.html": "74c52ebdde34198a9781163235d8e191bfd3bb350c63c1811c3fec3d4c3e8e58",
+    "zh/index.html": "380785b643cd1a9ded3f2d27edbad98dcc474fd2241cb96d44c3aad7e858db07",
+    "zh-hans/index.html": "0d143225e7cdea4734ff9b4fbf7ee548eceb8d84e3c41f3db592e1333ec298a9",
+    "ja/index.html": "41e2bc919260773ffa6aa4d7c3bfec622f0dcc4cd557dbff9080002f50739f89",
+    "de/index.html": "81c92b83a35a96d27e90197f3473dd8b1aadb9d1ca88b5bbf7a8180b0ea6e03d",
+    "fr/index.html": "90421f5c6d70371bcdc4fe722ea188a10c221917033e94bfc34a2d7921c7f707",
+    "ru/index.html": "fb4a115c55acc393299aa85676cc35324395f8e50f87f56034bcdfbb22c28bda"
   }
 }
