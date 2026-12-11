@@ -4,7 +4,7 @@
   "layout_title": "Spalten schaffen Beziehungen",
   "desktop": "Desktop · Viewport 1440 CSS px",
   "mobile": "Mobil · Viewport 390 CSS px",
-  "layout_note": "Die nummerierten Bezugspunkte gehören zum selben Eintrag darunter. In der breiten Ansicht hat der Eintrag zwei Spalten: eine Randspalte für die Anmerkung und eine Hauptspalte für Titel, Beschreibung, Zahlen und Tafeln. In der schmalen Ansicht läuft alles in einer Spalte, die Anmerkung zuerst.",
+  "layout_note": "Die nummerierten Bezugspunkte gehören zum selben Eintrag darunter. In der breiten Ansicht hat der Eintrag zwei Spalten: eine Randspalte mit der Randnotiz und eine Hauptspalte für Titel, Beschreibung, Zahlen und Tafeln. In der schmalen Ansicht läuft alles in einer Spalte, die Randnotiz zuerst.",
   "anchors": [
     "Randnotiz",
     "Titel und Beschreibung",

@@ -106,6 +106,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "italic",
           "transform": "none",
           "fonts": [
             {
@@ -121,6 +122,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -136,6 +138,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -251,6 +254,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -270,6 +274,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -285,6 +290,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -408,6 +414,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -427,6 +434,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -442,6 +450,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -565,6 +574,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -584,6 +594,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -603,6 +614,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -722,6 +734,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "italic",
           "transform": "none",
           "fonts": [
             {
@@ -737,6 +750,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -752,6 +766,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -867,6 +882,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "italic",
           "transform": "none",
           "fonts": [
             {
@@ -882,6 +898,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -897,6 +914,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -1012,6 +1030,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "italic",
           "transform": "none",
           "fonts": [
             {
@@ -1027,6 +1046,7 @@
           "leading": 48,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {
@@ -1042,6 +1062,7 @@
           "leading": 24,
           "tracking": "normal",
           "weight": "400",
+          "style": "normal",
           "transform": "none",
           "fonts": [
             {

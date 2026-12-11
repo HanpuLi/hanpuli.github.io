@@ -27,7 +27,7 @@ try{
   await page.setViewportSize({width:1440,height:1100});
   const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const doc=(await cdp.send('DOM.getDocument')).root.nodeId;
   for(const selector of ['.z-feature > .z-mg:not(.z-mg-plates)','.z-feature .z-tt','.z-feature .z-ab > p:first-child']){
-   const item=await page.locator(selector).evaluate(el=>{const s=getComputedStyle(el);return {text:el.innerText,family:s.fontFamily,size:parseFloat(s.fontSize),leading:parseFloat(s.lineHeight),tracking:s.letterSpacing,weight:s.fontWeight,transform:s.textTransform};});
+   const item=await page.locator(selector).evaluate(el=>{const s=getComputedStyle(el);return {text:el.innerText,family:s.fontFamily,size:parseFloat(s.fontSize),leading:parseFloat(s.lineHeight),tracking:s.letterSpacing,weight:s.fontWeight,style:s.fontStyle,transform:s.textTransform};});
    // The title's words sit inside the external-link spans; ask for the fonts painted there.
    const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:doc,selector:selector==='.z-feature .z-tt'?'.z-feature .z-tt .z-lt':selector});item.fonts=(await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts.filter(f=>f.glyphCount).map(f=>({family:f.familyName,custom:f.isCustomFont}));result.type.push(item);
   }

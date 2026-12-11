@@ -92,7 +92,7 @@ def specimen_css():
  out=['/* Generated from measured browser styles by tools/build_site.py. */']
  for locale,s in measurement()['site'].items():
   for i,t in enumerate(s['type']):
-   out.append(f'.design-atlas .measured-{locale}-{i}'+'{'+f'font-family:{t["family"]};font-size:{t["size"]}px;line-height:{n(sample_leading(t))};letter-spacing:{t["tracking"]};font-weight:{t["weight"]};text-transform:{t["transform"]}'+'}')
+   out.append(f'.design-atlas .measured-{locale}-{i}'+'{'+f'font-family:{t["family"]};font-size:{t["size"]}px;line-height:{n(sample_leading(t))};letter-spacing:{t["tracking"]};font-weight:{t["weight"]};font-style:{t["style"]};text-transform:{t["transform"]}'+'}')
  return '\n'.join(out)+'\n'
 
 def column_ruler():
