@@ -6609,3 +6609,30 @@ body.about-page .plate-source {
 body.about-page:is(.locale-zh, .locale-zh-hans, .locale-ja) .plate-source {
   font-style: normal;
 }
+/* Contexts: word labels are notes in the serif, as on the home page; years and identifiers stay monospaced. */
+body.contexts-page .contexts-label {
+  font-family: var(--serif);
+  font-size: var(--z-small);
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: var(--t);
+  padding-top: 0;
+}
+body.contexts-page :is(.contexts-credit, .contexts-record-link) {
+  font-family: var(--serif);
+  font-size: var(--z-small);
+  line-height: var(--t);
+}
+body.contexts-page .contexts-credit span {
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.contexts-page .contexts-num {
+  font-family: var(--mono);
+  font-size: .86em;
+  letter-spacing: 0;
+}
+body.contexts-page:is(.locale-zh, .locale-zh-hans, .locale-ja) :is(.contexts-label, .contexts-credit span) {
+  font-style: normal;
+}

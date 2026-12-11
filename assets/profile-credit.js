@@ -125,7 +125,8 @@
     article.dataset.regionalIdentity = "";
 
     const date = document.createElement("p");
-    date.className = "contexts-date";
+    // A year stays in the monospaced figures; a word is a note in the serif (as built by build_site.py).
+    date.className = /\d/.test(record.date || "") ? "contexts-date" : "contexts-date contexts-label";
     date.textContent = record.date || "";
 
     const main = document.createElement("div");

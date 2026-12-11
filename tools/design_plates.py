@@ -13,6 +13,9 @@ def heading(s):return f'<h3>{e(s)}</h3>'
 def image(name,alt,w,h,cls=''):
  return f'<a class="plate-image-link {cls}" aria-label="{e(alt)}" href="{ASSET}{name}"><img src="{ASSET}{name}" width="{int(w)}" height="{int(h)}" alt="{e(alt)}" loading="lazy" decoding="async"></a>'
 def key(items):return '<ol class="plate-key">'+''.join(f'<li><span>{i:02}</span>{e(s)}</li>' for i,s in enumerate(items,1))+'</ol>'
+def nonzero_px(v):
+ try:return float(str(v).replace('px',''))
+ except ValueError:return 1
 def metric(label,value):return f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
 def source(c,url):return f'<a class="plate-source" href="{e(url)}">{e(c["source"])}</a>'
 def svg_start(w,h):return f'<svg aria-hidden="true" focusable="false" viewBox="0 0 {n(w)} {n(h)}" xmlns="http://www.w3.org/2000/svg">'
@@ -33,7 +36,7 @@ def site_html(locale):
  out.append(f'<figure class="site-visual-grammar design-atlas" aria-labelledby="site-design-title"><figcaption id="site-design-title"><h2>{e(c["site_title"])}</h2></figcaption>{para(c["site_intro"])}')
  out.append('<section class="design-plate">'+heading(c['layout_title'])+para(c['layout_note']))
  out.append(site_view(d,c))
- out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+n(min(d['columns']))+'–'+n(max(d['columns']))+' CSS px')+metric(c['gap_label'],n(d['gap'])+' CSS px')+metric(c['rule_label'],d['rule'])+metric(c['padding_label'],d['paddingTop'])+'</dl>')
+ out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+n(min(d['columns']))+'–'+n(max(d['columns']))+' CSS px')+metric(c['gap_label'],n(d['gap'])+' CSS px')+''.join(metric(c[k],d[f]) for k,f in (('rule_label','rule'),('padding_label','paddingTop')) if nonzero_px(d[f]))+'</dl>')
  out.append('<div class="plate-responsive">'+site_view(m,c)+'<div>'+key(c['anchors'])+para(c['site_end'])+source(c,s['route']+'#work')+'</div></div></section>')
  out.append('<section class="design-plate">'+heading(c['type_title'])+para(c['type_intro'])+'<div class="plate-type-list">')
  for i,t in enumerate(s['type']):

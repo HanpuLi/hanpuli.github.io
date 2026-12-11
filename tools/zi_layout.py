@@ -5,9 +5,10 @@ note beside it.  The note's top and bottom align to the ink of the character.
 Navigation uses 2u (character and section name only), the home page name and
 section heads use 8u (narrow IPA reading, heading and description).
 
-Readings are narrow IPA for Standard Chinese, Chao tone letters, in Lee & Zee's
-(2003) symbols; 李 is half-third before the second tone of 函.  They are the
-standard reading, not a transcription of the author's own speech.
+Readings are narrow IPA for Standard Chinese with Chao tone letters; 李 is
+half-third before the second tone of 函.  They are the standard reading, not a
+transcription of the author's own speech.  Sources and what was checked are
+noted beside the table below.
 """
 from __future__ import annotations
 
@@ -31,11 +32,20 @@ IPA = {
     "影": "iŋ˨˩˦", "雜": "tsa̠ː˧˥", "杂": "tsa̠ː˧˥", "境": "tɕiŋ˥˩",
     "箋": "tɕie̞n˥", "笺": "tɕie̞n˥", "記": "tɕiː˥˩", "记": "tɕiː˥˩",
 }
-# Vowel qualities, the apical vowel, tone values and the half-third before a
-# non-third tone follow Lee & Zee (2003), JIPA 33(1): 109–112, pp. 109–111
-# (open-syllable [a] = [a̠], [a] before a nasal = [a̟], [ie] = [ie̞]).  Vowel
-# length in open full syllables follows Duanmu (2000), The Phonology of
-# Standard Chinese (page to be confirmed against the book).
+# Sources, and how far each was checked:
+# - Segments: Lee & Zee (2003), "Standard Chinese (Beijing)", JIPA 33(1): 109-112,
+#   checked against the publisher's PDF, pp. 109-111: [x] for written h; the
+#   apical vowel [ɹ̩]; [iŋ]; [ie̞n]; open-syllable [a̠]; [a̟] before a nasal; and
+#   affricates written without a tie bar.
+# - Vowel length: San Duanmu, entry on Standard Chinese phonology for the
+#   Encyclopedia of Language and Linguistics, 2nd edn (2005 manuscript,
+#   https://public.websites.umich.edu/~duanmu/ELL05.pdf, p. 2): "In full
+#   syllables the vowel is short when the rime is VC or VG and long when the
+#   rime is V."  Duanmu (2000), The Phonology of Standard Chinese, p. 42, was
+#   not seen.
+# - Tones: Chao's five-level values as commonly given (55, 35, 214, 51; half-third
+#   21).  Not checked against Chao's own text.  Lee & Zee's third-tone letter
+#   could not be read reliably in the rendering of the PDF obtained.
 
 NUMERALS = "一二三四五六七八九十"
 
