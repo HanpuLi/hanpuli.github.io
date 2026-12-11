@@ -101,6 +101,11 @@
         "instant": "instant"
       },
       "note": "Digital photographs, 35 mm film and instant film: production, streets and interiors.",
+      "positions": {
+        "left": "left",
+        "centre": "centre",
+        "right": "right"
+      },
       "alt": {
         "01": "museum roof lattice, figure on the parapet",
         "02": "alone in the rows, bouquet beside her",
@@ -137,9 +142,8 @@
       "film_essays_title": "On <em>Trainspotting</em>",
       "film_essays_description": "An essay on the failure of care, traced through voiceover, space and subjection.",
       "film_essays_meta": "read full essay",
-      "first_love_verify": "methods / verification companion",
-      "first_love_data": "verification data · DOI",
-      "first_love_read": "read abstract"
+      "first_love_verify": "Methods and verification companion",
+      "first_love_data": "Verification data"
     },
     "poetry": {
       "recent": "two recent pieces",
@@ -202,7 +206,7 @@
     "meta_title": "Page not found · Hanpu Li",
     "line": "One stretch of water, plain to see. No boat.",
     "description": "This page does not exist, or has moved elsewhere.",
-    "source": "Hanpu Li · A and B · B2 · Tasuoxing",
+    "source": "Hanpu Li, A and B, B2, Tasuoxing",
     "home": "Back home"
   }
 }

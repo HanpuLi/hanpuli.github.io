@@ -116,7 +116,7 @@ try {
             el.getAttribute("aria-label") || el.textContent || el.tagName
           ).trim().replace(/\s+/g, " ");
           const candidates = [...document.querySelectorAll(
-            "header nav a, header nav [aria-current='page'], .about-toc a, .reading-tools summary, .reading-tools button"
+            "header nav a, header nav [aria-current='page'], .about-toc a, .z-atoc a, .reading-tools summary, .reading-tools button"
           )]
             .filter((el) => {
               const style = getComputedStyle(el);
@@ -140,7 +140,7 @@ try {
               };
             });
           const clippedNavItems = [...document.querySelectorAll(
-            ".section-nav > *, .page-nav > *"
+            ".section-nav > *, .page-nav > *, .z-nav > *"
           )]
             .filter((el) => el.scrollWidth > el.clientWidth + 1)
             .map(labelFor);
@@ -235,7 +235,7 @@ try {
 
     await page.goto(BASE + projectPath, { waitUntil: 'load' });
     if (await page.locator('.pv-context a').getAttribute('href') !== prefix + '#work') failures.push(`${projectPath}: Work context backlink is wrong`);
-    if (await page.locator('.page-wordmark').getAttribute('href') !== prefix) failures.push(`${projectPath}: wordmark home link is wrong`);
+    if (await page.locator(".z-top .z-brand").getAttribute('href') !== prefix) failures.push(`${projectPath}: wordmark home link is wrong`);
     const expectedMaker = '/poetry-voucher/shop.html?lang=' + studioLocaleForPath[locale];
     if (await page.locator('.pv-intro .pv-cta').getAttribute('href') !== expectedMaker) failures.push(`${projectPath}: Studio link is wrong`);
   }

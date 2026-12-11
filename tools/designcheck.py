@@ -12,8 +12,9 @@ for locale,s in m['site'].items():
  assert copy.keys()==base.keys(),f'{locale}: incomplete design copy'
  assert len(copy['callouts'])==6 and all(len(row)==2 for row in copy['callouts'])
  for width,v in s['views'].items():
-  assert len(v['columns'])==12 and min(v['columns'])>0
-  assert abs(sum(v['columns'])+11*v['gap']-v['width'])<.3, f'{locale}/{width}: measured grid does not fit its container'
+  # The 大字小注 entry has a note track and a text track at desktop width and one track on phones.
+  assert len(v['columns'])==(2 if width=='1440' else 1) and min(v['columns'])>0, f'{locale}/{width}: unexpected tracks {v["columns"]}'
+  assert abs(sum(v['columns'])+(len(v['columns'])-1)*v['gap']-v['width'])<.3, f'{locale}/{width}: measured grid does not fit its container'
   data=(ROOT/'assets/design'/v['file']).read_bytes();w,h=struct.unpack('>II',data[16:24])
   assert abs(w-v['width'])<2 and abs(h-v['height'])<2
   assert all(b['x']>=0 and b['x']+b['w']<=v['width']+1 for b in v['parts'])

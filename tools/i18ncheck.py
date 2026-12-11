@@ -318,13 +318,13 @@ def main() -> int:
         b2_quotes[locale] = nonblank_lines(translated_b2)[5]
 
     expected_404_sources = {
-        "en": "Hanpu Li · A and B · B2 · Tasuoxing",
+        "en": "Hanpu Li, A and B, B2, Tasuoxing",
         "zh": "李函璞《甲乙》·乙二〈踏莎行〉",
         "zh-hans": "李函璞《甲乙》·乙二〈踏莎行〉",
         "ja": "Hanpu Li『甲乙』・乙二「踏莎行」",
-        "de": "Hanpu Li · A und B · B2 · Tasuoxing",
-        "fr": "Hanpu Li · A et B · B2 · Tasuoxing",
-        "ru": "Hanpu Li · А и Б · B2 · Tasuoxing",
+        "de": "Hanpu Li, A und B, B2, Tasuoxing",
+        "fr": "Hanpu Li, A et B, B2, Tasuoxing",
+        "ru": "Hanpu Li, А и Б, B2, Tasuoxing",
     }
 
     shi = load(CONTENT / "shi-source.json")
@@ -570,16 +570,13 @@ def main() -> int:
                 errors.append(
                     f"{essay_path.relative_to(ROOT)}: essay footer is missing localized about link"
                 )
-            essay_nav_numbers = re.findall(
-                r'<span class="nav-no">(0[1-6])</span>',
-                essay_text,
-            )
-            if essay_nav_numbers != ["01", "02", "03", "04", "05", "06"]:
+            essay_nav_numbers = re.findall(r'data-nav="([a-z]+)"', essay_text)
+            if essay_nav_numbers != ["writing", "ci", "work", "photo", "other", "profile"]:
                 errors.append(
                     f"{essay_path.relative_to(ROOT)}: portfolio nav order is {essay_nav_numbers}, expected 01–06"
                 )
             if not re.search(
-                r'<span aria-current="page">\s*<span class="nav-no">01</span>',
+                r'<span\b[^>]*aria-current="page"[^>]*data-nav="writing"',
                 essay_text,
             ):
                 errors.append(
@@ -641,17 +638,14 @@ def main() -> int:
                 text,
                 flags=re.S,
             )
-            nav_numbers = re.findall(
-                r'<span class="nav-no">(0[1-6])</span>',
-                visible_text,
-            )
-            if nav_numbers != ["01", "02", "03", "04", "05", "06"]:
+            nav_numbers = re.findall(r'data-nav="([a-z]+)"', visible_text)
+            if nav_numbers != ["writing", "ci", "work", "photo", "other", "profile"]:
                 errors.append(
                     f"{path.relative_to(ROOT)}: portfolio nav order is {nav_numbers}, expected 01–06"
                 )
-            expected_current = {"ci.html": "02", "shi.html": "02"}.get(name)
+            expected_current = {"ci.html": "ci", "shi.html": "ci"}.get(name)
             if expected_current and not re.search(
-                rf'<span aria-current="page">\s*<span class="nav-no">{expected_current}</span>',
+                rf'<span\b[^>]*aria-current="page"[^>]*data-nav="{expected_current}"',
                 text,
             ):
                 errors.append(
@@ -663,7 +657,7 @@ def main() -> int:
                     errors.append(f"{path.relative_to(ROOT)}: missing localized about title")
                 if sum('about-section' in classes.split() for classes in re.findall(r'<section\b[^>]*class="([^"]*)"', text)) != 6:
                     errors.append(f"{path.relative_to(ROOT)}: expected six editorial sections")
-                if 'class="about-toc"' not in text:
+                if 'z-atoc-row' not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing about table of contents")
                 if 'id="principles"' not in text or 'href="#principles"' not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing About principles anchor")
@@ -675,7 +669,7 @@ def main() -> int:
                             f"{path.relative_to(ROOT)}: missing about section #{section_id}"
                         )
                 outside_languages = re.sub(
-                    r'<nav class="page-languages".*?</nav>', "", text, flags=re.S
+                    r'<nav class="(?:page-languages|z-langs)".*?</nav>', "", text, flags=re.S
                 )
                 if 'aria-current="page"' in outside_languages:
                     errors.append(
@@ -685,7 +679,7 @@ def main() -> int:
                 context_copy = contexts[locale]
                 if context_copy["title"] not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing localized contexts title")
-                if text.count('class="about-section contexts-section"') != 3:
+                if len(re.findall(r'class="about-section contexts-section\b', text)) != 3:
                     errors.append(f"{path.relative_to(ROOT)}: expected three contexts sections")
                 for section in context_copy["sections"]:
                     if f'id="{section["id"]}"' not in text:
@@ -693,7 +687,7 @@ def main() -> int:
                             f"{path.relative_to(ROOT)}: missing contexts section #{section['id']}"
                         )
                 outside_languages = re.sub(
-                    r'<nav class="page-languages".*?</nav>', "", text, flags=re.S
+                    r'<nav class="(?:page-languages|z-langs)".*?</nav>', "", text, flags=re.S
                 )
                 if 'aria-current="page"' in outside_languages:
                     errors.append(
@@ -712,35 +706,25 @@ def main() -> int:
                         f"{path.relative_to(ROOT)}: page footer must return to the current-locale home"
                     )
             if name == "404.html" and 'aria-current="page"' in re.sub(
-                r'<nav class="page-languages".*?</nav>', "", visible_text, flags=re.S
+                r'<nav class="(?:page-languages|z-langs)".*?</nav>', "", visible_text, flags=re.S
             ):
                 errors.append(f"{path.relative_to(ROOT)}: 404 portfolio nav must not mark a current section")
             if name == "index.html":
                 about_href = "/about.html" if locale == "en" else f"/{locale}/about.html"
                 if not re.search(
-                    rf'<footer class="site-footer">.*?<a href="{re.escape(about_href)}">',
+                    rf'<footer class="z-foot">.*?<a href="{re.escape(about_href)}">',
                     text,
                     flags=re.S,
                 ):
                     errors.append(
                         f"{path.relative_to(ROOT)}: site footer is missing localized about link"
                     )
-                expected_sections = [
-                    ("writing", "01"),
-                    ("ci", "02"),
-                    ("work", "03"),
-                    ("photo", "04"),
-                    ("profile", "06"),
-                ]
-                for section_id, section_no in expected_sections:
-                    if not re.search(
-                        rf'<section id="{section_id}"[^>]*>.*?<p class="section-no">{section_no}</p>',
-                        text,
-                        flags=re.S,
-                    ):
-                        errors.append(
-                            f"{path.relative_to(ROOT)}: section #{section_id} must use number {section_no}"
-                        )
+                section_order = re.findall(r'<(?:section|aside) id="([a-z-]+)"', text)
+                expected_order = ["writing", "ci", "work", "photo", "other-work", "profile"]
+                if [s for s in section_order if s in expected_order] != expected_order:
+                    errors.append(
+                        f"{path.relative_to(ROOT)}: home sections are {section_order}, expected {expected_order}"
+                    )
             if name in {'ci.html','shi.html'}:
                 if 'id="poetry-legacy-map"' not in text or 'content="noindex,follow"' not in text:
                     errors.append(f'{path.relative_to(ROOT)}: missing progressive legacy-link bridge')
@@ -753,7 +737,7 @@ def main() -> int:
             if name == "index.html":
                 shi_href = "#other-work"
                 if not re.search(
-                    rf'<a\b[^>]*href="{re.escape(shi_href)}"[^>]*>\s*<span class="nav-no">05</span>',
+                    rf'<a\b[^>]*href="{re.escape(shi_href)}"[^>]*data-nav="other"',
                     text,
                 ):
                     errors.append(
@@ -763,7 +747,7 @@ def main() -> int:
                 if shi_label not in text:
                     errors.append(f"{path.relative_to(ROOT)}: home navigation is missing localized poem label {shi_label!r}")
                 essay_href = "/writing/trainspotting/" if locale == "en" else f"/{locale}/writing/trainspotting/"
-                if text.count(f'href="{essay_href}"') < 2:
+                if text.count(f'href="{essay_href}"') < 1:
                     errors.append(
                         f"{path.relative_to(ROOT)}: Trainspotting links do not stay in the current locale"
                     )

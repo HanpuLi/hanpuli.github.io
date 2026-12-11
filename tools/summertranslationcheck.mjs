@@ -43,7 +43,7 @@ try {
       assert.equal(await page.locator('.summer-original-link').getAttribute('href'),route('zh'));
     }
     for(const other of languages.filter(l=>l.id!==id)){
-      assert.equal(await page.locator('.page-languages a[hreflang="'+other.html_lang+'"]').getAttribute('href'),route(other.id));
+      assert.equal(await page.locator(':is(.page-languages,.z-langs) a[hreflang="'+other.html_lang+'"]').getAttribute('href'),route(other.id));
     }
     for(const width of [320,390,768,1440]){
       await page.setViewportSize({width,height:900});await page.evaluate(()=>document.fonts.ready);

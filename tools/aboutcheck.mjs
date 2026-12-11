@@ -81,7 +81,7 @@ try{
         await page.setViewportSize({width,height:1000});
         const geometry=await page.evaluate(()=>{
           const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
-          const clipped=[...document.querySelectorAll('.page-nav a,.page-languages a,.pv-contents a,.editorial-section h2,.pv-tariff dd,.pv-implementation li strong,.pv-implementation-meta dd,.pv-implementation-links a,.design-atlas h3,.design-atlas h4,.plate-metrics dd,.plate-type-metrics dd')]
+          const clipped=[...document.querySelectorAll('.page-nav a,:is(.page-languages,.z-langs) a,.pv-contents a,.editorial-section h2,.pv-tariff dd,.pv-implementation li strong,.pv-implementation-meta dd,.pv-implementation-links a,.design-atlas h3,.design-atlas h4,.plate-metrics dd,.plate-type-metrics dd')]
             .filter(n=>n.getBoundingClientRect().width>0&&n.scrollWidth>n.clientWidth+1)
             .map(n=>({text:n.textContent.trim(),scroll:n.scrollWidth,client:n.clientWidth}));
           return {overflow,clipped};
@@ -129,8 +129,8 @@ try{
   for(const locale of ['zh','zh-hans']){
     const page=await context.newPage();await page.goto(base+'/'+locale+'/');await page.evaluate(()=>document.fonts.ready);
     for(const width of [320,390,520,768,1440]){
-      await page.setViewportSize({width,height:1000});await page.locator('.project-feature h3').scrollIntoViewIfNeeded();
-      const ink=await page.evaluate(inspectTypeInk,'.project-feature h3');
+      await page.setViewportSize({width,height:1000});await page.locator('.z-feature .z-tt').scrollIntoViewIfNeeded();
+      const ink=await page.evaluate(inspectTypeInk,'.z-feature .z-tt');
       if(ink.failures.length)failures.push({locale,kind:'source-title',width,ink:ink.failures});
     }
     await page.close();

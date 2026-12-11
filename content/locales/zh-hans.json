@@ -101,6 +101,11 @@
         "instant": "即时成像胶片"
       },
       "note": "数码照片、35 mm 胶片与即时成像胶片 · 制作现场、街道、室内。",
+      "positions": {
+        "left": "左",
+        "centre": "中",
+        "right": "右"
+      },
       "alt": {
         "01": "博物馆屋顶格架，栏边一道人影",
         "02": "空荡座席中的一人，身旁放着花束",
@@ -137,9 +142,8 @@
       "film_essays_title": "论《<em>猜火车</em>》",
       "film_essays_description": "写照护的失败，从旁白、空间与自我规训一路追索。",
       "film_essays_meta": "读全文",
-      "first_love_verify": "方法／核验附录",
-      "first_love_data": "核验数据 · DOI",
-      "first_love_read": "阅读摘要"
+      "first_love_verify": "方法与核验附录",
+      "first_love_data": "核验数据"
     },
     "poetry": {
       "recent": "近作二首",

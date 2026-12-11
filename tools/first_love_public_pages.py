@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import zi_layout as ZI
 import json
 from pathlib import Path
 
@@ -44,15 +45,10 @@ def _language_nav(languages: list[dict], locale_id: str, page: str) -> str:
 def _portfolio_nav(locale_id: str, locale: dict) -> str:
     home = _home(locale_id)
     rows = []
-    for number, key, anchor in NAV_ITEMS:
+    for _number, key, anchor in NAV_ITEMS:
         label = html.escape(locale["common"]["nav"][key])
-        number_html = f'<span class="nav-no">{number}</span>'
-        if key == "writing":
-            rows.append(f'<span aria-current="page">{number_html} {label}</span>')
-        elif key == "ci":
-            rows.append(f'<a href="{home}poetry/">{number_html} {label}</a>')
-        else:
-            rows.append(f'<a href="{html.escape(home + "#" + anchor, quote=True)}">{number_html} {label}</a>')
+        href = f"{home}poetry/" if key == "ci" else home + "#" + anchor
+        rows.append(ZI.nav_item(key, label, locale_id, href, key == "writing"))
     return "\n      ".join(rows)
 
 
@@ -159,7 +155,7 @@ def _structured_data(
     )
 
 
-def _reading_tools(locale: dict) -> str:
+def _reading_tools(locale: dict, locale_id: str = "en") -> str:
     reading = locale["common"]["reading"]
     options = (("sans", "sans"), ("dyslexia", "dyslexia"), ("large", "large"), ("spacing", "spacing"),
                ("measure", "measure"), ("simple", "simple"),
@@ -172,7 +168,7 @@ def _reading_tools(locale: dict) -> str:
     label = html.escape(reading["label"])
     return (
         f'<aside class="reading-tools" aria-label="{html.escape(reading["label"], quote=True)}"><details>'
-        f'<summary><span class="reading-tools-mark" aria-hidden="true">Aa</span>'
+        f'<summary><span class="reading-tools-mark" lang="{ZI.han_lang(locale_id)}" aria-hidden="true">{"读" if locale_id == "zh-hans" else "讀"}</span>'
         f'<span class="reading-tools-label" aria-hidden="true">{label}</span>'
         f'<span class="visually-hidden">{label}</span></summary>'
         f'<div class="reading-panel"><fieldset><legend>{html.escape(reading["title"])}</legend>'
@@ -257,8 +253,8 @@ def render(
 <meta name="description" content="{html.escape(copy["description"], quote=True)}">
 <link rel="canonical" href="{html.escape(url, quote=True)}">
 {alternates}{seo_meta}
-<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ecf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico?v=20261008a">
 <link rel="icon" href="/assets/site-icon-32.png?v=20261008a" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/site-icon-64.png?v=20261008a" type="image/png" sizes="64x64">
@@ -278,14 +274,14 @@ def render(
 <body class="first-love-page locale-{html.escape(locale_id, quote=True)}">
 <a class="skip-link" href="#main">{html.escape(locale["common"]["skip_content"])}</a>
 <div class="wrap">
-  <header class="page-topbar">
-    <a class="page-wordmark" href="{html.escape(home, quote=True)}">Hanpu Li <span lang="zh-Hant-HK">李函璞</span></a>
-    <nav class="page-nav" aria-label="{html.escape(locale["common"]["site_nav_label"], quote=True)}">{_portfolio_nav(locale_id, locale)}</nav>
-    <div class="page-utility"><nav class="page-languages" aria-label="{html.escape(locale["common"]["language_nav_label"], quote=True)}">{_language_nav(languages, locale_id, page)}</nav></div>
-    {_reading_tools(locale)}
+  <header class="z-top">
+    <div class="z-strip"><nav class="z-langs" aria-label="{html.escape(locale["common"]["language_nav_label"], quote=True)}">{_language_nav(languages, locale_id, page)}</nav>
+    {_reading_tools(locale, locale_id)}</div>
+    <div class="z-bar">{ZI.brand(_home(locale_id), "Hanpu Li", "李函璞")}
+    <nav class="z-nav" aria-label="{html.escape(locale["common"]["site_nav_label"], quote=True)}">{_portfolio_nav(locale_id, locale)}</nav></div>
   </header>
   <main id="main" tabindex="-1">
-    <header class="first-love-hero"><div><p class="first-love-eyebrow">{html.escape(copy["eyebrow"])}</p><h1>{html.escape(title)}</h1></div><div class="first-love-copy"><p>{html.escape(intro)}</p></div></header>
+    <header class="first-love-hero"><div><p class="first-love-eyebrow">{html.escape(copy["eyebrow"].replace(" · ", "、" if locale_id in {"zh", "zh-hans", "ja"} else ", "))}</p><h1>{html.escape(title)}</h1></div><div class="first-love-copy"><p>{html.escape(intro)}</p></div></header>
     {panel}
   </main>
   <footer class="page-footer essay-footer"><p><a href="{html.escape(home, quote=True)}">Hanpu Li</a></p><p class="page-footer-context"><a href="{html.escape(home + "#writing", quote=True)}">{html.escape(locale["common"]["nav"]["writing"])}</a> <span aria-hidden="true">·</span> <a href="{html.escape(about_href, quote=True)}">{html.escape(about[locale_id]["footer_link"])}</a></p></footer>

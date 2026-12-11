@@ -9,8 +9,8 @@
 <link rel="canonical" href="{{SUMMER_CANONICAL}}">
 {{SUMMER_HREFLANG_LINKS}}
 {{SOCIAL_META}}
-<meta name="theme-color" content="#f5f2eb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ecf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
 {{ICON_LINKS}}
 {{SUMMER_FONT_PRELOADS}}
 <script src="/assets/accessibility.js"></script>
@@ -23,17 +23,19 @@
 <body class="shi-page summer-poem-page locale-{{LOCALE}}">
 <a class="skip-link" href="#summer-main">{{common.skip_poem}}</a>
 <div class="wrap">
-  <header class="page-topbar">
-    <a class="page-wordmark" href="{{HOME_HREF}}">{{PRIMARY_NAME}} <span lang="zh-Hant-HK">{{CHINESE_NAME}}</span></a>
-    <nav class="page-nav" aria-label="{{common.site_nav_label_attr}}">
-      {{PORTFOLIO_NAV}}
-    </nav>
-    <div class="page-utility">
-      <nav class="page-languages" aria-label="{{common.language_nav_label_attr}}">
+  <header class="z-top">
+    <div class="z-strip">
+      <nav class="z-langs" aria-label="{{common.language_nav_label_attr}}">
         {{SUMMER_LANG_SWITCHER}}
       </nav>
+      {{READING_TOOLS}}
     </div>
-    {{READING_TOOLS}}
+    <div class="z-bar">
+      <a class="z z2 z-brand" href="{{HOME_HREF}}" aria-label="{{CHINESE_NAME}} {{PRIMARY_NAME}}"><span class="z-big" lang="zh-Hant-HK">{{CHINESE_NAME}}</span><span class="z-nt"><span class="z-label">{{PRIMARY_NAME}}</span></span></a>
+      <nav class="z-nav" aria-label="{{common.site_nav_label_attr}}">
+        {{PORTFOLIO_NAV}}
+      </nav>
+    </div>
   </header>
   <main id="summer-main" tabindex="-1">
     <h1 class="visually-hidden" lang="{{SUMMER_TEXT_LANG}}">{{SUMMER_TITLE}}</h1>

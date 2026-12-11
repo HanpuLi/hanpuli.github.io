@@ -28,7 +28,7 @@ SOURCE = Path.home() / 'Library/Fonts/I.MingCP-8.10.ttf'
 SOURCE_URL = 'https://raw.githubusercontent.com/ichitenfont/I.Ming/master/8.10/I.MingCP-8.10.ttf'
 SOURCE_SHA256 = '1c411a2e97b65c26aaa01707bbe06919569fcd7683c8bb5db114a96264710458'
 LICENCE_URL = 'https://raw.githubusercontent.com/ichitenfont/I.Ming/master/8.10/IPA_Font_License_Agreement_v1.0.md'
-COMMON = set('李函璞留證证詞词繁简日')
+COMMON = set('李函璞留證证詞词繁简日' '文編编影雜杂境記记箋笺讀读' '一二三四五六七八九十')
 PUNCTUATION = set('—–…“”‘’·，。、；：？！「」『』（）《》〈〉')
 FACES = [('Hanpu Chinese Common', 'hanpu-chinese-common'),
          ('Hanpu Chinese', 'hanpu-chinese')]

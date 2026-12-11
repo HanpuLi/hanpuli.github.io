@@ -1,5 +1,5 @@
 /* Source images are untouched captures; annotations sit on an independent layer. */
-.design-atlas{--annotation:#95623d;--annotation-light:rgba(149,98,61,.12);margin:0;padding-block:3rem 4rem;border-block-start:1px solid var(--line);container-type:inline-size;container-name:atlas}
+.design-atlas{--annotation:#8b5b38;--annotation-light:rgba(139,91,56,.12);margin:0;padding-block:3rem 4rem;border-block-start:1px solid var(--line);container-type:inline-size;container-name:atlas}
 .design-atlas>figcaption{font:400 clamp(1.65rem,3vw,2.5rem)/1.15 var(--serif);letter-spacing:-.02em;margin:0 0 1rem}
 .design-atlas .plate-copy{font:1rem/1.8 var(--serif);max-inline-size:70ch;margin:0 0 1.4rem;text-wrap:wrap}
 .design-plate{margin-block-start:2.75rem;padding-block-start:1.75rem;border-block-start:1px solid var(--line)}
@@ -10,11 +10,11 @@
 .plate-image-link:focus-visible{outline:3px solid var(--annotation);outline-offset:4px}
 .plate-overlay{position:relative;background:#faf9f6}
 .plate-overlay>svg{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;overflow:visible}
-.plate-gridline{stroke:#95623d;stroke-width:1;stroke-opacity:.2;fill:none}
-.plate-outline{stroke:#95623d;stroke-opacity:.65;stroke-width:1;fill:none}
+.plate-gridline{stroke:#8b5b38;stroke-width:1;stroke-opacity:.2;fill:none}
+.plate-outline{stroke:#8b5b38;stroke-opacity:.65;stroke-width:1;fill:none}
 .plate-dot{fill:#825332;stroke:#fff;stroke-width:1}
 .plate-number{font:12px var(--mono);fill:#fff;text-anchor:middle;letter-spacing:0}
-.plate-leader{stroke:#95623d;stroke-width:1.5;fill:none}
+.plate-leader{stroke:#8b5b38;stroke-width:1.5;fill:none}
 .plate-source{display:inline-block;font:.75rem/1.6 var(--mono);margin-block:.8rem 0;max-inline-size:100%;overflow-wrap:anywhere}
 .plate-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.5rem 0 2rem;padding:1rem 0;border-block:1px solid var(--line)}
 .plate-metrics dt,.plate-type-metrics dt{font:.72rem/1.5 var(--mono);color:var(--muted);margin:0 0 .3rem}
@@ -46,7 +46,7 @@
 .plate-width-row svg{inline-size:100%;block-size:auto}
 .plate-width-row p{font:.85rem/1.6 var(--mono);margin:0}.plate-width-row p span{color:var(--muted);white-space:nowrap}
 .paper-outline{fill:#fff;stroke:#99978d;stroke-width:1}
-.image-outline{fill:rgba(149,98,61,.12);stroke:#b3a28f;stroke-width:1}
+.image-outline{fill:rgba(139,91,56,.12);stroke:#b3a28f;stroke-width:1}
 .design-atlas .plate-footnote{font:.85rem/1.7 var(--serif);color:var(--muted);max-inline-size:75ch;margin:1.2rem 0 0}
 .plate-till-grid{max-inline-size:768px;margin:2rem auto 0;background:#fff}
 .pixel-proof img{image-rendering:pixelated;background:#fff}

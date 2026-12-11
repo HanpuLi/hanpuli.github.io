@@ -25,31 +25,31 @@
     {
       title: "首屏文字",
       controls: [
-        { id: "hero-size", label: "标题字号", kind: "rule", selector: ".site-home .hero h1", prop: "font-size", unit: "px", min: 72, max: 280, step: 2 },
-        { id: "hero-leading", label: "标题行距", kind: "rule", selector: ".site-home .hero h1", prop: "line-height", unit: "", min: 0.72, max: 1.12, step: 0.01 },
-        { id: "hero-track", label: "标题字距", kind: "rule", selector: ".site-home .hero h1", prop: "letter-spacing", unit: "em", min: -0.12, max: 0.02, step: 0.002 },
-        { id: "hero-copy-size", label: "正文字号", kind: "rule", selector: ".site-home .hero-copy", prop: "font-size", unit: "px", min: 13, max: 26, step: 0.5 },
-        { id: "hero-copy-leading", label: "正文行距", kind: "rule", selector: ".site-home .hero-copy", prop: "line-height", unit: "", min: 1.1, max: 2, step: 0.02 },
-        { id: "section-title-size", label: "章节标题字号", kind: "rule", selector: ".site-home .section-head h2", prop: "font-size", unit: "px", min: 28, max: 86, step: 1 }
+        { id: "hero-size", label: "标题字号", kind: "rule", selector: ".z-home .z-name .z-big", prop: "font-size", unit: "px", min: 72, max: 280, step: 2 },
+        { id: "hero-leading", label: "标题行距", kind: "rule", selector: ".z-home .z-name .z-big", prop: "line-height", unit: "", min: 0.72, max: 1.12, step: 0.01 },
+        { id: "hero-track", label: "标题字距", kind: "rule", selector: ".z-home .z-name .z-big", prop: "letter-spacing", unit: "em", min: -0.12, max: 0.02, step: 0.002 },
+        { id: "hero-copy-size", label: "正文字号", kind: "rule", selector: ".z-home .z-say", prop: "font-size", unit: "px", min: 13, max: 26, step: 0.5 },
+        { id: "hero-copy-leading", label: "正文行距", kind: "rule", selector: ".z-home .z-say", prop: "line-height", unit: "", min: 1.1, max: 2, step: 0.02 },
+        { id: "section-title-size", label: "章节标题字号", kind: "rule", selector: ".z-home .z-head h2", prop: "font-size", unit: "px", min: 28, max: 86, step: 1 }
       ]
     },
     {
       title: "垂直节奏",
       controls: [
-        { id: "section-bottom", label: "章节底部间距", kind: "rule", selector: ".site-home main > section:not(.hero)", prop: "padding-bottom", unit: "px", min: 48, max: 240, step: 2 },
-        { id: "section-head-gap", label: "标题后间距", kind: "rule", selector: ".site-home .section-head", prop: "margin-bottom", unit: "px", min: 20, max: 150, step: 2 },
-        { id: "photo-row-gap", label: "图片行间距", kind: "rule", selector: ".site-home .photo-sequence", prop: "row-gap", unit: "px", min: 18, max: 180, step: 2 }
+        { id: "section-bottom", label: "章节上方间距", kind: "rule", selector: ".z-home .z-sec", prop: "padding-top", unit: "px", min: 48, max: 240, step: 2 },
+        { id: "section-head-gap", label: "标题后间距", kind: "rule", selector: ".z-home .z-sec > .z-head", prop: "margin-bottom", unit: "px", min: 20, max: 150, step: 2 },
+        { id: "photo-row-gap", label: "图片行间距", kind: "rule", selector: ".z-home .z-prow-r", prop: "margin-bottom", unit: "px", min: 18, max: 180, step: 2 }
       ]
     }
   ];
 
   const gridControls = [
-    { id: "title-grid", label: "首屏标题", selector: ".site-home .hero h1" },
-    { id: "cover-grid", label: "首屏图片", selector: ".site-home .hero-cover" },
-    { id: "copy-grid", label: "首屏正文", selector: ".site-home .hero-copy" },
-    { id: "id-grid", label: "首屏身份信息", selector: ".site-home .hero-id" },
-    { id: "heading-grid", label: "章节标题", selector: ".site-home .section-head h2" },
-    { id: "kicker-grid", label: "章节辅助标题", selector: ".site-home .section-kicker" }
+    { id: "title-grid", label: "首屏标题", selector: ".z-home .z-name" },
+    { id: "cover-grid", label: "首屏图片", selector: ".z-home .z-cover" },
+    { id: "copy-grid", label: "首屏正文", selector: ".z-home .z-say" },
+    { id: "id-grid", label: "首屏身份信息", selector: ".z-home .z-name .z-g" },
+    { id: "heading-grid", label: "章节标题", selector: ".z-home .z-head h2" },
+    { id: "kicker-grid", label: "章节辅助标题", selector: ".z-home .z-desc" }
   ];
 
   const advancedFields = [
@@ -1126,8 +1126,8 @@
         document.head.append(boxStyle);
       }
       boxStyle.textContent = `
-        .site-home :is(.masthead,.hero,.section-head,.project,.writing-list,.poetry-preview,.photo-sequence),
-        .site-home .hero > * { outline: 1px solid rgba(255, 0, 140, .42) !important; outline-offset: -1px; }
+        .z-home :is(.z-top,.z-hero,.z-head,.z-ent,.z-vrow,.z-toc,.z-ci,.z-prow),
+        .z-home .z-hero > * { outline: 1px solid rgba(255, 0, 140, .42) !important; outline-offset: -1px; }
       `;
     } else if (boxStyle) {
       boxStyle.remove();

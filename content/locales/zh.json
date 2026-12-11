@@ -101,6 +101,11 @@
         "instant": "即影即有"
       },
       "note": "數碼照片、35 mm 膠片與即影即有膠片 · 製作現場、街道、室內。",
+      "positions": {
+        "left": "左",
+        "centre": "中",
+        "right": "右"
+      },
       "alt": {
         "01": "博物館屋頂格架，欄邊一道人影",
         "02": "空蕩座席中的一人，身旁放着花束",
@@ -137,9 +142,8 @@
       "film_essays_title": "論《<em>猜火車</em>》",
       "film_essays_description": "寫照護的失敗，從旁白、空間與自我規訓一路追索。",
       "film_essays_meta": "讀全文",
-      "first_love_verify": "方法／核驗附錄",
-      "first_love_data": "核驗數據 · DOI",
-      "first_love_read": "閱讀摘要"
+      "first_love_verify": "方法與核驗附錄",
+      "first_love_data": "核驗數據"
     },
     "poetry": {
       "recent": "近作二首",

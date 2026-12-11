@@ -53,7 +53,7 @@ try {
       }
 
       const state = await page.evaluate(() => {
-        const languageNav = document.querySelector(".page-languages");
+        const languageNav = document.querySelector(":is(.page-languages,.z-langs)");
         const current = languageNav?.querySelector("[aria-current='page']");
         const styles = [...document.styleSheets]
           .map((sheet) => sheet.href)

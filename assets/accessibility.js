@@ -53,8 +53,8 @@
   }
 
   function initAnchorAlignment() {
-    const home = document.body.classList.contains("site-home");
-    const header = document.querySelector(home ? ".masthead" : ".page-topbar");
+    const home = document.body.classList.contains("z-home");
+    const header = document.querySelector(".z-top") || document.querySelector(home ? ".masthead" : ".page-topbar");
     if (!header) return;
 
     const property = home ? "--home-anchor-offset" : "--page-anchor-offset";
