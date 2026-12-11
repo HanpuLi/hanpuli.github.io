@@ -19,13 +19,26 @@ def nonzero_px(v):
 def metric(label,value):return f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
 def source(c,url):return f'<a class="plate-source" href="{e(url)}">{e(c["source"])}</a>'
 def svg_start(w,h):return f'<svg aria-hidden="true" focusable="false" viewBox="0 0 {n(w)} {n(h)}" xmlns="http://www.w3.org/2000/svg">'
+def marker_position(b,parts,placed,r=10):
+ """Where a numbered circle goes: just above its box's top-left corner, outside the
+ box, as long as it touches no other box and no other circle; then above the
+ top-right corner; failing both, inside the box at its top-right corner."""
+ def clear(cx,cy):
+  for o in parts:
+   if o is b:continue
+   if cx+r>o['x'] and cx-r<o['x']+o['w'] and cy+r>o['y'] and cy-r<o['y']+o['h']:return False
+  return all((cx-px)**2+(cy-py)**2>=(2*r+2)**2 for px,py in placed)
+ for cx,cy in ((b['x']+r+1,b['y']-r-2),(b['x']+b['w']-r-1,b['y']-r-2)):
+  if clear(cx,cy):return cx,cy
+ return b['x']+b['w']-r-1,b['y']+r+1
 def site_view(v,c):
  w,h=v['width'],v['height']; lines=[];x=0
  for col in v['columns']:
   lines.append(f'<path class="plate-gridline" d="M {n(x)} 0 V {n(h)} M {n(x+col)} 0 V {n(h)}"/>');x+=col+v['gap']
+ placed=[]
  for i,b in enumerate(v['parts'],1):
   lines.append(f'<rect class="plate-outline" x="{n(b["x"]+.5)}" y="{n(b["y"])}" width="{n(b["w"]-1)}" height="{n(b["h"])}"/>')
-  cy=max(11,b['y']-12);cx=b['x']+11
+  cx,cy=marker_position(b,v['parts'],placed);placed.append((cx,cy))
   lines.append(f'<circle class="plate-dot" cx="{n(cx)}" cy="{n(cy)}" r="10"/><text class="plate-number" x="{n(cx)}" y="{n(cy+3.5)}">{i}</text>')
  title=c['desktop'] if v['viewport']==1440 else c['mobile']
  return f'<div class="plate-view"><h4>{e(title)}</h4><div class="plate-overlay">{image(v["file"],title,w,h)}{svg_start(w,h)}'+''.join(lines)+'</svg></div>'+f'<a class="plate-source" href="{ASSET}{v["file"]}">{e(c["enlarge"])}</a></div>'

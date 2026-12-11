@@ -8,7 +8,7 @@
 .plate-image-link{display:block;min-inline-size:0;border:0!important}
 .plate-image-link img{display:block;inline-size:100%;block-size:auto;max-inline-size:100%}
 .plate-image-link:focus-visible{outline:3px solid var(--annotation);outline-offset:4px}
-.plate-overlay{position:relative;background:#faf9f6}
+.plate-overlay{position:relative;background:#faf9f6;margin-block-start:24px}
 .plate-overlay>svg{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;overflow:visible}
 .plate-gridline{stroke:#8b5b38;stroke-width:1;stroke-opacity:.2;fill:none}
 .plate-outline{stroke:#8b5b38;stroke-opacity:.65;stroke-width:1;fill:none}
