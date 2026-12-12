@@ -178,6 +178,15 @@ def _reading_tools(locale: dict, locale_id: str = "en") -> str:
     )
 
 
+def _data_note(copy: dict, data: dict) -> str:
+    note, anchor = copy["data_note"], copy["data_record_anchor"]
+    if note.count(anchor) != 1:
+        raise RuntimeError("First Love data_record_anchor must occur exactly once in data_note")
+    before, after = note.split(anchor)
+    link = f'<a href="{html.escape(data["cinemetrics_record_url"], quote=True)}">{html.escape(anchor)}</a>'
+    return f"{html.escape(before)}{link}{html.escape(after)}"
+
+
 def render(
     site: str,
     languages: list[dict],
@@ -214,7 +223,7 @@ def render(
             f'{html.escape(copy["verification"])}</a></p>'
             f'<p class="access-companion access-data">{html.escape(copy["data_label"])}'
             f'{"" if copy["data_label"].endswith("：") else " "}<a href="{html.escape(data["concept_doi_url"], quote=True)}">{html.escape(data["concept_doi_url"])}</a></p>'
-            f'<p class="data-note">{html.escape(copy["data_note"])}</p></section>'
+            f'<p class="data-note">{_data_note(copy, data)}</p></section>'
         )
     robots = '<meta name="robots" content="noindex,noarchive,nosnippet">' if legacy else ""
     seo_meta = ""

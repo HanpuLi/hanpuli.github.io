@@ -96,6 +96,7 @@ def main() -> int:
                 '"author":{"@id":"https://hanpuli.github.io/#person"}',
                 '"@type":"SoftwareSourceCode"',
                 '<a href="https://doi.org/10.5281/zenodo.23355093">',
+                '<a href="https://cinemetrics.uchicago.edu/movie/0d9aff11-65ef-4c3e-90e7-99cbde4649ca">',
             )
             for marker in seo_markers:
                 if marker not in source:
