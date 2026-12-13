@@ -590,7 +590,7 @@ def main() -> int:
                         f"{essay_path.relative_to(ROOT)}: missing essay language link {href}"
                     )
 
-        for name in ("index.html", "ci.html", "shi.html", "about.html", "contexts.html", "404.html"):
+        for name in ("index.html", "ci.html", "shi.html", "about.html", "contexts.html", "photographs.html", "404.html"):
             path = folder / name
             if not path.exists():
                 errors.append(f"missing generated {path.relative_to(ROOT)}")
@@ -641,7 +641,7 @@ def main() -> int:
                 errors.append(
                     f"{path.relative_to(ROOT)}: portfolio nav order is {nav_numbers}, expected 01–06"
                 )
-            expected_current = {"ci.html": "ci", "shi.html": "ci"}.get(name)
+            expected_current = {"ci.html": "ci", "shi.html": "ci", "photographs.html": "photo"}.get(name)
             if expected_current and not re.search(
                 rf'<span\b[^>]*aria-current="page"[^>]*data-nav="{expected_current}"',
                 text,

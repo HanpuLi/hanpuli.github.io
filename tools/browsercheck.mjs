@@ -22,6 +22,7 @@ const pageSuffixes = [
   "poetry/summer-2017/",
   "about.html",
   "contexts.html",
+  "photographs.html",
   ...essayRegistry.map(({slug}) => `writing/${slug}/`),
   "writing/first-love/",
   "writing/first-love/status/",

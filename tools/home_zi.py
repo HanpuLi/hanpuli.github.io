@@ -41,6 +41,10 @@ PHOTOS: dict[str, tuple[list[int], list[tuple[str, int]], int, int]] = {
     "12": ([480, 660, 800, 1158], [("12-800.jpg", 772), ("12.jpg", 1158)], 1158, 1192),
 }
 PHOTO_ROWS = [["02"], ["03", "04", "05"], ["06", "07"], ["08", "09"], ["10", "11"]]
+# The home page keeps a selection: whole rows only, one from production stills and
+# one from 35 mm, before the instant-film frame that closes every sequence. The
+# photographs page carries the full sequence, York included.
+HOME_PHOTO_ROWS = [["02"], ["08", "09"]]
 YORK = [("high", "high-petergate.jpg", 800, 1200), ("rose", "rose-window.jpg", 800, 1200),
         ("clock", "street-clock.jpg", 1200, 800)]
 PLATES = [
@@ -149,14 +153,8 @@ class HomeZi:
             title = b.essay_display_title_html(meta["display_title"], slug=slug, locale_id=lid)
             items.append(f'<article class="z-tk"><h3 class="z-tt"><a href="{href}">{title}</a></h3>'
                          f'<div class="z-ab"><p>{E(meta["meta_description"])}</p></div></article>')
-        ph = h["phonetics"]
-        plate = (f'<div class="z-wrow z-plate-row"><p class="z-mg">{E(ph["kicker"])}</p><div class="z-plate">'
-                 f'<figure><img src="{self.prefix}assets/other/phonetics-process.jpg" width="1200" height="900" '
-                 f'alt="{E(ph["alt"], quote=True)}" loading="lazy" decoding="async"></figure>'
-                 f'<div class="z-pn"><h3>{E(ph["title"])}</h3><p>{E(ph["note"])}</p>'
-                 f'<p class="z-cap-line">{E(ph["caption"])}</p></div></div></div>')
         return (f'<section id="writing" class="z-sec" aria-labelledby="writing-heading">{head}'
-                f'<div class="z-wrow">{kind}<div class="z-toc">{"".join(items)}</div></div>{plate}</section>')
+                f'<div class="z-wrow">{kind}<div class="z-toc">{"".join(items)}</div></div></section>')
 
     def ci(self) -> str:
         b, s, h, lid = self.b, self.s, self.home, self.locale_id
@@ -236,43 +234,66 @@ class HomeZi:
                      f'<div class="z-wide"><ol class="z-flow">{flow}</ol></div></article>')
         return f'<section id="work" class="z-sec" aria-labelledby="work-heading">{head}{voucher}{material}{scoperail}</section>'
 
-    def photo(self) -> str:
-        b, s, h, lid = self.b, self.s, self.home, self.locale_id
-        head = Z.section_head("photo", lid, "photo-heading", E(h["sections"]["photo"]["title"]), s["PHOTO_NOTE"])
-        y = h["york"]
-        ratio = {k: w / hh for k, _f, w, hh in YORK}
-        share = _shares([k for k, *_ in YORK], lambda k: ratio[k])
-        figs = []
-        for key, f, w, hh in YORK:
-            sizes = f"(max-width: 599px) calc(100vw - 40px), (max-width: 899px) {share[key] * 96:.1f}vw, {share[key] * MEASURE_VW:.1f}vw"
-            figs.append(f'<figure class="z-ph-y{key}"><img src="{self.prefix}assets/photos/york/{f}" width="{w}" height="{hh}" '
-                        f'sizes="{sizes}" alt="{E(y["alt"][key], quote=True)}" loading="lazy" decoding="async">'
-                        f'<figcaption class="z-each">{E(y["caption"][key])}</figcaption></figure>')
-        york_note = self.row_note([y["caption"][k] for k, *_ in YORK])
-        rows = [f'<section class="z-prow-r z-york" aria-labelledby="york-heading"><div class="z-mg"><h3 id="york-heading">{E(y["title"])}</h3>'
-                f'<p>{E(y["note"])}</p><p class="z-rn">{york_note}</p></div><div class="z-prow">{"".join(figs)}</div></section>']
+    def photo_rows(self, rows: list[list[str]], *, york: bool, york_tag: str = "h3") -> str:
+        h = self.home
+        out = []
+        if york:
+            y = h["york"]
+            ratio = {k: w / hh for k, _f, w, hh in YORK}
+            share = _shares([k for k, *_ in YORK], lambda k: ratio[k])
+            figs = []
+            for key, f, w, hh in YORK:
+                sizes = f"(max-width: 599px) calc(100vw - 40px), (max-width: 899px) {share[key] * 96:.1f}vw, {share[key] * MEASURE_VW:.1f}vw"
+                figs.append(f'<figure class="z-ph-y{key}"><img src="{self.prefix}assets/photos/york/{f}" width="{w}" height="{hh}" '
+                            f'sizes="{sizes}" alt="{E(y["alt"][key], quote=True)}" loading="lazy" decoding="async">'
+                            f'<figcaption class="z-each">{E(y["caption"][key])}</figcaption></figure>')
+            york_note = self.row_note([y["caption"][k] for k, *_ in YORK])
+            out.append(f'<section class="z-prow-r z-york" aria-labelledby="york-heading"><div class="z-mg"><{york_tag} id="york-heading">{E(y["title"])}</{york_tag}>'
+                       f'<p>{E(y["note"])}</p><p class="z-rn">{york_note}</p></div><div class="z-prow">{"".join(figs)}</div></section>')
         alt, cap = h["photos"]["alt"], h["photos"]["caption"]
-        for row in PHOTO_ROWS:
+        for row in rows:
             sh = _shares(row, lambda i: PHOTOS[i][2] / PHOTOS[i][3])
             figs = "".join(f'<figure class="z-ph-{i}">{self.picture(i, alt[i], sh[i])}'
                            f'<figcaption class="z-each">{E(Z.caption_body(cap[i]))}</figcaption></figure>' for i in row)
-            rows.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([cap[i] for i in row])}</p>'
-                        f'<div class="z-prow">{figs}</div></div>')
-        final = (f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([cap["12"]])}</p>'
-                 f'<div class="z-pfinal"><figure class="z-ph-12">{self.picture("12", alt["12"], 0.43)}'
-                 f'<figcaption class="z-each">{E(Z.caption_body(cap["12"]))}</figcaption></figure></div></div>')
+            out.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([cap[i] for i in row])}</p>'
+                       f'<div class="z-prow">{figs}</div></div>')
+        out.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([cap["12"]])}</p>'
+                   f'<div class="z-pfinal"><figure class="z-ph-12">{self.picture("12", alt["12"], 0.43)}'
+                   f'<figcaption class="z-each">{E(Z.caption_body(cap["12"]))}</figcaption></figure></div></div>')
+        return "".join(out)
+
+    def photo(self) -> str:
+        s, h, lid = self.s, self.home, self.locale_id
+        head = Z.section_head("photo", lid, "photo-heading", E(h["sections"]["photo"]["title"]), s["PHOTO_NOTE"])
+        more = (f'<p class="z-more z-photo-more"><a href="{E(s["PHOTOGRAPHS_HREF"], quote=True)}">'
+                f'{E(h["photos"]["all_link"])}</a></p>')
         return (f'<section id="photo" class="z-sec z-dark" aria-labelledby="photo-heading">{head}'
-                + "".join(rows) + final + "</section>")
+                + self.photo_rows(HOME_PHOTO_ROWS, york=False) + more + "</section>")
+
+    def photographs(self, locale_id: str, locale: dict[str, Any], specials: dict[str, Any]) -> str:
+        self.locale_id, self.locale, self.s = locale_id, locale, specials
+        self.home = locale["home"]
+        self.prefix = specials["ASSET_PREFIX"]
+        head = Z.section_head("photo", locale_id, "photo-heading", E(self.home["sections"]["photo"]["title"]),
+                              specials["PHOTO_NOTE"], level_tag="h1")
+        return (f'<section id="photo" class="z-sec z-dark" aria-labelledby="photo-heading">{head}'
+                + self.photo_rows(PHOTO_ROWS, york=True, york_tag="h2") + "</section>")
 
     def other(self) -> str:
         h, lid = self.home, self.locale_id
         o = h["other"]
         head = Z.section_head("other", lid, "other-work-heading", E(o["title"]), E(o["intro"]))
+        ph = self.home["phonetics"]
+        plate = (f'<article class="z-ent z-ink z-phon"><p class="z-mg">{E(ph["kicker"])}</p>'
+                 f'<figure class="z-fig"><img src="{self.prefix}assets/other/phonetics-process.jpg" width="1200" height="900" '
+                 f'alt="{E(ph["alt"], quote=True)}" loading="lazy" decoding="async"></figure>'
+                 f'<div class="z-en"><h3>{E(ph["title"])}</h3><p>{E(ph["note"])}</p>'
+                 f'<p class="z-cap-line">{E(ph["caption"])}</p></div></article>')
         return (f'<aside id="other-work" class="z-sec" aria-labelledby="other-work-heading">{head}'
                 f'<article class="z-ent z-ink"><p class="z-mg">{E(o["ink"]["caption"])}</p>'
                 f'<figure class="z-fig"><img src="{self.prefix}assets/other/ink-landscape.jpg" width="900" height="1200" '
                 f'alt="{E(o["ink"]["alt"], quote=True)}" loading="lazy" decoding="async"></figure>'
-                f'<div class="z-en"><h3>{E(o["ink"]["title"])}</h3><p>{E(o["ink"]["note"])}</p></div></article></aside>')
+                f'<div class="z-en"><h3>{E(o["ink"]["title"])}</h3><p>{E(o["ink"]["note"])}</p></div></article>{plate}</aside>')
 
     def profile(self) -> str:
         s, h, lid = self.s, self.home, self.locale_id

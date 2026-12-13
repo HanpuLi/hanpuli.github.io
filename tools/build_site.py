@@ -30,7 +30,7 @@ CONTENT = ROOT / "content"
 TEMPLATES = ROOT / "templates"
 TOKEN_RE = re.compile(r"{{([A-Za-z0-9_.]+)}}")
 ROOT_LOCALE = "en"
-PAGES = ("index", "ci", "shi", "about", "contexts", "404", "poetry-voucher")
+PAGES = ("index", "ci", "shi", "about", "contexts", "photographs", "404", "poetry-voucher")
 
 
 def load_json(path: Path) -> Any:
@@ -442,6 +442,7 @@ def structured_data_html(
         type_map = {
             "about": "AboutPage",
             "contexts": "CollectionPage",
+            "photographs": "CollectionPage",
             "ci": "CollectionPage",
             "shi": "CollectionPage",
             "essay": "Article",
@@ -964,6 +965,14 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         social_alt = meta_title
         og_type = "website"
         page_kind = "contexts"
+    elif page == "photographs":
+        meta_title = f'{locale["home"]["sections"]["photo"]["title"]} · {IDENTITY["primary_name"]}'
+        meta_description = locale["home"]["photos"]["note"]
+        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["site"]
+        social_image = f"{BASE_URL}/{social_path}"
+        social_alt = meta_title
+        og_type = "website"
+        page_kind = "photographs"
     else:
         meta_title = locale["notfound"]["meta_title"]
         meta_description = ""
@@ -1116,6 +1125,9 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "ABOUT_PRIVACY_BODY": html.escape(about["privacy_body"]),
         "ABOUT_SOURCE_LINK": html.escape(about["source_link"]),
         "CONTEXTS_HREF": page_path(locale_id, "contexts"),
+        "PHOTOGRAPHS_HREF": page_path(locale_id, "photographs"),
+        "PHOTOGRAPHS_META_TITLE": html.escape(meta_title),
+        "PHOTOGRAPHS_META_DESCRIPTION_ATTR": html.escape(meta_description, quote=True),
         "CONTEXTS_LINK_LABEL": html.escape(contexts["link_label"]),
         "CONTEXTS_META_TITLE": html.escape(contexts["meta_title"]),
         "CONTEXTS_META_DESCRIPTION_ATTR": html.escape(contexts["meta_description"], quote=True),
@@ -1160,7 +1172,7 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "PORTFOLIO_NAV": portfolio_nav_html(
             locale_id,
             locale,
-            current="ci" if page == "ci" else "shi" if page == "shi" else None,
+            current="ci" if page == "ci" else "shi" if page == "shi" else "photo" if page == "photographs" else None,
             home_page=page == "index",
         ),
         "SCOPERAIL_FLOW": flow_html(locale["home"]["projects"]["scoperail"]["flow"]),
@@ -1176,6 +1188,8 @@ def home_specials(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str
     values = specials_for(locale_id, page, locale)
     if page == "index":
         values["HOME_MAIN"] = HomeZi(sys.modules[__name__]).main(locale_id, locale, values)
+    elif page == "photographs":
+        values["PHOTOGRAPHS_MAIN"] = HomeZi(sys.modules[__name__]).photographs(locale_id, locale, values)
     return values
 
 
@@ -1417,7 +1431,7 @@ def build(check: bool = False) -> list[Path]:
         rows.append("  </url>")
         return rows
 
-    standard_pages = ("index", "about", "contexts", "poetry-voucher")
+    standard_pages = ("index", "about", "contexts", "photographs", "poetry-voucher")
     standard_variants = {
         page: {language["id"]: absolute_url(language["id"], page) for language in LANGUAGES}
         for page in standard_pages
