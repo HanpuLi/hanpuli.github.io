@@ -27,7 +27,7 @@
     if (document.fonts?.load) {
       await document.fonts.load(
         '16px "Hanpu Chinese"',
-        "\u4eac\u534f\u6025\u613f\u6b66\u6c49\u77eb",
+        "\u4eac\u534f\u6025\u613f\u6b66\u6c49\u77eb\u6a59\u85a6\u8350",
       );
     }
   }
