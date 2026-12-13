@@ -5594,31 +5594,6 @@ figcaption {
 .z-ab p + p {
   margin-top: calc(var(--u) * .5);
 }
-.z-plate-row {
-  margin-top: calc(var(--u) * 4);
-}
-.z-plate {
-  display: grid;
-  grid-template-columns: calc(var(--u) * 20) minmax(0, 1fr);
-  column-gap: calc(var(--u) * 2);
-  align-items: end;
-}
-.z-plate img {
-  width: 100%;
-  height: auto;
-}
-.z-pn {
-  max-width: calc(var(--u) * 20);
-}
-.z-pn h3 {
-  font-size: calc(var(--t) * 1.5);
-  line-height: calc(var(--t) * 2);
-  font-weight: 400;
-  margin-bottom: calc(var(--u) * .25);
-}
-.z-pn > :last-child {
-  text-box: trim-end cap alphabetic;
-}
 .z-cap-line {
   margin-top: var(--u);
   font-size: var(--z-small);
@@ -5833,7 +5808,7 @@ figcaption {
 .z-prow-r > .z-mg > :first-child {
   text-box: trim-start cap alphabetic;
 }
-.z-prow-r .z-mg h3 {
+.z-prow-r .z-mg :is(h2, h3) {
   font-size: calc(var(--t) * .875);
   line-height: var(--t);
   font-weight: 400;
@@ -5856,21 +5831,6 @@ figcaption {
   font-style: normal;
 }
 .z-prow figcaption.z-each {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-.z-pfinal {
-  width: calc(var(--u) * 20);
-}
-.z-pfinal img {
-  width: 100%;
-  height: auto;
-}
-.z-pfinal figcaption.z-each {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -6055,10 +6015,6 @@ figcaption {
     line-height: 23px;
     padding-left: 12px;
   }
-  .z-plate {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--u);
-  }
   .z-tr {
     order: 2;
     height: auto;
@@ -6127,9 +6083,6 @@ figcaption {
   .z-prow {
     gap: 8px;
   }
-  .z-pfinal {
-    width: 70%;
-  }
   .z-chr {
     grid-template-columns: 5em minmax(0, 1fr);
   }
@@ -6150,15 +6103,11 @@ figcaption {
     flex: none;
     width: 100%;
   }
-  .z-pfinal {
-    width: 100%;
-  }
   .z-prow-r > .z-rn,
   .z-prow-r .z-mg .z-rn {
     display: none;
   }
-  .z-prow figcaption.z-each,
-  .z-pfinal figcaption.z-each {
+  .z-prow figcaption.z-each {
     position: static;
     width: auto;
     height: auto;
@@ -6344,8 +6293,7 @@ html body .z-strip .reading-tools summary::after {
 .z-lede,
 .z-alede,
 .z-tt,
-.z8 :is(h1, h2, h3),
-.z-pn h3 {
+.z8 :is(h1, h2, h3) {
   text-wrap: balance;
 }
 

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = json.loads((ROOT / "content" / "languages.json").read_text(encoding="utf-8"))
 LOCALES = tuple("" if item["id"] == "en" else item["id"] for item in LANGUAGES)
 ESSAYS = json.loads((ROOT / "content" / "essays.json").read_text(encoding="utf-8"))["essays"]
-PAGES = ("index.html", "ci.html", "shi.html", "about.html", "contexts.html", "404.html")
+PAGES = ("index.html", "ci.html", "shi.html", "about.html", "contexts.html", "photographs.html", "404.html")
 READING_PREFS = {"sans", "dyslexia", "large", "spacing", "measure", "simple", "motion", "contrast"}
 
 
