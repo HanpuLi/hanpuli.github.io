@@ -27,7 +27,7 @@
     if (document.fonts?.load) {
       await document.fonts.load(
         '16px "Hanpu Chinese"',
-        "\u4eac\u534f\u6025\u613f\u6b66\u6c49",
+        "\u4eac\u534f\u6025\u613f\u6b66\u6c49\u77eb",
       );
     }
   }
@@ -149,6 +149,38 @@
     else records.append(article);
   }
 
+  // The Albatross note (subject and source of the film) is regional: it is appended to
+  // the 2024 chronology row on home and to the Albatross record on Credits & contexts.
+  function restoreAlbatrossNote(data) {
+    const note = data.albatrossNote;
+    if (typeof note !== "string" || !note) return;
+
+    const row = Array.from(document.querySelectorAll("[data-chronology] > .z-credit")).find(
+      (item) => item.querySelector("time")?.textContent?.trim() === "2024",
+    );
+    const copy = row?.querySelector("p");
+    if (copy && !copy.querySelector("[data-regional-albatross-note]")) {
+      const span = document.createElement("span");
+      span.dataset.regionalAlbatrossNote = "";
+      span.dataset.regionalIdentity = "";
+      span.textContent = (/^(zh|zh-hans|ja)$/.test(locale) ? "" : " ") + note;
+      copy.append(span);
+    }
+
+    const record = Array.from(document.querySelectorAll("#professional-contexts .contexts-record")).find(
+      (item) => item.querySelector("h3")?.textContent?.trim() === "Albatross",
+    );
+    const detail = record?.querySelector(".contexts-detail");
+    if (detail && !record.querySelector("[data-regional-albatross-note]")) {
+      const line = document.createElement("p");
+      line.className = "contexts-detail";
+      line.dataset.regionalAlbatrossNote = "";
+      line.dataset.regionalIdentity = "";
+      line.textContent = note;
+      detail.insertAdjacentElement("afterend", line);
+    }
+  }
+
   function restoreAbout(data) {
     const paragraph = document.querySelector("#quality .about-section-copy > p:first-child");
     if (!paragraph || typeof data.aboutQualityFirst !== "string" || !data.aboutQualityFirst) return;
@@ -208,6 +240,7 @@
       restoreHome(data);
       restoreChronology(data);
       restoreContexts(data);
+      restoreAlbatrossNote(data);
       restoreAbout(data);
       restoreEmailSlots(data);
       restoreEducationalContext(data);
