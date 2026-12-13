@@ -148,7 +148,7 @@
   font-family: "Hanpu CJK Gap";
   src: url("fonts/hanpu-cjk-gap.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+5151, U+55BB, U+5615, U+60E6, U+6237, U+62CB, U+67E5, U+6C61, U+8E29, U+8EB2, U+9109, U+9CEF;
+  unicode-range: U+49A8, U+55BB, U+5615, U+60E6, U+6237, U+62CB, U+67E5, U+6C61, U+8E29, U+8EB2, U+9109, U+9CEF;
 }
 
 @font-face {

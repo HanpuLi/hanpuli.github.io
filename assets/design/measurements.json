@@ -1199,8 +1199,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-a25c4860cce91eca",
-        "renderer_sha256": "a25c4860cce91ecab131b01f7e43cac9f11a4867edc0d6d91a5cbf95150cb798",
+        "renderer": "pv-render-67c2e11bd5f915d6",
+        "renderer_sha256": "67c2e11bd5f915d63df880d11d1e50083ab9df9e2332187c4335f2b262495196",
         "catalogue_sha256": "541aadeba266c7dc56fa4f71fbcd66e533d33bd3dd1413d464c04dc3931c5266",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1216,7 +1216,7 @@
           "assets/fonts/hanpu-chinese-common.woff2": "3ca184e406d5adccc8113c4801cb822fbf2652157742e294f18bf0d97c1b7dab",
           "assets/fonts/hanpu-chinese-gap.woff2": "394f55b8651d2a50120d5a91b3d3504a29104ab44cc8e33d222660cbbff7f1ad",
           "assets/fonts/hanpu-chinese.woff2": "c3781aff5590ca2c36eb0595c0ff3c898148b1b3d5f9759d12f70ec2f20a0555",
-          "assets/fonts/hanpu-cjk-gap.woff2": "c5b9d24a65f26dc163ef7b805e2ce54cb58e8f42f343d85a18d96582909278ae",
+          "assets/fonts/hanpu-cjk-gap.woff2": "1e4febe794f3cce85cee4ca2e5b08119df8a896044fd01bbb312073b6f7e2cc0",
           "assets/fonts/noto-serif-sc-locale.woff2": "4ff651e1566c6abe69e5f7501a8c55c596b1fef8483f047ab3b6404d86c26c70",
           "assets/fonts/noto-serif-sc-subset.woff2": "b9030760461dda122d5db2a5b280a544e73b27013f5bdc408f2160e8f0a28e32",
           "assets/fonts/shippori-mincho-common.woff2": "ffdce40cb4b6c33fe3b0dd54f42ecd63b1a62134e69c86c88094749ccecbcf38",
@@ -1882,7 +1882,7 @@
     "totalY": 462
   },
   "inputs": {
-    "assets/site.css": "cca20541524bc3030dad4eabaf4fc802752377eb760cc45fad65f651536dce48",
+    "assets/site.css": "10fd559f523d7ba6c0aa31a7269c4550314c286b8d47ee576cbdf28753cb6a7a",
     "content/poetry-voucher-app/gallery.js": "d09792e10524e95bbb1b5500c639e9fd0d20b8786b040bc321e2a242a72a26b8",
     "content/poetry-voucher-app/shop.js": "d8274dcbd871c9206c5d338ee3cef4f1e4249f5c661644b1a7b45891ae7b96b9",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
@@ -1900,7 +1900,7 @@
     "assets/fonts/hanpu-chinese-common.woff2": "3ca184e406d5adccc8113c4801cb822fbf2652157742e294f18bf0d97c1b7dab",
     "assets/fonts/hanpu-chinese-gap.woff2": "394f55b8651d2a50120d5a91b3d3504a29104ab44cc8e33d222660cbbff7f1ad",
     "assets/fonts/hanpu-chinese.woff2": "c3781aff5590ca2c36eb0595c0ff3c898148b1b3d5f9759d12f70ec2f20a0555",
-    "assets/fonts/hanpu-cjk-gap.woff2": "ff2af11ef753d3b27c64d549e06308da72d2fe51bfd906ab1e0e508c5270f235",
+    "assets/fonts/hanpu-cjk-gap.woff2": "1e4febe794f3cce85cee4ca2e5b08119df8a896044fd01bbb312073b6f7e2cc0",
     "assets/fonts/hanpu-ipa-tone.woff2": "5800fe91f9cdab91e8518157cf156596fe83fd38ed7499ba76d0971c188fd92c",
     "assets/fonts/hanpu-ipa.woff2": "7ebc337798aa5388b8a7ee89a23ff85e234a0a20ec65b596afbf0f5c576bcca3",
     "assets/fonts/noto-serif-sc-locale.woff2": "4ff651e1566c6abe69e5f7501a8c55c596b1fef8483f047ab3b6404d86c26c70",
