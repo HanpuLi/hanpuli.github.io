@@ -1882,7 +1882,7 @@
     "totalY": 462
   },
   "inputs": {
-    "assets/site.css": "e27e80ab268acca1d1f99199e5f292945c6d89d16377d2191558adca20ad70c6",
+    "assets/site.css": "e0ab783916a2cbe3bac16ce14cb851e47e7660f1b6aba4b15742f6137ee7353d",
     "content/poetry-voucher-app/gallery.js": "d09792e10524e95bbb1b5500c639e9fd0d20b8786b040bc321e2a242a72a26b8",
     "content/poetry-voucher-app/shop.js": "d8274dcbd871c9206c5d338ee3cef4f1e4249f5c661644b1a7b45891ae7b96b9",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
@@ -1913,12 +1913,12 @@
     "assets/fonts/shippori-mincho-subset.woff2": "b0c9462f1e183e9b124f525e1a2665e931a31bd82b3ac9af02f2663a148cfa31",
     "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
     "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-    "index.html": "f34fa731892eb060c68f20df7d7993ef44f15ebfb2c11472a6c663128e51866f",
-    "zh/index.html": "cae85c58df98fab98bd2417485cd66c2d063e580dda72a6fb3a668e47bee7ff5",
-    "zh-hans/index.html": "7c75d6763882845f713333ff3a03fdf90ed10bef9b0a6cdcd17895d0252a9fb2",
-    "ja/index.html": "4c2cbf02594361c308d4223ad2ef5e8a54caf25892bfb94d3d1096a2832f30d5",
-    "de/index.html": "573490d0ef44b9840a56587f00160627dd635fa7300b5f0eb164b6a5785deb13",
-    "fr/index.html": "502baffb767aeb26b28e3dd49c91a3e45faffe61f060278edbd8a99d65d3d1b7",
-    "ru/index.html": "eb78d7379db361a8865c30d8440b26e4150af0c47beea774590d2912fb55ba82"
+    "index.html": "35cbb2a9ece9e1900ecb01f5baa732221076d7880bfaafedebe1141f68e9f1f7",
+    "zh/index.html": "619fe33cc7b186dcbe27358359c0b478ce9078a4a92ffcec228834b0a3059a86",
+    "zh-hans/index.html": "844f905b3c19da677b214b12004bc95be979b49d30a78e4dcc6af4156ae6d8eb",
+    "ja/index.html": "7dc710ce60bd60554a475c74901e7dae78f02b87add9364f5ed927668c19a8b3",
+    "de/index.html": "d57a6186cb7ceb250c823387cd4a3e6af4b414dffb8a9c9e483069c8094ad924",
+    "fr/index.html": "2efa52dc23c0dfc9b4466aa140848e11a43d8a859691b0f1310478c77a1f0b24",
+    "ru/index.html": "181cb10ff2fc07b0ec740b0a47d8db868a4ff30c768b4fe667f9ff9ce845e94e"
   }
 }

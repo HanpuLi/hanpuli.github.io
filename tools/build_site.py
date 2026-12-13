@@ -258,6 +258,8 @@ def portfolio_nav_html(
         label = locale["common"]["nav"][key]
         if key == "ci":
             href = "#ci" if home_page else POETRY.path("", locale_id)
+        elif key == "photo":
+            href = "#photo" if home_page else page_path(locale_id, "photographs")
         elif key == "other":
             href = "#other-work" if home_page else f"{home}#other-work"
         else:

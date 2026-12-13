@@ -40,11 +40,13 @@ PHOTOS: dict[str, tuple[list[int], list[tuple[str, int]], int, int]] = {
     "11": ([480, 660, 800, 1200], [("11-800.jpg", 800), ("11.jpg", 1200)], 1200, 796),
     "12": ([480, 660, 800, 1158], [("12-800.jpg", 772), ("12.jpg", 1158)], 1158, 1192),
 }
-PHOTO_ROWS = [["02"], ["03", "04", "05"], ["06", "07"], ["08", "09"], ["10", "11"]]
-# The home page keeps a selection: whole rows only, one from production stills and
-# one from 35 mm, before the instant-film frame that closes every sequence. The
-# photographs page carries the full sequence, York included.
-HOME_PHOTO_ROWS = [["02"], ["08", "09"]]
+# Both photo sequences open on 08 (inside Soto's Pénétrable BBL Jaune). The
+# photographs page then orders the rest by strength, with media mixed inside each
+# row so no stretch reads as one style. York frames are y*.
+PHOTO_ROWS = [["08"], ["02", "09"], ["12", "04", "01"], ["07", "05", "10"],
+              ["06", "yrose", "11"], ["03", "yhigh", "yclock"]]
+# The home page keeps 08 and the strongest row; 01, instant film, is its cover.
+HOME_PHOTO_ROWS = PHOTO_ROWS[:2]
 YORK = [("high", "high-petergate.jpg", 800, 1200), ("rose", "rose-window.jpg", 800, 1200),
         ("clock", "street-clock.jpg", 1200, 800)]
 PLATES = [
@@ -234,41 +236,47 @@ class HomeZi:
                      f'<div class="z-wide"><ol class="z-flow">{flow}</ol></div></article>')
         return f'<section id="work" class="z-sec" aria-labelledby="work-heading">{head}{voucher}{material}{scoperail}</section>'
 
-    def photo_rows(self, rows: list[list[str]], *, york: bool, york_tag: str = "h3") -> str:
+    def frame(self, pid: str, share: float) -> tuple[str, str]:
+        """One photograph as a figure, and the caption its row note repeats."""
         h = self.home
-        out = []
-        if york:
+        if pid.startswith("y"):
+            key = pid[1:]
             y = h["york"]
-            ratio = {k: w / hh for k, _f, w, hh in YORK}
-            share = _shares([k for k, *_ in YORK], lambda k: ratio[k])
-            figs = []
-            for key, f, w, hh in YORK:
-                sizes = f"(max-width: 599px) calc(100vw - 40px), (max-width: 899px) {share[key] * 96:.1f}vw, {share[key] * MEASURE_VW:.1f}vw"
-                figs.append(f'<figure class="z-ph-y{key}"><img src="{self.prefix}assets/photos/york/{f}" width="{w}" height="{hh}" '
-                            f'sizes="{sizes}" alt="{E(y["alt"][key], quote=True)}" loading="lazy" decoding="async">'
-                            f'<figcaption class="z-each">{E(y["caption"][key])}</figcaption></figure>')
-            york_note = self.row_note([y["caption"][k] for k, *_ in YORK])
-            out.append(f'<section class="z-prow-r z-york" aria-labelledby="york-heading"><div class="z-mg"><{york_tag} id="york-heading">{E(y["title"])}</{york_tag}>'
-                       f'<p>{E(y["note"])}</p><p class="z-rn">{york_note}</p></div><div class="z-prow">{"".join(figs)}</div></section>')
-        alt, cap = h["photos"]["alt"], h["photos"]["caption"]
+            _k, f, w, hh = next(item for item in YORK if item[0] == key)
+            digital = Z.caption_body(h["photos"]["caption"]["02"]).split(" · ")[0]
+            cap = f'{digital} · {y["caption"][key]}'
+            sizes = f"(max-width: 599px) calc(100vw - 40px), (max-width: 899px) {share * 96:.1f}vw, {share * MEASURE_VW:.1f}vw"
+            img = (f'<img src="{self.prefix}assets/photos/york/{f}" width="{w}" height="{hh}" sizes="{sizes}" '
+                   f'alt="{E(y["alt"][key], quote=True)}" loading="lazy" decoding="async">')
+        else:
+            cap = Z.caption_body(h["photos"]["caption"][pid])
+            img = self.picture(pid, h["photos"]["alt"][pid], share)
+        return (f'<figure class="z-ph-{pid}">{img}<figcaption class="z-each">{E(cap)}</figcaption></figure>', cap)
+
+    @staticmethod
+    def ratio(pid: str) -> float:
+        if pid.startswith("y"):
+            _k, _f, w, hh = next(item for item in YORK if item[0] == pid[1:])
+            return w / hh
+        return PHOTOS[pid][2] / PHOTOS[pid][3]
+
+    def photo_rows(self, rows: list[list[str]]) -> str:
+        out = []
         for row in rows:
-            sh = _shares(row, lambda i: PHOTOS[i][2] / PHOTOS[i][3])
-            figs = "".join(f'<figure class="z-ph-{i}">{self.picture(i, alt[i], sh[i])}'
-                           f'<figcaption class="z-each">{E(Z.caption_body(cap[i]))}</figcaption></figure>' for i in row)
-            out.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([cap[i] for i in row])}</p>'
-                       f'<div class="z-prow">{figs}</div></div>')
-        out.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([cap["12"]])}</p>'
-                   f'<div class="z-pfinal"><figure class="z-ph-12">{self.picture("12", alt["12"], 0.43)}'
-                   f'<figcaption class="z-each">{E(Z.caption_body(cap["12"]))}</figcaption></figure></div></div>')
+            sh = _shares(row, self.ratio)
+            frames = [self.frame(i, sh[i]) for i in row]
+            out.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([c for _f, c in frames])}</p>'
+                       f'<div class="z-prow">{"".join(f for f, _c in frames)}</div></div>')
         return "".join(out)
 
     def photo(self) -> str:
         s, h, lid = self.s, self.home, self.locale_id
-        head = Z.section_head("photo", lid, "photo-heading", E(h["sections"]["photo"]["title"]), s["PHOTO_NOTE"])
+        head = Z.section_head("photo", lid, "photo-heading", E(h["sections"]["photo"]["title"]), s["PHOTO_NOTE"],
+                              href=s["PHOTOGRAPHS_HREF"])
         more = (f'<p class="z-more z-photo-more"><a href="{E(s["PHOTOGRAPHS_HREF"], quote=True)}">'
                 f'{E(h["photos"]["all_link"])}</a></p>')
         return (f'<section id="photo" class="z-sec z-dark" aria-labelledby="photo-heading">{head}'
-                + self.photo_rows(HOME_PHOTO_ROWS, york=False) + more + "</section>")
+                + self.photo_rows(HOME_PHOTO_ROWS) + more + "</section>")
 
     def photographs(self, locale_id: str, locale: dict[str, Any], specials: dict[str, Any]) -> str:
         self.locale_id, self.locale, self.s = locale_id, locale, specials
@@ -277,7 +285,7 @@ class HomeZi:
         head = Z.section_head("photo", locale_id, "photo-heading", E(self.home["sections"]["photo"]["title"]),
                               specials["PHOTO_NOTE"], level_tag="h1")
         return (f'<section id="photo" class="z-sec z-dark" aria-labelledby="photo-heading">{head}'
-                + self.photo_rows(PHOTO_ROWS, york=True, york_tag="h2") + "</section>")
+                + self.photo_rows(PHOTO_ROWS) + "</section>")
 
     def other(self) -> str:
         h, lid = self.home, self.locale_id

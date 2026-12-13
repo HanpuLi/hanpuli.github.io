@@ -5838,21 +5838,6 @@ figcaption {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.z-pfinal {
-  width: calc(var(--u) * 20);
-}
-.z-pfinal img {
-  width: 100%;
-  height: auto;
-}
-.z-pfinal figcaption.z-each {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 
 /* 雜 */
 .z-ink {
@@ -6098,9 +6083,6 @@ figcaption {
   .z-prow {
     gap: 8px;
   }
-  .z-pfinal {
-    width: 70%;
-  }
   .z-chr {
     grid-template-columns: 5em minmax(0, 1fr);
   }
@@ -6121,15 +6103,11 @@ figcaption {
     flex: none;
     width: 100%;
   }
-  .z-pfinal {
-    width: 100%;
-  }
   .z-prow-r > .z-rn,
   .z-prow-r .z-mg .z-rn {
     display: none;
   }
-  .z-prow figcaption.z-each,
-  .z-pfinal figcaption.z-each {
+  .z-prow figcaption.z-each {
     position: static;
     width: auto;
     height: auto;
