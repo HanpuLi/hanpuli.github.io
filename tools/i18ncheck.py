@@ -167,8 +167,6 @@ def main() -> int:
                 "Young Presenter Competition",
                 "Script Supervisor",
                 "University of York",
-                "Macao International Microfilm Festival",
-                "Golden Rooster",
                 "Zhengding County Television",
                 "Hebei Traffic Radio",
             )
