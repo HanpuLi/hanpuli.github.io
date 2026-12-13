@@ -86,6 +86,13 @@ for f in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True):
 # Runtime shop labels do not appear in generated HTML until the locale is selected.
 shop_text = subprocess.check_output(["node", "-e", "const fs=require('fs'),vm=require('vm'); const s=fs.readFileSync('content/poetry-voucher-app/shop-copy.js','utf8'); process.stdout.write(vm.runInNewContext(s+';Object.values(SHOP_COPY).map(r=>r[1]+r[3]).join(\"\")'));"], cwd=ROOT, text=True)
 chars.update(c for c in shop_text if ord(c) >= 0x2E80)
+# Regional profile copy arrives at runtime from the Worker; its glyph probe in
+# profile-credit.js lists the CJK characters that copy needs, as backslash-u escapes.
+# Only characters Shippori itself carries are taken (see below): the probe also
+# lists Simplified forms that the shared Chinese face serves.
+profile_js = open(os.path.join(ROOT, "assets/profile-credit.js"), encoding="utf-8").read()
+profile_chars = {chr(int(code, 16)) for code in re.findall(r"\\u([0-9a-fA-F]{4})", profile_js)
+                 if int(code, 16) >= 0x2E80}
 # The Simplified-Chinese locale switch label is rendered by the shared Chinese
 # common face, not the Japanese Shippori subsets.
 chars.discard("简")
@@ -107,6 +114,7 @@ if os.path.exists(OUT):
         current_font.close()
 
 cmap = TTFont(SP).getBestCmap()
+chars.update(c for c in profile_chars if ord(c) in cmap)
 missing = sorted(c for c in chars if ord(c) not in cmap)
 common_chars = sorted(c for c in chars & COMMON_CHARS if ord(c) in cmap)
 main_chars = sorted(c for c in chars - COMMON_CHARS if ord(c) in cmap)
