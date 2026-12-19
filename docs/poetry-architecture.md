@@ -29,7 +29,7 @@ broken reference keys and changed paraphrase line/stanza structure.
 
 ## Routes and reading order
 
-The catalogue is `/poetry/`; `/poetry/chronology/` is a date-based view of the same works. Each locale uses the same route slugs. Collections keep their reading order rather than being flattened into a chronological list of isolated texts.
+The catalogue is `/poetry/`; `/poetry/chronology/` is a date-based view of the same works. The catalogue shelves works by form: classical forms (collections, then single ci, shi and qu works) and modern poems. Within each shelf single works keep the first-date order; the chronology mixes both shelves, and each entry's form label (現代詩 for a modern poem) tells them apart. Each locale uses the same route slugs. Collections keep their reading order rather than being flattened into a chronological list of isolated texts.
 
 Examples:
 

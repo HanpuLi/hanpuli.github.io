@@ -184,3 +184,14 @@ One work under the overall title 飛烏, with its preface 臘日藏彄，例以�
 - 《戚氏》: 雪日贈扇 is a fan given on a snowy day (compare 以夏進爐，以冬奏扇 in 《論衡·逢遇》); translate it literally. 依閭 is leaning at the lane gate (倚閭); translate the leaning. 雙鳧 is a pair of wild ducks. 填河 and 頂禿 are the magpies that fill the river and lose the feathers on their heads. 三匝 is circling the tree three times (Cao Cao). 侶 is a partner in the game, a teammate (teammate; eine Begleitung; une recrue; пару). 儂 is I; 君 is you.
 - Translate each image as what it says.
 - No question marks are added. The speaker's gender is not stated; French and Russian avoid gendered agreement for the speaker.
+
+## Six modern poems published in December 2026
+
+Six separate works, each with one text: 《我聽風就是雨》, 《為什麼寫詩》, 《月球上的河》, 《抱歉》, 《我們又走遠了一些》 and 《回潮》. Each translation keeps the stanza and line structure of the Chinese exactly. A space inside a Chinese line is a pause within that line; it may become a comma or a space, never a line break. Neither rhyme nor metre is added.
+
+- 《我聽風就是雨》: 36 lines, each its own stanza, so a blank line follows every line but the last. The title is the first line up to its space; translate the title and that half-line the same way.
+- 《為什麼寫詩》: one stanza of 20 lines, in four rounds of five. Each round opens with the same question 為什麼寫詩; keep the four questions in the same words.
+- 《月球上的河》: six stanzas of 4, 11, 8, 10, 6 and 4 lines. Keep the unusual measure words 一記 (病句) and 一碎碎 (日曆) as unusual counts; do not normalise them. Keep the chains of 的 (如潮濕的生活的你的眼底的湖心; 燈下的魚缸的綠色的苔蘚的呼吸) with the same number of links, one stacked on the next. A language may have to stack them in reverse order; it does not smooth them into clauses.
+- 《抱歉》: three stanzas of 10, 6 and 8 lines. The poem uses three different third-person pronouns, 她, 他 and 祂. Keep the three mutually distinguishable in every language, and do not replace any of them with a name. 一枝雨 counts rain with the measure word for a branch; keep the count.
+- 《我們又走遠了一些》: seven stanzas of 4, 9, 4, 5, 4, 3 and 2 lines. The title repeats the first line, which returns as the first line of the sixth stanza; translate all three the same way.
+- 《回潮》: seven stanzas of 4, 1, 1, 3, 4, 1 and 1 lines. The second and sixth stanzas are each a single unbroken line, paced by spaces; keep each as one line. Keep the pause in 沉醉、沉醉. The last line, 有一盞回潮, stands alone after a blank line.
