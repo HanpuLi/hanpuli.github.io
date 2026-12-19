@@ -391,6 +391,23 @@ def main() -> int:
                 if break_pattern(body) != expected_breaks:
                     errors.append(f"{locale} shi draft {di+1} part {pi+1}: stanza/line-break pattern differs from source")
 
+    # Every other modern poem: each translation and the Simplified mirror keep the
+    # Chinese original's lines and blank lines (Summer has its own mirrored check).
+    for tid, text in LIBRARY.texts.items():
+        work = LIBRARY.work_for_text(tid)
+        if work["form"] != "modern-poem" or work.get("layout") == "summer-mirror":
+            continue
+        source = text["editions"]["zh"]["body"]
+        for locale in ("zh-hans", "en", "ja", "de", "fr", "ru"):
+            edition = LIBRARY.edition(tid, locale)
+            if edition is None:
+                continue
+            if contains_markup(edition["title"]) or contains_markup(edition["body"]):
+                errors.append(f"{locale} {tid}: literary text must not contain HTML markup")
+            if (len(nonblank_lines(edition["body"])) != len(nonblank_lines(source))
+                    or break_pattern(edition["body"]) != break_pattern(source)):
+                errors.append(f"{locale} {tid}: line/stanza structure differs from the Chinese original")
+
     zh_hans_text = "\n".join(
         [
             (CONTENT / "locales" / "zh-hans.json").read_text(encoding="utf-8"),

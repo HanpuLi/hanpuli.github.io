@@ -719,6 +719,114 @@
         "fr": "Cacher l’anneau au jour de La ; selon l’usage, la personne en surnombre devient le corbeau volant",
         "ru": "Прятать кольцо в день Ла: по обычаю при нечётном числе играющих один из них становится летящей вороной"
       }
+    },
+    {
+      "id": "wind-and-rain-2017",
+      "kind": "poem",
+      "form": "modern-poem",
+      "composed": {
+        "start": "2017-07-07",
+        "end": "2017-07-07",
+        "basis": "work-date"
+      },
+      "route": "wind-and-rain-2017",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "wind-and-rain-2017-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "why-write-poems-2019",
+      "kind": "poem",
+      "form": "modern-poem",
+      "composed": {
+        "start": "2019-02-05",
+        "end": "2019-02-05",
+        "basis": "work-date"
+      },
+      "route": "why-write-poems-2019",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "why-write-poems-2019-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "river-on-the-moon-2019",
+      "kind": "poem",
+      "form": "modern-poem",
+      "composed": {
+        "start": "2019-11-06",
+        "end": "2019-11-06",
+        "basis": "work-date"
+      },
+      "route": "river-on-the-moon-2019",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "river-on-the-moon-2019-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "sorry-2022",
+      "kind": "poem",
+      "form": "modern-poem",
+      "composed": {
+        "start": "2022-11-12",
+        "end": "2022-11-12",
+        "basis": "work-date"
+      },
+      "route": "sorry-2022",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "sorry-2022-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "a-little-further-2023",
+      "kind": "poem",
+      "form": "modern-poem",
+      "composed": {
+        "start": "2023-10-03",
+        "end": "2023-10-03",
+        "basis": "work-date"
+      },
+      "route": "a-little-further-2023",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "a-little-further-2023-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "turning-damp-2026",
+      "kind": "poem",
+      "form": "modern-poem",
+      "composed": {
+        "start": "2026-12-19",
+        "end": "2026-12-19",
+        "basis": "work-date"
+      },
+      "route": "turning-damp-2026",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "turning-damp-2026-text"
+      ],
+      "related": []
     }
   ],
   "versions": [
@@ -1483,6 +1591,120 @@
         "feiwu-20261206-qishi"
       ],
       "fragment": "qishi"
+    },
+    {
+      "id": "wind-and-rain-2017-text",
+      "work": "wind-and-rain-2017",
+      "date": "2017-07-07",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "wind-and-rain-2017-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "why-write-poems-2019-text",
+      "work": "why-write-poems-2019",
+      "date": "2019-02-05",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "why-write-poems-2019-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "river-on-the-moon-2019-text",
+      "work": "river-on-the-moon-2019",
+      "date": "2019-11-06",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "river-on-the-moon-2019-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "sorry-2022-text",
+      "work": "sorry-2022",
+      "date": "2022-11-12",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "sorry-2022-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "a-little-further-2023-text",
+      "work": "a-little-further-2023",
+      "date": "2023-10-03",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "a-little-further-2023-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "turning-damp-2026-text",
+      "work": "turning-damp-2026",
+      "date": "2026-12-19",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "turning-damp-2026-text"
+      ],
+      "fragment": ""
     }
   ],
   "texts": [
@@ -2827,6 +3049,198 @@
         "ru": {
           "title": "На мелодию Qishi",
           "body": "Мёрзлое облако, одинокое.\nСпрятанный крючок: в кулаке он есть или пусто.\nРано или поздно кулак должен раскрыться; а этой ночью он всё так же сжат, точно как вначале.\nВ руке кувшин.\nЗелень чуть оживает.\nПора цветения немного медлит, ждёт, чтобы весна её раскрыла.\nОстаток полива захлёбывается и медленно уходит; склонившись, искать до самой тёмной канавки.\nНа дне канавки слипшиеся волосы, выпавшие за многие годы, отмокли так, что их уже не различить.\nУ шкафа толкать и снова тянуть, туда и обратно одно пиление, пила застряла на полпути.\n\nПо Млечному Пути вьётся сорочья дорога.\nЗасыпать реку, перекинуть переправу; темя облысело, перья все иссохли.\nКогда-то раскрытая рука, смех, просьба сцепить руки; упав, словно потерянная жемчужина.\nУговаривают пойти вместе.\nВеер, подаренный в снежный день: чувство глубоко, это известно, но это не сравнится с тем, чтобы прислониться к воротам переулка.\nИдти рядом весь вечер, проводив, радоваться; если случится добрая встреча, пара диких уток.\n\nСкоро зазвучат барабаны дня Ла; твоё сердце давно ждёт, считая по пальцам с утра до вечера.\nБыть может, боясь, что место занял желанный гость, взамен засыпать реку, сложить крылья и больше не звать.\nВ надежде, что я войду в танец и все будут радоваться, передают тёплое кольцо; верхняя и нижняя стороны спорят за пару.\nКуда бы ни выпало, я ухожу в уединение, в сумерки своей хижины.\nИменно мне, трижды облетев дерево, негде поселиться.\nСочтя число нечётным, я пока что становлюсь летящей вороной.\nЛетящая ворона улетает и пока что оставляет полному залу его радость.\nЛишь бы пустили переночевать; не сворачивайте синий войлок: на старом месте он по-прежнему расстелен."
+        }
+      }
+    },
+    {
+      "id": "wind-and-rain-2017-text",
+      "version": "wind-and-rain-2017-text",
+      "part": null,
+      "source_date": "二〇一七年七月七日作",
+      "editions": {
+        "zh": {
+          "title": "我聽風就是雨",
+          "body": "我聽風就是雨 閒來就想你\n\n後來南北兩城別 一別隔着千重山\n\n幽寂三關十六州 良辰雪月都有\n\n卻不必姑蘇人家裏 獨此有一人\n\n祖國大地或分南北 可寒暑是一般\n\n吳地酥風可吹綿綿雨至燕城來\n\n我身處北方 爾後可以再愛江南\n\n眉和青石在心頭 而我更喜愛你\n\n我嗷嗷生來 一路失魂丟命\n\n生老病死嚐遍了 就戚戚然走回去\n\n你看 這人間多麼乏善可陳\n\n還好你深得我心 值得來這世上走一遭\n\n我近來吃的營養 睡得安穩 也就精力充沛\n\n我想 明日應該可以多想你一陣\n\n記得把門窗開一開 放北風進\n\n風雖輕 然則載以我思\n\n今夜的星星真美 不可名狀\n\n只好將其比作你的眼睛\n\n此時 人間醉於八月星辰裏\n\n我困在你明眸秋水中\n\n我許久未給你寫詩了 因未有新鮮詞\n\n倉頡去遠遊 未至我夢裏\n\n愛你一回是多麼難為我\n\n眾人老話説盡了 要我去別緻\n\n你雖仍年輕 然我愛意已是陳年舊物矣\n\n你別輕信我這胡寫的情詩\n\n字不是我造的 詞不是我組的\n\n去看看我樸實的餘生去吧\n\n只會説愛你兩字 俗不可耐 俗不可耐\n\n然兩字説半生 都是給你的\n\n世人對好不明就裏 未免得而不惜\n\n會對你輕薄相待 愛你太不小心\n\n才想把你等來 我有一番別人不及的愛法\n\n我是從地獄來 往天堂去\n\n人間只是路過 三月也是恰好\n\n只有你不是偶然的 是我命裏終須有。"
+        },
+        "en": {
+          "title": "I hear the wind and take it for rain",
+          "body": "I hear the wind and take it for rain, at idle moments I think of you\n\nLater, parted between two cities, south and north, one parting, a thousand folds of mountains between\n\nHushed and lonely, the three passes and sixteen prefectures, fine hours, snow and moon, all are there\n\nyet it need not be a household in Gusu, here alone there is one person\n\nThe motherland’s broad earth may divide into south and north, but cold and heat are the same\n\nThe melting wind of the land of Wu can blow the lingering rain all the way to the city of Yan\n\nI am in the north, and from now on I can love Jiangnan again\n\nBrows and bluestone are in my heart, and yet I love you more\n\nI came into the world wailing, losing soul and life all the way\n\nBirth, age, sickness and death all tasted, then a sorrowful walk back\n\nLook, how little this human world has to recommend it\n\nLuckily you have my heart entirely, worth the one trip into this world\n\nLately I eat nourishingly, sleep soundly, and so I am full of vigour\n\nI think, tomorrow I should be able to think of you a while longer\n\nRemember to open the doors and windows a little, let the north wind in\n\nLight though the wind is, yet it is laden with my thoughts\n\nTonight’s stars are truly beautiful, past all naming\n\nNothing for it but to liken them to your eyes\n\nAt this moment, the human world lies drunk among the August stars\n\nI am trapped in the autumn water of your bright eyes\n\nI have not written you a poem in a long while, for want of fresh words\n\nCangjie has gone travelling far, and has not come into my dreams\n\nTo love you once, how hard that is on me\n\nThe old sayings have all been said by everyone, and I am to be original\n\nYoung though you still are, yet my love is already an old thing, long aged\n\nDon’t be quick to believe this love poem I scribbled\n\nThe characters are not of my making, the words not of my putting together\n\nGo and take a look at the plain rest of my life, go on\n\nOnly able to say the two words, love you, unbearably trite, unbearably trite\n\nYet two words said for half a life, all of them are for you\n\nThe people of this world are in the dark about the good, and can hardly help having it without cherishing it\n\nwould treat you lightly, love you too carelessly\n\nwhich is why I wanted to wait for you to come, I have a way of loving that others cannot match\n\nI come from hell, on my way to heaven\n\nThe human world is only on the way, and March, too, is just good timing\n\nOnly you are not by chance, you are what my fate was bound to have."
+        },
+        "ja": {
+          "title": "私は風を聞けばすぐ雨だと思う",
+          "body": "私は風を聞けばすぐ雨だと思う　暇ができればすぐ君を想う\n\nそれから南と北のふたつの町に別れ　ひとたび別れれば千重の山を隔てる\n\nひっそりと寂しい三関十六州　良い時も雪も月もみなそろう\n\nけれど姑蘇の家々でなくてもいい　ここにだけひとりの人がいる\n\n祖国の大地は南北に分かれていても　寒さ暑さは同じこと\n\n呉の地のとろけるような風は綿々たる雨を燕の町まで吹き送れる\n\n私は北に身を置いている　のちにまた江南を愛することもできる\n\n眉と青石が心にある　けれど私は君のほうがもっと好きだ\n\n私は泣きわめいて生まれ　道々ずっと魂をなくし命を落としてきた\n\n生老病死を味わい尽くしたら　憂わしげに歩いて帰っていく\n\n見てごらん　この世はなんと取り柄のないことか\n\n幸い君は私の心をよくとらえていて　この世をひと巡りしに来た甲斐がある\n\n近ごろの私は栄養をとって　ぐっすり眠り　それで元気がみなぎっている\n\n私は思う　明日はもう少し長く君を想っていられるだろう\n\n忘れずに戸や窓を少し開けて　北風を入れて\n\n風は軽くとも　されど私の思いを載せている\n\n今夜の星は本当にきれいで　名状しがたい\n\nそれを君の目にたとえるほかない\n\nこの時　人の世は八月の星辰に酔っている\n\n私は君の澄んだ瞳の秋の水に閉じこめられている\n\n長いこと君に詩を書いていない　新しい言葉がなかったから\n\n蒼頡は遠くへ旅に出て　私の夢には来なかった\n\n君を一度愛するのはなんと私に骨の折れることか\n\n人々は古い言葉を言い尽くした　なのに私に目新しくあれと言う\n\n君はまだ若くとも　されど私の愛はとうに年を経た古き物なり\n\n私のこのでたらめに書いた恋の詩を軽々しく信じないで\n\n字は私が造ったものではなく　言葉も私が組んだものではない\n\n行って私の飾らない余生を見に行けばいい\n\n「好き」の二文字しか言えない　どうしようもなく俗っぽい　どうしようもなく俗っぽい\n\nけれどその二文字を半生言いつづけ　どれも君へのもの\n\n世の人は良いもののわけを知らず　とかく得ても惜しまない\n\n君を軽々しく扱い　君を愛するのにあまりに不用心だろう\n\nだからこそ君が来るのを待ちたい　私には人の及ばない愛し方がある\n\n私は地獄から来て　天国へ行く\n\n人の世はただ通りすがり　三月もたまたまのこと\n\n君だけは偶然ではない　私の運命についには必ずあるものだ。"
+        },
+        "de": {
+          "title": "Ich höre Wind und schon ist es Regen",
+          "body": "Ich höre Wind und schon ist es Regen, habe ich Muße, schon denke ich an dich\n\nSpäter schieden sich zwei Städte, Süd und Nord, und einmal geschieden, liegen tausend Bergketten dazwischen\n\nAbgeschieden und still die drei Pässe und sechzehn Präfekturen, schöne Stunden, Schnee und Mond, alles ist da\n\nDoch nicht unbedingt in einem Haus in Gusu, allein hier gibt es einen Menschen\n\nDas weite Land der Heimat mag in Süd und Nord geteilt sein, doch Kälte und Hitze sind dieselben\n\nDer weiche, mürbe Wind aus dem Land Wu kann nicht endenden Regen herüberwehen bis in die Stadt von Yan\n\nIch bin im Norden, danach kann ich Jiangnan wieder lieben\n\nBrauen und Blaustein sind mir im Herzen, doch dich liebe ich mehr\n\nSchreiend kam ich zur Welt, verlor auf dem ganzen Weg Seele und Leben\n\nHabe ich Geburt, Alter, Krankheit und Tod durchgekostet, gehe ich kummervoll zurück\n\nSieh nur, wie wenig an dieser Menschenwelt zu rühmen ist\n\nZum Glück hast du mein Herz ganz gewonnen, es lohnt sich, einmal durch diese Welt zu gehen\n\nIn letzter Zeit esse ich nahrhaft, schlafe ruhig, und so bin ich voller Kraft\n\nIch denke, morgen kann ich wohl eine Weile länger an dich denken\n\nDenk daran, Tür und Fenster ein wenig zu öffnen, lass den Nordwind herein\n\nIst der Wind auch leicht, so trägt er doch meine Gedanken\n\nDie Sterne heute Nacht sind wirklich schön, nicht zu benennen\n\nSo bleibt mir nur, sie mit deinen Augen zu vergleichen\n\nIn dieser Stunde ist die Menschenwelt trunken in den Sternen des August\n\nIch bin gefangen im Herbstwasser deiner hellen Augen\n\nIch habe dir lange kein Gedicht geschrieben, weil ich keine frischen Worte hatte\n\nCangjie ging auf weite Reise, kam nicht in meinen Traum\n\nDich einmal zu lieben, wie viel mutet es mir zu\n\nAlle haben die alten Worte aufgebraucht, nun soll ich mit etwas Ausgefallenem kommen\n\nWohl bist du noch jung, doch meine Liebe ist längst ein altes Ding, jahrelang gelagert\n\nGlaub nicht so leicht an dieses Liebesgedicht, das ich wirr hingekritzelt habe\n\nDie Zeichen habe nicht ich geschaffen, die Wörter habe nicht ich gebildet\n\nGeh lieber hin und sieh dir den schlichten Rest meines Lebens an\n\nIch kann nur die zwei Worte sagen, liebe dich, unerträglich banal, unerträglich banal\n\nDoch die zwei Worte, ein halbes Leben lang gesagt, sind alle für dich\n\nDie Leute verstehen nicht, was es mit dem Guten auf sich hat, und schätzen es kaum, sobald sie es haben\n\nSie würden dich leichtfertig behandeln, dich allzu unachtsam lieben\n\nDarum wollte ich auf dich warten, bis du kommst, ich habe eine Art zu lieben, an die andere nicht heranreichen\n\nIch komme aus der Hölle und gehe in den Himmel\n\nAn der Menschenwelt gehe ich nur vorbei, auch der März kommt gerade recht\n\nNur du bist kein Zufall, du bist, was in meinem Schicksal steht und am Ende doch kommt."
+        },
+        "fr": {
+          "title": "J’entends le vent et c’est déjà la pluie",
+          "body": "J’entends le vent et c’est déjà la pluie, un instant de loisir et je pense à toi\n\nPlus tard, l’adieu entre deux villes, au sud, au nord, un adieu, et mille rangs de montagnes s’interposent\n\nRetirées, silencieuses, les trois passes et les seize préfectures, belles heures, neige et lune, tout s’y trouve\n\nPourtant nul besoin d’une maison de Gusu, ici seulement il y a une personne\n\nLa terre de la patrie se partage peut-être entre sud et nord, mais le froid et le chaud y sont pareils\n\nLe vent moelleux du pays de Wu peut souffler une pluie fine et continue jusqu’à la ville de Yan\n\nJe me trouve dans le Nord, par la suite je pourrai aimer encore le Jiangnan\n\nLes sourcils et la pierre bleue sont au fond du cœur, mais je t’aime davantage\n\nJe vins au monde en vagissant, tout le long du chemin perdant l’âme, perdant la vie\n\nNaissance, vieillesse, maladie et mort, j’ai tout goûté, alors je m’en retourne tristement\n\nRegarde, ce monde des hommes, comme il y a peu de bien à en dire\n\nHeureusement tu as conquis mon cœur, il valait la peine de faire un tour en ce monde\n\nCes temps-ci je mange sainement, je dors paisiblement, et j’ai donc de l’énergie à revendre\n\nJe pense, demain je devrais pouvoir penser à toi un moment de plus\n\nN’oublie pas d’entrouvrir portes et fenêtres, laisse entrer le vent du nord\n\nBien que le vent soit léger, il porte toutefois ma pensée\n\nLes étoiles de cette nuit sont vraiment belles, indicibles\n\nIl ne me reste qu’à les comparer à tes yeux\n\nEn cet instant, le monde des hommes est ivre parmi les étoiles d’août\n\nJ’ai pour prison l’eau d’automne de tes yeux clairs\n\nIl y a longtemps que je ne t’ai écrit de poème, faute de mots nouveaux\n\nCangjie est parti en voyage au loin, il n’est pas venu jusqu’à mon rêve\n\nT’aimer une fois, combien cela me met en peine\n\nTout le monde a épuisé les vieilles paroles, et l’on attend de moi de l’inédit\n\nQuoique tu sois jeune encore, mon amour est déjà chose de jadis\n\nNe crois pas à la légère ce poème d’amour que j’écris à tort et à travers\n\nLes caractères, ce n’est pas moi qui les ai inventés, les mots, ce n’est pas moi qui les ai assemblés\n\nVa plutôt voir le reste de ma vie, sans apprêt\n\nJe ne sais dire que deux mots, je t’aime, d’une banalité insupportable, d’une banalité insupportable\n\nMais deux mots dits une demi-vie durant, tous sont pour toi\n\nLes gens d’ici-bas n’entendent rien au bien, ils ont tôt fait d’obtenir sans chérir\n\nCapables de te traiter à la légère, de t’aimer avec trop peu de soin\n\nAlors seulement je veux attendre ta venue, j’ai une façon d’aimer que les autres n’atteignent pas\n\nJe viens de l’enfer, je vais au paradis\n\nLe monde des hommes, je ne fais qu’y passer, et mars aussi tombe à point\n\nIl n’y a que toi qui ne sois pas un hasard, tu es ce que mon destin devait finir par avoir."
+        },
+        "ru": {
+          "title": "Я слышу ветер, и вот уже дождь",
+          "body": "Я слышу ветер, и вот уже дождь, на досуге думаю о тебе\n\nПотом прощание двух городов, юга и севера, и за одним прощанием тысяча горных гряд\n\nТихи и пустынны три заставы и шестнадцать округов, и добрые часы, и снег, и луна, всё есть\n\nНо не обязательно в доме в Гусу, лишь здесь есть один человек\n\nЗемля родины, быть может, делится на юг и север, но холод и зной одинаковы\n\nТомный ветер земли У может пригнать затяжной дождь в город Янь\n\nЯ на севере, а после смогу вновь любить Цзяннань\n\nБрови и сизый камень лежат на сердце, а тебя я люблю больше\n\nЯ с плачем рождаюсь на свет, всю дорогу теряю душу, теряю жизнь\n\nРождение, старость, болезнь и смерть испробованы сполна, и в печали иду обратно\n\nВидишь, как скуден на хорошее этот мир людей\n\nХорошо ещё, что ты мне глубоко по сердцу, стоит прийти на этот свет, пройти по нему разок\n\nЯ в последнее время хорошо питаюсь, сплю спокойно, вот и сил вдоволь\n\nЯ думаю, завтра, должно быть, смогу подольше думать о тебе\n\nНе забудь приоткрыть двери и окна, впустить северный ветер\n\nВетер хоть и лёгок, однако несёт мои думы\n\nЗвёзды этой ночью так красивы, неописуемо\n\nОстаётся лишь сравнить их с твоими глазами\n\nВ этот час мир людей пьян среди августовских звёзд\n\nЯ в плену твоих ясных очей, осенней воды\n\nЯ давно не пишу тебе стихов, ибо нет свежих слов\n\nЦан Цзе ушёл в дальнее странствие, в мои сны не приходит\n\nЛюбить тебя хоть раз, как же это мне тяжело\n\nВсе старые слова людьми уже сказаны, и от меня ждут небывалого\n\nХоть ты ещё в юных летах, однако любовь моя уж вещь давняя, многолетняя\n\nНе верь так легко этим моим любовным стихам, набросанным как попало\n\nЗнаки не мной созданы, слова не мной составлены\n\nПойди взгляни на бесхитростный остаток моей жизни\n\nУмею сказать лишь два слова «люблю тебя», невыносимо пошло, невыносимо пошло\n\nОднако два этих слова говорю полжизни, и все они для тебя\n\nЛюди на свете не ведают сути хорошего, и, получив, как водится, не берегут\n\nСтанут обходиться с тобой небрежно, любить тебя слишком неосторожно\n\nПотому и хочу дождаться тебя, есть у меня способ любить, до которого другим далеко\n\nЯ иду из ада, держу путь в рай\n\nЧерез мир людей лишь проездом, и март тоже в самый раз\n\nТолько ты не случайность, а то, что мне на роду написано."
+        }
+      }
+    },
+    {
+      "id": "why-write-poems-2019-text",
+      "version": "why-write-poems-2019-text",
+      "part": null,
+      "source_date": "二〇一九年二月五日作",
+      "editions": {
+        "zh": {
+          "title": "為什麼寫詩",
+          "body": "為什麼寫詩\n因為耳邊有風吹過\n樹葉沙沙作響\n你剛剛吻過我\n我要讚美你開滿玫瑰花瓣的嘴脣\n為什麼寫詩\n因為火車已經鳴笛\n周圍熙熙攘攘\n你剛剛抱過我\n我要記住你身上牛奶般香水味道\n為什麼寫詩\n因為窗邊開始下雨\n烏雲密佈電閃雷鳴\n你剛剛哭過了\n我要用詩畫吻走每一滴你眼裏淚珠\n為什麼寫詩\n因為天氣變得陰涼\n峨眉沒了三千月光\n你剛剛要走了\n我要死在你轉身不屑一顧那隻眸裏"
+        },
+        "en": {
+          "title": "Why write poems",
+          "body": "Why write poems\nBecause a wind blows past my ear\nThe leaves rustle\nYou have just kissed me\nI want to praise your lips, in full bloom with rose petals\nWhy write poems\nBecause the train has already sounded its whistle\nAll around, the jostle of crowds\nYou have just held me\nI want to remember the milky scent of perfume on you\nWhy write poems\nBecause by the window it has started to rain\nBlack clouds massed, lightning flashing, thunder rolling\nYou have just been crying\nI want to kiss away with poem and painting every teardrop in your eyes\nWhy write poems\nBecause the weather has turned overcast and cool\nEmei has lost three thousand moonbeams\nYou were just about to leave\nI want to die in that one eye of yours that turns away, not deigning a glance"
+        },
+        "ja": {
+          "title": "なぜ詩を書くのか",
+          "body": "なぜ詩を書くのか\n耳もとを風が吹き過ぎたから\n木の葉がさらさらと鳴る\n君はたった今私にキスした\n薔薇の花びらがいっぱいに咲いた君の唇をたたえたい\nなぜ詩を書くのか\n汽車がもう汽笛を鳴らしたから\nあたりは人でごった返している\n君はたった今私を抱きしめた\n君の体のミルクのような香水の香りを覚えておきたい\nなぜ詩を書くのか\n窓辺で雨が降りはじめたから\n黒雲がたれこめ稲妻が走り雷が鳴る\n君はたった今泣いた\n詩と絵で君の目の涙をひと粒残らずキスで拭い去りたい\nなぜ詩を書くのか\n空が曇って涼しくなったから\n峨眉は三千の月光を失った\n君はたった今行こうとした\n背を向けて一瞥もくれない君のあの片方の瞳の中で死にたい"
+        },
+        "de": {
+          "title": "Warum Gedichte schreiben",
+          "body": "Warum Gedichte schreiben\nWeil an meinem Ohr ein Wind vorüberstreicht\ndie Blätter rascheln\ndu hast mich eben geküsst\nich will deine Lippen preisen, über und über erblüht von Rosenblättern\nWarum Gedichte schreiben\nWeil der Zug schon gepfiffen hat\nringsum Gedränge und Gewühl\ndu hast mich eben umarmt\nich will mir den milchgleichen Parfumduft an dir merken\nWarum Gedichte schreiben\nWeil es am Fenster zu regnen beginnt\ndichte schwarze Wolken, Blitz und Donner\ndu hast eben geweint\nich will mit Gedicht und Bild jede Tränenperle in deinen Augen fortküssen\nWarum Gedichte schreiben\nWeil das Wetter trüb und kühl geworden ist\nEmei hat seine dreitausend Mondlichter verloren\ndu wolltest eben gehen\nich will sterben in jenem einen Auge, mit dem du dich umdrehst und keinen Blick übrig hast"
+        },
+        "fr": {
+          "title": "Pourquoi écrire des poèmes",
+          "body": "Pourquoi écrire des poèmes\nparce qu’un vent a soufflé près de mon oreille\nles feuilles des arbres bruissent\ntu viens de m’embrasser\nje veux célébrer tes lèvres où fleurissent à foison des pétales de rose\npourquoi écrire des poèmes\nparce que le train a déjà sifflé\nalentour, la foule va et vient\ntu viens de me serrer dans tes bras\nje veux me souvenir de l’odeur de ton parfum, pareille à du lait\npourquoi écrire des poèmes\nparce que près de la fenêtre il se met à pleuvoir\nnuages noirs amoncelés, éclairs et tonnerre\ntu viens de pleurer\nje veux, de poèmes et de tableaux, effacer d’un baiser chaque perle de larme dans tes yeux\npourquoi écrire des poèmes\nparce que le temps se fait sombre et frais\nle mont Emei a perdu trois mille clartés de lune\ntu es juste sur le point de partir\nje veux mourir dans cette prunelle que tu détournes sans daigner un regard"
+        },
+        "ru": {
+          "title": "Зачем писать стихи",
+          "body": "Зачем писать стихи\nПотому что мимо уха проносится ветер\nлистья шелестят\nТолько что был твой поцелуй\nЯ хочу воспеть твои губы, сплошь расцветшие лепестками роз\nЗачем писать стихи\nПотому что поезд уже дал гудок\nвокруг суета и толчея\nТолько что были твои объятия\nЯ хочу запомнить на тебе запах духов, похожий на молоко\nЗачем писать стихи\nПотому что у окна начинается дождь\nтучи сплошь, сверкают молнии, гремит гром\nТолько что были твои слёзы\nЯ хочу стихами и картинами сцеловать каждую слезинку в твоих глазах\nЗачем писать стихи\nПотому что погода стала пасмурной и прохладной\nна Эмэй не стало трёх тысяч лунных лучей\nТолько что настал час твоего ухода\nЯ хочу умереть в том твоём оке, когда ты отворачиваешься, не удостоив и взглядом"
+        }
+      }
+    },
+    {
+      "id": "river-on-the-moon-2019-text",
+      "version": "river-on-the-moon-2019-text",
+      "part": null,
+      "source_date": "二〇一九年十一月六日作",
+      "editions": {
+        "zh": {
+          "title": "月球上的河",
+          "body": "凌晨四點。\n窗外。\n幾塊車流聲的框架\n支撐着夜的行駛\n\n我的陽台，\n沒有盛開星辰\n這是一記病句\n它存在着，\n如太陽烤乾了白晝\n如潮濕的生活的你的眼底的湖心，\n將再躍出幾尾銀魚\n挾着的花瓣暗紋\n為星辰的軌跡\n在往年的夢境裏。\n孤身一人。\n\n在地球 跌下高速公路的岸堤。\n四月裏，\n遍地繁花。\n風吹來暮春的草籽，\n黃昏是臨近蒸發的雲\n那一扇扇澄白的星球之門\n沒有人在屋內等待\n我卻在門外徘徊\n\n多少年後，\n我抵達月球，\n拾起四季\n碳筆荒蕪，\n信紙隆起\n燈下的魚缸的綠色的苔蘚的呼吸\n是宇宙飛船遺失的一碎碎日曆\n我偏愛於聆聽，\n沉默的尾音\n勝於偏愛沉默的本質\n\n我將知曉，\n生命中所需要\n回憶的炊煙，\n並不多\n火光會一點點熄滅，\n再一絲絲燃起\n\n愛是一場短暫的生態系統\n奔跑起來的你，\n身體表面的嶙峋山脈\n傳來風調雨順的訊息。"
+        },
+        "en": {
+          "title": "The River on the Moon",
+          "body": "Four in the morning.\nOutside the window.\nA few pieces of the framework of traffic sound\nhold up the night’s driving\n\nMy balcony,\nhas bloomed no stars\nThis is one slap of an ill-formed sentence\nIt exists,\nlike the sun baking the daytime dry\nlike the lake-heart of the eye-depths of the you of the life of damp,\nthere will leap out again a few silver fish\nthe clasped, faint patterning of petals\nas the tracks of the stars\nin the dreams of years gone by.\nAlone, a single person.\n\nOn Earth, falling down the embankment of the motorway.\nIn April,\nflowers in profusion everywhere.\nThe wind blows in the grass seed of late spring,\ndusk is cloud on the verge of evaporating\nthose clear white doors of planets, door after door\nno one waits inside\nyet I linger outside the door\n\nMany years later,\nI arrive on the moon,\npick up the four seasons\ncharcoal pencils lie waste,\nletter paper heaves up\nthe breath of the moss of the green of the fish tank under the lamp\nis a shred-shred of calendar lost by a spaceship\nI am partial to listening,\nto the trailing note of silence\nover being partial to the essence of silence\n\nI shall come to know,\nwhat is needed in a life\nthe cooking smoke of memory,\nis not much\nfirelight will go out bit by bit,\nthen catch again thread by thread\n\nLove is a brief ecosystem\nyou, breaking into a run,\nthe craggy mountain ranges on the body’s surface\nsend word of timely wind and rain."
+        },
+        "ja": {
+          "title": "月の上の川",
+          "body": "未明の四時。\n窓の外。\nいくつかの車の流れの音の骨組みが\n夜の走行を支えている\n\n私のベランダ、\n星辰を咲き誇っていない\nこれは一発の誤文だ\nそれは存在している、\n太陽が白昼を焼き乾かしたように\n湿った生活の君の目の底の湖心のように、\nまたいく尾かの銀の魚が跳ね出るだろう\n挟みこんだ花びらの暗い紋様\n星辰の軌跡となる\n往年の夢の中で。\nたったひとりで。\n\n地球で　高速道路の土手から転げ落ちる。\n四月には、\n一面に花が咲き乱れる。\n風が晩春の草の種を吹き寄せる、\n黄昏は蒸発しかけた雲\nあの一枚一枚の澄んだ白い星の扉\n部屋の中で待つ人はいない\nなのに私は扉の外を行きつ戻りつしている\n\n何年も後、\n私は月に着き、\n四季を拾い上げる\n木炭は荒れ果て、\n便箋は隆起し\n灯の下の水槽の緑の苔の呼吸は\n宇宙船がなくしたひと砕け砕けの暦だ\n私は聴くことを偏愛する、\n沈黙の末尾の音を\n沈黙の本質を偏愛するよりも\n\n私はやがて知るだろう、\n生のなかに必要な\n思い出の炊煙は、\n決して多くはない\n火の明かりは少しずつ消え、\nまたひと筋ひと筋燃え上がる\n\n愛はひとしきりの短い生態系だ\n走り出した君の、\n体の表面のごつごつと切り立つ山脈が\n風も雨も順調だという便りを伝えてくる。"
+        },
+        "de": {
+          "title": "Der Fluss auf dem Mond",
+          "body": "Vier Uhr früh.\nVor dem Fenster.\nEin paar Stück Gerüst aus dem Rauschen des Verkehrs\nstützen die Fahrt der Nacht\n\nMein Balkon,\nblüht keine Sterne\nDas ist ein Schlag kranker Satz\nEr existiert,\nwie die Sonne den Tag ausgedörrt hat\nwie die Seemitte vom Augengrund von dir vom feuchten Leben,\nwerden wieder ein paar silberne Fische herausspringen\ndas verborgene Muster der mitgeführten Blütenblätter\nist die Bahn der Sterne\nin der Traumwelt vergangener Jahre.\nGanz allein.\n\nAuf der Erde, den Uferdamm der Autobahn hinabstürzen.\nIm April,\nüberall Blütenfülle.\nDer Wind weht Grassamen des späten Frühlings heran,\ndie Abenddämmerung ist eine Wolke kurz vor dem Verdunsten\nTür um Tür jene klarweißen Tore der Planeten\nniemand wartet drinnen im Haus\ndoch ich gehe vor der Tür auf und ab\n\nViele Jahre später,\nerreiche ich den Mond,\nlese die vier Jahreszeiten auf\nKohlestifte verödet,\nBriefpapier wölbt sich\nder Atem vom Moos vom Grün vom Aquarium unter der Lampe\nist ein Splitter Kalender, den ein Raumschiff verloren hat\nIch ziehe es vor, zu lauschen,\ndem Nachklang des Schweigens\nlieber, als das Wesen des Schweigens vorzuziehen\n\nIch werde erfahren,\nwas im Leben nötig ist\nan Herdrauch der Erinnerung,\nist nicht viel\nDer Feuerschein wird Stück um Stück erlöschen,\nund Faden um Faden wieder aufflammen\n\nLiebe ist ein kurzes Ökosystem\ndu, wenn du losrennst,\ndie schroffen Gebirge auf der Oberfläche des Körpers\nsenden Kunde von Wind und Regen zur rechten Zeit."
+        },
+        "fr": {
+          "title": "La rivière sur la Lune",
+          "body": "Quatre heures du matin.\nAu-delà de la fenêtre.\nQuelques pièces d’armature du bruit du flot des voitures\nsoutiennent la nuit qui roule\n\nMon balcon,\nn’a pas éclos d’étoiles\nc’est un coup de phrase bancale\nelle existe,\ncomme le soleil a desséché le jour\ncomme le cœur du lac du fond des yeux de toi de la vie humide,\nen jailliront encore quelques poissons d’argent\nles motifs cachés des pétales emportés\nsont les trajectoires des étoiles\ndans les rêves des années passées.\nSans personne.\n\nSur la Terre, tomber de la berge de l’autoroute.\nEn avril,\npartout des fleurs à profusion.\nLe vent apporte les graines d’herbe de la fin du printemps,\nle crépuscule est un nuage sur le point de s’évaporer\nces portes de planète, une à une, d’un blanc limpide\npersonne n’attend à l’intérieur\nmoi pourtant je fais les cent pas devant la porte\n\nBien des années plus tard,\nj’atteins la Lune,\nje ramasse les quatre saisons\nle fusain en friche,\nle papier à lettres se soulève\nla respiration de la mousse verte de l’aquarium sous la lampe\nest un émietté de calendrier égaré par le vaisseau spatial\nje préfère écouter,\nla dernière résonance du silence\nplutôt que de préférer l’essence du silence\n\nJe saurai,\nque ce dont la vie a besoin\nen fumée de foyer du souvenir,\nn’est pas grand-chose\nla lueur du feu s’éteindra peu à peu,\npuis se rallumera fil à fil\n\nL’amour est un écosystème éphémère\ntoi, qui te mets à courir,\nles chaînes de montagnes escarpées à la surface du corps\nenvoient des nouvelles de vents propices et de pluies favorables."
+        },
+        "ru": {
+          "title": "Река на Луне",
+          "body": "Четыре часа утра.\nЗа окном.\nНесколько каркасов шума автомобильного потока\nподпирают езду ночи\n\nМой балкон,\nне расцвёл звёздами\nЭто один удар неправильного предложения\nОно существует,\nкак солнце пропекло досуха белый день\nкак сердцевина озера дна глаз твоей влажной жизни,\nснова выпрыгнут несколько серебряных рыб\nзажатые скрытые узоры лепестков\nстановятся траекторией звёзд\nв снах прошлых лет.\nВ одиночестве.\n\nНа Земле, упасть с береговой насыпи автострады.\nВ апреле,\nповсюду буйное цветенье.\nВетер приносит семена трав поздней весны,\nсумерки есть облако на грани испарения\nте, дверь за дверью, прозрачно-белые двери планет\nникто не ждёт в доме\nа я всё равно брожу за дверью\n\nМного лет спустя,\nя прибываю на Луну,\nподбираю четыре времени года\nугольный карандаш в запустении,\nпочтовая бумага вздыблена\nдыхание мха зелени аквариума под лампой\nесть потерянное космическим кораблём одно крошево календаря\nЯ предпочитаю слушать,\nотзвук молчания\nбольше, чем предпочитаю суть молчания\n\nЯ буду знать,\nчто в жизни нужно\nпечного дыма воспоминаний,\nне так уж много\nогонь будет понемногу гаснуть,\nи снова по ниточке разгораться\n\nЛюбовь есть недолгая экосистема\nты, пустившись бегом,\nзубчатые горные хребты на поверхности тела\nдоносят весть о ветрах и дождях, что приходят в срок."
+        }
+      }
+    },
+    {
+      "id": "sorry-2022-text",
+      "version": "sorry-2022-text",
+      "part": null,
+      "source_date": "二〇二二年十一月十二日作",
+      "editions": {
+        "zh": {
+          "title": "抱歉",
+          "body": "寒露一過\n便是深秋\n有時 她乏着勁兒\n坐在飄窗上修修剪剪\n剪刀折碎了 但是夜的章節仍未折碎\n枯條了半月已久的那株盆栽 仍未折碎\n烏雲擁擠在牆角一摞廢棄的畫稿中\n清算潮濕\n他隨手擲出的一枝雨\n在窗外折墮成了一片湖\n\n她需要對一些不夠深刻的理解\n表示抱歉\n譬如消失 譬如被愛\n譬如曾經從詩經裏翻山越野而來的風\n而今局促在一銅米缸中 擁抱着稻穗的暮年\n譬如墨筆辭信 圓月跌下亭榭 滿扇桃花 褶褶薄塵\n\n祂更需要對一些深刻的理解\n表示抱歉\n無關別處 總算自知\n總算寺破光折 與人雪地長別 萬無所期\n總算河續林碧 舟搖直前 予己千山正過\n祂需要循入虛無之巷的歲月末端\n對自己説聲：抱歉\n説梨花又白過了幾年。"
+        },
+        "en": {
+          "title": "Sorry",
+          "body": "Once Cold Dew has passed\nit is deep autumn\nSometimes, she, out of steam,\nsits in the bay window, snipping and trimming\nThe scissors have snapped to pieces, but the chapters of the night are still not snapped to pieces\nthat potted plant, withered to twig for half a month long already, still not snapped to pieces\nDark clouds crowd among a stack of abandoned sketches in the corner\nsettling accounts with the damp\na branch of rain he flung out offhand\noutside the window snapped and fell into a lake\n\nShe needs, for some understandings not deep enough,\nto apologise\nsuch as vanishing, such as being loved\nsuch as the wind that once came over mountains and across the wilds out of the Book of Songs\nnow cramped in a copper rice jar, embracing the twilight years of the rice ears\nsuch as a leave-taking letter in brush and ink, the full moon falling from the pavilion, a fan full of peach blossom, thin dust in fold on fold\n\nAll the more It needs, for some deep understandings,\nto apologise\nnothing to do with elsewhere, self-knowing at last\nat last temple ruined, light snapped, long parted from someone on snow, expecting nothing at all\nat last river running on, woods green, boat rocking straight ahead, to self a thousand mountains just passing\nIt needs to follow on into the tail end of the years of the lane of nothingness\nto say to Itself: sorry\nsay the pear blossom has whitened again for some years."
+        },
+        "ja": {
+          "title": "ごめんなさい",
+          "body": "寒露が過ぎれば\nもう深い秋\nときおり　彼女は力の抜けたまま\n出窓に座って切ったり整えたりしている\n鋏は折れて砕けた　けれど夜の章はまだ折れ砕けていない\n枯れ枝して半月もう久しいあの鉢植えは　まだ折れ砕けていない\n黒雲が壁の隅のひと山の打ち捨てられた画稿の中にひしめいて\n湿り気を清算する\n彼が無造作に投げたひと枝の雨が\n窓の外で折れ堕ちて一面の湖になった\n\n彼女はいくつかの深さの足りない理解に対して\n詫びなければならない\nたとえば消えること　たとえば愛されること\nたとえばかつて詩経から山を越え野を越えてやって来た風\nいまは銅の米甕ひとつの中に縮こまり　稲穂の晩年を抱きしめている\nたとえば墨筆の暇乞い状　円い月が東屋から転げ落ちる　扇いっぱいの桃の花　ひだひだの薄い塵\n\nかの御方はなおさらいくつかの深い理解に対して\n詫びなければならない\nよそとは関わりなく　ようやく自らを知る\nようやく寺破れ光折れ　人と雪の野に長く別れ　万に期するところなし\nようやく河続き林碧く　舟揺れてまっすぐ前へ　己に千山まさに過ぐ\nかの御方は虚無の小路の歳月の末端へたどり入り\n自分にひとこと言わねばならない：ごめんなさい\n梨の花がまた幾年か白く過ぎたと。"
+        },
+        "de": {
+          "title": "Verzeihung",
+          "body": "Ist der Kalte Tau vorüber\nist es tiefer Herbst\nManchmal ist sie kraftlos\nund sitzt im Erkerfenster und stutzt und schnippelt\nDie Schere ist zerbrochen, doch die Kapitel der Nacht sind noch nicht zerbrochen\njene Topfpflanze, die schon einen halben Monat lang dürrgezweigt hat, noch nicht zerbrochen\nSchwarze Wolken drängen sich in einem Stapel ausrangierter Skizzen in der Ecke\nrechnen mit der Feuchtigkeit ab\nEin Zweig Regen, den er beiläufig hinwarf,\nist vor dem Fenster zu einem See herabgebrochen\n\nFür manches nicht tief genug reichende Verstehen muss sie\num Verzeihung bitten\netwa Verschwinden, etwa Geliebtwerden\netwa der Wind, der einst aus dem Buch der Lieder über Berg und Feld herkam\nund nun beengt in einem kupfernen Reiskrug steckt, den Lebensabend der Reisähren umarmend\netwa ein Abschiedsbrief mit dem Tuschpinsel, der Vollmond fällt vom Pavillon, ein Fächer voll Pfirsichblüten, dünner Staub Falte um Falte\n\nFür manches tief reichende Verstehen muss ES erst recht\num Verzeihung bitten\nMit anderswo nichts zu tun, endlich sich selbst erkannt\nendlich Tempel verfallen, Licht gebrochen, im Schnee langer Abschied von jemandem, nichts mehr erwartet\nendlich Fluss fortlaufend, Wald grün, Boot schwankend geradeaus, für sich selbst tausend Berge eben durchfahren\nES muss hineinfolgen bis ans Ende der Jahre in der Gasse des Nichts\nund zu sich selbst sagen: Verzeihung\nsagen, die Birnblüten seien wieder ein paar Jahre lang weiß gewesen."
+        },
+        "fr": {
+          "title": "Pardon",
+          "body": "Sitôt la Rosée froide passée\nc’est l’automne profond\nparfois elle, lasse,\nassise dans le bow-window, taille et retaille\nles ciseaux se sont brisés, mais les chapitres de la nuit ne sont toujours pas brisés\ncette plante en pot, séchée en tiges depuis un demi-mois déjà long, toujours pas brisée\ndes nuages noirs se pressent dans une pile d’esquisses mises au rebut, au coin du mur\nrèglent leurs comptes avec l’humidité\nle rameau de pluie qu’il a lancé d’un geste distrait\ns’est rompu et abîmé en un lac au-delà de la fenêtre\n\nElle a besoin, pour certaines compréhensions pas assez profondes,\nde dire pardon\npar exemple disparaître, par exemple être aimé\npar exemple le vent venu jadis du Classique des vers par monts et par vaux\naujourd’hui à l’étroit dans une jarre à riz de cuivre, embrassant les vieux jours des épis de riz\npar exemple la lettre d’adieu tracée au pinceau, la lune ronde qui tombe du pavillon, l’éventail plein de fleurs de pêcher, pli sur pli une fine poussière\n\nIel a plus encore besoin, pour certaines compréhensions profondes,\nde dire pardon\nsans rapport avec ailleurs, enfin se connaître\nenfin temple ruiné, lumière brisée, long adieu à autrui sur la neige, nulle attente\nenfin rivière renouée, forêt verte, barque qui tangue droit devant, pour soi mille monts qui passent\nIel a besoin de suivre jusqu’à l’extrémité des années de la ruelle du néant\nde se dire : pardon\nde dire que les fleurs de poirier ont blanchi encore quelques années."
+        },
+        "ru": {
+          "title": "Прости",
+          "body": "Едва минуют Холодные росы\nи уже глубокая осень\nПорой, она без сил\nсидит на подоконнике эркера, подрезает, подстригает\nНожницы разломались, но главы ночи всё ещё не разломались\nто растение в горшке, вот уж полмесяца как засохшее прутьями, всё ещё не разломалось\nТучи теснятся в углу у стены, в стопке брошенных эскизов\nсводят счёты с сыростью\nВетка дождя, которую он походя бросил,\nза окном обломилась, упала и стала озером\n\nОна должна за кое-какие недостаточно глубокие понимания\nпопросить прощения\nнапример, исчезновение, например, быть любимой\nнапример, ветер, что некогда пришёл из «Шицзина» через горы и пустоши\nа ныне теснится в медном рисовом чане, обнимая старость рисовых колосьев\nнапример, прощальное письмо кистью, полная луна падает с беседки, веер, полный цветов персика, тонкая пыль, складка за складкой\n\nТем более Оно должно за кое-какие глубокие понимания\nпопросить прощения\nДругое ни при чём, наконец-то знает себя\nнаконец-то храм разрушен, свет преломлён, с людьми на снегу долгая разлука, ничего не ждать\nнаконец-то река длится, лес изумруден, лодку качает прямо вперёд, себе тысяча гор как раз мимо\nОно должно пройти в самый край лет переулка пустоты\nсказать себе: прости\nсказать, что цветы груши вновь белели несколько лет."
+        }
+      }
+    },
+    {
+      "id": "a-little-further-2023-text",
+      "version": "a-little-further-2023-text",
+      "part": null,
+      "source_date": "二〇二三年十月三日作",
+      "editions": {
+        "zh": {
+          "title": "我們又走遠了一些",
+          "body": "我們又走遠了一些\n或許，各自見到了\n燈塔下的煙，旋渦中的雪\n兩隻螞蟻，在沙塵暴掀起的瞬間失聯\n\n「給我晦暗的火」你説\n這類似於恆星的語言，壓縮一春季的夜\n回返時 潮濕的\n陰天，雨天\n你我會不會以年輕的山脈\n來置換身體裏的河流\n冥想着 靈魂紅處\n那積滿藤葉的舊鞦韆\n風箏在暗草地上，跌落一片\n\n也許生的秩序，歡的密碼\n一場雲 前後左右的翻騰，來自月的失眠\n也許對的抗爭，失的遺產\n幾隻雀東西南北的重逢，來自樹的老去\n\n「要什麼標籤？」我説\n當你站在河水裏，親吻橋的倒影\n歷史的魚，與現代的猿\n擁擠地交錯着私語，而你聽不清\n而我靠不近\n\n你是我多餘後的，又缺失\n命裏，命裏\n允許過烏鴉 允許過槍響\n唯獨未允許過，自己\n\n我們又走遠了一些\n應該，各自見到了掌心的冰，遲夏的花\n三箱青啤的反覆乘積，堵住了眾人的嘴\n\n我們隔着時空嬗變，盛開，再枯萎\n燃為灰燼後，生命才剛好和解。"
+        },
+        "en": {
+          "title": "We have walked a little further again",
+          "body": "We have walked a little further again\nperhaps, each has seen\nsmoke beneath the lighthouse, snow inside the whirlpool\ntwo ants, losing contact the instant the sandstorm whipped up\n\n“Give me a murky fire,” you say\nThis resembles the language of stars, compressing a spring season of night\non the way back, damp\novercast days, rainy days\nwill you and I, with young mountain ranges,\nreplace the rivers inside the body\nmeditating, the soul’s red place\nthat old swing heaped with vine leaves\nkites on the dark grass, a swathe falling\n\nPerhaps life’s order, joy’s code\na bout of cloud, its churning front and back, left and right, comes from the moon’s insomnia\nperhaps right’s struggle, loss’s legacy\na few sparrows’ reunion east and west, south and north, comes from the tree’s growing old\n\n“What label is wanted?” I say\nwhen you stand in the river water, kissing the bridge’s reflection\nthe fish of history, and the apes of modernity\ncrowded, criss-crossing in whispers, and you cannot hear clearly\nand I cannot get close\n\nYou are my after-surplus, and again missing\nin fate, in fate\nallowed crows, allowed gunshots\nonly never allowed, oneself\n\nWe have walked a little further again\nprobably, each has seen the ice in the palm, the flowers of a late summer\nthe repeated product of three crates of Tsingtao stopped up everyone’s mouths\n\nWe, with time and space between, transmute, bloom, then wither\nOnly after burning to ash is life just reconciled."
+        },
+        "ja": {
+          "title": "私たちはまた少し遠くへ歩いた",
+          "body": "私たちはまた少し遠くへ歩いた\nもしかすると、それぞれ見たのだ\n灯台の下の煙、渦の中の雪を\n二匹の蟻、砂嵐の巻き起こる瞬間に消息を絶つ\n\n「仄暗い火をください」と君は言う\nこれは恒星の言葉に似ている、ひと春ぶんの夜を圧縮する\n戻るとき　湿った\n曇りの日、雨の日\n君と私は若い山脈で\n体の中の川を置き換えるだろうか\n瞑想しながら　魂の赤いところ\n蔓の葉がいっぱいに積もったあの古いぶらんこ\n凧が暗い草地の上に、ひとひら落ちる\n\nたぶん生の秩序、歓びの暗号\nひとしきりの雲　前後左右のうねりは、月の不眠から来る\nたぶん正しさの抗い、失うことの遺産\n何羽かの雀の東西南北の再会は、木の老いから来る\n\n「どんなラベルが要る？」と私は言う\n君が川の水の中に立ち、橋の倒影に口づけるとき\n歴史の魚と、現代の猿が\nひしめきあって囁きを交わし、そして君には聞き取れない\nそして私は近づけない\n\n君は私の余ったあとの、また欠けて\n運命に、運命に\n烏を許したことがある　銃声を許したことがある\n唯一許したことがない、自分を\n\n私たちはまた少し遠くへ歩いた\nきっと、それぞれ手のひらの氷を見たのだ、遅い夏の花を\n三箱の青島ビールのくり返しの積が、みんなの口をふさいだ\n\n私たちは時空を隔てて変転し、咲き、また枯れる\n燃えて灰になってから、命はやっとちょうど和解する。"
+        },
+        "de": {
+          "title": "Wir sind wieder ein Stück weiter fortgegangen",
+          "body": "Wir sind wieder ein Stück weiter fortgegangen\nVielleicht hat jeder für sich gesehen\nden Rauch unter dem Leuchtturm, den Schnee im Strudel\nzwei Ameisen, die im Augenblick, als der Sandsturm aufwirbelte, die Verbindung verloren\n\n„Gib mir düsteres Feuer“, sagst du\nDas gleicht der Sprache der Fixsterne, verdichtet die Nächte eines Frühlings\nBei der Rückkehr die feuchten\ntrüben Tage, Regentage\nOb du und ich wohl mit jungen Gebirgen\ndie Flüsse im Körper ersetzen\nmeditierend, die rote Stelle der Seele\njene alte Schaukel, auf der sich Rankenlaub häuft\nDrachen auf der dunklen Wiese, eine ganze Fläche abgestürzt\n\nVielleicht die Ordnung des Lebens, der Code der Freude\neine Wolke, ihr Wälzen vorn und hinten, links und rechts, kommt aus der Schlaflosigkeit des Mondes\nVielleicht der Widerstand des Richtigen, das Erbe des Verlusts\nein paar Spatzen, ihr Wiedersehen in Ost und West, Süd und Nord, kommt aus dem Altern des Baumes\n\n„Was für ein Etikett?“, sage ich\nwenn du im Flusswasser stehst, das Spiegelbild der Brücke küsst\ndie Fische der Geschichte, und die Affen der Moderne\nflüstern dicht gedrängt durcheinander, und du kannst es nicht deutlich hören\nund ich komme nicht nah heran\n\nDu bist mein nach dem Zuviel, und wieder fehlend\nIm Schicksal, im Schicksal\nKrähen zugelassen, Schüsse zugelassen\neinzig nie zugelassen, sich selbst\n\nWir sind wieder ein Stück weiter fortgegangen\nWohl hat jeder für sich das Eis in der Handfläche gesehen, die Blüten des Spätsommers\nDas wiederholte Produkt aus drei Kästen Tsingtao, es hat allen den Mund gestopft\n\nDurch Zeit und Raum getrennt wandeln wir uns, blühen auf, welken dann\nZu Asche verbrannt, erst dann versöhnt sich das Leben, gerade recht."
+        },
+        "fr": {
+          "title": "Nous avons encore marché un peu plus loin",
+          "body": "Nous avons encore marché un peu plus loin\npeut-être, séparément, avons-nous vu\nla fumée sous le phare, la neige dans le tourbillon\ndeux fourmis, qui perdent le contact à l’instant où se lève la tempête de sable\n\n« Donne-moi le feu obscur », dis-tu\ncela ressemble à la langue des étoiles, comprimer la nuit de tout un printemps\nau retour, humides\njours couverts, jours de pluie\ntoi et moi, prendrons-nous de jeunes chaînes de montagnes\npour remplacer les rivières dans le corps\nméditant, au rouge de l’âme\ncette vieille balançoire chargée de feuilles de lianes\ndes cerfs-volants sur l’herbe sombre, tombés en jonchée\n\nPeut-être l’ordre de la vie, le chiffre de la joie\nun passage de nuages, remous devant, derrière, à gauche, à droite, venus de l’insomnie de la lune\npeut-être la lutte du juste, l’héritage de la perte\nquelques moineaux, retrouvailles à l’est, à l’ouest, au sud, au nord, venues de l’arbre qui vieillit\n\n« Quelle étiquette faut-il ? » dis-je\nquand tu te tiens dans l’eau de la rivière, embrassant le reflet du pont\nles poissons de l’histoire, et les singes des temps modernes\nentrecroisent en foule leurs murmures, et toi, tu n’entends pas bien\net moi, je ne peux m’approcher\n\nTu es mon après-le-superflu, et de nouveau manque\ndans le destin, dans le destin\nont été admis des corbeaux, ont été admis des coups de feu\nseul n’a jamais été admis, soi-même\n\nNous avons encore marché un peu plus loin\nsans doute, séparément, avons-nous vu la glace au creux de la main, les fleurs de l’été tardif\nle produit multiplié et remultiplié de trois caisses de bière Tsingtao, a fermé la bouche à tout le monde\n\nNous muons de part et d’autre de l’espace-temps, fleurissons, puis flétrissons\naprès avoir brûlé jusqu’à la cendre, la vie alors seulement se réconcilie, tout juste."
+        },
+        "ru": {
+          "title": "Мы снова ушли немного дальше",
+          "body": "Мы снова ушли немного дальше\nМожет быть, порознь увидели\nдым под маяком, снег в водовороте\nдва муравья, в миг, когда взметнулась пыльная буря, потеряли связь\n\n«Дай мне сумрачный огонь», говоришь ты\nэто похоже на язык звёзд, сжимающий ночь целой весны\nна обратном пути, влажные\nпасмурные дни, дождливые дни\nбудем ли мы с тобой молодыми горными хребтами\nзамещать реки внутри тела\nсозерцая, в красном месте души\nте старые качели, заваленные листьями лоз\nвоздушные змеи на тёмном лугу, полегли пластом\n\nБыть может, порядок жизни, шифр радости\nодин наплыв облаков, клубление взад-вперёд, вправо-влево, из бессонницы луны\nбыть может, борьба правоты, наследство утраты\nновая встреча нескольких воробьёв с востока, запада, юга, севера, из старения дерева\n\n«Какой нужен ярлык?» говорю я\nкогда ты стоишь в речной воде, целуя отражение моста\nрыбы истории, и обезьяны современности\nтеснясь, шепчутся вперехлёст, а ты не можешь расслышать\nа я не могу подойти ближе\n\nТы моё после избытка, и снова нехватка\nв судьбе, в судьбе\nпозволялось воронам, позволялось выстрелам\nлишь ни разу не позволялось, себе\n\nМы снова ушли немного дальше\nДолжно быть, порознь увидели лёд в ладони, цветы позднего лета\nмногократное произведение трёх ящиков пива «Циндао» заткнуло всем рты\n\nМы, разделённые пространством-временем, перерождаемся, расцветаем, затем увядаем\nПосле сгорания в пепел, жизнь как раз и примиряется."
+        }
+      }
+    },
+    {
+      "id": "turning-damp-2026-text",
+      "version": "turning-damp-2026-text",
+      "part": null,
+      "source_date": "二〇二六年十二月十九日作",
+      "editions": {
+        "zh": {
+          "title": "回潮",
+          "body": "她把臉遞給火，隔着玻璃，燒了半宿\n一個笑也還沒有燒成，樹還在那頭\n把風的口型做給她看，做了又做又做\n她一個字一個字地認\n\n人在外面。 她含着一點鹽 任它在裏面泡開 泡回原來的海 她這才有了分量 秒針開始涉水 十指先她睡去 車馬喧到玻璃為止 再往下 是坐熟的那一處 還温着 樹的另一半原來一直在這裏 悶着頭喝\n\n在海裏，沉醉、沉醉。\n\n歸路她認得，這深處也不是誤入。\n獨醒的那一位，是抱着石頭下來的。\n她空着手。\n\n從前的燈是會哭的，\n一夜一夜，紅淚垂到天明。\n如今滿城的燈都不流淚了\n亮得很乾\n\n她身上也有幾盞 舊的 是她親手點的 累年不滅 非鹹不明 明不及面 她把臉又遞上去 再鹹一點 她説 再鹹 鹹到天明 鹹到上面\n\n有一盞回潮"
+        },
+        "en": {
+          "title": "Turning Damp",
+          "body": "She hands her face to the fire, with glass between, burning half the night\nnot even a smile has been fired yet, the tree is still over there\nmouthing the wind for her to see, mouthing it, and again, and again\nshe makes it out word by word\n\nThe person is outside. She holds a little salt in her mouth, lets it soak open inside, soak back into its original sea, only now does she have weight, the second hand starts to wade, ten fingers fall asleep before she does, the din of carts and horses stops at the glass, further down is the well-sat spot, still warm, the tree’s other half has been here all along, head down, drinking\n\nIn the sea, drunk deep, drunk deep.\n\nThe way back she knows, nor was this deep strayed into.\nThe one who alone was sober came down hugging a stone.\nShe is empty-handed.\n\nThe lamps of before would cry,\nnight after night, red tears hanging down till daylight.\nNow the lamps of the whole city shed no tears\nshining very dry\n\nOn her body too there are a few, old ones, lit by her own hand, unquenched for years, no light unless salty, light short of the face, she hands her face up again, a little saltier, she says, saltier, salty till daylight, salty all the way up\n\nThere is one turning damp"
+        },
+        "ja": {
+          "title": "潮気が戻る",
+          "body": "彼女は顔を火に差し出し、ガラス越しに、半晩燃えた\n笑みひとつまだ焼き上がらない、木はまだ向こうにいて\n風の口の形を彼女に作ってみせる、作ってはまた作り、また作る\n彼女は一字一字読み取っていく\n\n人は外にいる。　彼女は塩を少し含み　それが中でほどけるにまかせ　ほどけてもとの海へ戻る　彼女はそれでやっと重みを持つ　秒針が水を渡りはじめる　十本の指が彼女より先に眠る　車馬の喧騒はガラスのところで止む　さらに下は　座りなれたあの場所　まだ温かい　木のもう半分はもともとずっとここにあったのだ　うつむいて黙々と飲む\n\n海の中で、酔いしれ、酔いしれ。\n\n帰り道を彼女は知っている、この深みも迷い込んだのではない。\n独り醒めていたあの方は、石を抱いて下りてきたのだ。\n彼女は手ぶらだ。\n\n昔の灯は泣くものだった、\nひと夜ひと夜、赤い涙が夜明けまで垂れた。\n今では町じゅうの灯がもう涙を流さない\nひどく乾いて明るい\n\n彼女の身にもいくつかある　古いのが　彼女が自分の手で灯したもの　累年消えず　塩からくなければ明るまず　明るさは顔まで届かず　彼女はまた顔を差し出す　もう少し塩からく　彼女は言う　もっと塩からく　夜明けまで塩からく　上まで塩からく\n\nひとつ、潮気が戻る"
+        },
+        "de": {
+          "title": "Rückfeuchte",
+          "body": "Sie reicht dem Feuer ihr Gesicht, durch das Glas, brennt eine halbe Nacht\nnicht einmal ein Lächeln ist fertig gebrannt, der Baum ist noch dort drüben\nmacht ihr die Mundbilder des Windes vor, macht und macht und macht\nSie entziffert Wort für Wort\n\nDer Mensch ist draußen. Sie behält ein wenig Salz im Mund, lässt es drinnen sich lösen, sich zurücklösen ins ursprüngliche Meer, erst jetzt hat sie Gewicht, der Sekundenzeiger beginnt zu waten, die zehn Finger schlafen vor ihr ein, der Lärm von Wagen und Pferden hört am Glas auf, weiter unten ist jene eingesessene Stelle, noch warm, die andere Hälfte des Baums war also die ganze Zeit hier, trinkt mit gesenktem Kopf vor sich hin\n\nIm Meer, trunken, trunken.\n\nDen Weg zurück kennt sie, in diese Tiefe hat sie sich auch nicht verirrt.\nWer allein nüchtern war, kam mit einem Stein in den Armen herab.\nSie hat die Hände leer.\n\nDie Lampen von früher konnten weinen,\nNacht um Nacht hingen rote Tränen herab bis zum Hellwerden.\nHeute vergießen die Lampen der ganzen Stadt keine Tränen mehr\nsie leuchten sehr trocken\n\nAuch an ihr gibt es ein paar davon, alte, von ihr eigenhändig angezündet, seit Jahren nicht erloschen, nicht salzig, nicht hell, hell nicht bis ans Gesicht, sie reicht ihr Gesicht wieder hinauf, noch ein wenig salziger, sagt sie, noch salziger, salzig bis zum Hellwerden, salzig bis hinauf\n\nEine zieht wieder Feuchtigkeit"
+        },
+        "fr": {
+          "title": "Retour de l’humide",
+          "body": "Elle tend le visage au feu, à travers la vitre, brûle une demi-nuit\npas même un sourire n’est encore cuit, l’arbre est toujours là-bas\nà mimer pour elle la bouche du vent, mimer et mimer et mimer\nelle déchiffre mot après mot\n\nLes gens sont dehors. Elle garde en bouche un peu de sel, le laisse infuser dedans, infuser jusqu’à redevenir la mer d’origine, alors seulement elle a du poids, la trotteuse se met à marcher dans l’eau, les dix doigts s’endorment avant elle, le tumulte des chars et des chevaux s’arrête à la vitre, plus bas encore, c’est la place apprivoisée à force de s’y asseoir, toujours tiède, l’autre moitié de l’arbre était en fait ici depuis toujours, à boire sans lever la tête\n\nDans la mer, ivre, ivre.\n\nLe chemin du retour, elle le connaît, ces profondeurs ne sont pas non plus un égarement.\nCelui qui seul était lucide, c’est en serrant une pierre dans ses bras qu’il est descendu.\nElle a les mains vides.\n\nLes lampes d’autrefois savaient pleurer,\nnuit après nuit, des larmes rouges pendaient jusqu’à l’aube.\nAujourd’hui les lampes de toute la ville ne versent plus de larmes\nelles brillent très sec\n\nSur elle aussi il y en a quelques-unes, des anciennes, qu’elle a allumées de ses propres mains, des années sans s’éteindre, nulle clarté sinon salée, clarté qui n’atteint pas le visage, elle tend de nouveau le visage vers le haut, un peu plus salé, dit-elle, plus salé, salé jusqu’à l’aube, salé jusqu’en haut\n\nIl y en a une où l’humide revient"
+        },
+        "ru": {
+          "title": "Прилив сырости",
+          "body": "Она подала лицо огню, сквозь стекло, горело полночи\nещё ни одной улыбки не обожжено, дерево всё ещё на той стороне\nпоказывает ей ветер одними губами, показывает, и ещё, и ещё\nона разбирает слово за словом\n\nЧеловек снаружи. Она держит во рту немного соли, даёт ей внутри размокнуть, размокнуть обратно в прежнее море, только тогда у неё появляется вес, секундная стрелка пускается вброд, десять пальцев засыпают раньше неё, шум повозок и коней кончается у стекла, дальше вниз, то самое насиженное место, всё ещё тёплое, другая половина дерева, оказывается, всё время была здесь, пьёт, не поднимая головы\n\nВ море, хмелея, хмелея.\n\nДорогу назад она знает, и в эту глубь забрела не по ошибке.\nТот, кто один был трезв, спустился сюда в обнимку с камнем.\nОна с пустыми руками.\n\nРаньше лампы умели плакать,\nночь за ночью, красные слёзы стекали до рассвета.\nТеперь лампы по всему городу больше не льют слёз\nсветят очень сухо\n\nНа ней тоже есть несколько, старых, зажжённых ею собственноручно, годами не гаснут, не солоны, так не светят, свет не достаёт до лица, она снова подаёт лицо наверх, ещё немного солонее, говорит она, ещё солонее, солоно до рассвета, солоно доверху\n\nУ одной прилив сырости"
         }
       }
     }

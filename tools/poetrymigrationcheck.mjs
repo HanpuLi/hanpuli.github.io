@@ -9,6 +9,7 @@ const root=process.cwd(), fixtures=JSON.parse(await readFile('tools/fixtures/poe
 const library=JSON.parse(await readFile('content/poetry/library.json','utf8'));
 const collectedWorks=new Set(library.collections.flatMap(collection=>collection.members));
 const standaloneWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.layout!=='summer-mirror');
+const modernWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.form==='modern-poem');
 // A cycle member may carry a further draft: the A/B page reads one article per text part.
 const cycleTexts=library.collections.find(c=>c.id==='jia-yi').members
   .flatMap(id=>library.works.find(w=>w.id===id).versions)
@@ -40,8 +41,10 @@ try{
   for(const locale of ['','zh','zh-hans','ja','de','fr','ru']){
     const prefix=locale?'/'+locale+'/':'/';
     await page.goto(base+prefix+'poetry/');
-    assert.equal(await page.locator('.poetry-collection-list > li').count(),3);
-    assert.equal(await page.locator('.poetry-catalogue-entry').count(),standaloneWorks.length);
+    // Two shelves: classical forms (sequences, then single works) and modern poems (Roof included).
+    assert.equal(await page.locator('#poetry-classical ~ .poetry-collection-list > li').count(),library.collections.length);
+    assert.equal(await page.locator('#poetry-classical ~ .poetry-catalogue > .poetry-catalogue-entry').count(),standaloneWorks.filter(w=>w.form!=='modern-poem').length);
+    assert.equal(await page.locator('#poetry-modern ~ .poetry-catalogue > .poetry-catalogue-entry').count(),modernWorks.length);
     assert(!await overflow(page),prefix+'catalogue overflow');
     await page.goto(base+prefix+'poetry/queqiaoxian-20181222/');
     assert.equal(await page.locator('.poem-version.source .body').textContent(),locale==='zh-hans'?current.translations['zh-Hans'].body:current.poem);

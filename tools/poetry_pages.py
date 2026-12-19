@@ -202,22 +202,27 @@ class Pages:
     def work_entry(self, work: dict[str, Any], locale: str) -> str:
         ui, wid = self.ui[locale], work['id']
         versions = len(work['versions'])
-        badge = esc(ui[work['form']]) + (' · '+str(versions)+' '+esc(ui['versions']) if versions>1 else '')
+        # Roof keeps its two-part, two-draft label wherever it is listed.
+        badge = (esc(ui['parts_versions']) if wid=='roof-splits' else
+                 esc(ui[work['form']]) + (' · '+str(versions)+' '+esc(ui['versions']) if versions>1 else ''))
         return (f'<li class="poetry-catalogue-entry"><div class="poetry-entry-meta">{self.dated(work["composed"],locale)}<span>{badge}</span></div>'
                 f'<h3><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h3>'
                 + self.excerpt(wid,locale) + '</li>')
 
     def index(self, locale: str, copy: dict[str, Any]) -> str:
+        """Two shelves: classical forms (sequences, then single works), then modern poems."""
         ui = self.ui[locale]
-        groups = ['<section class="poetry-index-section" aria-labelledby="poetry-collections"><h2 id="poetry-collections">'+esc(ui['collections'])+'</h2><ol class="poetry-collection-list">']
+        standalone = self.lib.standalone()
+        groups = ['<section class="poetry-index-section" aria-labelledby="poetry-classical"><h2 id="poetry-classical">'+esc(ui['classical'])+'</h2><ol class="poetry-collection-list">']
         for collection in self.lib.collections.values():
             count = ui['count'].replace('{n}',str(len(collection['members'])))
             groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+self.excerpt(collection['members'][0],locale)+'</li>')
-        roof = self.lib.works['roof-splits']
-        groups.append(f'<li><div class="poetry-entry-meta">{date_range(roof["composed"])}<span>{esc(ui["parts_versions"])}</span></div><h3><a href="{self.lib.work_url(roof["id"],locale)}">{esc(self.lib.title(roof["id"],locale))}</a></h3>'+self.excerpt(roof['id'],locale)+'</li>')
+        groups.append('</ol><ol class="poetry-catalogue">')
+        groups.extend(self.work_entry(w,locale) for w in standalone if w['form']!='modern-poem')
         groups.append('</ol></section>')
-        groups.append('<section class="poetry-index-section" aria-labelledby="poetry-individual"><h2 id="poetry-individual">'+esc(ui['individual'])+'</h2><ol class="poetry-catalogue">')
-        groups.extend(self.work_entry(w,locale) for w in self.lib.standalone() if w['id']!='roof-splits')
+        # Same order as single works: first date, then id.
+        groups.append('<section class="poetry-index-section" aria-labelledby="poetry-modern"><h2 id="poetry-modern">'+esc(ui['modern'])+'</h2><ol class="poetry-catalogue">')
+        groups.extend(self.work_entry(w,locale) for w in standalone if w['form']=='modern-poem')
         groups.append('</ol></section>')
         return self.shell(route='',locale=locale,copy=copy,heading=ui['heading'],intro='<p>'+esc(ui['intro'])+'</p>',content='\n'.join(groups),switcher=self.view_switch(locale),page_class='poetry-index')
 
