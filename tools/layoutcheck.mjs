@@ -2,14 +2,14 @@
 // Text that is present, contrasty and inside the page can still be unreadable: a heading
 // squeezed into a column of no width, a photograph a third shorter than its neighbour, a
 // table whose last column is cut by its own frame. These are measured here, in Chromium,
-// on every language edition. LAYOUT_ENGINE=webkit runs the same rules in WebKit.
+// on every language edition.
 //
-// 退出码(两字段约定):0 = 全部规则成立;1 = 意外错误(浏览器或本地服务起不来);3 = 有规则不成立(逐条列在 stderr)。
+// 退出码(两字段约定):0 = 全部规则成立;1 = 意外错误(浏览器或本地服务起不来);3 = 有规则不成立(逐条列在 stderr);4 = 五分钟内没跑完。
 // 失败时 stderr 打一行 layoutcheck: ok=0 code=<n> reason=<标识>。
 import {spawn} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {setTimeout as sleep} from 'node:timers/promises';
-import * as playwright from '@playwright/test';
+import {chromium} from '@playwright/test';
 
 const PORT = Number(process.env.PORT || (28000 + (process.pid % 10000)));
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -19,6 +19,7 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
   'writing/first-love/', 'writing/final-e-history/', 'writing/hogg-auteur/', 'writing/trainspotting/', '404.html'];
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
 const NAME_GAP = 14;
+const SCROLLBAR = 17; // the widest classic scrollbar; browsers here draw none
 const FIRST_LOVE_KB = 200;
 
 const failures = new Map();
@@ -26,11 +27,12 @@ const fail = (rule, message) => failures.set(rule, [...(failures.get(rule) || []
 const twoFrames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], {stdio: 'ignore'});
-let browser, measured = 0;
+let browser, measured = 0, tightest = {spare: Infinity};
+setTimeout(() => { console.error('layoutcheck: ok=0 code=4 reason=timeout'); server.kill('SIGTERM'); process.exit(4); }, 300_000).unref();
 process.on('uncaughtExceptionMonitor', () => console.error('layoutcheck: ok=0 code=1 reason=unexpected'));
 try {
   for (let i = 0; i < 50; i += 1) { try { if ((await fetch(BASE)).ok) break; } catch { /* starting */ } await sleep(100); }
-  browser = await playwright[process.env.LAYOUT_ENGINE || 'chromium'].launch();
+  browser = await chromium.launch();
 
   // One text column, one navigation row, one heading style.
   const queue = LOCALES.flatMap(locale => PAGES.map(name => '/' + locale + name));
@@ -64,7 +66,8 @@ try {
             const tops = items.map(item => Math.round(item.getBoundingClientRect().top));
             const glyphs = ink(document.querySelector('.z-bar .z-brand .z-big'));
             const shown = label && label.getBoundingClientRect().width > 1 && getComputedStyle(label).visibility !== 'hidden' && getComputedStyle(label.parentElement).position !== 'absolute';
-            nav = {rows: new Set(tops).size, shown, gap: ink(items[0]).left - (shown ? ink(label).right : glyphs.right)};
+            const bar = document.querySelector('.z-bar .z-nav').getBoundingClientRect();
+            nav = {rows: new Set(tops).size, spare: Math.round(bar.right - items.at(-1).getBoundingClientRect().right), shown, gap: ink(items[0]).left - (shown ? ink(label).right : glyphs.right)};
           }
           const about = document.body.classList.contains('about-page') ? [...document.querySelectorAll('main .z-asec')].map(section => {
             const heading = section.querySelector('h2'), copy = section.querySelector('.z-abody'), h = getComputedStyle(heading), c = getComputedStyle(copy);
@@ -75,7 +78,9 @@ try {
         for (const item of seen.collapsed) fail('no text column narrower than three characters', `${path} @ ${width}: ${item}`);
         if (seen.nav && width >= 900) {
           if (seen.nav.rows > 1) fail('the navigation keeps one row', `${path} @ ${width}: ${seen.nav.rows} rows`);
-          else if (seen.nav.gap < NAME_GAP) fail('the name stands clear of the navigation', `${path} @ ${width}: ${seen.nav.gap.toFixed(1)}px${seen.nav.shown ? '' : ' (romanised name hidden)'}`);
+          else if (seen.nav.spare < SCROLLBAR) fail('the navigation keeps one row', `${path} @ ${width}: ${seen.nav.spare}px to spare, a scrollbar takes ${SCROLLBAR}`);
+          if (seen.nav.rows === 1 && seen.nav.spare < tightest.spare) tightest = {spare: seen.nav.spare, at: `${path} @ ${width}`};
+          if (seen.nav.rows === 1 && seen.nav.gap < NAME_GAP) fail('the name stands clear of the navigation', `${path} @ ${width}: ${seen.nav.gap.toFixed(1)}px${seen.nav.shown ? '' : ' (romanised name hidden)'}`);
         }
         const looks = new Set(seen.about.map(item => item.look));
         if (looks.size > 1) fail('the About sections share one heading style', `${path} @ ${width}: ${[...looks].join('  ≠  ')}`);
@@ -161,4 +166,4 @@ if (failures.size) {
   console.error(`layoutcheck: ok=0 code=3 reason=rules ${failures.size} fail`);
   process.exit(3);
 }
-console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables and the First Love page weight passed`);
+console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables and the First Love page weight passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);

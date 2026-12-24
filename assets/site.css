@@ -6496,20 +6496,24 @@ html body .z-langs {
 .z-langs .current::before {
   left: calc(var(--u) * -.25 - 6px);
 }
-/* Narrower desktops: the romanised name takes two short lines, which keeps it clear of the first item. */
+/* Narrower desktops: the romanised name takes two short lines, which keeps it clear of the first item.
+   The navigation may run into the page margin, so a scrollbar or a wider face does not start a second row. */
 @media (min-width: 900px) and (max-width: 1239px) {
   .z-bar .z-brand .z-label {
     inline-size: min-content;
     overflow-wrap: normal;
   }
+  .z-nav {
+    margin-right: calc(var(--u) * -1.5);
+  }
 }
 /* There the six items keep one row in every language; the current one keeps the gap its dot needs. */
 @media (min-width: 900px) and (max-width: 1099px) {
   .z-nav {
-    column-gap: calc(var(--u) * 1.1);
+    column-gap: var(--u);
   }
   .z-nav .z:not(.is-current) {
-    --zg: calc(var(--u) * .5);
+    --zg: calc(var(--u) * .4);
   }
 }
 /* Phones: a long section description runs under the glyph, full width,
