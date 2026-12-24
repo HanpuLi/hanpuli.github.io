@@ -279,6 +279,7 @@ html:not([data-reading-sans]):not([data-reading-dyslexia]) :is(
 html:not([data-reading-sans]):not([data-reading-dyslexia]) :is(
   .essay-page main > [lang="en-GB"],
   .editorial-references [lang|="en"],
+  .essay-cite [lang|="en"],
   .poem-version:lang(en), .poem-version:lang(de),
   .poem-version:lang(fr), .poem-version:lang(ru)
 ) {
@@ -3938,8 +3939,7 @@ html[data-reading-motion]::view-transition-new(root) {
   font-size: .72rem;
 }
 
-.about-page .about-section,
-.about-page .about-coda {
+.about-page .about-section {
   scroll-margin-top: 8rem;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -3961,8 +3961,7 @@ html[data-reading-motion]::view-transition-new(root) {
   letter-spacing: .08em;
 }
 
-.about-page .about-section h2,
-.about-page .about-coda h2 {
+.about-page .about-section h2 {
   max-width: 12ch;
   font-size: clamp(32px, 3.5vw, 50px);
   font-weight: 400;
@@ -4005,20 +4004,17 @@ html[data-reading-motion]::view-transition-new(root) {
   line-height: 1.55;
 }
 
-.about-page .about-section-copy,
-.about-page .about-coda-copy {
+.about-page .about-section-copy {
   grid-column: 5 / 12;
   max-width: 72ch;
 }
 
-.about-page .about-section-copy > p,
-.about-page .about-coda-copy > p {
+.about-page .about-section-copy > p {
   line-height: 1.75;
   text-wrap: wrap;
 }
 
-.about-page .about-section-copy > p + p,
-.about-page .about-coda-copy > p + p {
+.about-page .about-section-copy > p + p {
   margin-top: 1em;
 }
 
@@ -4057,34 +4053,9 @@ html[data-reading-motion]::view-transition-new(root) {
   line-height: 1.6;
 }
 
-.about-page .about-coda > div:first-child {
-  grid-column: 1 / 5;
-}
-
-.about-page .about-coda .about-section-no {
-  margin-bottom: 18px;
-}
-
-.about-page .about-coda-copy h3 {
-  margin-top: clamp(34px, 4vw, 50px);
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: .875rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.about-page .about-coda-copy h3 + p {
-  margin-top: 12px;
-}
-
 html[data-reading-measure] .about-page :is(
   .about-intro,
-  .about-section-copy,
-  .about-coda-copy
+  .about-section-copy
 ) {
   max-width: 56ch;
 }
@@ -4095,16 +4066,14 @@ html[data-reading-simple] .about-page .page-topbar {
 
 html[data-reading-simple] .about-page :is(
   .about-hero,
-  .about-section,
-  .about-coda
+  .about-section
 ) {
   display: block;
 }
 
 html[data-reading-simple] .about-page :is(
   .about-intro,
-  .about-section-copy,
-  .about-coda-copy
+  .about-section-copy
 ) {
   width: min(100%, 68ch);
   max-width: 68ch;
@@ -4127,8 +4096,7 @@ html[data-reading-simple] .about-page .about-facts > div + div {
 
 @media (max-width: 760px) {
   .about-page .about-hero,
-  .about-page .about-section,
-  .about-page .about-coda {
+  .about-page .about-section {
     display: block;
   }
 
@@ -4155,8 +4123,7 @@ html[data-reading-simple] .about-page .about-facts > div + div {
   }
 
   .about-page .about-intro,
-  .about-page .about-section-copy,
-  .about-page .about-coda-copy {
+  .about-page .about-section-copy {
     max-width: none;
     margin-top: 34px;
   }
@@ -4165,8 +4132,7 @@ html[data-reading-simple] .about-page .about-facts > div + div {
     padding-inline-end: 0;
   }
 
-  .about-page .about-section h2,
-  .about-page .about-coda h2 {
+  .about-page .about-section h2 {
     max-width: 15ch;
   }
 
@@ -4256,6 +4222,14 @@ html[data-reading-simple] .about-page .about-facts > div + div {
   margin-top: 30px;
   color: var(--faint);
   max-width: 48ch;
+}
+
+.essay-page .essay-dates + .essay-note {
+  margin-top: 12px;
+}
+
+.essay-dates time {
+  white-space: nowrap;
 }
 
 .essay-page .essay-body {
@@ -4375,7 +4349,6 @@ html[data-reading-simple] .about-page .about-facts > div + div {
 
 .essay-page .essay-table {
   width: 100%;
-  min-width: 720px;
   border-collapse: collapse;
   font-size: .78em;
   line-height: 1.48;
@@ -4394,6 +4367,7 @@ html[data-reading-simple] .about-page .about-facts > div + div {
 .essay-page .essay-table :is(th, td) {
   padding: .78em .72em .78em 0;
   border-top: 1px solid var(--line);
+  overflow-wrap: normal;
   text-align: start;
   vertical-align: top;
 }
@@ -4412,13 +4386,23 @@ html[data-reading-simple] .about-page .about-facts > div + div {
   font-weight: 400;
 }
 
-.essay-page .essay-table td:nth-child(2) {
-  min-width: 9em;
+.essay-page .essay-table td:nth-child(3) {
+  color: var(--muted);
 }
 
-.essay-page .essay-table td:nth-child(3) {
-  min-width: 15em;
-  color: var(--muted);
+/* Phones: the table keeps a width that reads and scrolls sideways, with part of the next column in view. */
+@media (max-width: 599px) {
+  .essay-page .essay-table {
+    min-width: 600px;
+  }
+
+  .essay-page .essay-table td:nth-child(2) {
+    min-width: 9em;
+  }
+
+  .essay-page .essay-table td:nth-child(3) {
+    min-width: 15em;
+  }
 }
 
 .essay-page .essay-references ul {
@@ -4429,6 +4413,12 @@ html[data-reading-simple] .about-page .about-facts > div + div {
 
 .essay-page .essay-references li + li {
   margin-top: .72em;
+}
+
+.essay-page .essay-cite {
+  margin-top: 2.4em;
+  color: var(--muted);
+  font-size: .88em;
 }
 
 .site-home .writing-list h3 a {
@@ -4791,7 +4781,7 @@ html[data-reading-simple] .site-home main :is(
 ),
 html[data-reading-simple] .literary-page main :is(.page-intro, .poem, .poem-pair),
 html[data-reading-simple] .shi-page main :is(.page-intro, .shi-content, .draft-pair, .draft),
-html[data-reading-simple] .about-page main :is(.about-hero, .about-section, .about-coda),
+html[data-reading-simple] .about-page main :is(.about-hero, .about-section),
 html[data-reading-simple] .essay-page main :is(.essay, .essay-intro) {
   display: block;
 }
@@ -5779,13 +5769,26 @@ figcaption {
 .z-prow figcaption {
   margin-top: calc(var(--u) * .5);
 }
-.z-ph-02, .z-ph-03, .z-ph-04, .z-ph-08, .z-ph-09, .z-ph-yclock { --a: 1.5; }
-.z-ph-05, .z-ph-11 { --a: 1.5075; }
-.z-ph-06, .z-ph-yhigh, .z-ph-yrose { --a: .6667; }
-.z-ph-07 { --a: .6808; }
-.z-ph-10 { --a: .6125; }
-.z-pl-spatial, .z-pl-ecostress { --a: 1.7866; }
+/* photograph ratios: written by build_site.py */
+.z-ph-01 { --a: 0.825; }
+.z-ph-02 { --a: 1.5; }
+.z-ph-03 { --a: 1.5; }
+.z-ph-04 { --a: 1.5; }
+.z-ph-05 { --a: 1.5075; }
+.z-ph-06 { --a: 0.6667; }
+.z-ph-07 { --a: 0.6808; }
+.z-ph-08 { --a: 1.5; }
+.z-ph-09 { --a: 1.5; }
+.z-ph-10 { --a: 0.6125; }
+.z-ph-11 { --a: 1.5075; }
+.z-ph-12 { --a: 0.9715; }
+.z-ph-yhigh { --a: 0.6667; }
+.z-ph-yrose { --a: 0.6667; }
+.z-ph-yclock { --a: 1.5; }
+.z-pl-spatial { --a: 1.7866; }
 .z-pl-ndvi { --a: 2; }
+.z-pl-ecostress { --a: 1.7866; }
+/* end photograph ratios */
 .z-dark {
   --paper: var(--z-dark);
   --ink: var(--z-dark-ink);
@@ -6253,6 +6256,12 @@ body section.editorial-section.z-asec {
 .z-abody p + p {
   margin-top: var(--u);
 }
+.about-page .z-abody > h3 {
+  margin-block: calc(var(--u) * 2) calc(var(--u) * .5);
+  font-size: calc(var(--t) * 1.0625);
+  font-weight: 400;
+  line-height: calc(var(--t) * 1.375);
+}
 @media (max-width: 899px) {
   .z-about {
     padding-top: calc(var(--u) * 2);
@@ -6426,14 +6435,6 @@ body.about-page .design-plate {
   margin-block-start: calc(var(--u) * 3);
   padding-block-start: 0;
 }
-body.about-page .about-coda {
-  border-top: 0;
-  padding-top: calc(var(--u) * 6);
-}
-body.about-page .about-coda-copy h3 {
-  border-top: 0;
-  padding-top: 0;
-}
 body.about-page .editorial-related,
 body.about-page .editorial-references {
   border-block-start: 0;
@@ -6494,6 +6495,22 @@ html body .z-langs {
 }
 .z-langs .current::before {
   left: calc(var(--u) * -.25 - 6px);
+}
+/* Narrower desktops: the romanised name takes two short lines, which keeps it clear of the first item. */
+@media (min-width: 900px) and (max-width: 1239px) {
+  .z-bar .z-brand .z-label {
+    inline-size: min-content;
+    overflow-wrap: normal;
+  }
+}
+/* There the six items keep one row in every language; the current one keeps the gap its dot needs. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .z-nav {
+    column-gap: calc(var(--u) * 1.1);
+  }
+  .z-nav .z:not(.is-current) {
+    --zg: calc(var(--u) * .5);
+  }
 }
 /* Phones: a long section description runs under the glyph, full width,
    so the note beside the glyph never runs past its foot. */
@@ -6583,4 +6600,8 @@ body.contexts-page .contexts-num {
 }
 body.contexts-page:is(.locale-zh, .locale-zh-hans, .locale-ja) :is(.contexts-label, .contexts-credit span) {
   font-style: normal;
+}
+body.contexts-page .contexts-date.contexts-date-same {
+  margin: 0;
+  padding: 0;
 }

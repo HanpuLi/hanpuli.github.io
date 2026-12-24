@@ -9,7 +9,7 @@
       "work": "recherche",
       "photo": "photos",
       "writing": "écrits",
-      "ci": "Poésie",
+      "ci": "poésie",
       "profile": "contextes",
       "other": "autres"
     },
@@ -148,8 +148,6 @@
     "poetry": {
       "recent": "deux textes récents",
       "preview_title": "Sur l’air de <em>Zhegutian</em> · Plusieurs soirs à la lampe, à essayer d’écrire ; inachevé",
-      "translation_w2": "<em>Zhegutian</em> · traduction",
-      "translation_w3": "<em>Linjiangxian</em> · traduction",
       "cycle": "A et B",
       "full_cycle": "Toute la poésie",
       "poem_link": "Par date",

@@ -111,6 +111,10 @@
   line-height: 1.55;
 }
 
+.data-note + .data-note {
+  margin-top: .6rem;
+}
+
 .reader-notice {
   max-width: 52rem;
   color: var(--accent);

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import page_dates
 from first_love_public_pages import build as build_first_love_pages, path_for as first_love_page_path
 from design_plates import site_html as design_site, voucher_html as design_voucher, specimen_css
 from editorial_notes import sections_html as editorial_sections, references_html as editorial_references, project_toc
@@ -23,7 +24,7 @@ from poetry_pages import Pages as PoetryPages
 from poetry_kunten import Kunten
 from poetry_kunten_manuscript import main as verify_kunten_manuscripts
 import zi_layout as ZI
-from home_zi import HomeZi
+from home_zi import HomeZi, ratio_css
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -418,7 +419,9 @@ def structured_data_html(
     description: str,
     url: str,
     image_url: str = "",
+    extra: dict[str, Any] | None = None,
 ) -> str:
+    """The page's JSON-LD graph; ``extra`` adds fields to the page's own node."""
     language = LANG_BY_ID[locale_id]["html_lang"]
     person = {
         "@type": "Person",
@@ -449,7 +452,7 @@ def structured_data_html(
             "shi": "CollectionPage",
             "essay": "Article",
             "poetry-voucher": "CreativeWork",
-            "summer-poem": "CreativeWork",
+            "poem": "CreativeWork",
         }
         page_type = type_map[page_kind]
         node = {
@@ -459,7 +462,7 @@ def structured_data_html(
             "name": title,
             "description": description,
             "isPartOf": {"@id": WEBSITE_ID},
-            "inLanguage": ("zh-Hans" if locale_id == "zh-hans" else "zh-Hant-HK") if page_kind == "summer-poem" else ("en-GB" if page_kind == "essay" else language),
+            "inLanguage": "en-GB" if page_kind == "essay" else language,
         }
         if image_url:
             node["image"] = image_url
@@ -470,6 +473,7 @@ def structured_data_html(
             node["author"] = {"@id": PERSON_ID}
         else:
             node["creator"] = {"@id": PERSON_ID}
+        node.update(extra or {})
         graph.append(node)
     payload = {"@context": "https://schema.org", "@graph": graph}
     return (
@@ -648,13 +652,15 @@ def render_summer_page(locale_id: str, locale: dict[str, Any], template: str) ->
         url=absolute, image_url=image_url, image_alt=title,
         width=width, height=height, image_type=kind, og_type="article",
     )
+    poems = PoetryPages(sys.modules[__name__])
     structured = structured_data_html(
-        locale_id=locale_id, page_kind="summer-poem",
+        locale_id=locale_id, page_kind="poem",
         title=title, description=copy["description"], url=absolute, image_url=image_url,
+        extra=poems.work_record(SUMMER_SLUG, locale_id),
     )
     preloads = font_preloads(locale_id, "shi").replace('href="assets/', 'href="/assets/').replace('href="../assets/', 'href="/assets/')
     shared = specials_for(locale_id, "shi", locale)
-    frame = PoetryPages(sys.modules[__name__]).mirrored_frame(SUMMER_SLUG, locale_id)
+    frame = poems.mirrored_frame(SUMMER_SLUG, locale_id)
     shared.update({
         "SUMMER_META_TITLE": html.escape(title),
         "SUMMER_META_DESCRIPTION_ATTR": html.escape(copy["description"], quote=True),
@@ -711,6 +717,7 @@ def contexts_sections_html(locale_id: str) -> str:
     blocks = []
     for section in copy["sections"]:
         records = []
+        above = None
         for record in section["records"]:
             link = ""
             if record["href"]:
@@ -719,16 +726,21 @@ def contexts_sections_html(locale_id: str) -> str:
                     f'{contexts_numbers(record["link_label"])}</a></p>\n'
                 )
             credit = ""
-            if not (section["id"] == "public-records" and record["credit"] == "Hanpu Li"):
+            if record["credit"] != IDENTITY["primary_name"]:
                 credit = (
                     f'            <p class="contexts-credit"><span>{html.escape(copy["credit_label"])}</span> '
                     f'{html.escape(record["credit"])}</p>\n'
                 )
             # A year stays in the monospaced figures; a word ("current") is a note in the serif.
-            date_cls = "contexts-date" if any(ch.isdigit() for ch in record["date"]) else "contexts-date contexts-label"
+            date, date_cls = html.escape(record["date"]), "contexts-date"
+            if record["date"] == above:  # the year stands once; speech output still hears it on every record
+                date, date_cls = f'<span class="visually-hidden">{date}</span>', "contexts-date contexts-date-same"
+            elif not any(ch.isdigit() for ch in date):
+                date_cls = "contexts-date contexts-label"
+            above = record["date"]
             records.append(
                 '        <article class="contexts-record">\n'
-                f'          <p class="{date_cls}">{html.escape(record["date"])}</p>\n'
+                f'          <p class="{date_cls}">{date}</p>\n'
                 '          <div class="contexts-record-main">\n'
                 f'            <h3>{html.escape(record["title"])}</h3>\n'
                 f'            <p class="contexts-detail">{html.escape(record["detail"])}</p>\n'
@@ -1034,13 +1046,11 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         **{"PV_" + key.upper(): html.escape(value, quote=True) for key, value in POETRY_VOUCHER[locale_id].items() if isinstance(value, str)},
         **physical_dimensions,
         "DESIGN_SITE": design_site(locale_id),
-        "DESIGN_VOUCHER": design_voucher(locale_id),
+        "DESIGN_VOUCHER": design_voucher(locale_id, POETRY.text_url("jia-yi-b3-text", locale_id)),
         "PV_HREF": page_path(locale_id, "poetry-voucher"),
-        "PV_TOC": project_toc(POETRY_VOUCHER[locale_id]),
+        "PV_TOC": project_toc(POETRY_VOUCHER[locale_id], locale_id),
         "PV_NOTES": editorial_sections(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], project=True, locale_id=locale_id),
-        "PV_REFERENCES": editorial_references(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id]),
-        "PV_SECTION_NUMBER": section_number("work"),
-        "PV_PROJECT_NUMBER": project_number("poetry_voucher"),
+        "PV_REFERENCES": editorial_references(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], locale_id),
         "MATERIAL_PROJECT_NUMBER": project_number("material"),
         "SCOPERAIL_PROJECT_NUMBER": project_number("scoperail"),
         "PHOTO_NOTE": photography_note_html(locale_id, locale["home"]["photos"]["note"]),
@@ -1120,7 +1130,7 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "ABOUT_DESIGN_RULE_NOTE": html.escape(about["design_rule_note"]),
         "ABOUT_TOC": about_toc_html(locale_id),
         "ABOUT_SECTIONS": about_sections_html(locale_id),
-        "ABOUT_REFERENCES": editorial_references(about["sections"], about),
+        "ABOUT_REFERENCES": editorial_references(about["sections"], about, locale_id),
         "ABOUT_SCOPE_TITLE": html.escape(about["scope_title"]),
         "ABOUT_SCOPE_BODY": about_scope_body_html(locale_id),
         "ABOUT_PRIVACY_TITLE": html.escape(about["privacy_title"]),
@@ -1164,8 +1174,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "B2_HREF": POETRY.work_url("jia-yi-b2",locale_id),
         "B3_HREF": POETRY.work_url("jia-yi-b3",locale_id),
         "B4_HREF": POETRY.work_url("jia-yi-b4",locale_id),
-        "POETRY_FIRST_HREF": POETRY.work_url("zhegutian-20260909",locale_id),
-        "POETRY_SECOND_HREF": POETRY.work_url("linjiangxian-20260909",locale_id),
         "POETRY_COLLECTION_HREF": POETRY.path("jia-yi",locale_id),
         "SHI_HREF": POETRY.path("",locale_id),
         "TRAINSPOTTING_HREF": essay_page_path(locale_id, "trainspotting"),
@@ -1202,6 +1210,97 @@ def render_page(locale_id: str, page: str, locale: dict[str, Any]) -> str:
     return render_template(template, locale, home_specials(locale_id, page, locale))
 
 
+def essay_article(source: str, essay: dict[str, str]) -> str:
+    """The English essay with its dates and a line to cite it by. Its title and author, quotations, example
+    words and references are marked to stay as written when a browser translates the page around them."""
+    slug, byline, end = essay["slug"], '<p class="essay-byline">Hanpu Li</p>\n', "  </div>\n</article>\n"
+    body, references, listed = source.partition('<section class="essay-references"')
+    if body.count(byline) != 1 or source.count(references) != 1 or not listed.endswith(end):
+        raise BuildError(f"{slug}: expected one byline, one reference list and the end of the article")
+    heading = re.search(r"<h1>(.*?)</h1>", body)
+    if not heading or html.unescape(re.sub(r"<[^>]*>", "", heading[1])) != essay["title"]:
+        raise BuildError(f"{slug}: the heading is not the title in essays.json")
+
+    def lock(markup: str) -> str:
+        return re.sub(r"<(h1|em|code|cite)\b(?![^>]*\stranslate=)", r'<\1 translate="no"', markup)
+
+    # Whole tags are matched first, so a quotation mark inside an attribute is never taken for a quotation.
+    quoted = re.sub(r"<[^>]*>|(“(?:[^“”<>]|</?em\b[^>]*>)*”)",
+                    lambda m: f'<span translate="no">{m[1]}</span>' if m[1] else m[0], body)
+    if quoted.count('<span translate="no">') != re.sub(r"<[^>]*>", "", body).count("“"):
+        raise BuildError(f"{slug}: a quotation is unclosed or holds markup other than <em>")
+    dates = (f'    <p class="essay-note essay-dates">First published {page_dates.time_tag(essay["published"])}. '
+             f'Revised {page_dates.time_tag(essay["revised"])}.</p>\n')
+    cite = lock('    <p class="essay-cite" translate="no">Cite as ' + page_dates.citation(
+        heading[1], f"{BASE_URL}/writing/{slug}/", essay["published"], essay["revised"]) + "</p>\n")
+    signed = byline.replace(">", ' translate="no">', 1)
+    article = (lock(quoted.replace(byline, signed + dates)) + references + ' translate="no"'
+               + lock(listed.removesuffix(end)) + cite + end)
+
+    def words(markup: str) -> str:
+        return re.sub(r"<[^>]*>", "", markup)
+    if words(article.replace(dates, "").replace(cite, "")) != words(source):
+        raise BuildError(f"{slug}: the published article differs from {essay['source']}")
+    return article
+
+
+def photograph_ratios(css: str) -> str:
+    """site.css with the frame ratios of the photographs and plates between its two marks."""
+    start, end = "/* photograph ratios: written by build_site.py */\n", "/* end photograph ratios */"
+    before, opened, rest = css.partition(start)
+    _old, closed, after = rest.partition(end)
+    if not opened or not closed or start in rest or end in before + after:
+        raise BuildError("assets/site.css: expected one marked block of photograph ratios")
+    return before + start + ratio_css() + "\n" + end + after
+
+
+def build_sitemaps(check: bool) -> list[Path]:
+    """sitemap.xml with every indexable address, the same entries by language, and their index.
+    An entry is dated by the last change to the page's text, so this runs once all pages are written."""
+    def variants(path_for: Any) -> dict[str, str]:
+        return {lid: BASE_URL + path_for(lid) for lid in LANG_BY_ID}
+
+    families = [variants(lambda lid, page=page: page_path(lid, page))
+                for page in ("index", "about", "contexts", "photographs", "poetry-voucher")]
+    families += [variants(lambda lid, route=route: POETRY.path(route, lid))
+                 for route in POETRY.routes() if route != SUMMER_SLUG]
+    families += [variants(lambda lid, slug=essay["slug"]: essay_page_path(lid, slug)) for essay in ESSAY_REGISTRY]
+    families += [variants(lambda lid: first_love_page_path(lid, "request")), variants(summer_page_path)]
+    modified, stale = page_dates.refresh([family[lid] for lid in LANG_BY_ID for family in families], check=check)
+
+    def entry(family: dict[str, str], lid: str) -> str:
+        links = [(language["html_lang"], family[language["id"]]) for language in LANGUAGES]
+        rows = [f'    <xhtml:link rel="alternate" hreflang="{html.escape(tag, quote=True)}" href="{html.escape(href, quote=True)}" />'
+                for tag, href in [*links, ("x-default", family[ROOT_LOCALE])]]
+        return "\n".join(["  <url>", f"    <loc>{html.escape(family[lid], quote=True)}</loc>",
+                          f"    <lastmod>{modified[family[lid]]}</lastmod>", *rows, "  </url>"])
+
+    def document(entries: list[str]) -> str:
+        return "\n".join([
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+            '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+            *entries, "</urlset>", ""])
+
+    by_language = {lid: [entry(family, lid) for family in families] for lid in LANG_BY_ID}
+    files = {"sitemap.xml": document([row for rows in by_language.values() for row in rows])}
+    files.update({f"sitemap-{lid}.xml": document(rows) for lid, rows in by_language.items()})
+    files["sitemap-index.xml"] = "\n".join([
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        *(f"  <sitemap><loc>{BASE_URL}/sitemap-{lid}.xml</loc>"
+          f"<lastmod>{max(modified[family[lid]] for family in families)}</lastmod></sitemap>" for lid in LANG_BY_ID),
+        "</sitemapindex>", ""])
+    changed = [page_dates.LEDGER] if stale else []
+    for name, content in files.items():
+        target = ROOT / name
+        if not target.exists() or target.read_text(encoding="utf-8") != content:
+            changed.append(target)
+            if not check:
+                target.write_text(content, encoding="utf-8")
+    return changed
+
+
 def build(check: bool = False) -> list[Path]:
     if set(POETRY_VOUCHER) != set(LANG_BY_ID):
         raise BuildError("Poetry Voucher locale mismatch")
@@ -1226,7 +1325,7 @@ def build(check: bool = False) -> list[Path]:
         raise BuildError("essay registry must retain the trainspotting route")
     for item in ESSAY_REGISTRY:
         missing_fields = [
-            field for field in ("slug", "title", "source", "metadata", "social_image")
+            field for field in ("slug", "title", "source", "metadata", "social_image", "published", "revised")
             if not isinstance(item.get(field), str) or not item[field].strip()
         ]
         if missing_fields:
@@ -1327,7 +1426,7 @@ def build(check: bool = False) -> list[Path]:
     essay_template = (TEMPLATES / "essay.html").read_text(encoding="utf-8")
     for essay in ESSAY_REGISTRY:
         slug = essay["slug"]
-        essay_body = (CONTENT / essay["source"]).read_text(encoding="utf-8")
+        essay_body = essay_article((CONTENT / essay["source"]).read_text(encoding="utf-8"), essay)
         social_path = essay["social_image"]
         social_width, social_height = png_dimensions(ROOT / social_path)
         for lid, locale in locales.items():
@@ -1355,10 +1454,11 @@ def build(check: bool = False) -> list[Path]:
                 description=description,
                 url=essay_url,
                 image_url=f"{BASE_URL}/{social_path}",
+                extra={"datePublished": essay["published"], "dateModified": essay["revised"]},
             )
             note = essay_copy["language_note"].strip()
             note_html = (
-                f'<p class="essay-note" role="note">{html.escape(note)}</p>'
+                f'<p class="essay-note" role="note" translate="no">{html.escape(note)}</p>'
                 if note
                 else "<!-- English body; no language notice needed. -->"
             )
@@ -1417,91 +1517,6 @@ def build(check: bool = False) -> list[Path]:
             if not check:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8")
-
-    def sitemap_entry(location: str, variants: dict[str, str], x_default: str) -> list[str]:
-        rows = ["  <url>", f"    <loc>{html.escape(location, quote=True)}</loc>"]
-        for language in LANGUAGES:
-            hreflang = html.escape(language["html_lang"], quote=True)
-            href = html.escape(variants[language["id"]], quote=True)
-            rows.append(
-                f'    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{href}" />'
-            )
-        rows.append(
-            f'    <xhtml:link rel="alternate" hreflang="x-default" '
-            f'href="{html.escape(x_default, quote=True)}" />'
-        )
-        rows.append("  </url>")
-        return rows
-
-    standard_pages = ("index", "about", "contexts", "photographs", "poetry-voucher")
-    standard_variants = {
-        page: {language["id"]: absolute_url(language["id"], page) for language in LANGUAGES}
-        for page in standard_pages
-    }
-    essay_variants = {
-        essay["slug"]: {
-            language["id"]: BASE_URL + essay_page_path(language["id"], essay["slug"])
-            for language in LANGUAGES
-        }
-        for essay in ESSAY_REGISTRY
-    }
-    poetry_variants = {
-        route: {language['id']: BASE_URL + POETRY.path(route,language['id']) for language in LANGUAGES}
-        for route in POETRY.routes() if route != 'summer-2017'
-    }
-    summer_variants = {
-        language["id"]: BASE_URL + summer_page_path(language["id"])
-        for language in LANGUAGES
-    }
-    first_love_variants = {
-        language["id"]: BASE_URL + first_love_page_path(language["id"], "request")
-        for language in LANGUAGES
-    }
-
-    sitemap_lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ]
-    for language in LANGUAGES:
-        lid = language["id"]
-        for page in standard_pages:
-            variants = standard_variants[page]
-            sitemap_lines.extend(
-                sitemap_entry(variants[lid], variants, variants[ROOT_LOCALE])
-            )
-        for variants in poetry_variants.values():
-            sitemap_lines.extend(sitemap_entry(variants[lid],variants,variants[ROOT_LOCALE]))
-        for variants in essay_variants.values():
-            sitemap_lines.extend(
-                sitemap_entry(
-                    variants[lid],
-                    variants,
-                    variants[ROOT_LOCALE],
-                )
-            )
-        sitemap_lines.extend(
-            sitemap_entry(
-                first_love_variants[lid],
-                first_love_variants,
-                first_love_variants[ROOT_LOCALE],
-            )
-        )
-        sitemap_lines.extend(
-            sitemap_entry(
-                summer_variants[lid],
-                summer_variants,
-                summer_variants[ROOT_LOCALE],
-            )
-        )
-    sitemap_lines.append("</urlset>")
-    sitemap = "\n".join(sitemap_lines) + "\n"
-    sitemap_path = ROOT / "sitemap.xml"
-    old_sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.exists() else None
-    if old_sitemap != sitemap:
-        changed.append(sitemap_path)
-        if not check:
-            sitemap_path.write_text(sitemap, encoding="utf-8")
 
     app_sources = [(TEMPLATES / 'poetry-voucher-retired.html', ROOT / 'poetry-voucher' / 'make.html'),
                    (TEMPLATES / 'poetry-voucher-shop.html', ROOT / 'poetry-voucher' / 'shop.html'),
@@ -1570,9 +1585,16 @@ def build(check: bool = False) -> list[Path]:
         changed.append(design_css_path)
         if not check:
             design_css_path.write_text(design_css)
+    site_css_path = ROOT / "assets" / "site.css"
+    site_css = photograph_ratios(site_css_path.read_text(encoding="utf-8"))
+    if site_css_path.read_text(encoding="utf-8") != site_css:
+        changed.append(site_css_path)
+        if not check:
+            site_css_path.write_text(site_css, encoding="utf-8")
     from voucher_publication import build_publication
     changed.extend(build_publication(ROOT, check=check))
     changed.extend(build_first_love_pages(ROOT, check=check))
+    changed.extend(build_sitemaps(check))
     return changed
 
 

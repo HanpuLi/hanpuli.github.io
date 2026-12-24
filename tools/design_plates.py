@@ -12,7 +12,7 @@ def para(s,cls='plate-copy'):return f'<p class="{cls}">{e(s)}</p>'
 def heading(s):return f'<h3>{e(s)}</h3>'
 def image(name,alt,w,h,cls=''):
  return f'<a class="plate-image-link {cls}" aria-label="{e(alt)}" href="{ASSET}{name}"><img src="{ASSET}{name}" width="{int(w)}" height="{int(h)}" alt="{e(alt)}" loading="lazy" decoding="async"></a>'
-def key(items):return '<ol class="plate-key">'+''.join(f'<li><span>{i:02}</span>{e(s)}</li>' for i,s in enumerate(items,1))+'</ol>'
+def key(items):return '<ol class="plate-key">'+''.join(f'<li><span>{i}</span>{e(s)}</li>' for i,s in enumerate(items,1))+'</ol>'
 def nonzero_px(v):
  try:return float(str(v).replace('px',''))
  except ValueError:return 1
@@ -62,7 +62,7 @@ def anatomy(v,c):
  overlay=svg_start(440,h)
  for i,y in enumerate(ys,1):overlay+=f'<path class="plate-leader" d="M 382 {n(y)} H 411"/><circle class="plate-dot" cx="423" cy="{n(y)}" r="12"/><text class="plate-number" x="423" y="{n(y+4)}">{i}</text>'
  overlay+='</svg>'
- notes='<ol class="plate-callouts">'+''.join(f'<li><span class="plate-index">{i:02}</span><div><h4>{e(pair[0])}</h4>{para(pair[1])}</div></li>' for i,pair in enumerate(c['callouts'],1))+'</ol>'
+ notes='<ol class="plate-callouts">'+''.join(f'<li><span class="plate-index">{i}</span><div><h4>{e(pair[0])}</h4>{para(pair[1])}</div></li>' for i,pair in enumerate(c['callouts'],1))+'</ol>'
  return f'<div class="plate-anatomy"><div class="plate-strip"><div class="plate-strip-art">{image("voucher-strip.png",c["specimen"],384,h)}{overlay}</div><a class="plate-source" href="{ASSET}voucher-strip.png">{e(c["enlarge"])}</a></div>{notes}</div>'
 def widths(v,c):
  p=v['paper'];paper=p['paperMm']*p['dotsPerMm'];img=p['printableDots'];margin=p['pdfSideMarginDots'];rows=[(c['paper'],0,paper),(c['image'],margin,img),(c['receipt_width'],margin+p['receiptInsetDots'],v['receipt']['lineChars']*p['receiptCellDots']),(c['poem_width'],margin+p['bodyInsetDots'],p['bodyWidthDots'])]
@@ -76,16 +76,16 @@ def glyph(v):
  for y,row in enumerate(rows):
   for x,b in enumerate(row):out+=f'<rect x="{x*24+6}" y="{y*24+6}" width="24" height="24" fill="{"#171714" if b=="1" else "#fff"}" stroke="#c7c4b8" stroke-width="1"/>'
  return out+'</svg>'
-def voucher_html(locale):
+def voucher_html(locale,poem_href):
  c=load(locale);v=measurement()['voucher']
  first=f'<figure class="pv-structure-diagram design-atlas" aria-labelledby="pv-diagram-title"><figcaption id="pv-diagram-title"><h2>{e(c["pv_title"])}</h2></figcaption>{para(c["pv_intro"])}<section class="design-plate">{heading(c["anatomy_title"])}{para(c["anatomy_note"])}{anatomy(v,c)}</section><section class="design-plate">{heading(c["geometry_title"])}{para(c["geometry_intro"])}{widths(v,c)}{para(c["dots_note"],"plate-footnote")}</section></figure>'
  second=f'<figure class="pv-aesthetic-diagram design-atlas" aria-labelledby="pv-aesthetic-title"><figcaption id="pv-aesthetic-title"><h2>{e(c["columns_title"])}</h2></figcaption>{para(c["columns_intro"])}'
  second+='<div class="plate-till-grid">'+column_ruler()+image('receipt-columns.png',c['columns_intro'],384,120,'pixel-proof')+'<div class="plate-cell-ruler" aria-hidden="true">'+''.join(f'<span>{i}</span>' for i in range(1,31))+'</div></div>'
- second+='<dl class="plate-metrics">'+''.join(metric(label,str(width)+' × 12 = '+str(width*12)+' dots') for label,width in zip([f'{i:02} / '+label for i,label in enumerate(c['columns'],1)],[3,11,6,6]))+'</dl>'
+ second+='<dl class="plate-metrics">'+''.join(metric(label,str(width)+' × 12 = '+str(width*12)+' dots') for label,width in zip([f'{i} '+label for i,label in enumerate(c['columns'],1)],[3,11,6,6]))+'</dl>'
  second+='<div class="plate-glyph-detail"><div class="plate-glyph" role="img" aria-label="'+e(c['glyph_note'])+'">'+glyph(v)+'</div><div>'+para(c['glyph_note'])+image('receipt-total.png',c['callouts'][2][1],384,48,'pixel-proof')+'</div></div>'
  second+='<section class="design-plate">'+heading(c['font_title'])+para(c['font_intro'])+'<div class="plate-font-pair">'
  for title,file in [(c['base'],'poem-bitmap.png'),(c['upgrade'],'poem-site.png')]:second+='<div><h4>'+e(title)+'</h4>'+image(file,title+' · '+v['order']['lines'][0]['poem'].split('\n')[0],384,96,'pixel-proof')+'</div>'
- second+='</div>'+para(c['font_note'])+para(c['detail_note'],'plate-footnote')+source(c,'/ci.html#b3')+'</section></figure>'
+ second+='</div>'+para(c['font_note'])+para(c['detail_note'],'plate-footnote')+source(c,poem_href)+'</section></figure>'
  return first+second
 
 def specimen_css():
@@ -98,5 +98,5 @@ def specimen_css():
 def column_ruler():
  out=svg_start(384,30)
  for i,(x,w) in enumerate([(12,36),(60,132),(204,72),(288,72)],1):
-  out+=f'<path class="plate-leader" d="M {x} 28 V 20 H {x+w} V 28"/><text class="plate-field-number" x="{x+w/2}" y="12">{i:02}</text>'
+  out+=f'<path class="plate-leader" d="M {x} 28 V 20 H {x+w} V 28"/><text class="plate-field-number" x="{x+w/2}" y="12">{i}</text>'
  return out+'</svg>'

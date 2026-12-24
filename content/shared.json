@@ -27,6 +27,10 @@
       "version_doi": "10.5281/zenodo.23355094",
       "repository_url": "https://github.com/HanpuLi/first-love-verification",
       "license_url": "https://opensource.org/licenses/MIT"
+    },
+    "first_love_dates": {
+      "published": "2026-09-24",
+      "revised": "2026-12-10"
     }
   }
 }

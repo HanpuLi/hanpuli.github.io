@@ -149,8 +149,6 @@
     "poetry": {
       "recent": "近作二首",
       "preview_title": "《鷓鴣天 · 連夕燈下試筆，未竟》",
-      "translation_w2": "《鷓鴣天》 · 原作",
-      "translation_w3": "《臨江仙》 · 原作",
       "cycle": "甲乙",
       "full_cycle": "詩歌總目",
       "poem_link": "按年代",
@@ -189,7 +187,7 @@
     },
     "other": {
       "eyebrow": "旁支",
-      "title": "別的東西",
+      "title": "其他",
       "intro": "幾件較小的東西。",
       "ink": {
         "title": "紙上作品",

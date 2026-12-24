@@ -2,7 +2,7 @@
 
 **2026-10-14 后续校订：** 本表是10月13日审校快照，个别 P1 条目及 H 节字旁引用已被后续实际修订更新，不得将本表的旧字位标记当作当前程序的定稿状态。新修订、读序推演、面向读者的精简校注和剩余发布闸门详见同目录的 `poetry-kunten-final-followup-20261014.md`。发行结论暂不变。
 
-核验基线：2026-10-13，独立工作树 `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013`，分支 `feat/kanbun-betagumi-20261013`，初始 HEAD `a24f8597f69577a4628d57091cbb0d5b751fe1cd`。首次读取 Git 工作树、暂存区均干净；本轮更动均限独立工作树，未推送、合并或发布。
+核验基线：2026-10-13，独立工作树 `hanpuli-kanbun-betagumi-20261013`，分支 `feat/kanbun-betagumi-20261013`，初始 HEAD `a24f8597f69577a4628d57091cbb0d5b751fe1cd`。首次读取 Git 工作树、暂存区均干净；本轮更动均限独立工作树，未推送、合并或发布。
 
 **发行决定：暂不可发表。** 以下是**实际读取29份正典、書き下し文及字旁原稿并开始实修**后的可复核台账，不冒称全句训读签收。29份 source SHA / 原字还原 / 送仮名键型匹配只是结构证据。凡表中列有 P1 的字句，必须补完实际日语走读或语法校订；AGPL 许可和真正 iPhone Safari 手动签收是独立的站点发布闸门。作品单独作为“试校”研究性文本的候选级别，与使用 AGPL 引擎的整站能否发布，不作混淆。
 
@@ -313,7 +313,7 @@
 
 ## D. 资料与语法依据，证据级别
 
-**A 原件事实**：正典原文见 `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/content/poetry/library.json`；作者语义限制见同目录的 `translation-guidance.md`；白话校注在 `reading-aids.json`，不能取代作者原文。书面日本训读见 `kundoku.json`；字旁原稿见 `kunten-manuscripts.json`；编译结果见 `kunten.json`。
+**A 原件事实**：正典原文见 `content/poetry/library.json`；作者语义限制见同目录的 `translation-guidance.md`；白话校注在 `reading-aids.json`，不能取代作者原文。书面日本训读见 `kundoku.json`；字旁原稿见 `kunten-manuscripts.json`；编译结果见 `kunten.json`。
 
 **B 已查外部原件**：
 
@@ -330,7 +330,7 @@
 
 ## E. 测试、浏览器与发表闸门（记录以退出码为准）
 
-**执行地点：** `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013`。每项命令的原始日志、退出码、运行秒数在 `/tmp/hanpuli-kunten-audit-20261013/results.json` 和 `step-XX.log`。以下13项属于字体修复**前**完成的首轮指定检查；字体度量改变后，仍必须重新执行排版专项验收。
+**执行地点：** `hanpuli-kanbun-betagumi-20261013`。每项命令的原始日志、退出码、运行秒数在 `/tmp/hanpuli-kunten-audit-20261013/results.json` 和 `step-XX.log`。以下13项属于字体修复**前**完成的首轮指定检查；字体度量改变后，仍必须重新执行排版专项验收。
 
 | 命令（工作目录如上） | 退出码 | 秒数 |
 | --- | ---: | ---: |
@@ -359,7 +359,7 @@
 3. 首次字体全站复测遇到 `CSS.getPlatformFontsForNode` 的 DOM 节点失效异常（不能视作PASS），见 `fontcheck-rebuilt.log`、`fontcheck-rebuilt-2.log`；在 `tools/fontcheck.mjs` 补入训点页面字体加载后的稳定等待，并为此类异常增加确切路径／字位诊断，不删除断言或豁免訓点。
 4. 重新生成网站发现 `poetry-voucher/publication-build.js` 等校验清单因字体二进制 sha 更改而重写，是发布资产指纹更新，与作品正典无关。
 
-**人工截图和几何检查：** 目录 `/Users/caitlye/Desktop/_Audits/hanpuli-kunten-engines-20261013/final-audit-20261013`：`detail-webkit-fengrusong-20181102-revised-202610-390.png`、`detail-chromium-jia-yi-a4-text-320.png`、`detail-webkit-jia-yi-b6-text-390.png`；另外保存了整页首屏和 WebKit 乙六真实滚动视口 `viewport-webkit-B6-scrolled-390.png`。实看字体、小字、行列、首末字格与五段篇章可读；实测个别 iframe 字形外接范围未出容器。截图元素拼接期间出现的黑色「詞へスキップ」块，经真实滚动视口测到此块 y=-47px，属于截屏拼接伪影，不在真实视口遮挡正文。**这些截图采于最终补字体之前，最终字体需要复拍确认。**
+**人工截图和几何检查：** 目录 `hanpuli-kunten-engines-20261013/final-audit-20261013`：`detail-webkit-fengrusong-20181102-revised-202610-390.png`、`detail-chromium-jia-yi-a4-text-320.png`、`detail-webkit-jia-yi-b6-text-390.png`；另外保存了整页首屏和 WebKit 乙六真实滚动视口 `viewport-webkit-B6-scrolled-390.png`。实看字体、小字、行列、首末字格与五段篇章可读；实测个别 iframe 字形外接范围未出容器。截图元素拼接期间出现的黑色「詞へスキップ」块，经真实滚动视口测到此块 y=-47px，属于截屏拼接伪影，不在真实视口遮挡正文。**这些截图采于最终补字体之前，最终字体需要复拍确认。**
 
 目前仅以 macOS Playwright 中的 WebKit 模拟手机视口。**真实 iPhone Safari 尚未在用户手机上人工验证**，且本机没有 `xcrun simctl`，不能将模拟测试冒充设备验收。
 
