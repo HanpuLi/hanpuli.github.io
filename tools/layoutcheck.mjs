@@ -142,6 +142,33 @@ try {
     await page.context().close();
   }
 
+  // An essay's empty note leaves no gap under its byline; a note with words in it shows.
+  for (const locale of LOCALES) {
+    const path = `/${locale}writing/trainspotting/`;
+    const page = await (await browser.newContext({reducedMotion: 'reduce'})).newPage();
+    await page.route(/workers\.dev/, route => route.abort());
+    await page.goto(BASE + path, {waitUntil: 'load'});
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({width, height: 900});
+      await twoFrames(page);
+      const note = await page.evaluate(() => {
+        const slot = document.querySelector('[data-regional-trainspotting-note]'), intro = slot.closest('.essay-intro'), next = slot.nextSibling;
+        const height = () => intro.getBoundingClientRect().height, before = height(), words = slot.textContent;
+        slot.textContent = 'A sentence that arrives later.';
+        const box = slot.getBoundingClientRect(), shown = getComputedStyle(slot).visibility === 'visible' && box.width > 100 && box.height > 10 && height() > before;
+        slot.remove();
+        const gap = before - height();
+        slot.textContent = words;
+        intro.insertBefore(slot, next);
+        return {gap, shown};
+      });
+      if (Math.abs(note.gap) > 0.5) fail('an empty note leaves no gap', `${path} @ ${width}: ${note.gap.toFixed(1)}px`);
+      if (!note.shown) fail('a note with words shows', `${path} @ ${width}`);
+    }
+    await page.context().close();
+  }
+
   // The First Love abstract is one screen of text; it must not fetch a whole Chinese face.
   for (const locale of ['', 'de/', 'fr/', 'ru/']) {
     const page = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();

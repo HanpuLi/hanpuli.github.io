@@ -4297,6 +4297,10 @@ html[data-reading-simple] .about-page .about-facts > div + div {
   margin-top: 12px;
 }
 
+.essay-page .essay-note:empty {
+  display: none;
+}
+
 .essay-dates time {
   white-space: nowrap;
 }

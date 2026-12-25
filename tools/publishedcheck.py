@@ -313,6 +313,10 @@ def essays_are_dated_and_citable() -> list[str]:
             cite = re.search(r'<p class="(?:[^"]* )?essay-cite(?: [^"]*)?"[^>]*>(.*?)</p>', source, re.S)
             if not cite or f"{BASE}/writing/{slug}/" not in html.unescape(cite[1]):
                 errors.append(f"{name}: no citation line")
+    for locale in LANGS:
+        name, source = page(locale, "writing/trainspotting/")
+        if '<p class="essay-note" data-regional-trainspotting-note></p>' not in source:
+            errors.append(f"{name}: the note under the byline is not an empty element; a space in it would keep its line")
     return errors
 
 
@@ -527,12 +531,27 @@ def handwritten(locale: str) -> list[tuple[str, str, str]]:
     return lines
 
 
+# A number such as B3 or A10. Kana and Chinese characters are word characters too, so a word boundary misses B3 beside them.
+POEM_NUMBER = r"(?<![A-Za-zА-Яа-яЁё0-9%/#=_.-])[{letters}]\d{{1,2}}(?![0-9A-Za-z%-])"
+
+
 def works_are_named_by_the_library() -> list[str]:
     """Copy writes {jia-yi-b3}; the library says B3, 乙三 or Б3, and the title of a poem as its own page has it."""
     errors = []
+    for path, source in PAGES.items():
+        locale = path.relative_to(ROOT).parts[0]
+        if locale not in {"zh", "zh-hans", "ja", "ru"}:
+            continue
+        body = re.sub(r"<(script|style)\b.*?</\1>", "", source, flags=re.S)
+        words = html.unescape(" | ".join([re.sub(r"<[^>]+>", "|", body)] + re.findall(r'\b(?:aria-label|title|alt)="([^"]*)"', body)))
+        # A translated title may quote a number as its poem does.
+        for quoted in {found for tid in LIB.texts for found in re.findall(r"\w+ [AB]\d{1,2}", (LIB.edition(tid, locale) or {"title": ""})["title"])}:
+            words = words.replace(quoted, "")
+        for found in re.finditer(POEM_NUMBER.format(letters="AB"), words):
+            errors.append(f"{rel(path)}: “{words[max(0, found.start() - 14):found.end() + 14].strip()}” has a number in Latin letters")
     for locale in HTML_LANG:
         written = [re.escape(LIB.collections["jia-yi"]["title"][locale]), re.escape(LIB.data["roof_title"][locale]),
-                   "The Roof Splits Open", "Poetry Voucher", r"\b[ABАБ]\d\b", "[甲乙][一二三四五六七八九十]"]
+                   "The Roof Splits Open", "Poetry Voucher", POEM_NUMBER.format(letters="ABАБ"), "[甲乙][一二三四五六七八九十]"]
         if locale == "ja":
             written += ["甲と乙", "詩の券", "First Love(?! \\(Miike)"]
         for name, key, text in handwritten(locale):
