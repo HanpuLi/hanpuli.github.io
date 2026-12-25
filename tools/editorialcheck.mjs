@@ -104,7 +104,7 @@ try {
 
   for (const [path, phrases] of [
     ['/zh/', ['35 mm', '即影即有']],
-    ['/zh-hans/', ['35 mm', '即时成像胶片']],
+    ['/zh-hans/', ['35 mm', '拍立得']],
     ['/ja/', ['35 mmフィルム', 'インスタントフィルム']],
     ['/de/', ['35-mm-Film', 'Sofortbildfilm']],
     ['/fr/', ['35 mm', 'film instantané']],

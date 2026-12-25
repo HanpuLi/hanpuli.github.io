@@ -81,7 +81,7 @@
         "records": [
           {
             "date": "2026",
-            "title": "A and B",
+            "title": "{jia-yi}",
             "detail": "poetry sequence · originals and translations",
             "credit": "Hanpu Li",
             "link_label": "read ci",
@@ -89,7 +89,7 @@
           },
           {
             "date": "2026",
-            "title": "Poetry Voucher",
+            "title": "{poetry-voucher}",
             "detail": "browser-based edition system · digital proofs",
             "credit": "Hanpu Li",
             "link_label": "project page",
@@ -253,16 +253,16 @@
         "records": [
           {
             "date": "2026",
-            "title": "甲乙",
-            "detail": "詩歌組作 · 原文與譯文",
+            "title": "{jia-yi}",
+            "detail": "組詩 · 原文與譯文",
             "credit": "Hanpu Li",
             "link_label": "讀詞",
             "href": "/zh/poetry/jia-yi/"
           },
           {
             "date": "2026",
-            "title": "詩券",
-            "detail": "瀏覽器版本系統 · 數位校樣",
+            "title": "{poetry-voucher}",
+            "detail": "瀏覽器版本系統 · 數碼校樣",
             "credit": "Hanpu Li",
             "link_label": "作品頁",
             "href": "/zh/poetry-voucher/"
@@ -425,15 +425,15 @@
         "records": [
           {
             "date": "2026",
-            "title": "甲乙",
-            "detail": "诗歌组作 · 原文与译文",
+            "title": "{jia-yi}",
+            "detail": "组诗 · 原文与译文",
             "credit": "Hanpu Li",
             "link_label": "读词",
             "href": "/zh-hans/poetry/jia-yi/"
           },
           {
             "date": "2026",
-            "title": "诗券",
+            "title": "{poetry-voucher}",
             "detail": "浏览器版本系统 · 数字校样",
             "credit": "Hanpu Li",
             "link_label": "作品页",
@@ -506,7 +506,7 @@
           {
             "date": "2026",
             "title": "ScopeRail",
-            "detail": "开源本机执行系统",
+            "detail": "开源本地执行系统",
             "credit": "Hanpu Li",
             "link_label": "GitHub 仓库",
             "href": "https://github.com/HanpuLi/scoperail"
@@ -518,7 +518,7 @@
   "ja": {
     "meta_title": "クレジットと活動歴 · Hanpu Li",
     "meta_description": "Hanpu Li の主なクレジット名、職歴上の文脈、公開記録。",
-    "eyebrow": "カタログ後記 · 選択記録",
+    "eyebrow": "巻末資料 · 主な記録",
     "title": "クレジットと活動歴",
     "lede": "職歴上の文脈、クレジット名、公開記録です。",
     "principle": "安定した公開記録がある項目には、その記録へのリンクを付けています。",
@@ -550,7 +550,7 @@
           {
             "date": "2013–16",
             "title": "正定県テレビ／河北交通ラジオ",
-            "detail": "テレビ・ラジオの生放送出演",
+            "detail": "テレビ・ラジオの生放送の司会",
             "credit": "Hanpu Li",
             "link_label": "",
             "href": ""
@@ -597,7 +597,7 @@
         "records": [
           {
             "date": "2026",
-            "title": "甲と乙",
+            "title": "{jia-yi}",
             "detail": "詩歌連作 · 原文と翻訳",
             "credit": "Hanpu Li",
             "link_label": "詞を読む",
@@ -605,7 +605,7 @@
           },
           {
             "date": "2026",
-            "title": "詩の券",
+            "title": "{poetry-voucher}",
             "detail": "ブラウザー上のエディション・システム · デジタル校正",
             "credit": "Hanpu Li",
             "link_label": "作品ページ",
@@ -653,7 +653,7 @@
           },
           {
             "date": "現在",
-            "title": "Takashi Miike’s First Love",
+            "title": "三池崇史『初恋』論",
             "detail": "研究原稿 · 要旨",
             "credit": "Hanpu Li",
             "link_label": "方法・検証資料",
@@ -754,7 +754,7 @@
           {
             "date": "2024",
             "title": "Albatross",
-            "detail": "Kurzfilm der Universität York, Regie Cici Wang · Drehbuchkorrektorat · Finale beim MUST Chinese Youth Film Festival 2024 und beim 14. Internationalen Mikrofilmfestival Macau (Studierendenkategorie)",
+            "detail": "Kurzfilm der Universität York, Regie Cici Wang · Drehbuchkorrektorat · Endauswahl beim MUST Chinese Youth Film Festival 2024 und beim 14. Internationalen Mikrofilmfestival Macau (Studierendenkategorie)",
             "credit": "Hanpu Li",
             "link_label": "",
             "href": ""
@@ -769,7 +769,7 @@
         "records": [
           {
             "date": "2026",
-            "title": "A und B",
+            "title": "{jia-yi}",
             "detail": "Gedichtzyklus · Originale und Übersetzungen",
             "credit": "Hanpu Li",
             "link_label": "Ci lesen",
@@ -777,7 +777,7 @@
           },
           {
             "date": "2026",
-            "title": "Poetry Voucher",
+            "title": "{poetry-voucher}",
             "detail": "browserbasiertes Editionssystem · digitale Proben",
             "credit": "Hanpu Li",
             "link_label": "Projektseite",
@@ -910,7 +910,7 @@
           {
             "date": "2018–19",
             "title": "University Radio York 88.3FM",
-            "detail": "présentation et production",
+            "detail": "présentatrice et productrice",
             "credit": "Hanpu Li",
             "link_label": "",
             "href": ""
@@ -941,7 +941,7 @@
         "records": [
           {
             "date": "2026",
-            "title": "A et B",
+            "title": "{jia-yi}",
             "detail": "Cycle poétique · originaux et traductions",
             "credit": "Hanpu Li",
             "link_label": "lire les ci",
@@ -949,7 +949,7 @@
           },
           {
             "date": "2026",
-            "title": "Poetry Voucher",
+            "title": "{poetry-voucher}",
             "detail": "système d’édition dans le navigateur · épreuves numériques",
             "credit": "Hanpu Li",
             "link_label": "page du projet",
@@ -998,7 +998,7 @@
           {
             "date": "actuel",
             "title": "On Takashi Miike’s First Love",
-            "detail": "manuscrit de recherche · résumé",
+            "detail": "manuscrit en cours · résumé",
             "credit": "Hanpu Li",
             "link_label": "méthodes / dossier de vérification",
             "href": "https://github.com/HanpuLi/first-love-verification"
@@ -1039,7 +1039,7 @@
     "lede": "Профессиональные контексты, имена в титрах и публичные записи.",
     "principle": "Где существует устойчивый публичный источник, запись даёт на него ссылку.",
     "link_label": "титры и контексты",
-    "credit_label": "титры",
+    "credit_label": "в титрах",
     "sections": [
       {
         "id": "credit-map",
@@ -1113,7 +1113,7 @@
         "records": [
           {
             "date": "2026",
-            "title": "А и Б",
+            "title": "{jia-yi}",
             "detail": "Поэтический цикл · оригиналы и переводы",
             "credit": "Hanpu Li",
             "link_label": "читать цы",
@@ -1121,7 +1121,7 @@
           },
           {
             "date": "2026",
-            "title": "Poetry Voucher",
+            "title": "{poetry-voucher}",
             "detail": "браузерная издательская система · цифровые пробы",
             "credit": "Hanpu Li",
             "link_label": "страница проекта",

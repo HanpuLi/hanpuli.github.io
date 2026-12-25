@@ -88,6 +88,27 @@ python3 tools/sitecheck.py
 `tools/build_site.py --check` fails if generated HTML or the sitemap is stale. CI runs this
 check on every push. The generated head contract also includes locale alternates, Open Graph/Twitter metadata, shared icons and JSON-LD; the localisation and site checks guard those outputs.
 
+### Names of works
+
+Copy does not spell out the name of a work. It writes the library id in braces, and the generator
+puts in the title, draft name or number that the work's own page carries in that language:
+
+| In the copy | English | 繁體 | Русский |
+| --- | --- | --- | --- |
+| `{jia-yi}` | A and B | 甲乙 | А и Б |
+| `{jia-yi-b3}` | B3 | 乙三 | Б3 |
+| `{roof-splits}` | The Roof Splits Open | 屋頂裂開 | Крыша раскалывается |
+| `{poetry-voucher}` | Poetry Voucher | 詩券 | Poetry Voucher |
+
+A name does not decline. Where the grammar of a sentence would change it, put a noun in front
+(`редакции стихотворения «{roof-splits}»`). An unknown id stops the build.
+
+`tools/publishedcheck.py` holds the copy to this and to four more rules: every line of copy
+appears on a page of its language, so an unused key is deleted in all seven files; German, French
+and Russian write a decimal comma, with receipt prices kept as the till prints them; each language
+writes a date in one way; and the Traditional Chinese copy keeps one form of a word (閲讀, 甚麼,
+紀錄 for the noun, 結賬, 數碼, 字號). Poems, their notes and the essays are outside these rules.
+
 Public essays developed from assessed or earlier research identify that provenance in the
 article header. Evidence-bearing notes use numbered `doc-noteref` links, stable endnote IDs
 and return links, while the reference list retains the full bibliographic record. Appendices are

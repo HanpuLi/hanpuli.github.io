@@ -15,12 +15,11 @@
     },
     "email": "E-mail",
     "evidence": "Planches de recherche",
-    "evidence_summary": "3 planches · spatial / végétation / thermique",
     "reading": {
-      "label": "Lecture",
+      "label": "Options de lecture",
       "title": "Préférences de lecture",
       "description": "Ajustez l’affichage pour faciliter la lecture. Les réglages restent sur cet appareil.",
-      "sans": "Police sans empattement",
+      "sans": "Utiliser une police sans empattement",
       "dyslexia": "Utiliser la police OpenDyslexic",
       "large": "Texte plus grand",
       "spacing": "Espacement du texte accru",
@@ -34,21 +33,18 @@
   "home": {
     "meta_title": "Hanpu Li · écriture, critique de cinéma, photographie et systèmes",
     "meta_description": "Hanpu Li écrit et mène des recherches à Londres, entre critique de cinéma, poésie, photographie, preuve spatiale et petits systèmes logiciels.",
-    "eyebrow": "écriture, critique de cinéma, photos, code · Londres",
     "alias": "",
     "education": "",
     "lede": "Je regarde des films. J’écris aussi des ci.",
     "lede_note": "",
     "intro": "Une grande partie de mon travail commence par l’écriture : critique, recherche, poésie. Je photographie aussi et je développe un outil logiciel lorsqu’une méthode en a besoin.",
-    "method": "Ce qui m’intéresse : ce qui est consigné, ce qui disparaît, et si les preuves soutiennent l’affirmation qu’on en tire.",
+    "method": "Ce qui m’intéresse : ce qui est consigné, ce qui disparaît, et si les preuves soutiennent l’affirmation qu’on en tire.",
     "sections": {
       "work": {
-        "title": "Recherche / éditions / systèmes",
-        "kicker": "éditions / recherche / outils"
+        "title": "Recherche / éditions / systèmes"
       },
       "photo": {
-        "title": "Photographies",
-        "kicker": "production / rues / 35 mm / instantané"
+        "title": "Photographies"
       },
       "writing": {
         "title": "Écrits",
@@ -68,16 +64,16 @@
         "type": "recherche · télédétection · économie politique",
         "title": "L’empreinte matérielle de la production virtuelle",
         "description": "La phase spatiale achevée d’une étude en cours sur l’agrandissement des Shepperton Studios, confrontant le discours bas carbone aux changements d’occupation des sols, aux données thermiques et au dossier d’urbanisme.",
-        "proof_green": "conversion de la ceinture verte",
+        "proof_green": "artificialisation de la ceinture verte",
         "proof_ndvi": "NDVI DiD",
         "proof_s106": "contribution écologique S106",
         "evidence_spatial": "empreinte spatiale",
         "evidence_spatial_note": "topologie OSM + cartographie des surfaces imperméables",
         "evidence_vegetation": "végétation",
-        "evidence_vegetation_note": "changement de régime ΔNDVI −0.365",
+        "evidence_vegetation_note": "changement de régime ΔNDVI −0,365",
         "evidence_thermal": "capteur indépendant",
-        "evidence_thermal_note": "jour ΔT +0.72 °C · HAC p=0.0062",
-        "evidence_spatial_alt": "Carte thermique spatiale de l’emprise de l’extension des Shepperton Studios",
+        "evidence_thermal_note": "ΔT diurne +0,72 °C · HAC p = 0,0062",
+        "evidence_spatial_alt": "Carte de densité de l’emprise de l’extension des Shepperton Studios",
         "evidence_vegetation_alt": "Graphique NDVI comparant la végétation avant et après l’extension de Shepperton",
         "evidence_thermal_alt": "Graphique ECOSTRESS montrant la comparaison thermique diurne indépendante"
       },
@@ -94,12 +90,7 @@
       }
     },
     "photos": {
-      "medium": {
-        "still": "photographie numérique",
-        "film": "film 35 mm",
-        "instant": "film instantané"
-      },
-      "note": "Photographie numérique, film 35 mm et film instantané · production, rues, intérieurs.",
+      "note": "Photographie numérique, pellicule 35 mm et film instantané · production, rues, intérieurs.",
       "positions": {
         "left": "à gauche",
         "centre": "au centre",
@@ -117,7 +108,7 @@
         "09": "profil sous un chapeau, mer grise au-delà du hayon ouvert",
         "10": "perche au-dessus, lumière sur son visage",
         "11": "riant les yeux fermés, fenêtre à contre-jour",
-        "12": "Une personne tient un chat dans l’obscurité"
+        "12": "une personne tenant un chat dans l’obscurité"
       },
       "caption": {
         "01": "01 / film instantané · travail personnel",
@@ -131,24 +122,19 @@
         "09": "09 / pellicule 35 mm · travail personnel · sur la North Coast 500, en Écosse",
         "10": "10 / numérique · contexte de tournage",
         "11": "11 / pellicule 35 mm · travail personnel",
-        "12": "12 / instantané · œuvre personnelle"
+        "12": "12 / film instantané · travail personnel"
       },
       "all_link": "Toutes les photographies"
     },
     "writing": {
       "first_love_title": "Sur <em>First Love</em> de Takashi Miike",
-      "first_love_description": "Une étude approfondie qui soutient que le conflit entre giri et ninjō dans <em>First Love</em> de Takashi Miike repose sur une exclusion qu’aucun des deux termes ne nomme : les femmes restent hors de l’économie morale qui définit l’obligation masculine.",
-      "first_love_meta": "manuscrit de recherche · résumé",
-      "film_essays_title": "Sur <em>Trainspotting</em>",
-      "film_essays_description": "Un essai sur l’échec du soin, suivi à travers la voix off, l’espace et l’assujettissement.",
-      "film_essays_meta": "lire l’essai",
+      "first_love_description": "Une étude approfondie qui soutient que le conflit entre giri et ninjō dans <em>First Love</em> de Takashi Miike repose sur une exclusion qu’aucun des deux termes ne nomme : les femmes restent hors de l’économie morale qui définit l’obligation masculine.",
+      "first_love_meta": "manuscrit en cours · résumé",
       "first_love_verify": "Méthodes et dossier de vérification",
       "first_love_data": "Données de vérification"
     },
     "poetry": {
       "recent": "deux textes récents",
-      "preview_title": "Sur l’air de <em>Zhegutian</em> · Plusieurs soirs à la lampe, à essayer d’écrire ; inachevé",
-      "cycle": "A et B",
       "full_cycle": "Toute la poésie",
       "poem_link": "Par date",
       "preview_date": "9 septembre 2026"
@@ -160,20 +146,18 @@
       },
       {
         "time": "2024",
-        "text": "Scripte sur <em>New Wave</em> et relecture du scénario d’<em>Albatross</em>, deux courts métrages de l’Université de York réalisés par Cici Wang. <em>Albatross</em> a été finaliste du MUST Chinese Youth Film Festival 2024 et de la catégorie étudiante du 14e Festival international du microfilm de Macao."
+        "text": "Scripte sur <em>New Wave</em> et relectrice du scénario d’<em>Albatross</em>, deux courts métrages de l’Université de York réalisés par Cici Wang. <em>Albatross</em> a été finaliste du MUST Chinese Youth Film Festival 2024 et de la catégorie étudiante du 14e Festival international du microfilm de Macao."
       }
     ],
     "location": "Londres",
     "phonetics": {
       "kicker": "phonétique / phonologie · processus",
       "title": "Analyse acoustique",
-      "note": "Un devoir de Noël en phonétique et phonologie : un enregistrement de « Santa », observé en forme d’onde et en spectrogramme, chaque segment annoté dans Praat.",
-      "caption": "« Santa » : forme d’onde et spectrogramme",
+      "note": "Un devoir de Noël en phonétique et phonologie : un enregistrement de « Santa », observé en forme d’onde et en spectrogramme, chaque segment annoté dans Praat.",
+      "caption": "« Santa » : forme d’onde et spectrogramme",
       "alt": "ordinateur portable affichant dans Adobe Audition la forme d’onde et le spectrogramme d’un enregistrement, à côté d’un micro canon"
     },
     "york": {
-      "title": "York / rues",
-      "note": "Une courte série d’architecture et de rue réalisée avec un Canon EOS 5D Mark IV et un ancien zoom Sigma 80–200mm f/3.5–4 à mise au point manuelle, monté avec adaptateur.",
       "alt": {
         "high": "York Minster aperçu entre les bâtiments de High Petergate",
         "clock": "grande horloge de rue au-dessus d’une rue de York dans la lumière de fin de journée",
@@ -186,7 +170,6 @@
       }
     },
     "other": {
-      "eyebrow": "à côté",
       "title": "Autres travaux",
       "intro": "Quelques petites choses.",
       "ink": {
@@ -194,10 +177,6 @@
         "note": "Un paysage à l’encre.",
         "caption": "encre sur papier",
         "alt": "paysage à l’encre avec arbres, eau, rochers et petit pavillon"
-      },
-      "hardware": {
-        "title": "Matériel",
-        "note": "Entretien concret d’ancien matériel serveur : disques, poussière et tournevis."
       }
     }
   },
@@ -205,7 +184,7 @@
     "meta_title": "Page introuvable · Hanpu Li",
     "line": "Une étendue d’eau, nette à voir. Pas de barque.",
     "description": "Cette page n’existe pas, ou elle a été déplacée.",
-    "source": "Hanpu Li, A et B, B2, Tasuoxing",
+    "source": "Hanpu Li, {jia-yi}, {jia-yi-b2}, Tasuoxing",
     "home": "Retour à l’accueil"
   }
 }

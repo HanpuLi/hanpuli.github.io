@@ -7,6 +7,7 @@ from __future__ import annotations
 import functools
 import html
 import json
+import re
 import struct
 from pathlib import Path
 from typing import Any
@@ -215,7 +216,8 @@ class HomeZi:
             stanzas = [[ln for ln in st.split("\n") if ln] for st in body.split("\n\n")]
             render = lambda st: "".join(f"<p>{E(ln)}</p>" for ln in st)
         else:
-            title = h["poetry"]["preview_title"]
+            # The tune's name is italic: "To the tune of Zhegutian · …", 「鷓鴣天の調べ · …」.
+            title = re.sub(r"^(.+?)(?=の調べ)|\S+(?= · )", r"<em>\g<0></em>", E(b.POETRY.title("zhegutian-20260909", lid)), count=1)
             body = b.POETRY.edition(text_id, lid)["body"]
             stanzas = [[ln for ln in st.split("\n") if ln] for st in body.split("\n\n")]
             render = lambda st: "".join(f'<p class="z-l">{E(ln)}</p>' for ln in st)
@@ -228,7 +230,7 @@ class HomeZi:
         recent = '<span class="z-sep" aria-hidden="true"> · </span>'.join(
             f'<a href="{b.POETRY.work_url(w["id"], lid)}">{E(b.POETRY.short_title(w["id"], lid))}</a>' for w in latest)
         idx = (f'<p class="z-ci-idx"><span>{E(p["recent"])}{Z.label_colon(lid)}{recent}</span>'
-               f'<a href="{s["POETRY_COLLECTION_HREF"]}">{p["cycle"]}</a><a href="{s["CI_HREF"]}">{p["full_cycle"]}</a>'
+               f'<a href="{s["POETRY_COLLECTION_HREF"]}">{E(b.POETRY.name("jia-yi", lid))}</a><a href="{s["CI_HREF"]}">{p["full_cycle"]}</a>'
                f'<a href="{s["SHI_HREF"]}chronology/">{p["poem_link"]}</a></p>')
         return (f'<section id="ci" class="z-sec" aria-labelledby="ci-heading">{head}'
                 f'<div class="z-ci">{tr}{poem}{spoken}{idx}</div></section>')
@@ -248,7 +250,7 @@ class HomeZi:
                    f'width="{rw}" height="{rh}" alt="{E(pv["editorial_preview_alt"], quote=True)}" loading="lazy" decoding="async"></figure>'
                    f'<div class="z-vgl"><h3 class="z-tt"><a href="{s["PV_HREF"]}">{E(pv["title"])}</a></h3>{gl}</div></article>')
         m = h["projects"]["material"]
-        proof = b.SHARED["projects"]["material"]["proof_values"]
+        proof = {k: Z.decimals(v, lid) for k, v in b.SHARED["projects"]["material"]["proof_values"].items()}
         data = "".join(Z.unit(proof[k], f'<span class="z-label">{E(m["proof_" + k])}</span>', 2,
                               tag="div", cls="z-datum", lang="", big_hidden=False, big_cls="z-lat")
                        for k in ("green", "ndvi", "s106"))
@@ -260,7 +262,7 @@ class HomeZi:
             plates.append(
                 f'<figure class="z-pl-{key}"><img src="{self.prefix}assets/projects/shepperton/{key}-720.webp" srcset="{src}" '
                 f'sizes="(max-width: 599px) calc(100vw - 40px), 25vw" width="{w}" height="{hh}" alt="{E(m[label + "_alt"], quote=True)}" '
-                f'loading="lazy" decoding="async"><figcaption>{E(m[label])}{Z.colon(lid)}{E(m[label + "_note"])}</figcaption></figure>')
+                f'loading="lazy" decoding="async"><figcaption>{E(m[label])}{Z.label_colon(lid)}{E(m[label + "_note"])}</figcaption></figure>')
         material = (f'<article class="z-ent z-feature"><p class="z-mg">{E(m["type"])}</p>'
                     f'<div class="z-tk"><h3 class="z-tt">{Z.ext_link(s["MATERIAL_URL"], s["MATERIAL_TITLE"])}</h3>'
                     f'<div class="z-ab"><p>{E(m["description"])}</p><p class="z-stk"><span class="z-rec">{s["MATERIAL_STACK"]}</span></p></div></div>'

@@ -130,10 +130,6 @@ def kicker_text(kicker: str, locale_id: str) -> str:
     return sep.join(part.strip() for part in kicker.split(" / "))
 
 
-def colon(locale_id: str) -> str:
-    """A label followed by its gloss: full-width colon in Chinese and Japanese."""
-    return "：" if locale_id in {"zh", "zh-hans", "ja"} else ": "
-
 def caption_body(caption: str) -> str:
     """'02 / digital · production context' → 'digital · production context'."""
     return re.sub(r"^\d{2}\s*/\s*", "", caption)
@@ -211,6 +207,11 @@ def ext_link(href: str, inner_html: str, tail_html: str | None = None) -> str:
 def stop(locale_id: str) -> str:
     """Sentence-final stop."""
     return "。" if locale_id in {"zh", "zh-hans", "ja"} else "."
+
+
+def decimals(text: str, locale_id: str) -> str:
+    """Measured values as the language writes them: a decimal comma in German, French and Russian."""
+    return re.sub(r"(?<=\d)\.(?=\d)", ",", text) if locale_id in {"de", "fr", "ru"} else text
 
 
 def label_colon(locale_id: str) -> str:

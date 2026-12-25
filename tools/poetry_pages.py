@@ -215,23 +215,19 @@ class Pages:
         if locale in ('zh','zh-hans') and '《' in title:
             prefix, rest = title.split('《', 1)
             return prefix.replace('，', ' · '), '《' + rest
-        label = code
-        if locale == 'ja':
-            label = ('甲' if code[0]=='A' else '乙') + dict(zip(range(1,11),'一二三四五六七八九十'))[int(code[1:])]
+        label = Library.label(code, locale)
         recalls = {'en':r'Recalling A[123]: ', 'ja':r'甲[一二三]を回想して。',
                    'de':r'Erinnerung an A[123]: ', 'fr':r'En souvenir de A[123]\u202f: ',
                    'ru':r'Вспоминая A[123]: '}
         match = re.search(recalls.get(locale, r'(?!)'), title)
         if match:
-            label += ' · ' + match.group().rstrip(' :\u202f。')
+            label += ' · ' + re.sub(r'A(?=\d)', Library.label('A1', locale)[0], match.group().rstrip(' :\u202f。'))
             title = title[:match.start()] + title[match.end():]
         return label, title
 
     @staticmethod
     def authorial(code: str, locale: str) -> str:
-        if locale in ('zh','zh-hans','ja'):
-            return ('甲' if code[0]=='A' else '乙')+dict(zip(range(1,11),'一二三四五六七八九十'))[int(code[1:])]
-        return code
+        return Library.label(code, locale)
 
     def version_label(self, work: dict[str, Any], version: dict[str, Any], locale: str) -> str:
         """A version's own label; an unlabelled first text is named by its work."""
@@ -324,14 +320,14 @@ class Pages:
         for i,kind in ((index-1,'previous'),(index+1,'next')):
             if 0<=i<len(ids):
                 target = ids[i]
-                label = lib.works[target]['authorial_label'] or lib.title(target,locale)
-                if locale in ('zh','zh-hans','ja') and lib.works[target]['authorial_label']:
-                    code=lib.works[target]['authorial_label'];label=('甲' if code[0]=='A' else '乙')+dict(zip(range(1,11),'一二三四五六七八九十'))[int(code[1:])]
+                code = lib.works[target]['authorial_label']
+                label = lib.label(code,locale) if code else lib.title(target,locale)
                 links.append(f'<a class="poetry-{kind}" href="{lib.work_url(target,locale)}"><span>{esc(ui[kind])}</span> {esc(label)}</a>')
         if cid:
             group = lib.collections[cid]
             links.insert(1,f'<a href="{lib.path(group["route"],locale)}#contents">{esc(ui["contents"])}</a>')
-        nav_label=ui['by_work']+' · '+(lib.works[wid]['authorial_label'] or lib.title(wid,locale))
+        code=lib.works[wid]['authorial_label']
+        nav_label=ui['by_work']+' · '+(lib.label(code,locale) if code else lib.title(wid,locale))
         return '<nav class="poetry-sequence-nav" aria-label="'+esc(nav_label)+'">'+''.join(links)+'</nav>'
 
     def paper_link(self, offer_id: str, locale: str) -> str:
@@ -394,7 +390,7 @@ class Pages:
             rows.append('</section>')
         if translation:
             code = work['authorial_label']
-            title = (code+' · ' if code else '') + translation['title']
+            title = (Library.label(code, locale)+' · ' if code else '') + translation['title']
             _, display_title = self.presentation_title(translation['title'],code,locale)
             rows.append(f'<section class="poem-version translation" lang="{self.base.LANG_BY_ID[locale]["html_lang"]}"><h2 data-poetry-title="{esc(display_title)}">{esc(title)}</h2><div class="body">{esc(translation["body"])}</div></section>')
         rows.append('</div>')
@@ -504,9 +500,8 @@ class Pages:
         rows=['<nav id="contents" class="poetry-member-nav" aria-label="'+esc(ui['contents'])+'"><ol>']
         for wid in group['members']:
             title=self.lib.title(wid,locale)
-            label=self.lib.works[wid]['authorial_label']
-            if label and locale in ('zh','zh-hans','ja'):
-                label=('甲' if label[0]=='A' else '乙')+dict(zip(range(1,11),'一二三四五六七八九十'))[int(label[1:])]
+            code=self.lib.works[wid]['authorial_label']
+            label=self.lib.label(code,locale) if code else ''
             rows.append(f'<li><a href="{self.lib.work_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
         rows.append('</ol></nav>')
         rows.extend(self.work_contents(wid,locale,sequence=True) for wid in group['members'])

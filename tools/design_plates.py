@@ -2,17 +2,21 @@
 import html
 import json
 from pathlib import Path
+
+from poetry_library import Library
+from zi_layout import decimals
 ROOT=Path(__file__).resolve().parent.parent
 ASSET='/assets/design/'
 def e(x):return html.escape(str(x),quote=True)
 def n(x):return f'{x:.2f}'.rstrip('0').rstrip('.')
-def load(locale):return json.loads((ROOT/'content/design'/f'{locale}.json').read_text())
+def load(locale):return Library(ROOT).named(json.loads((ROOT/'content/design'/f'{locale}.json').read_text()),locale)
 def measurement():return json.loads((ROOT/'assets/design/measurements.json').read_text())
 def para(s,cls='plate-copy'):return f'<p class="{cls}">{e(s)}</p>'
 def heading(s):return f'<h3>{e(s)}</h3>'
 def image(name,alt,w,h,cls=''):
  return f'<a class="plate-image-link {cls}" aria-label="{e(alt)}" href="{ASSET}{name}"><img src="{ASSET}{name}" width="{int(w)}" height="{int(h)}" alt="{e(alt)}" loading="lazy" decoding="async"></a>'
 def key(items):return '<ol class="plate-key">'+''.join(f'<li><span>{i}</span>{e(s)}</li>' for i,s in enumerate(items,1))+'</ol>'
+def px(x,locale):return decimals(n(x),locale)+' CSS px'
 def nonzero_px(v):
  try:return float(str(v).replace('px',''))
  except ValueError:return 1
@@ -49,12 +53,12 @@ def site_html(locale):
  out.append(f'<figure class="site-visual-grammar design-atlas" aria-labelledby="site-design-title"><figcaption id="site-design-title"><h2>{e(c["site_title"])}</h2></figcaption>{para(c["site_intro"])}')
  out.append('<section class="design-plate">'+heading(c['layout_title'])+para(c['layout_note']))
  out.append(site_view(d,c))
- out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+n(min(d['columns']))+'–'+n(max(d['columns']))+' CSS px')+metric(c['gap_label'],n(d['gap'])+' CSS px')+''.join(metric(c[k],d[f]) for k,f in (('rule_label','rule'),('padding_label','paddingTop')) if nonzero_px(d[f]))+'</dl>')
+ out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+decimals(n(min(d['columns'])),locale)+'–'+px(max(d['columns']),locale))+metric(c['gap_label'],px(d['gap'],locale))+''.join(metric(c[k],d[f]) for k,f in (('rule_label','rule'),('padding_label','paddingTop')) if nonzero_px(d[f]))+'</dl>')
  out.append('<div class="plate-responsive">'+site_view(m,c)+'<div>'+key(c['anchors'])+para(c['site_end'])+source(c,s['route']+'#work')+'</div></div></section>')
  out.append('<section class="design-plate">'+heading(c['type_title'])+para(c['type_intro'])+'<div class="plate-type-list">')
  for i,t in enumerate(s['type']):
 
-  out.append(f'<div class="plate-type-row"><div class="plate-type-reading"><h4>{e(c["roles"][i])}</h4><p class="measured-type measured-{locale}-{i}">{e(t["text"])}</p></div><dl class="plate-type-metrics">'+metric(c['size'],n(t['size'])+' CSS px')+metric(c['leading'],n(t['leading'])+' CSS px')+(metric(c['sample_leading'],n(t['size']*sample_leading(t))+' CSS px') if sample_leading(t)>t['leading']/t['size'] else '')+metric(c['tracking'],t['tracking'])+metric(c['face'],' / '.join(f['family'] for f in t['fonts']))+'</dl></div>')
+  out.append(f'<div class="plate-type-row"><div class="plate-type-reading"><h4>{e(c["roles"][i])}</h4><p class="measured-type measured-{locale}-{i}">{e(t["text"])}</p></div><dl class="plate-type-metrics">'+metric(c['size'],px(t['size'],locale))+metric(c['leading'],px(t['leading'],locale))+(metric(c['sample_leading'],px(t['size']*sample_leading(t),locale)) if sample_leading(t)>t['leading']/t['size'] else '')+metric(c['tracking'],t['tracking'])+metric(c['face'],' / '.join(f['family'] for f in t['fonts']))+'</dl></div>')
  out.append('</div></section></figure>');return ''.join(out)
 def anatomy(v,c):
  h=v['height'];rh=v['receiptHeight'];ch=v['cutHeight'];ys=[150,v['headerY']+12,v['totalY']+24,rh-36,rh+ch/2,rh+ch+v['body']['y']+20]
@@ -64,12 +68,12 @@ def anatomy(v,c):
  overlay+='</svg>'
  notes='<ol class="plate-callouts">'+''.join(f'<li><span class="plate-index">{i}</span><div><h4>{e(pair[0])}</h4>{para(pair[1])}</div></li>' for i,pair in enumerate(c['callouts'],1))+'</ol>'
  return f'<div class="plate-anatomy"><div class="plate-strip"><div class="plate-strip-art">{image("voucher-strip.png",c["specimen"],384,h)}{overlay}</div><a class="plate-source" href="{ASSET}voucher-strip.png">{e(c["enlarge"])}</a></div>{notes}</div>'
-def widths(v,c):
+def widths(v,c,locale):
  p=v['paper'];paper=p['paperMm']*p['dotsPerMm'];img=p['printableDots'];margin=p['pdfSideMarginDots'];rows=[(c['paper'],0,paper),(c['image'],margin,img),(c['receipt_width'],margin+p['receiptInsetDots'],v['receipt']['lineChars']*p['receiptCellDots']),(c['poem_width'],margin+p['bodyInsetDots'],p['bodyWidthDots'])]
  out='<div class="plate-widths">'
  for label,start,width in rows:
   svg=svg_start(paper+16,42)+f'<rect class="paper-outline" x="8" y="5" width="{paper}" height="32"/><rect class="image-outline" x="{margin+8}" y="5" width="{img}" height="32"/><path class="plate-leader" d="M {start+8} 21 H {start+width+8} M {start+8} 12 V 30 M {start+width+8} 12 V 30"/></svg>'
-  out+=f'<div class="plate-width-row"><h4>{e(label)}</h4>{svg}<p>{n(width/p["dotsPerMm"])} mm <span>/ {width} dots</span></p></div>'
+  out+=f'<div class="plate-width-row"><h4>{e(label)}</h4>{svg}<p>{decimals(n(width/p["dotsPerMm"]),locale)} mm <span>/ {width} dots</span></p></div>'
  return out+'</div>'
 def glyph(v):
  rows=v['glyph'].split(' ');out=svg_start(132,180)
@@ -78,7 +82,7 @@ def glyph(v):
  return out+'</svg>'
 def voucher_html(locale,poem_href):
  c=load(locale);v=measurement()['voucher']
- first=f'<figure class="pv-structure-diagram design-atlas" aria-labelledby="pv-diagram-title"><figcaption id="pv-diagram-title"><h2>{e(c["pv_title"])}</h2></figcaption>{para(c["pv_intro"])}<section class="design-plate">{heading(c["anatomy_title"])}{para(c["anatomy_note"])}{anatomy(v,c)}</section><section class="design-plate">{heading(c["geometry_title"])}{para(c["geometry_intro"])}{widths(v,c)}{para(c["dots_note"],"plate-footnote")}</section></figure>'
+ first=f'<figure class="pv-structure-diagram design-atlas" aria-labelledby="pv-diagram-title"><figcaption id="pv-diagram-title"><h2>{e(c["pv_title"])}</h2></figcaption>{para(c["pv_intro"])}<section class="design-plate">{heading(c["anatomy_title"])}{para(c["anatomy_note"])}{anatomy(v,c)}</section><section class="design-plate">{heading(c["geometry_title"])}{para(c["geometry_intro"])}{widths(v,c,locale)}{para(c["dots_note"],"plate-footnote")}</section></figure>'
  second=f'<figure class="pv-aesthetic-diagram design-atlas" aria-labelledby="pv-aesthetic-title"><figcaption id="pv-aesthetic-title"><h2>{e(c["columns_title"])}</h2></figcaption>{para(c["columns_intro"])}'
  second+='<div class="plate-till-grid">'+column_ruler()+image('receipt-columns.png',c['columns_intro'],384,120,'pixel-proof')+'<div class="plate-cell-ruler" aria-hidden="true">'+''.join(f'<span>{i}</span>' for i in range(1,31))+'</div></div>'
  second+='<dl class="plate-metrics">'+''.join(metric(label,str(width)+' × 12 = '+str(width*12)+' dots') for label,width in zip([f'{i} '+label for i,label in enumerate(c['columns'],1)],[3,11,6,6]))+'</dl>'

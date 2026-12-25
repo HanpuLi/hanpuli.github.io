@@ -15,7 +15,6 @@
     },
     "email": "Email",
     "evidence": "Research plates",
-    "evidence_summary": "3 plates · spatial / vegetation / thermal",
     "reading": {
       "label": "Reading options",
       "title": "Reading preferences",
@@ -34,7 +33,6 @@
   "home": {
     "meta_title": "Hanpu Li · writing, film criticism, photography and systems",
     "meta_description": "Hanpu Li is a writer and researcher in London working across film criticism, poetry, photography, spatial evidence and small software systems.",
-    "eyebrow": "writing / film criticism / photos / code · london",
     "location": "London",
     "alias": "",
     "education": "",
@@ -44,12 +42,10 @@
     "method": "I care about what gets recorded, what gets left out, and whether the evidence supports the claim made from it.",
     "sections": {
       "work": {
-        "title": "Research / editions / systems",
-        "kicker": "editions / research / tools"
+        "title": "Research / editions / systems"
       },
       "photo": {
-        "title": "Photographs",
-        "kicker": "production / streets / 35 mm / instant"
+        "title": "Photographs"
       },
       "writing": {
         "title": "Writing",
@@ -95,11 +91,6 @@
       }
     },
     "photos": {
-      "medium": {
-        "still": "still",
-        "film": "film",
-        "instant": "instant"
-      },
       "note": "Digital photographs, 35 mm film and instant film: production, streets and interiors.",
       "positions": {
         "left": "left",
@@ -140,16 +131,11 @@
       "first_love_title": "On Takashi Miike’s <em>First Love</em>",
       "first_love_description": "A long-form study arguing that the conflict between giri and ninjō in Takashi Miike’s <em>First Love</em> rests on an exclusion neither term names: women are left outside the moral economy that defines male obligation.",
       "first_love_meta": "working manuscript · abstract",
-      "film_essays_title": "On <em>Trainspotting</em>",
-      "film_essays_description": "An essay on the failure of care, traced through voiceover, space and subjection.",
-      "film_essays_meta": "read full essay",
       "first_love_verify": "Methods and verification companion",
       "first_love_data": "Verification data"
     },
     "poetry": {
       "recent": "two recent pieces",
-      "preview_title": "To the tune of <em>Zhegutian</em> · Several evenings at the lamp, trying to write; unfinished",
-      "cycle": "A and B",
       "full_cycle": "All poetry",
       "poem_link": "By date",
       "preview_date": "9 September 2026"
@@ -172,8 +158,6 @@
       "alt": "laptop showing the waveform and spectrogram of a recording in Adobe Audition, beside a shotgun microphone"
     },
     "york": {
-      "title": "York / streets",
-      "note": "A short architectural and street sequence made with a Canon EOS 5D Mark IV and an adapted vintage Sigma 80–200mm f/3.5–4 manual-focus zoom.",
       "alt": {
         "high": "York Minster seen between the buildings of High Petergate",
         "clock": "a large street clock above a York shopping street in late light",
@@ -186,7 +170,6 @@
       }
     },
     "other": {
-      "eyebrow": "aside",
       "title": "Other work",
       "intro": "A few smaller things.",
       "ink": {
@@ -194,10 +177,6 @@
         "note": "An ink landscape.",
         "caption": "ink on paper",
         "alt": "ink landscape with trees, water, rocks and a small pavilion"
-      },
-      "hardware": {
-        "title": "Hardware",
-        "note": "Hands-on maintenance of older server hardware: drives, dust and a screwdriver."
       }
     }
   },
@@ -205,7 +184,7 @@
     "meta_title": "Page not found · Hanpu Li",
     "line": "One stretch of water, plain to see. No boat.",
     "description": "This page does not exist, or has moved elsewhere.",
-    "source": "Hanpu Li, A and B, B2, Tasuoxing",
+    "source": "Hanpu Li, {jia-yi}, {jia-yi-b2}, Tasuoxing",
     "home": "Back home"
   }
 }

@@ -18,8 +18,13 @@ CI_CYCLE_IDS = tuple(old for old in CI_IDS if LIBRARY.work_for_text(LIBRARY.data
 CI_SEPARATE_IDS = tuple(old for old in CI_IDS if old not in CI_CYCLE_IDS)
 
 def load(path: Path):
-    with path.open(encoding="utf-8") as fh:
-        return json.load(fh)
+    """A source file as the pages show it: works named by the poetry library."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if path.parent.name == "locales":
+        return LIBRARY.named(data, path.stem)
+    if path.name in {"about-site.json", "contexts.json", "poetry-voucher.json"}:
+        return {locale: LIBRARY.named(copy, locale) for locale, copy in data.items()}
+    return data
 
 
 def signature(value, path=""):
@@ -322,7 +327,7 @@ def main() -> int:
         "ja": "Hanpu Li『甲乙』・乙二「踏莎行」",
         "de": "Hanpu Li, A und B, B2, Tasuoxing",
         "fr": "Hanpu Li, A et B, B2, Tasuoxing",
-        "ru": "Hanpu Li, А и Б, B2, Tasuoxing",
+        "ru": "Hanpu Li, А и Б, Б2, Tasuoxing",
     }
 
     shi = load(CONTENT / "shi-source.json")

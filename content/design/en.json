@@ -30,7 +30,7 @@
   "face": "Rendered faces",
   "site_end": "Other pages use the same two columns differently. Here the margin column says what kind of work the entry is, and the figures under the description carry the data behind the title.",
   "pv_title": "An edition, taken apart",
-  "pv_intro": "A B3 specimen made by the current shop renderer: one copy, Traditional Chinese, base pixel type at 24 dots, no translation, simulated cash payment. The annotation follows the output from receipt to poem.",
+  "pv_intro": "A {jia-yi-b3} specimen made by the current shop renderer: one copy, Traditional Chinese, base pixel type at 24 dots, no translation, simulated cash payment. The annotation follows the output from receipt to poem.",
   "anatomy_title": "Read along the strip",
   "anatomy_note": "The strip below joins the shop’s receipt, the CUT HERE segment and the poem image in the order they are output, all at one scale. Numbered leaders identify the printed fields.",
   "callouts": [
@@ -76,12 +76,11 @@
   ],
   "glyph_note": "The A pattern: 5 × 7 source cells. Each filled cell becomes 2 × 2 output dots; the advance is 12 dots and the normal line step is 24. For the total, the filled cells become 2 × 4 dots and the line step becomes 48.",
   "font_title": "One poem, two type settings",
-  "font_intro": "The same first lines of B3, at a 24-dot body setting and the same 352-dot text measure. These crops come from two shop configurations with no translations. The website-typeface option adds a charge and changes only the letterforms.",
+  "font_intro": "The same first lines of {jia-yi-b3}, at a 24-dot body setting and the same 352-dot text measure. These crops come from two shop configurations with no translations. The website-typeface option adds a charge and changes only the letterforms.",
   "base": "Base · Fusion Pixel",
   "upgrade": "Upgrade · website typefaces",
   "font_note": "The base uses Fusion Pixel Zh HK on its 12-dot grid, with 32-dot line steps here. The website setting uses the project’s CJK serif stack with 31-dot line steps here. Both crops are one-bit output; the different silhouettes and spacing are visible in the pixels.",
   "detail_note": "Open an image to see its original pixels; enlargements keep the hard edges.",
-  "specimen": "B3 / 24 September 2026 / one copy / no translation",
-  "original": "Original text remains available on the poem page.",
+  "specimen": "{jia-yi-b3} / 24 September 2026 / one copy / no translation",
   "sample_leading": "Sample line height"
 }

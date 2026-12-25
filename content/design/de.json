@@ -30,7 +30,7 @@
   "face": "Gerenderte Schriften",
   "site_end": "Andere Seiten nutzen dieselben zwei Spalten anders. Hier sagt die Randspalte, um welche Art von Arbeit es sich handelt, und die Zahlen unter der Beschreibung enthalten die Daten hinter dem Titel.",
   "pv_title": "Eine Ausgabe zerlegt",
-  "pv_intro": "Ein B3-Muster aus dem aktuellen Shop-Renderer: ein Exemplar, traditionelles Chinesisch, Basispixelschrift mit 24 Punkten, ohne Übersetzung, simulierte Barzahlung. Die Anmerkungen folgen der Ausgabe vom Bon bis zum Gedicht.",
+  "pv_intro": "Ein {jia-yi-b3}-Muster aus dem aktuellen Shop-Renderer: ein Exemplar, traditionelles Chinesisch, Basispixelschrift mit 24 Punkten, ohne Übersetzung, simulierte Barzahlung. Die Anmerkungen folgen der Ausgabe vom Bon bis zum Gedicht.",
   "anatomy_title": "Dem Streifen folgen",
   "anatomy_note": "Der Streifen verbindet Kassenbeleg, CUT-HERE-Abschnitt und Gedichtbild in der Ausgabereihenfolge des Shops, alle im selben Maßstab. Nummerierte Linien zeigen auf die gedruckten Felder.",
   "callouts": [
@@ -52,7 +52,7 @@
     ],
     [
       "Optionale Trennung",
-      "CUT HERE belegt einen eigenen Abschnitt zwischen Beleg und Gedicht. Weitere einzeln nummerierte Gedichtkopien können folgen."
+      "CUT HERE belegt einen eigenen Abschnitt zwischen Kassenbon und Gedicht. Weitere einzeln nummerierte Gedichtexemplare können folgen."
     ],
     [
       "Gedicht und Identität",
@@ -66,7 +66,7 @@
   "receipt_width": "Kassenzeile · 30 Zellen",
   "poem_width": "Satzbreite des Gedichts",
   "dots_note": "Die Millimetermaße sind mit 8 Punkten pro mm berechnet; die Zeichnung ist proportionsgetreu.",
-  "columns_title": "Ein Beleg im festen Raster",
+  "columns_title": "Ein Kassenbon im festen Raster",
   "columns_intro": "Dies ist der Ausschnitt der Artikelkopfzeile. Vier Felder belegen 3, 11, 6 und 6 Zeichenzellen, getrennt durch je eine Leerzelle; eine weitere steht am Ende. Der Vorschub beträgt 12 Punkte je Zeichen. Die Buchstaben stammen aus eigenen Bitmapmustern des Renderers.",
   "columns": [
     "Menge",
@@ -76,12 +76,11 @@
   ],
   "glyph_note": "Das A-Muster: 5 × 7 Ausgangszellen. Jede schwarze Zelle wird mit 2 × 2 Punkten gezeichnet; Zeichenvorschub 12 Punkte, normaler Zeilenvorschub 24. Die Summe verwendet 2 × 4 Punkte und 48 Punkte Zeilenvorschub.",
   "font_title": "Ein Gedicht, zwei Satzweisen",
-  "font_intro": "Dieselben ersten Zeilen von B3 mit 24 Punkten Schriftgröße und 352 Punkten Satzbreite. Die Ausschnitte stammen aus zwei Shop-Konfigurationen ohne Übersetzung. Die Website-Schriftoption kostet einen Aufpreis und ändert nur die Buchstabenformen.",
+  "font_intro": "Dieselben ersten Zeilen von {jia-yi-b3} mit 24 Punkten Schriftgröße und 352 Punkten Satzbreite. Die Ausschnitte stammen aus zwei Shop-Konfigurationen ohne Übersetzung. Die Website-Schriftoption kostet einen Aufpreis und ändert nur die Buchstabenformen.",
   "base": "Basis · Fusion Pixel",
-  "upgrade": "Zusatz · Website-Schriften",
+  "upgrade": "Upgrade · Website-Schriften",
   "font_note": "Die Basis verwendet Fusion Pixel Zh HK im 12-Punkte-Raster, hier mit 32 Punkten Zeilenvorschub. Die Website-Option verwendet den chinesischen Serifenschriftstapel des Projekts, hier mit 31 Punkten. Beide Ausschnitte sind 1-Bit-Ausgaben; Konturen und Abstände bleiben in den Pixeln sichtbar.",
   "detail_note": "Öffnen Sie das Bild, um seine Originalpixel zu sehen; Vergrößerungen behalten die harten Kanten.",
-  "specimen": "B3 / 24. September 2026 / ein Exemplar / ohne Übersetzung",
-  "original": "Der Originaltext bleibt auf der Gedichtseite lesbar.",
+  "specimen": "{jia-yi-b3} / 24. September 2026 / ein Exemplar / ohne Übersetzung",
   "sample_leading": "Zeilenhöhe des Musters"
 }

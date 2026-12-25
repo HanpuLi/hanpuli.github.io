@@ -3,8 +3,8 @@
     "site_nav_label": "作品集分区",
     "language_nav_label": "语言",
     "skip_content": "跳至正文",
-    "skip_poems": "跳至词作",
-    "skip_poem": "跳至诗作",
+    "skip_poems": "跳至诗词",
+    "skip_poem": "跳至诗词",
     "nav": {
       "work": "研究",
       "photo": "摄影",
@@ -15,7 +15,6 @@
     },
     "email": "邮件",
     "evidence": "研究图版",
-    "evidence_summary": "3 图 · 空间 / 植被 / 热环境",
     "reading": {
       "label": "阅读选项",
       "title": "阅读偏好",
@@ -34,7 +33,6 @@
   "home": {
     "meta_title": "Hanpu Li 李函璞 · 写作、电影评论、摄影与系统",
     "meta_description": "Hanpu Li（李函璞），现居伦敦的写作者与研究者；写电影评论、研究与诗词，也做摄影、空间证据与小型软件系统。",
-    "eyebrow": "写作 / 电影评论 / 摄影 / 程序 · 伦敦",
     "location": "伦敦",
     "alias": "",
     "education": "",
@@ -44,12 +42,10 @@
     "method": "我在意的是：什么被记录，什么被漏掉，证据能不能撑住由它得出的主张。",
     "sections": {
       "work": {
-        "title": "研究／版本／系统",
-        "kicker": "版本 / 研究 / 工具"
+        "title": "研究／版本／系统"
       },
       "photo": {
-        "title": "摄影",
-        "kicker": "制作现场 / 街道 / 35 mm / 即时成像"
+        "title": "摄影"
       },
       "writing": {
         "title": "写作",
@@ -68,7 +64,7 @@
       "material": {
         "type": "研究 · 遥感 · 政治经济学",
         "title": "虚拟制作的物质足迹",
-        "description": "一项持续研究已完成的空间阶段：以 Shepperton Studios 扩建为对象，把低碳叙事与地表覆盖变化、热环境证据及规划记录逐一对照。",
+        "description": "一项仍在进行的研究，空间部分已完成：以 Shepperton Studios 扩建为对象，把低碳叙事与地表覆盖变化、热环境证据及规划记录逐一对照。",
         "proof_green": "绿带用地转换",
         "proof_ndvi": "NDVI 双重差分",
         "proof_s106": "S106 生态贡献款",
@@ -84,23 +80,18 @@
       },
       "scoperail": {
         "type": "开源 · 本地执行 · MCP",
-        "description": "macOS 上供 MCP 客户端使用的受限本地执行层：工作区限定文件、沙盒程序、浏览器与原生界面、明示 Git 授权，以及审计与来源记录。",
+        "description": "macOS 上供 MCP 客户端使用的范围受限的本地执行层：工作区限定文件、沙盒程序、浏览器与原生界面、明示 Git 授权，以及审计与来源记录。",
         "flow": [
           "客户端意图",
           "OAuth + 传输",
           "工作区 / 授权策略",
-          "受约束的执行接口",
+          "受限的执行接口",
           "审计 + 状态"
         ]
       }
     },
     "photos": {
-      "medium": {
-        "still": "剧照",
-        "film": "胶片",
-        "instant": "即时成像胶片"
-      },
-      "note": "数码照片、35 mm 胶片与即时成像胶片 · 制作现场、街道、室内。",
+      "note": "数码照片、35 mm 胶片与拍立得 · 制作现场、街道、室内。",
       "positions": {
         "left": "左",
         "centre": "中",
@@ -121,7 +112,7 @@
         "12": "暗处抱着猫的人"
       },
       "caption": {
-        "01": "01 / 即时成像胶片 · 个人作品",
+        "01": "01 / 拍立得 · 个人作品",
         "02": "02 / 数码 · 制作现场",
         "03": "03 / 数码 · 制作现场",
         "04": "04 / 数码 · 制作现场",
@@ -132,24 +123,19 @@
         "09": "09 / 35 mm 胶片 · 个人作品 · 苏格兰 NC500 公路上",
         "10": "10 / 数码 · 制作现场",
         "11": "11 / 35 mm 胶片 · 个人作品",
-        "12": "12 / 即时成像胶片 · 个人作品"
+        "12": "12 / 拍立得 · 个人作品"
       },
       "all_link": "全部照片"
     },
     "writing": {
       "first_love_title": "论三池崇史《<em>初恋</em>》",
-      "first_love_description": "一篇长篇研究，论证三池崇史《<em>初恋</em>》中义理与人情的冲突建立在两个概念都未说出的排除之上：女性被置于界定男性义务的道德经济之外。",
+      "first_love_description": "长篇研究，论三池崇史《<em>初恋</em>》中义理与人情之争的共同前提。两者都没有说出这个前提：在界定男性义务的道德经济里，女性没有位置。",
       "first_love_meta": "研究稿 · 摘要",
-      "film_essays_title": "论《<em>猜火车</em>》",
-      "film_essays_description": "写照护的失败，从旁白、空间与自我规训一路追索。",
-      "film_essays_meta": "读全文",
       "first_love_verify": "方法与核验附录",
       "first_love_data": "核验数据"
     },
     "poetry": {
       "recent": "近作二首",
-      "preview_title": "《鹧鸪天 · 连夕灯下试笔，未竟》",
-      "cycle": "甲乙",
       "full_cycle": "诗歌总目",
       "poem_link": "按年代",
       "preview_date": "二〇二六年九月九日"
@@ -172,8 +158,6 @@
       "alt": "笔记本电脑在 Adobe Audition 中显示一段录音的波形与声谱图，旁边是一支枪式麦克风"
     },
     "york": {
-      "title": "约克 / 街道",
-      "note": "一组简短的建筑与街景摄影，使用 Canon EOS 5D Mark IV 与转接的老 Sigma 80–200mm f/3.5–4 手动对焦变焦镜头。",
       "alt": {
         "high": "从 High Petergate 两侧建筑之间望见 York Minster",
         "clock": "约克街道上方的大型街钟与傍晚光线",
@@ -186,7 +170,6 @@
       }
     },
     "other": {
-      "eyebrow": "旁支",
       "title": "其他",
       "intro": "几件较小的东西。",
       "ink": {
@@ -194,10 +177,6 @@
         "note": "一幅水墨山水。",
         "caption": "纸本水墨",
         "alt": "有树、水、石与小亭的水墨山水"
-      },
-      "hardware": {
-        "title": "硬件",
-        "note": "旧服务器硬件的实际维护：硬盘、灰尘和螺丝刀。"
       }
     }
   },
@@ -205,7 +184,7 @@
     "meta_title": "页面不存在 · Hanpu Li 李函璞",
     "line": "分明一水无舟艇。",
     "description": "此页不存在，或已移往别处。",
-    "source": "李函璞《甲乙》·乙二〈踏莎行〉",
+    "source": "李函璞《{jia-yi}》·{jia-yi-b2}〈踏莎行〉",
     "home": "返回首页"
   }
 }

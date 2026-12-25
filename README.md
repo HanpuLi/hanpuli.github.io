@@ -73,7 +73,7 @@ python3 tools/qaplancheck.py
 node tools/poetrycheck.mjs
 ```
 
-The localisation checker enforces locale-schema parity, the complete literary corpus, Simplified-Chinese script data and line/stanza parity, generated `hreflang` metadata and the shared social/structured-data contract. The accessibility checker covers landmark and heading structure, accessible names, labelled controls, skip-link targets, keyboard-order hazards and reading-preference controls. `publishedcheck.py` reads the generated pages as a reader or a crawler meets them: excerpts end between words, no two indexable pages share a title or description, live pages skip retired addresses, essays carry their dates and a citation, and the sitemaps agree. The site checker verifies local links and fragments, image/CSS assets, duplicate IDs, image alt text, document language, titles, viewport metadata and valid JSON-LD without making network requests.
+The localisation checker enforces locale-schema parity, the complete literary corpus, Simplified-Chinese script data and line/stanza parity, generated `hreflang` metadata and the shared social/structured-data contract. The accessibility checker covers landmark and heading structure, accessible names, labelled controls, skip-link targets, keyboard-order hazards and reading-preference controls. `publishedcheck.py` reads the generated pages as a reader or a crawler meets them: excerpts end between words, no two indexable pages share a title or description, live pages skip retired addresses, essays carry their dates and a citation, the sitemaps agree, works are named by the library, and every line of copy is shown somewhere. The site checker verifies local links and fragments, image/CSS assets, duplicate IDs, image alt text, document language, titles, viewport metadata and valid JSON-LD without making network requests.
 
 Browser QA is pinned in `package-lock.json`. After `npm ci`, run:
 
@@ -154,7 +154,7 @@ The default layout uses progressive enhancement rather than device-specific temp
 - project-number rails and chronology dates use intrinsic sizing (`max-content` / `minmax()`) instead of fixed character assumptions;
 - Writing, Research, Photography, Profile and the long-form essay use named size containers and `@container` rules for reflow;
 - component type and spacing can use `cqi` so they respond to the component's own width rather than the browser viewport;
-- titles and display decks use balanced wrapping, prose follows natural line filling, source poem lines retain their explicit breaks, and German/French/Russian prose may hyphenate automatically while headings and metadata do not;
+- titles and display decks use balanced wrapping, prose follows natural line filling, source poem lines retain their explicit breaks, German/French/Russian prose may hyphenate automatically while headings and metadata do not, and Japanese prose breaks between phrases (`word-break: auto-phrase`) in the browsers that can;
 - directional spacing uses logical properties (`inline-start` / `inline-end`);
 - `:has()` is used only as progressive enhancement for content-aware spacing;
 - below-the-fold sections use `content-visibility: auto` with generic remembered intrinsic sizes, not locale-specific height equations;
