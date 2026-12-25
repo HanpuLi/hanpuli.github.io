@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-GB">
+  <title>Hanpu Li</title>
+  <subtitle>Hanpu Li is a writer and researcher in London working across film criticism, poetry, photography, spatial evidence and small software systems.</subtitle>
+  <id>https://hanpuli.github.io/</id>
+  <link rel="alternate" type="text/html" href="https://hanpuli.github.io/"/>
+  <link rel="self" type="application/atom+xml" href="https://hanpuli.github.io/feed.xml"/>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <author><name>Hanpu Li</name><uri>https://hanpuli.github.io/</uri></author>
+  <entry>
+    <title>Turning Damp</title>
+    <id>https://hanpuli.github.io/poetry/turning-damp-2026/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/turning-damp-2026/"/>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>After the winter solstice, each night longer than the last</summary>
+  </entry>
+  <entry>
+    <title>The Flying Crow</title>
+    <id>https://hanpuli.github.io/poetry/feiwu-20261206/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/feiwu-20261206/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>The brocade feast is loud; half the pipes and strings drift into my hut.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Pusaman · In the manner of the Huajian songs</title>
+    <id>https://hanpuli.github.io/poetry/pusaman-20261021/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/pusaman-20261021/"/>
+    <published>2026-10-21T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>At one dressing case, each coils the other’s cloud of hair, and the coils droop; the weeping make-up need not wait for real pearls to smear it.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Huanxisha · 2026</title>
+    <id>https://hanpuli.github.io/poetry/huanxisha-20261020/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/huanxisha-20261020/"/>
+    <published>2026-10-20T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Long starved, the yuanchu phoenix; the bamboo seeds are gone.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Zhegutian · 2026.10.17</title>
+    <id>https://hanpuli.github.io/poetry/zhegutian-20261017/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/zhegutian-20261017/"/>
+    <published>2026-10-17T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>A slip of a note, holding frost, reaches the teeth; the blue-grey horse waits to set out, and fruit fills the carriage.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Yingtianchang · Calling Back</title>
+    <id>https://hanpuli.github.io/poetry/yingtianchang-20261008/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/yingtianchang-20261008/"/>
+    <published>2026-10-08T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Calling back, still I straighten the empty robe; the last warmth at its cuff stays on my fingers.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Manjianghong · 2026</title>
+    <id>https://hanpuli.github.io/poetry/manjianghong-rereading-202610/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/manjianghong-rereading-202610/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Turning the old verses again, I first recognise the strength I spent then.</summary>
+  </entry>
+  <entry>
+    <title>How Praise Assigns a Film to One Author</title>
+    <id>https://hanpuli.github.io/writing/hogg-auteur/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/writing/hogg-auteur/"/>
+    <published>2026-09-30T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="essay"/>
+    <summary>Six critical texts on Joanna Hogg show how praise turns described form into evidence of one author, building a continuity that can absorb her collaborators’ work.</summary>
+  </entry>
+  <entry>
+    <title>How Final e Made Different Histories Look Alike</title>
+    <id>https://hanpuli.github.io/writing/final-e-history/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/writing/final-e-history/"/>
+    <published>2026-09-30T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="essay"/>
+    <summary>A count of nine words in the PLAEME corpus shows final e crossing the historical division between short and inherited long vowels, so the modern reading rule cannot be projected back onto these written forms.</summary>
+  </entry>
+  <entry>
+    <title>One Carbon Number Cannot Do Two Jobs</title>
+    <id>https://hanpuli.github.io/writing/film-carbon-boundaries/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/writing/film-carbon-boundaries/"/>
+    <published>2026-09-30T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="essay"/>
+    <summary>A production inventory and an avoided-emissions estimate answer different questions; a saving against an unmade alternative cannot cancel the emissions a production has undertaken to count.</summary>
+  </entry>
+  <entry>
+    <title>The Listener Inside the Accent Score</title>
+    <id>https://hanpuli.github.io/writing/accent-profile/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/writing/accent-profile/"/>
+    <published>2026-09-30T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="essay"/>
+    <summary>An applied-linguistics essay on why an accent score also measures its listeners, and why every recommendation must say who is being asked to change.</summary>
+  </entry>
+  <entry>
+    <title>On Takashi Miike’s First Love</title>
+    <id>https://hanpuli.github.io/writing/first-love/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/writing/first-love/"/>
+    <published>2026-09-24T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="essay"/>
+    <summary>A long-form study of gender, obligation and genre form in Takashi Miike’s First Love, with close formal analysis and a published shot dataset.</summary>
+  </entry>
+  <entry>
+    <title>From Gears to Gasp</title>
+    <id>https://hanpuli.github.io/writing/trainspotting/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/writing/trainspotting/"/>
+    <published>2026-09-19T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="essay"/>
+    <summary>Trainspotting brings a tradition of working-class self-possession to a point where the self can no longer be securely distinguished from the forces it opposes.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Zhegutian · 2026.09.09</title>
+    <id>https://hanpuli.github.io/poetry/zhegutian-20260909/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/zhegutian-20260909/"/>
+    <published>2026-09-09T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Some nights, before the curtain, we trimmed the lamp together; a whole life talked through, and again it was the third watch.</summary>
+  </entry>
+  <entry>
+    <title>Two poems · 9 September 2026</title>
+    <id>https://hanpuli.github.io/poetry/september-2026/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/september-2026/"/>
+    <published>2026-09-09T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Two poems written on 9 September 2026.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Linjiangxian · 2026.09.09</title>
+    <id>https://hanpuli.github.io/poetry/linjiangxian-20260909/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/linjiangxian-20260909/"/>
+    <published>2026-09-09T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Shadow of the curtain, several nights of long talk; the first dew wetting the rail.</summary>
+  </entry>
+  <entry>
+    <title>A and B</title>
+    <id>https://hanpuli.github.io/poetry/jia-yi/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/jia-yi/"/>
+    <published>2026-06-09T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>One author, two voices. Read in the order of the sequence.</summary>
+  </entry>
+  <entry>
+    <title>The Roof Splits Open</title>
+    <id>https://hanpuli.github.io/poetry/roof-splits/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/roof-splits/"/>
+    <published>2025-02-06T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>The roof splits open. Inside the split there is ash.</summary>
+  </entry>
+  <entry>
+    <title>We have walked a little further again</title>
+    <id>https://hanpuli.github.io/poetry/a-little-further-2023/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/a-little-further-2023/"/>
+    <published>2023-10-03T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>perhaps, each has seen smoke beneath the lighthouse, snow inside the whirlpool</summary>
+  </entry>
+  <entry>
+    <title>Sorry</title>
+    <id>https://hanpuli.github.io/poetry/sorry-2022/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/sorry-2022/"/>
+    <published>2022-11-12T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Once Cold Dew has passed it is deep autumn</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Manjianghong · 2022</title>
+    <id>https://hanpuli.github.io/poetry/manjianghong-2022/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/manjianghong-2022/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>The old split barely sewn, spring wind again presses a guest to stay.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Mantingfang · Thinking of Chutan from afar</title>
+    <id>https://hanpuli.github.io/poetry/mantingfang-20191219/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/mantingfang-20191219/"/>
+    <published>2019-12-19T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>The wind’s pendants have just stilled; rain combs the morning hibiscus; letters knew the arch of the brows first.</summary>
+  </entry>
+  <entry>
+    <title>The River on the Moon</title>
+    <id>https://hanpuli.github.io/poetry/river-on-the-moon-2019/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/river-on-the-moon-2019/"/>
+    <published>2019-11-06T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Four in the morning. Outside the window.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Linjiangxian Yin · 2019.10.28</title>
+    <id>https://hanpuli.github.io/poetry/linjiangxianyin-20191028/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/linjiangxianyin-20191028/"/>
+    <published>2019-10-28T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>The enclosure cracks; the feast disperses; the bell hangs into evening—a moment’s stolen peace.</summary>
+  </entry>
+  <entry>
+    <title>Why write poems</title>
+    <id>https://hanpuli.github.io/poetry/why-write-poems-2019/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/why-write-poems-2019/"/>
+    <published>2019-02-05T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Because a wind blows past my ear The leaves rustle</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Queqiaoxian</title>
+    <id>https://hanpuli.github.io/poetry/queqiaoxian-20181222/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/queqiaoxian-20181222/"/>
+    <published>2018-12-22T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>No need for letters; I treasure the old things.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Fengrusong</title>
+    <id>https://hanpuli.github.io/poetry/fengrusong-20181102/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/fengrusong-20181102/"/>
+    <published>2018-11-02T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>At the hill pavilion, snow is about to fall; frost has already formed, yet the stubborn sun remains.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Chaozhongcuo</title>
+    <id>https://hanpuli.github.io/poetry/chaozhongcuo-20181023/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/chaozhongcuo-20181023/"/>
+    <published>2018-10-23T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Feather-gold combed into a blossom of hidden scent; the scent reaches the mirror and stops.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Linjiangxian · 2018.01.08</title>
+    <id>https://hanpuli.github.io/poetry/linjiangxian-20180108/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/linjiangxian-20180108/"/>
+    <published>2018-01-08T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Ferment and malt, salt and plum: no old recipe; dust comes, but has not rippled the fragrant stream.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Linjiangxian Yin · 2018</title>
+    <id>https://hanpuli.github.io/poetry/linjiangxianyin-2018/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/linjiangxianyin-2018/"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Halting, hurried; looking all around; the fragrant path of lingering; every touch, no fated bond.</summary>
+  </entry>
+  <entry>
+    <title>Has a summer come to mind?</title>
+    <id>https://hanpuli.github.io/poetry/summer-2017/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/summer-2017/"/>
+    <published>2017-11-06T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Has a summer come to mind? A poem by Hanpu Li, first written in November 2017 and revised in October 2026; complete English translation.</summary>
+  </entry>
+  <entry>
+    <title>I hear the wind and take it for rain</title>
+    <id>https://hanpuli.github.io/poetry/wind-and-rain-2017/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/wind-and-rain-2017/"/>
+    <published>2017-07-07T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>I hear the wind and take it for rain, at idle moments I think of you</summary>
+  </entry>
+</feed>

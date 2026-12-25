@@ -13,6 +13,7 @@ Standard library only; no network.
 from __future__ import annotations
 
 import collections
+import hashlib
 import html
 import json
 import re
@@ -25,11 +26,14 @@ from urllib.parse import unquote, urlsplit
 
 import zi_layout as Z
 from poetry_library import LANGS, Library
+from voucher_publication import PIXEL_META, pixel_characters
+import social_cards
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 BASE = "https://hanpuli.github.io"
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+ATOM = "{http://www.w3.org/2005/Atom}"
 LIB = Library(ROOT)
 LANGUAGES = json.loads((CONTENT / "languages.json").read_text(encoding="utf-8"))
 HTML_LANG = {item["id"]: item["html_lang"] for item in LANGUAGES}
@@ -424,6 +428,84 @@ def unused_originals_are_not_published() -> list[str]:
     return ["assets/site-mark.svg: a bitmap original no page uses is published"] if (ROOT / "assets/site-mark.svg").exists() else []
 
 
+# ── feed ──
+def feed_carries_every_essay_and_poem() -> list[str]:
+    """One entry a page, newest first, with the page's own title and description; every page points to the feed."""
+    path = ROOT / "feed.xml"
+    if not path.is_file():
+        return ["feed.xml: missing"]
+    errors, entries = [], list(ET.parse(path).getroot().iter(ATOM + "entry"))
+    listed = [entry.find(ATOM + "link").get("href") for entry in entries]
+    wanted = {f"{BASE}/{rel(page).removesuffix('index.html')}": source for page, source in INDEXABLE.items()
+              if re.fullmatch(r"(poetry|writing)/(?!chronology/)[^/]+/index\.html", rel(page))}
+    errors += [f"feed.xml: {url} is missing" for url in sorted(set(wanted) - set(listed))]
+    errors += [f"feed.xml: {url} is not an indexable essay or poem page" for url in sorted(set(listed) - set(wanted))]
+    errors += [f"feed.xml: {url} appears {count} times" for url, count in collections.Counter(listed).items() if count > 1]
+    stamps = [node.text for node in ET.parse(path).getroot().iter() if node.tag in (ATOM + "published", ATOM + "updated")]
+    errors += [f"feed.xml: {stamp!r} is not a full date" for stamp in stamps if not re.fullmatch(r"\d{4}-\d\d-\d\dT00:00:00Z", stamp)]
+    days = [entry.findtext(ATOM + "published") for entry in entries if entry.find(ATOM + "published") is not None]
+    if days != sorted(days, reverse=True):
+        errors.append("feed.xml: the newest entry does not come first")
+    for url, entry in zip(listed, entries):
+        source = wanted.get(url, "")
+        title = html.unescape((re.search(r"<title>(.*?)</title>", source, re.S) or ["", ""])[1]).removesuffix(" · Hanpu Li")
+        described = html.unescape((re.search(r'<meta name="description" content="([^"]*)"', source) or ["", ""])[1])
+        if source and (entry.findtext(ATOM + "title"), entry.findtext(ATOM + "summary")) != (title, described):
+            errors.append(f"feed.xml: {url} is not titled and described as its page is")
+        if entry.findtext(ATOM + "updated") < (entry.findtext(ATOM + "published") or ""):
+            errors.append(f"feed.xml: {url} was updated before it was published")
+    link = '<link rel="alternate" type="application/atom+xml" title="Hanpu Li" href="/feed.xml">'
+    unlinked = [rel(page) for page, source in INDEXABLE.items() if 'property="og:site_name"' in source and link not in source]
+    return errors + [f"{name}: does not point to the feed" for name in unlinked]
+
+
+# ── social cards ──
+def every_page_has_its_own_card() -> list[str]:
+    """A card for each home page, essay, section and poem, drawn from the words and pictures that stand there now."""
+    recorded, wanted = json.loads((ROOT / social_cards.MANIFEST).read_text(encoding="utf-8")), social_cards.cards()
+    again = "; run tools/build_social_cards.py"
+    errors = [f"{name}: the card is not drawn from the present page{again} {name}" for name, markup in wanted.items() if recorded.get(name) != social_cards.address(name, markup)]
+    folder = ROOT / "assets/social"
+    files = {path.relative_to(folder).as_posix() for path in folder.rglob("*.*") if path.suffix != ".json"}
+    listed = {address.split("?")[0] for address in recorded.values()}
+    errors += [f"assets/social/{name}: missing{again}" for name in sorted(listed - files)] + [f"assets/social/{name}: belongs to no page" for name in sorted(files - listed)]
+    errors += [f"assets/social/{name}: is larger than 300 KB" for name in sorted(listed & files) if (folder / name).stat().st_size > 300 * 1024]
+    for route in social_cards.poem_pages():
+        quoted = re.search(r'<div class="big">(.*)</div></div><div class="brand">', wanted[f"poetry/{route}"], re.S)[1]
+        if social_cards.WHOLE_POEM and social_cards.letters(re.sub(r"<[^>]+>", "", quoted)) != social_cards.poem_text(route):
+            errors.append(f"poetry/{route}: the card does not quote the poem letter for letter")
+    errors += [f"{name}: shows photograph 08, which is licensed for the photographs page alone" for name, markup in wanted.items() if "photos/08" in markup]
+    for page, source in INDEXABLE.items():
+        found = re.search(r'<meta property="og:image" content="([^"]*)"', source)
+        if not found:
+            continue
+        parts = rel(page).split("/")
+        locale = parts.pop(0) if parts[0] in LANGS else "en"
+        name = {"index.html": f"home-{locale}", "poetry": "poetry", "writing": parts[1] if len(parts) > 2 else ""}.get(parts[0], parts[0].removesuffix(".html"))
+        if parts[0] == "poetry" and len(parts) > 2 and f"poetry/{parts[1]}" in wanted:
+            name = f"poetry/{parts[1]}"
+        if found[1] != f"{BASE}/assets/social/{recorded.get(name)}":
+            errors.append(f"{rel(page)}: shows {found[1].removeprefix(BASE)}, not the card {name}")
+    return errors
+
+
+# ── what the shop prints ──
+def small_pixel_faces_carry_the_catalogue() -> list[str]:
+    meta = ROOT / PIXEL_META
+    if not meta.is_file():
+        return [f"{PIXEL_META}: missing"]
+    errors, faces = [], json.loads(meta.read_text(encoding="utf-8"))["faces"]
+    printed = pixel_characters(json.loads((CONTENT / "poetry-voucher-app/editions.json").read_text(encoding="utf-8")))
+    for name, characters in printed.items():
+        face = faces[name]
+        lacking = characters - set(face["characters"]) - set(face["absent"])
+        if lacking:
+            errors.append(f"{face['file']}: the catalogue prints {''.join(sorted(lacking))}; run tools/rebuild-pixel-fonts.py")
+        if hashlib.sha256((ROOT / "assets/fonts" / face["file"]).read_bytes()).hexdigest() != face["sha256"]:
+            errors.append(f"{face['file']}: is not the file {PIXEL_META} describes")
+    return errors
+
+
 RULES = (
     excerpts_end_between_words,
     titles_and_descriptions_are_distinct,
@@ -443,6 +525,9 @@ RULES = (
     privacy_page_has_a_contact,
     repository_holds_no_local_paths,
     unused_originals_are_not_published,
+    feed_carries_every_essay_and_poem,
+    every_page_has_its_own_card,
+    small_pixel_faces_carry_the_catalogue,
 )
 
 

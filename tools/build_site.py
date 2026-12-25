@@ -60,15 +60,8 @@ CHINESE_LOCALES = {"zh", "zh-hans"}
 BASE_URL = IDENTITY["site_url"].rstrip("/")
 PERSON_ID = f"{BASE_URL}/#person"
 WEBSITE_ID = f"{BASE_URL}/#website"
-ICON_VERSION = "20261008a"
-SOCIAL_IMAGES = {
-    "site": ("assets/social/site.png", 1200, 630, "image/png"),
-    "ci": ("assets/social/ci.png", 1200, 630, "image/png"),
-    "shi": ("assets/social/shi.png", 1200, 630, "image/png"),
-    "about": ("assets/social/about.png", 1200, 630, "image/png"),
-    "contexts": ("assets/social/contexts.png", 1200, 630, "image/png"),
-    "poetry-voucher": ("assets/social/poetry-voucher.png", 1200, 630, "image/png"),
-}
+ICON_VERSION = "20261225a"
+SOCIAL_CARDS = json.loads((ROOT / "assets/social/cards.json").read_text(encoding="utf-8"))
 
 
 class BuildError(RuntimeError):
@@ -364,6 +357,11 @@ def icon_links() -> str:
     )
 
 
+def social_card(name: str) -> str:
+    """The address of a social card.  It carries the card's digest, so a card drawn anew is fetched anew."""
+    return f"{BASE_URL}/assets/social/{SOCIAL_CARDS.get(name, name + '.png')}"
+
+
 def social_meta_html(
     *,
     locale_id: str,
@@ -372,9 +370,6 @@ def social_meta_html(
     url: str,
     image_url: str,
     image_alt: str,
-    width: int,
-    height: int,
-    image_type: str,
     og_type: str,
 ) -> str:
     lang = LANG_BY_ID[locale_id]
@@ -389,9 +384,9 @@ def social_meta_html(
         f'<meta property="og:title" content="{title_attr}">',
         f'<meta property="og:description" content="{description_attr}">',
         f'<meta property="og:image" content="{image_attr}">',
-        f'<meta property="og:image:type" content="{html.escape(image_type, quote=True)}">',
-        f'<meta property="og:image:width" content="{width}">',
-        f'<meta property="og:image:height" content="{height}">',
+        f'<meta property="og:image:type" content="image/{"jpeg" if ".jpg?" in image_url else "png"}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{alt_attr}">',
         f'<meta property="og:url" content="{url_attr}">',
         f'<meta property="og:locale" content="{html.escape(lang["og_locale"], quote=True)}">',
@@ -407,6 +402,7 @@ def social_meta_html(
         f'<meta name="twitter:description" content="{description_attr}">',
         f'<meta name="twitter:image" content="{image_attr}">',
         f'<meta name="twitter:image:alt" content="{alt_attr}">',
+        f'<link rel="alternate" type="application/atom+xml" title="{html.escape(IDENTITY["primary_name"], quote=True)}" href="/feed.xml">',
     ])
     return "\n".join(lines)
 
@@ -645,12 +641,10 @@ def render_summer_page(locale_id: str, locale: dict[str, Any], template: str) ->
     poem_title = source.splitlines()[0]
     title = f'{poem_title} · {IDENTITY["primary_name"]}'
     absolute = BASE_URL + summer_page_path(locale_id)
-    photo_path, width, height, kind = SOCIAL_IMAGES["site"]
-    image_url = f"{BASE_URL}/{photo_path}"
+    image_url = social_card(f"poetry/{SUMMER_SLUG}")
     meta = social_meta_html(
         locale_id=locale_id, title=title, description=copy["description"],
-        url=absolute, image_url=image_url, image_alt=title,
-        width=width, height=height, image_type=kind, og_type="article",
+        url=absolute, image_url=image_url, image_alt=title, og_type="article",
     )
     poems = PoetryPages(sys.modules[__name__])
     structured = structured_data_html(
@@ -780,10 +774,14 @@ def font_preloads(locale_id: str, page: str) -> str:
         ])
     else:
         fonts.append("courier-prime-latin-400.woff2")
+        # The home pages are set in the small home faces alone; every other page also needs the full one.
         if locale_id in {"zh", "zh-hans"}:
-            fonts.append("hanpu-chinese.woff2")
+            own = "hant" if locale_id == "zh" else "hans"
+            fonts.extend(f"hanpu-chinese-home{part}.woff2" for part in ("", "-shared", f"-{own}"))
+            fonts.extend(["hanpu-chinese.woff2"] * (page != "index"))
         elif locale_id == "ja":
-            fonts.extend(["shippori-mincho-common.woff2", "shippori-mincho-subset.woff2"])
+            fonts.extend(["shippori-mincho-common.woff2", "shippori-mincho-home.woff2"])
+            fonts.extend(["shippori-mincho-subset.woff2"] * (page != "index"))
     return "\n".join(
         f'<link rel="preload" as="font" type="font/woff2" href="{prefix}assets/fonts/{name}" crossorigin>'
         for name in fonts
@@ -951,39 +949,34 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
     if page == "index":
         meta_title = locale["home"]["meta_title"]
         meta_description = locale["home"]["meta_description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["site"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card(f"home-{locale_id}")
         social_alt = meta_title
         og_type = "website"
         page_kind = "index"
     elif page == "poetry-voucher":
         meta_title = POETRY_VOUCHER[locale_id]["title"] + " · Hanpu Li"
         meta_description = POETRY_VOUCHER[locale_id]["description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["poetry-voucher"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("poetry-voucher")
         social_alt = meta_title
         og_type, page_kind = "article", "poetry-voucher"
     elif page == "about":
         meta_title = about["meta_title"]
         meta_description = about["meta_description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["about"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("about")
         social_alt = meta_title
         og_type = "website"
         page_kind = "about"
     elif page == "contexts":
         meta_title = CONTEXTS[locale_id]["meta_title"]
         meta_description = CONTEXTS[locale_id]["meta_description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["contexts"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("contexts")
         social_alt = meta_title
         og_type = "website"
         page_kind = "contexts"
     elif page == "photographs":
         meta_title = f'{locale["home"]["sections"]["photo"]["title"]} · {IDENTITY["primary_name"]}'
         meta_description = locale["home"]["photos"]["note"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["site"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("photographs")
         social_alt = meta_title
         og_type = "website"
         page_kind = "photographs"
@@ -992,7 +985,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         meta_description = ""
         social_image = ""
         social_alt = ""
-        social_width, social_height, social_type = 0, 0, ""
         og_type = "website"
         page_kind = "index"
 
@@ -1005,9 +997,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
             url=canonical,
             image_url=social_image,
             image_alt=social_alt,
-            width=social_width,
-            height=social_height,
-            image_type=social_type,
             og_type=og_type,
         )
         if page != "404"
@@ -1254,9 +1243,10 @@ def photograph_ratios(css: str) -> str:
     return before + start + ratio_css() + "\n" + end + after
 
 
-def build_sitemaps(check: bool) -> list[Path]:
+def build_sitemaps(check: bool) -> tuple[list[Path], dict[str, str]]:
     """sitemap.xml with every indexable address, the same entries by language, and their index.
-    An entry is dated by the last change to the page's text, so this runs once all pages are written."""
+    An entry is dated by the last change to the page's text, so this runs once all pages are written.
+    Returns the files that changed, and the day each address last changed."""
     def variants(path_for: Any) -> dict[str, str]:
         return {lid: BASE_URL + path_for(lid) for lid in LANG_BY_ID}
 
@@ -1298,7 +1288,48 @@ def build_sitemaps(check: bool) -> list[Path]:
             changed.append(target)
             if not check:
                 target.write_text(content, encoding="utf-8")
-    return changed
+    return changed, modified
+
+
+def build_feed(check: bool, modified: dict[str, str]) -> list[Path]:
+    """feed.xml: each essay and each page of poems once, with the title, description and dates the page itself carries."""
+    opened = {POETRY.path(group["route"]): group["dates"]["start"] for group in POETRY.collections.values()}
+    listings = {POETRY.path(""), POETRY.path("chronology")}
+    entries = []
+    for url, changed_on in modified.items():
+        path = url.removeprefix(BASE_URL)
+        if path in listings or not re.fullmatch(r"/(poetry|writing)/[^/]+/", path):
+            continue
+        source = (ROOT / page_dates.page_file(url)).read_text(encoding="utf-8")
+        title = html.unescape(re.search(r"<title>(.*?)</title>", source, re.S)[1]).removesuffix(f" · {IDENTITY['primary_name']}")
+        summary = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', source)[1])
+        dated = {key: value for node in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)[1])["@graph"]
+                 for key, value in node.items() if key.startswith("date")}
+        written = dated.get("datePublished") or dated.get("dateCreated") or opened[path]
+        entries.append((written, url, title, max(written, dated.get("dateModified", changed_on)), summary, "essay" if path.startswith("/writing/") else "poem"))
+    entries.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
+
+    def text(value: str) -> str:
+        return html.escape(value, quote=False)
+
+    home = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', (ROOT / "index.html").read_text(encoding="utf-8"))[1])
+    name, midnight = text(IDENTITY["primary_name"]), "T00:00:00Z"
+    rows = ['<?xml version="1.0" encoding="UTF-8"?>', f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{LANG_BY_ID[ROOT_LOCALE]["html_lang"]}">',
+            f"  <title>{name}</title>", f"  <subtitle>{text(home)}</subtitle>", f"  <id>{BASE_URL}/</id>",
+            f'  <link rel="alternate" type="text/html" href="{BASE_URL}/"/>', f'  <link rel="self" type="application/atom+xml" href="{BASE_URL}/feed.xml"/>',
+            f"  <updated>{max(entry[3] for entry in entries)}{midnight}</updated>", f"  <author><name>{name}</name><uri>{BASE_URL}/</uri></author>"]
+    for written, url, title, updated, summary, kind in entries:
+        # A poem dated only to its year or month keeps its place in the order and states no day.
+        published = [f"    <published>{written}{midnight}</published>"] * (len(written) == 10)
+        rows += ["  <entry>", f"    <title>{text(title)}</title>", f"    <id>{url}</id>", f'    <link rel="alternate" type="text/html" href="{url}"/>',
+                 *published, f"    <updated>{updated}{midnight}</updated>",
+                 f'    <category term="{kind}"/>', f"    <summary>{text(summary)}</summary>", "  </entry>"]
+    target, content = ROOT / "feed.xml", "\n".join([*rows, "</feed>", ""])
+    if target.exists() and target.read_text(encoding="utf-8") == content:
+        return []
+    if not check:
+        target.write_text(content, encoding="utf-8")
+    return [target]
 
 
 def build(check: bool = False) -> list[Path]:
@@ -1325,7 +1356,7 @@ def build(check: bool = False) -> list[Path]:
         raise BuildError("essay registry must retain the trainspotting route")
     for item in ESSAY_REGISTRY:
         missing_fields = [
-            field for field in ("slug", "title", "source", "metadata", "social_image", "published", "revised")
+            field for field in ("slug", "title", "source", "metadata", "published", "revised")
             if not isinstance(item.get(field), str) or not item[field].strip()
         ]
         if missing_fields:
@@ -1427,8 +1458,6 @@ def build(check: bool = False) -> list[Path]:
     for essay in ESSAY_REGISTRY:
         slug = essay["slug"]
         essay_body = essay_article((CONTENT / essay["source"]).read_text(encoding="utf-8"), essay)
-        social_path = essay["social_image"]
-        social_width, social_height = png_dimensions(ROOT / social_path)
         for lid, locale in locales.items():
             lang = LANG_BY_ID[lid]
             essay_copy = ESSAY_METADATA[slug][lid]
@@ -1440,11 +1469,8 @@ def build(check: bool = False) -> list[Path]:
                 title=essay_title,
                 description=description,
                 url=essay_url,
-                image_url=f"{BASE_URL}/{social_path}",
+                image_url=social_card(slug),
                 image_alt=essay_title,
-                width=social_width,
-                height=social_height,
-                image_type="image/png",
                 og_type="article",
             )
             essay_structured_data = structured_data_html(
@@ -1453,7 +1479,7 @@ def build(check: bool = False) -> list[Path]:
                 title=essay_title,
                 description=description,
                 url=essay_url,
-                image_url=f"{BASE_URL}/{social_path}",
+                image_url=social_card(slug),
                 extra={"datePublished": essay["published"], "dateModified": essay["revised"]},
             )
             note = essay_copy["language_note"].strip()
@@ -1527,6 +1553,12 @@ def build(check: bool = False) -> list[Path]:
                     for name in ('gallery.js', 'i18n.js', 'editions.json', 'studio.css', 'shop.js', 'shop-copy.js', 'shop.css', 'accessibility.css', 'order-reading.js', 'order-core.js', 'h10-print.js', 'retired-studio.js')]
     for source, target in app_sources:
         data = source.read_bytes()
+        if target.name == 'shop.html':
+            works = json.loads((CONTENT / 'poetry-voucher-app/editions.json').read_text(encoding='utf-8'))['works']
+            empty, spaces = b'aria-labelledby="catalogue-heading"></nav>', b'<span class="collection-space"></span>' * len({work['shelf'] for work in works})
+            if data.count(empty) != 1:
+                raise BuildError('shop template: the collection picker changed')
+            data = data.replace(empty, empty.replace(b'</nav>', spaces + b'</nav>'))
         if target.name == 'order.html':
             data = data.replace(b'data-page="shop"', b'data-page="order"').replace(b'<div id="shop-front">', b'<div id="shop-front" hidden>').replace(b'aria-labelledby="order-heading" hidden', b'aria-labelledby="order-heading"').replace(b'/poetry-voucher/shop.html">\n<link rel="stylesheet"', b'/poetry-voucher/order.html">\n<link rel="stylesheet"')
         if target.name == 'edition.html':
@@ -1594,8 +1626,8 @@ def build(check: bool = False) -> list[Path]:
     from voucher_publication import build_publication
     changed.extend(build_publication(ROOT, check=check))
     changed.extend(build_first_love_pages(ROOT, check=check))
-    changed.extend(build_sitemaps(check))
-    return changed
+    sitemaps, modified = build_sitemaps(check)
+    return changed + sitemaps + build_feed(check, modified)
 
 
 def main() -> int:

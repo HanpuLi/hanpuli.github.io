@@ -5,7 +5,6 @@
       "title": "From Gears to Gasp",
       "source": "essays/trainspotting.inc",
       "metadata": "essay-trainspotting.json",
-      "social_image": "assets/social/trainspotting.png",
       "published": "2026-09-19",
       "revised": "2026-12-10"
     },
@@ -14,7 +13,6 @@
       "title": "How Praise Assigns a Film to One Author",
       "source": "essays/hogg-auteur.inc",
       "metadata": "essay-hogg.json",
-      "social_image": "assets/social/hogg-auteur.png",
       "published": "2026-09-30",
       "revised": "2026-12-10"
     },
@@ -23,7 +21,6 @@
       "title": "One Carbon Number Cannot Do Two Jobs",
       "source": "essays/film-carbon-boundaries.inc",
       "metadata": "essay-film-carbon.json",
-      "social_image": "assets/social/film-carbon-boundaries.png",
       "published": "2026-09-30",
       "revised": "2026-12-10"
     },
@@ -32,7 +29,6 @@
       "title": "The Listener Inside the Accent Score",
       "source": "essays/accent-profile.inc",
       "metadata": "essay-accent-profile.json",
-      "social_image": "assets/social/accent-profile.png",
       "published": "2026-09-30",
       "revised": "2026-12-10"
     },
@@ -41,7 +37,6 @@
       "title": "How Final e Made Different Histories Look Alike",
       "source": "essays/final-e-history.inc",
       "metadata": "essay-final-e.json",
-      "social_image": "assets/social/final-e-history.png",
       "published": "2026-09-30",
       "revised": "2026-12-10"
     }

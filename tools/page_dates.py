@@ -2,9 +2,9 @@
 """When each published page last changed for its reader, and how a date is written.
 
 ``content/page-dates.json`` records, for every address in the sitemap, a digest of the
-page's reading text and the day that text last changed.  Navigation, reading controls
-and layout are left out, so a new stylesheet or a new neighbour in "previous / next"
-does not make an old poem look revised.  build_site.py refreshes an entry when the text
+page's reading text and the day that text last changed.  Navigation, reading controls,
+layout and the printed build number are left out, so a new stylesheet or a new neighbour
+in "previous / next" does not make an old poem look revised.  build_site.py refreshes an entry when the text
 changes; ``--check`` therefore fails when a page was edited without its date.
 
 The first ledger was filled from the repository's history:
@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "content/page-dates.json"
 SITE = "https://hanpuli.github.io"
 UNREAD = r"<(nav|script|style|template|button|iframe|svg|noscript)\b.*?</\1>"
+BUILD_NUMBER = r"pv-render-[0-9a-f]+"  # the Poetry Voucher page prints which files made it
 MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
     "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
@@ -59,7 +60,8 @@ def digest(source: str) -> str:
     """A digest of what the page says, not of how it is set."""
     body = re.search(r"<main\b.*?</main>", source, re.S)
     words = re.sub(UNREAD, " ", body[0] if body else source, flags=re.S)
-    words = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", words)).split())
+    words = re.sub(BUILD_NUMBER, " ", html.unescape(re.sub(r"<[^>]+>", " ", words)))
+    words = " ".join(words.split())
     return hashlib.sha256(words.encode("utf-8")).hexdigest()[:16]
 
 

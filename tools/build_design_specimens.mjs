@@ -16,7 +16,9 @@ try{
  for(const locale of ['en','zh','zh-hans','ja','de','fr','ru']){
   const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1,colorScheme:'light'});
   const route=locale==='en'?'/':`/${locale}/`;
-  await page.goto(base+route);await page.addStyleTag({content:'*{content-visibility:visible!important}'});await page.evaluate(()=>document.fonts.ready);
+  // Published images show the page as it is in the repository, whoever takes them, wherever, and with whatever scrollbars.
+  await page.route(url=>url.origin!==base,r=>r.abort());
+  await page.goto(base+route);await page.addStyleTag({content:'html{scrollbar-gutter:auto!important}*{content-visibility:visible!important}'});await page.evaluate(()=>document.fonts.ready);
   const result={route,views:{},type:[]};
   for(const width of [1440,390]){
    await page.setViewportSize({width,height:1100});const node=page.locator('.z-feature');await node.scrollIntoViewIfNeeded();

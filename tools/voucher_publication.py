@@ -7,6 +7,22 @@ import hashlib
 import json
 import re
 
+PIXEL_META = "assets/fonts/fusion-pixel-catalogue.meta.json"
+PIXEL_FACE = {"zh-Hans": "zh-hans", "ja": "ja", "en": "latin", "de": "latin", "fr": "latin", "ru": "latin"}
+ASCII = {chr(code) for code in range(0x20, 0x7F)}
+LATIN = {chr(code) for first, last in ((0xA0, 0x17F), (0x401, 0x45F), (0x2010, 0x2026)) for code in range(first, last + 1)} | set("‹›€№")
+
+
+def pixel_characters(catalogue):
+    """The characters the shop prints in each pixel face; gallery.js sets the same strings in the same faces."""
+    faces = {"zh-hk": set("李函璞"), "zh-hans": set("李函璞"), "ja": set(), "latin": set(LATIN)}
+    for work in catalogue["works"]:
+        faces["zh-hk"] |= set(work["title"] + work["poem"] + work["edition"])
+        faces["zh-hans"] |= set(work["edition"])
+        for locale, text in work["translations"].items():
+            faces[PIXEL_FACE[locale]] |= set(text["title"] + text["body"])
+    return {name: (characters | ASCII) - {"\n"} for name, characters in faces.items()}
+
 
 def publication_data(root):
     app = root / "content" / "poetry-voucher-app"
@@ -15,8 +31,8 @@ def publication_data(root):
         "studio.css", "shop.css", "accessibility.css",
     )]
     paths.append(root / "templates" / "poetry-voucher-shop.html")
-    css = (app / "studio.css").read_text(encoding="utf-8")
-    for relative in sorted(set(re.findall(r"/assets/fonts/[^\s)'\"]+", css))):
+    used = "".join((app / name).read_text(encoding="utf-8") for name in ("studio.css", "gallery.js"))
+    for relative in sorted(set(re.findall(r"/assets/fonts/[^\s)'\"]+", used))):
         paths.append(root / relative.lstrip("/"))
     hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
               for path in sorted(set(paths))}

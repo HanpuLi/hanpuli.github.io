@@ -297,6 +297,22 @@ const bitmapFaces=Object.freeze({'zh-Hant':'FusionPixelZhHK','zh-Hans':'FusionPi
 function bitmapFace(locale){return bitmapFaces[locale]||bitmapFaces.en;}
 function bitmapFamily(locale){return `${bitmapFace(locale)}, sans-serif`;}
 function isBitmapFamily(family){return family.startsWith('FusionPixel');}
+// The pixel faces in studio.css hold what the catalogue prints. An order saved in this tab before the
+// catalogue changed may hold another character; the whole face then joins its family.
+const wholePixelFaces=Object.freeze({FusionPixelZhHK:'/assets/fonts/fusion-pixel-12px-zh-hk.woff2',FusionPixelZhHans:'/assets/fonts/fusion-pixel-12px-zh-hans.woff2',FusionPixelJa:'/assets/fonts/fusion-pixel-12px-ja.woff2',FusionPixelLatin:'/assets/fonts/fusion-pixel-12px-latin.woff2'}),joinedPixelFaces=new Set();
+let cataloguePrint;
+function printedByCatalogue(text){
+  cataloguePrint||=new Set(works.flatMap(work=>[work.title,work.poem,work.author,work.edition,work.source_url,...Object.values(work.translations).flatMap(item=>[item.title,item.body])]).join('')+'李函璞');
+  return [...text].every(char=>char<'\u007f'||cataloguePrint.has(char));
+}
+// Load the faces a sheet of paper is about to be drawn with, and no others.
+async function loadPaperFonts(font,locales,text){
+  const load=(family,style='')=>document.fonts.load(`${style}${TYPE_CONFIG.defaultSize}px "${family}"`,text);
+  if(font==='site'){await Promise.all([...['EB','ShipCommon','Ship','HanpuGap','Hanpu Chinese Common','Hanpu Chinese'].map(family=>load(family)),load('EB','italic ')]);return;}
+  const faces=[...new Set([...locales,'en'].map(bitmapFace))];
+  if(!printedByCatalogue(text))for(const face of faces)if(!joinedPixelFaces.has(face)){joinedPixelFaces.add(face);document.fonts.add(new FontFace(face,`url("${wholePixelFaces[face]}")`));}
+  await Promise.all(faces.map(face=>load(face)));
+}
 function receiptReference(created,entropy){
   const parts=Object.fromEntries(new Intl.DateTimeFormat(RECEIPT_CONFIG.locale,{timeZone:RECEIPT_CONFIG.timeZone,year:'2-digit',month:'2-digit',day:'2-digit'}).formatToParts(created).filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
   let suffix=0;
@@ -582,15 +598,7 @@ async function generate(event){
     if(!['bitmap','site'].includes(spec.font)||!typeSizes(spec.font).includes(size))throw Error('不支援的字號。');
     const random=new Uint8Array(4);crypto.getRandomValues(random);spec.ref=receiptReference(spec.created,random);
     const fontSample=spec.poem+spec.title+spec.author+(work?.edition||'')+selected.map(item=>item.title+item.body).join('')+'李函璞';
-    const pixelLoads=new Set();
-    if(spec.font==='bitmap')pixelLoads.add(bitmapFace(spec.locale));
-    if(spec.font==='bitmap')selected.forEach(item=>pixelLoads.add(bitmapFace(item.locale)));
-    if(spec.original)pixelLoads.add(bitmapFace('zh-Hant'));
-    await Promise.all([
-      ...['EB','Courier','ShipCommon','Ship','HanpuGap','Hanpu Chinese Common','Hanpu Chinese','FusionPixelLatin'].map(f=>document.fonts.load(`${TYPE_CONFIG.defaultSize}px "${f}"`,fontSample)),
-      ...[...pixelLoads].map(f=>document.fonts.load(`${TYPE_CONFIG.defaultSize}px ${f}`,fontSample))
-    ]);
-    await document.fonts.load(`italic ${TYPE_CONFIG.translation}px EB`);
+    await loadPaperFonts(spec.font,[spec.locale,...selected.map(item=>item.locale)],fontSample);
     // A shop proof only needs live paper imagery; checkout builds the actual PDF.
     const result=render(spec),png=shop?null:await new Promise(resolve=>result.full.toBlob(resolve,'image/png'));
     if(revision!==currentRevision){message('排版時內容已改動，請再製作一次。');return;}

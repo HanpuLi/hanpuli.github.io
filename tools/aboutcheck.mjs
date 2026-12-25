@@ -31,6 +31,8 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
 let browser;
 const rows=[], failures=[];
+// A new width or reading style is measured once the page has been laid out in it.
+const settled=page=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
 try{
   if(capture)await mkdir(capture,{recursive:true});
   browser=await chromium.launch({headless:true});
@@ -78,7 +80,7 @@ try{
         assert.equal(await page.locator('.pv-tariff').innerText().then(s=>(s.match(/£1\.99/g)||[]).length),2);
       }
       for(const width of [320,390,520,768,900,1024,1440]){
-        await page.setViewportSize({width,height:1000});
+        await page.setViewportSize({width,height:1000});await settled(page);
         const geometry=await page.evaluate(()=>{
           const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
           const clipped=[...document.querySelectorAll('.page-nav a,:is(.page-languages,.z-langs) a,.pv-contents a,.editorial-section h2,.pv-tariff dd,.pv-implementation li strong,.pv-implementation-meta dd,.pv-implementation-links a,.design-atlas h3,.design-atlas h4,.plate-metrics dd,.plate-type-metrics dd')]
@@ -98,7 +100,7 @@ try{
         rows.push({locale,kind,width,...geometry,ink:ink.measurements});
       }
       for(const width of [390,1440]){
-        await page.setViewportSize({width,height:1000});
+        await page.setViewportSize({width,height:1000});await settled(page);
         const scan=await new AxeBuilder({page}).analyze();
         if(scan.violations.length)failures.push({locale,kind,width,axe:scan.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
       }
@@ -106,6 +108,7 @@ try{
       await page.setViewportSize({width:390,height:1000});
       // Style stress, separate from the interactive reading-controls checks in browsercheck.
       await page.evaluate(()=>{for(const option of ['sans','large','spacing','measure','simple','contrast'])document.documentElement.setAttribute('data-reading-'+option,'');});
+      await settled(page);
       const stress=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
       if(stress>1)failures.push({locale,kind,stressOverflow:stress});
       await page.evaluate(()=>{for(const option of ['sans','large','spacing','measure','simple','contrast'])document.documentElement.removeAttribute('data-reading-'+option);});

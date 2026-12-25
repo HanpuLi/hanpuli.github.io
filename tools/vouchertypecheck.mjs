@@ -114,7 +114,8 @@ try{
     await page.locator(`#ui-locale [data-locale="${locale}"]`).click();
     const rendered=await page.evaluate(async({locale,text,specimen})=>{
       const family=bitmapFace(locale);
-      await document.fonts.load(`${TYPE_CONFIG.defaultSize}px ${family}`,text);
+      // Several of these characters are in no poem of the catalogue: the whole face has to join the small one.
+      await loadPaperFonts('bitmap',[locale],text);
       let probe=document.getElementById('font-audit');
       if(!probe){probe=document.createElement('span');probe.id='font-audit';document.body.append(probe);}
       probe.style.cssText='position:fixed;top:0;left:0;z-index:9999;background:white;color:black;font:'+TYPE_CONFIG.defaultSize+'px '+bitmapFamily(locale);

@@ -1,6 +1,6 @@
 # Site icon vector sources
 
-`site-mark-web.svg` is the source for `tools/build_site_icon.mjs`. It has no paper layer, embedded bitmap, font dependency or external resource. Light mode retains the original pigment colours; dark mode adapts the pigment colours to the site's `#e8e4dc` ink and `#cf765e` accent.
+`site-mark-web.svg` is the source for `tools/build_site_icon.mjs`. It has no paper layer, embedded bitmap, font dependency or external resource. It keeps the original pigments. The build moves them to the site's own colours, ink `#18201e` and red `#c0391f` on `#ecf0ef` in light mode and `#e4e9e6` and `#ff5f3f` on `#0d1210` in dark mode, all by the same distance, so that the texture of the brush is unchanged.
 
 `site-mark-layered.svg` is the editable master in the original palette. Its independent paper layer is hidden by default. The ink group contains the dark strokes, red stroke and contact underpaint, with one shared vector coverage mask. Turning on the paper layer restores the paper reference without changing the ink geometry.
 
