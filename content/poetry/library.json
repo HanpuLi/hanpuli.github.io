@@ -1389,13 +1389,13 @@
       "date": "2026-10",
       "kind": "revision",
       "label": {
-        "en": "Second rewriting",
+        "en": "Another version",
         "zh": "又稿",
         "zh-hans": "又稿",
         "ja": "別稿",
-        "de": "Zweite Neufassung",
-        "fr": "Autre réécriture",
-        "ru": "Другая переработка"
+        "de": "Andere Fassung",
+        "fr": "Autre version",
+        "ru": "Другой вариант"
       },
       "parts": [
         "manjianghong-2022-echo-202610"
@@ -1600,13 +1600,13 @@
       "date": "2026-11",
       "kind": "revision",
       "label": {
-        "en": "Another draft",
+        "en": "Another version",
         "zh": "又稿",
         "zh-hans": "又稿",
         "ja": "別稿",
-        "de": "Weitere Fassung",
+        "de": "Andere Fassung",
         "fr": "Autre version",
-        "ru": "Другая редакция"
+        "ru": "Другой вариант"
       },
       "parts": [
         "linjiangxian-chongzuo-revised-202611"
@@ -1638,13 +1638,13 @@
       "date": "2026-12-06",
       "kind": "draft",
       "label": {
-        "en": "Another draft 1",
+        "en": "Another version 1",
         "zh": "又稿一",
         "zh-hans": "又稿一",
         "ja": "別稿一",
-        "de": "Weitere Fassung 1",
+        "de": "Andere Fassung 1",
         "fr": "Autre version 1",
-        "ru": "Другая редакция 1"
+        "ru": "Другой вариант 1"
       },
       "parts": [
         "feiwu-20261206-fenghuangtai"
@@ -1657,13 +1657,13 @@
       "date": "2026-12-06",
       "kind": "draft",
       "label": {
-        "en": "Another draft 2",
+        "en": "Another version 2",
         "zh": "又稿二",
         "zh-hans": "又稿二",
         "ja": "別稿二",
-        "de": "Weitere Fassung 2",
+        "de": "Andere Fassung 2",
         "fr": "Autre version 2",
-        "ru": "Другая редакция 2"
+        "ru": "Другой вариант 2"
       },
       "parts": [
         "feiwu-20261206-qishi"

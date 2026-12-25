@@ -520,14 +520,24 @@ def price_lists() -> dict[str, str]:
     return {locale: found[lang] for locale, lang in SHOP_LANG.items() if lang in found}
 
 
+def further_drafts() -> dict[str, set[str]]:
+    """What a further draft, 又稿, is called in each language, without its number."""
+    labels = [version["label"] for version in LIB.versions.values() if (version.get("label") or {}).get("zh", "").startswith("又稿")]
+    return {locale: {re.sub(r"\s?[\d一二三四五]*$", "", label[locale]).lower() for label in labels} for locale in SHOP_LANG}
+
+
+def a_further_draft_goes_by_one_name() -> list[str]:
+    return [f"{locale}: a further draft has {len(words)} names: {', '.join(sorted(words))}" for locale, words in further_drafts().items() if len(words) != 1]
+
+
 def every_poem_has_its_line_in_the_price_list() -> list[str]:
     """In seven languages, with rates over every row of the sheet, and no two lines that read the same."""
     errors, lists = [], price_lists()
     works = json.loads((CONTENT / "poetry-voucher-app/editions.json").read_text(encoding="utf-8"))["works"]
     poem_of = {work["id"]: work["work_id"] for work in works}
-    copies = json.loads((CONTENT / "poetry-voucher.json").read_text(encoding="utf-8"))
     text = lambda markup: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
     cell = lambda name, markup: re.search(rf'<span class="{name}">(.*?)</span>', markup, re.S)[1]
+    further = {locale: min(words, default="") for locale, words in further_drafts().items()}
     for locale, lang in SHOP_LANG.items():
         lines = re.findall(r'<li><a class="shop-line" href="edition\.html\?lang=([\w-]+)&amp;work=([\w-]+)" data-work="([\w-]+)">(.*?)</a></li>', lists.get(locale, ""), re.S)
         if [work for _lang, _href, work, _markup in lines] != list(poem_of):
@@ -544,9 +554,9 @@ def every_poem_has_its_line_in_the_price_list() -> list[str]:
         for work in works:
             if work["form"] == "qu" and " · " not in named[work["id"]]:
                 errors.append(f"{lang} {work['id']}: “{named[work['id']]}” is the tune of a qu without its mode")
-            again = copies[locale]["price_list"]["another"]  # 又稿: one word for it in a language, titles included
-            if LIB.versions[work["version_id"]]["label"]["zh"].startswith("又稿") and again not in called[work["id"]]:
-                errors.append(f"{lang} {work['id']}: “{called[work['id']]}” is not called {again}")
+            label = LIB.versions[work["version_id"]]["label"]
+            if label["zh"].startswith("又稿") and further[locale] not in called[work["id"]].lower():
+                errors.append(f"{lang} {work['id']}: “{called[work['id']]}” is not called {further[locale]}")
         for sheet in re.findall(r"<ol\b[^>]*>(.*?)</ol>", lists[locale], re.S):
             rates = re.match(r'<li class="rl-key">(.*?)</li>', sheet, re.S)
             if not rates or sum(bool(text(rate)) for rate in re.findall(r'<span class="rl-[np]">(.*?)</span>', rates[1], re.S)) != 4:
@@ -777,6 +787,7 @@ RULES = (
     a_thing_has_one_name_on_every_page,
     the_study_keeps_its_numbers_in_the_captions,
     drafts_cost_the_same_everywhere,
+    a_further_draft_goes_by_one_name,
     every_poem_has_its_line_in_the_price_list,
     the_shop_stands_under_the_site_header,
     the_next_99_stays_with_its_word,
