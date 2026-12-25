@@ -18,7 +18,7 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
   'poetry/feiwu-20261206/', 'poetry/zhegutian-20261017/', 'poetry/roof-splits/', 'poetry/summer-2017/', 'poetry-voucher/',
   'writing/first-love/', 'writing/final-e-history/', 'writing/hogg-auteur/', 'writing/trainspotting/', '404.html'];
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
-const NAME_GAP = 14;
+const NAME_GAP = 14, BESIDE_NAME = 9; // the second with a reading option
 const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
 const SCROLLBAR = 17; // the widest classic scrollbar; Linux keeps 15 px for one here, macOS nothing
 const FIRST_LOVE_KB = 200;
@@ -181,6 +181,28 @@ try {
           });
           if (wide) fail('a reading option keeps the page inside a phone', `${path} @ ${width} with ${label}: ${wide}`);
         }
+      }
+    }
+    await page.context().close();
+  }));
+
+  // With a reading option the name and the first place in the navigation are both wider, and still stand apart.
+  await Promise.all(LOCALES.map(async locale => {
+    const page = await (await browser.newContext({viewport: {width: 900, height: 700}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/\.(?:webp|jpe?g|png)(?:\?|$)|workers\.dev/, route => route.abort());
+    await page.goto(`${BASE}/${locale}about.html`, {waitUntil: 'load'});
+    for (const [label, options] of [...READING, ['larger and looser text', ['large', 'spacing']]]) {
+      await choose(page, options);
+      for (let width = 900; width <= 1300; width += 50) {
+        await page.setViewportSize({width, height: 700});
+        await twoFrames(page);
+        const gap = await page.evaluate(() => {
+          const lines = el => { const words = document.createRange(); words.selectNodeContents(el); return [...words.getClientRects()].filter(box => box.width > 1); };
+          const place = lines(document.querySelector('.z-bar .z-nav .z-big'))[0];
+          const beside = lines(document.querySelector('.z-bar .z-brand')).filter(box => Math.min(box.bottom, place.bottom) - Math.max(box.top, place.top) > 2);
+          return beside.length ? place.left - Math.max(...beside.map(box => box.right)) : Infinity;
+        });
+        if (gap < BESIDE_NAME) fail('the name stands clear of the navigation', `/${locale}about.html @ ${width} with ${label}: ${gap.toFixed(1)}px`);
       }
     }
     await page.context().close();

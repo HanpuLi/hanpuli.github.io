@@ -3479,6 +3479,15 @@ html body .z-langs {
 .z-langs .current::before {
   left: calc(var(--u) * -.25);
 }
+/* The first item stands ten characters in. In a wide face the name can need more, and then its column has it. */
+@media (min-width: 900px) {
+  .z-bar {
+    grid-template-columns: minmax(var(--col), max-content) minmax(0, 1fr);
+  }
+  .z-brand {
+    padding-right: 10px;
+  }
+}
 /* Narrower desktops: the romanised name takes two short lines, which keeps it clear of the first item.
    The navigation may run into the page margin, so a scrollbar or a wider face does not start a second row. */
 @media (min-width: 900px) and (max-width: 1239px) {
