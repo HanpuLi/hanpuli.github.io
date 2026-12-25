@@ -33,7 +33,7 @@ This directory is the source of truth for all user-facing portfolio copy.
   code ever issued, with its paper edition and naming scheme. Codes are never edited,
   removed or reused; see `docs/poetry-architecture.md`.
 - `ci-source.json`, `ci-simplified.json`, `ci-translations/`, `shi-source.json`, `shi-simplified.json`, `shi-translations/` and `summer-poem.json` — generated compatibility views. Do not author in them.
-- `essays.json` — registry of public essays: source fragments, metadata files, social images, and the `published` and `revised` dates shown under each byline and in its citation. Change `revised` when an argument changes, not for a typo.
+- `essays.json` — registry of public essays: source fragments, metadata files, and the `published` and `revised` dates shown under each byline and in its citation. Change `revised` when an argument changes, not for a typo.
 - `page-dates.json` — generated ledger of the day each page's text last changed; it supplies `lastmod` in the sitemaps. Do not edit it by hand.
 - `essays/<slug>.inc` — English source fragments for the public essays.
 - `essay-<name>.json` — per-locale discovery titles, metadata and the notice used by each language shell; the essay bodies and their canonical publication titles remain English. `display_title` may contain unnested `<em>` only and is used on locale home cards, never as the essay's citation title.
@@ -100,7 +100,7 @@ For browser-level geometry, HTML and accessibility QA, install the pinned develo
 
 ```sh
 node tools/build_site_icon.mjs
-uv run --with fonttools --with brotli --with pillow python tools/build_social_cards.py
+uv run --with pillow python tools/build_social_cards.py
 ```
 
 Literary translations are structurally constrained: the checker verifies the complete poem

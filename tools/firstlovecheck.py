@@ -65,13 +65,13 @@ def main() -> int:
         if parser.forms:
             errors.append(f"{rel}: access request form remains")
         for marker in (
-            '<link rel="icon" href="/favicon.ico?v=20261008a">',
-            'assets/site-icon-32.png?v=20261008a',
-            'assets/site-icon-64.png?v=20261008a',
-            'assets/site-icon-32-dark.png?v=20261008a',
-            'assets/site-icon-64-dark.png?v=20261008a',
-            'assets/apple-touch-icon.png?v=20261008a',
-            '<link rel="manifest" href="/site.webmanifest?v=20261008a">',
+            '<link rel="icon" href="/favicon.ico?v=20261225a">',
+            'assets/site-icon-32.png?v=20261225a',
+            'assets/site-icon-64.png?v=20261225a',
+            'assets/site-icon-32-dark.png?v=20261225a',
+            'assets/site-icon-64-dark.png?v=20261225a',
+            'assets/apple-touch-icon.png?v=20261225a',
+            '<link rel="manifest" href="/site.webmanifest?v=20261225a">',
         ):
             if marker not in source:
                 errors.append(f"{rel}: missing shared app/icon marker {marker!r}")
@@ -89,7 +89,7 @@ def main() -> int:
                 errors.append(f"{rel}: abstract missing")
             seo_markers = (
                 '<meta property="og:type" content="article">',
-                '<meta property="og:image" content="https://hanpuli.github.io/assets/social/first-love.png">',
+                '<meta property="og:image" content="https://hanpuli.github.io/assets/social/first-love.png?v=',
                 '<meta name="twitter:card" content="summary_large_image">',
                 '<script type="application/ld+json">',
                 '"@type":"Article"',

@@ -172,7 +172,7 @@ Then open http://127.0.0.1:8000/.
 
 ## Social previews and link health
 
-The index and portfolio pages use repository-local 1200×630 Open Graph cards carrying the shared site mark. Social platforms use these cards rather than the favicon, so the mark is composed into the card artwork itself. The site icon sets a red ink stroke across two dark editorial rules, echoing the home page’s question of whether evidence supports a claim.
+Every page has a 1200×630 card of its own in `assets/social/`: one for each language's home page, each essay, each section and each poem. `tools/social_cards.py` takes the words from the pages and the poetry library and nothing else; a poem's card sets its first sentence large and upright, runs the poem on beside it as far as whole columns fit, and marks the rhymes. `assets/social/cards.json` records the address of each card, whose version is a digest of what it was drawn from, and `publishedcheck.py` names the cards to draw again after a poem, a title or a first line has changed. The site icon sets a red ink stroke across two dark editorial rules, echoing the home page’s question of whether evidence supports a claim.
 
 `docs/site-icon/site-mark-web.svg` is the paper-free vector source, preserving the original mark's curved contours, ink variation and dry-brush texture. `docs/site-icon/site-mark-layered.svg` keeps the independently editable paper layer hidden by default. `docs/site-icon/site-mark.svg` retains the original bitmap reference. These full-detail SVG sources are excluded from GitHub Pages.
 
@@ -182,10 +182,11 @@ The icon build produces 16/32/48/64 px browser PNGs, 32/64 px dark-mode variants
 node tools/build_site_icon.mjs
 ```
 
-Rebuild the social cards from the self-hosted fonts with:
+Draw the social cards, all of them or those named, and build the site again so that the pages carry the new digests:
 
 ```sh
-uv run --with fonttools --with brotli --with pillow python tools/build_social_cards.py
+uv run --with pillow python tools/build_social_cards.py
+python3 tools/build_site.py
 ```
 
 A separate scheduled workflow runs `tools/linkcheck_external.py` weekly against external links in the generated personal-site pages. It is intentionally independent of deployment: genuine 404/410 responses fail that audit, while rate limits, bot blocks, timeouts and 5xx responses are reported as indeterminate instead of breaking ordinary site publication.

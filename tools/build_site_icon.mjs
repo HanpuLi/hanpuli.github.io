@@ -6,8 +6,34 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = new URL('../', import.meta.url);
-const svg = await readFile(new URL('docs/site-icon/site-mark-web.svg', root));
-const image = `data:image/svg+xml;base64,${svg.toString('base64')}`;
+
+// The drawing keeps the pigments it was made with. Here each is moved to the site's own ink or red,
+// all by the same distance, so the differences between them, which are the brush, stay as they are.
+const LIGHT = { paper: '#ecf0ef', dark: '#18201e', red: '#c0391f' };
+const NIGHT = { paper: '#0d1210', dark: '#e4e9e6', red: '#ff5f3f' };
+const rgb = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+const hex = (colour) => `#${colour.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')}`;
+const moved = (pigments, target) => {
+  const mean = [0, 1, 2].map((i) => pigments.reduce((sum, pigment) => sum + rgb(pigment)[i], 0) / pigments.length);
+  return (pigment) => hex(rgb(pigment).map((v, i) => v + rgb(target)[i] - mean[i]));
+};
+function repaint(source) {
+  const [, head, style, body] = source.match(/^([\s\S]*?<style[^>]*>)([\s\S]*?)(<\/style>[\s\S]*)$/);
+  const strokes = /<(?:path|stop|rect)\b[^>]*class="(?:tone|edge)-(dark|red)-\d+"[^>]*>/g;
+  const paint = /((?:fill|stop-color)=")(#[0-9a-f]{6})/gi;
+  const rules = /(\.tone-(dark|red)-\d+\{[a-z-]+:)(#[0-9a-f]{6})/gi;
+  const day = { dark: [], red: [] }, night = { dark: [], red: [] };
+  for (const [stroke, kind] of body.matchAll(strokes)) for (const [, , pigment] of stroke.matchAll(paint)) day[kind].push(pigment);
+  for (const [, , kind, pigment] of style.matchAll(rules)) night[kind].push(pigment);
+  const byDay = { dark: moved(day.dark, LIGHT.dark), red: moved(day.red, LIGHT.red) };
+  const byNight = { dark: moved(night.dark, NIGHT.dark), red: moved(night.red, NIGHT.red) };
+  return head + style.replace(rules, (_, rule, kind, pigment) => rule + byNight[kind](pigment))
+    + body.replace(strokes, (stroke, kind) => stroke.replace(paint, (_, name, pigment) => name + byDay[kind](pigment)))
+      .replace(/(<rect[^>]*fill=")#[0-9a-f]{6}("[^>]*source-underpaint)/i, `$1${LIGHT.dark}$2`);
+}
+
+const svg = repaint(await readFile(new URL('docs/site-icon/site-mark-web.svg', root), 'utf8'));
+const image = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 const browser = await chromium.launch({ headless: true });
 try {
   const rendered = new Map();
@@ -20,7 +46,7 @@ try {
     });
     const renderedSize = Math.round(size * scale);
     const inset = Math.round((size - renderedSize) / 2);
-    const background = colorScheme === 'dark' ? '#151412' : '#f5f2eb';
+    const background = (colorScheme === 'dark' ? NIGHT : LIGHT).paper;
     await page.setContent(`<style>
       html, body { width: ${size}px; height: ${size}px; margin: 0; background: ${background}; }
       img { display: block; position: absolute; inset: ${inset}px; width: ${renderedSize}px; height: ${renderedSize}px; }
