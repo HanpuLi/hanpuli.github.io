@@ -144,12 +144,13 @@ class Pages:
         title = title or self.document_title(heading,route)
         description = description or heading + ' · ' + b.IDENTITY['primary_name']
         canonical = canonical or b.BASE_URL + self.lib.path(route,locale)
-        image = b.BASE_URL + '/assets/social/ci.png'
+        card = 'poetry/' + route
+        image = b.social_card(card if card in b.SOCIAL_CARDS else 'poetry')
         metadata = b.structured_data_html(locale_id=locale,page_kind='poem' if work else 'ci',title=title,
                     description=description,url=canonical,image_url=image,
                     extra=self.work_record(work,locale) if work else None)
         social = b.social_meta_html(locale_id=locale,title=title,description=description,url=canonical,
-                    image_url=image,image_alt=title,width=1200,height=630,image_type='image/png',og_type='article')
+                    image_url=image,image_alt=title,og_type='article')
         if locale == 'ja' and 'data-poetry-kanbun-viewer=' in content:
             # Fingerprinted like the frames it drives: an installed iOS web app
             # must not pair a fresh frame with a stale controller.

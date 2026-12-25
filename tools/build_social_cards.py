@@ -1,111 +1,88 @@
 #!/usr/bin/env python3
-"""Build Open Graph cards from the site's self-hosted fonts."""
+"""Render the social preview cards: uv run --with pillow python tools/build_social_cards.py [name …]
+
+Without names every card is drawn.  Chromium sets them (render_social_cards.mjs, with the pinned
+browser dependency), Pillow reduces each to a palette, and assets/social/cards.json records the
+address of each card with a digest of what it was made from.  Run it after build_site.py when a poem, a title or a first line changes;
+publishedcheck.py names the cards that have fallen behind.
+退出码(两字段约定):0 = 卡片已画好;1 = 意外错误;2 = 用法(没有这张卡);3 = 渲染没有成功;4 = 卡上的诗与作品库不是逐字相同;5 = 有卡片超过 300 KB。
+失败时 stderr 打一行 build_social_cards: ok=0 code=<n> reason=<标识>。
+"""
 from __future__ import annotations
 
-import io
+import json
+import shutil
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
-FONTS = ROOT / "assets" / "fonts"
-OUT = ROOT / "assets" / "social"
-SITE_ICON = ROOT / "assets" / "apple-touch-icon.png"
+import social_cards as S
 
-PAPER = "#f5f2eb"
-INK = "#171614"
-MUTED = "#625e57"
-LINE = "#d7d2c8"
-SIZE = (1200, 630)
+FOLDER = S.ROOT / "assets/social"
+LIMIT = 300 * 1024  # some chat programs drop a larger preview
 
 
-def woff2_as_ttf(path: Path) -> bytes:
-    font = TTFont(path)
-    font.flavor = None
-    buffer = io.BytesIO()
-    font.save(buffer)
-    return buffer.getvalue()
+def fail(code: int, reason: str) -> int:
+    print(f"build_social_cards: ok=0 code={code} reason={reason}", file=sys.stderr)
+    return code
 
 
-def font_from_woff2(path: Path, size: int) -> ImageFont.FreeTypeFont:
-    data = woff2_as_ttf(path)
-    with tempfile.NamedTemporaryFile(suffix=".ttf") as tmp:
-        tmp.write(data)
-        tmp.flush()
-        return ImageFont.truetype(tmp.name, size=size)
+def reduced(image: Image.Image) -> Image.Image:
+    """The card in 256 colours, the site's own among them unchanged, however much a photograph asks for."""
+    own = [int(colour[at:at + 2], 16) for colour in S.COLOURS for at in (0, 2, 4)]
+    taken = image.quantize(256 - len(S.COLOURS), method=Image.Quantize.MEDIANCUT).getpalette()[:3 * (256 - len(S.COLOURS))]
+    palette = Image.new("P", (1, 1))
+    palette.putpalette(own + taken)
+    return image.quantize(palette=palette, dither=Image.Dither.NONE)
 
 
-def font_supports(path: Path, text: str) -> bool:
-    font = TTFont(path)
-    try:
-        cmap = set().union(*(set(table.cmap) for table in font["cmap"].tables))
-    finally:
-        font.close()
-    return all(ord(char) in cmap for char in text)
-
-
-def cjk_font(text: str, size: int) -> ImageFont.FreeTypeFont:
-    candidates = (
-        FONTS / "hanpu-chinese-common.woff2",
-        FONTS / "hanpu-chinese.woff2",
-    )
-    for path in candidates:
-        if font_supports(path, text):
-            return font_from_woff2(path, size)
-    raise ValueError(f"no self-hosted CJK subset contains {text!r}")
-
-
-def base_card() -> tuple[Image.Image, ImageDraw.ImageDraw]:
-    image = Image.new("RGB", SIZE, PAPER)
-    draw = ImageDraw.Draw(image)
-    draw.line((72, 72, 1128, 72), fill=INK, width=2)
-    draw.line((72, 558, 1128, 558), fill=LINE, width=2)
-    mark = Image.open(SITE_ICON).convert("RGB").resize((72, 72), Image.Resampling.LANCZOS)
-    image.paste(mark, (1056, 36))
-    return image, draw
-
-
-def save_card(name: str, eyebrow: str, title: str, *, glyph: str | None = None) -> None:
-    image, draw = base_card()
-    mono = font_from_woff2(FONTS / "courier-prime-latin-400.woff2", 25)
-    serif = font_from_woff2(FONTS / "eb-garamond-latin-400.woff2", 95)
-    small_serif = font_from_woff2(FONTS / "eb-garamond-latin-400.woff2", 38)
-
-    draw.text((72, 104), eyebrow.upper(), font=mono, fill=MUTED)
-    draw.text((72, 511), "HANPU LI", font=mono, fill=INK)
-
-    if glyph:
-        cjk = cjk_font(glyph, 286)
-        draw.text((1128, 105), glyph, font=cjk, fill=INK, anchor="ra")
-        draw.text((72, 235), title, font=small_serif, fill=INK)
-    else:
-        lines = title.split("\n")
-        y = 190
-        for line in lines:
-            draw.text((72, y), line, font=serif, fill=INK)
-            y += 98
-
-    OUT.mkdir(parents=True, exist_ok=True)
-    image.save(OUT / name, "PNG", optimize=True)
-
-
-def main() -> None:
-    save_card("site.png", "HANPU LI / PORTFOLIO", "WRITING · FILM\nPHOTOGRAPHY\nSYSTEMS")
-    save_card("ci.png", "02 / POETRY", "Poems · sequences · versions", glyph="詩")
-    save_card("shi.png", "05 / POEMS", "Poems in draft", glyph="詩")
-    save_card("about.png", "IMPLEMENTATION NOTES / 2026", "ABOUT\nTHIS SITE")
-    save_card("contexts.png", "RESEARCH / PRACTICE", "SELECTED\nCONTEXTS")
-    save_card("poetry-voucher.png", "ART EDITION / 58 MM", "POETRY\nVOUCHER")
-    save_card("trainspotting.png", "ESSAY / TRAINSPOTTING", "FROM GEARS\nTO GASP")
-    save_card("hogg-auteur.png", "FILM CRITICISM / JOANNA HOGG", "HOW PRAISE ASSIGNS\nA FILM TO\nONE AUTHOR")
-    save_card("film-carbon-boundaries.png", "SCREEN INDUSTRIES / CARBON", "ONE CARBON NUMBER\nCANNOT DO TWO JOBS")
-    save_card("final-e-history.png", "HISTORY OF ENGLISH / SPELLING", "HOW FINAL E MADE\nDIFFERENT HISTORIES\nLOOK ALIKE")
-    save_card("accent-profile.png", "APPLIED LINGUISTICS / LISTENING", "THE LISTENER INSIDE\nTHE ACCENT SCORE")
-    save_card("first-love.png", "STUDY / FIRST LOVE", "ON FIRST LOVE")
-    print("social cards: site, ci, shi, about, contexts, poetry-voucher, trainspotting, hogg-auteur, film-carbon-boundaries, accent-profile, final-e-history, first-love")
+def main(names: list[str]) -> int:
+    cards = S.cards()
+    if unknown := [name for name in names if name not in cards]:
+        return fail(2, "unknown " + " ".join(unknown))
+    chosen, weight = names or list(cards), 0
+    made = {name: S.address(name, cards[name]) for name in chosen}
+    with tempfile.TemporaryDirectory(prefix="hanpuli-cards-") as folder:
+        sheet = Path(folder) / "cards.html"
+        sheet.write_text('<!doctype html><html lang="en-GB"><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><style>'
+                         + (S.ROOT / "tools/social-cards.css").read_text(encoding="utf-8") + "</style>"
+                         + "".join(cards[name].replace('<div class="card', f'<div data-card="{name}" class="card', 1) for name in chosen), encoding="utf-8")
+        node = "/usr/local/bin/node" if Path("/usr/local/bin/node").exists() else shutil.which("node")
+        drawn = subprocess.run([node, "tools/render_social_cards.mjs", str(sheet), folder], cwd=S.ROOT, stdout=subprocess.PIPE, text=True)
+        if drawn.returncode:
+            return fail(3, "render")
+        # What was set, compared letter for letter with the library: the whole poem, or its beginning marked as such.
+        for name, poem in json.loads(drawn.stdout.splitlines()[-1]).items():
+            whole = S.poem_text(name.removeprefix("poetry/"))
+            if not whole.startswith(poem["letters"]) or (S.WHOLE_POEM and not poem["cut"] and poem["letters"] != whole):
+                return fail(4, f"text {name}")
+            if poem["cut"]:
+                print(f"{name}: an excerpt, {poem['dropped']} columns left out")
+        for name in chosen:
+            image = Image.open(Path(folder) / (name.replace("/", "__") + ".png")).convert("RGB")
+            assert image.size == (S.WIDTH, S.HEIGHT), (name, image.size)
+            target = FOLDER / made[name].split("?")[0]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.suffix == ".jpg":
+                image.save(target, quality=88, subsampling=0, optimize=True, progressive=True)
+            else:
+                reduced(image).save(target, optimize=True)
+            weight += target.stat().st_size
+            if target.stat().st_size > LIMIT:
+                return fail(5, f"size {name} {target.stat().st_size // 1024} KB")
+    manifest = S.ROOT / S.MANIFEST
+    made = {**(json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}), **made}
+    manifest.write_text(json.dumps({name: made[name] for name in cards if name in made}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"build_social_cards: {len(chosen)} cards, {weight // 1024} KB")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except Exception:
+        fail(1, "unexpected")
+        raise

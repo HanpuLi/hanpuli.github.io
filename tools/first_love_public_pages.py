@@ -54,6 +54,11 @@ def _portfolio_nav(locale_id: str, locale: dict) -> str:
     return "\n      ".join(rows)
 
 
+def _card(site: str) -> str:
+    cards = json.loads((Path(__file__).resolve().parents[1] / "assets/social/cards.json").read_text(encoding="utf-8"))
+    return f"{site}/assets/social/{cards.get('first-love', 'first-love.png')}"
+
+
 def _social_meta(
     site: str,
     languages: list[dict],
@@ -63,7 +68,7 @@ def _social_meta(
     url: str,
 ) -> str:
     full_title = f"{title} · Hanpu Li"
-    image = f"{site}/assets/social/first-love.png"
+    image = _card(site)
     alternate_locales = "\n".join(
         f'<meta property="og:locale:alternate" content="{html.escape(item["og_locale"], quote=True)}">'
         for item in languages
@@ -133,7 +138,7 @@ def _structured_data(
                 "name": f"{title} · Hanpu Li",
                 "headline": title,
                 "description": description,
-                "image": f"{site}/assets/social/first-love.png",
+                "image": _card(site),
                 "isPartOf": {"@id": website_id},
                 "inLanguage": language["html_lang"],
                 "author": {"@id": person_id},
@@ -285,13 +290,13 @@ def render(
 {alternates}{seo_meta}
 <meta name="theme-color" content="#ecf0ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.ico?v=20261008a">
-<link rel="icon" href="/assets/site-icon-32.png?v=20261008a" type="image/png" sizes="32x32">
-<link rel="icon" href="/assets/site-icon-64.png?v=20261008a" type="image/png" sizes="64x64">
-<link rel="icon" href="/assets/site-icon-32-dark.png?v=20261008a" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/assets/site-icon-64-dark.png?v=20261008a" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261008a" sizes="180x180">
-<link rel="manifest" href="/site.webmanifest?v=20261008a">
+<link rel="icon" href="/favicon.ico?v=20261225a">
+<link rel="icon" href="/assets/site-icon-32.png?v=20261225a" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/site-icon-64.png?v=20261225a" type="image/png" sizes="64x64">
+<link rel="icon" href="/assets/site-icon-32-dark.png?v=20261225a" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/site-icon-64-dark.png?v=20261225a" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261225a" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest?v=20261225a">
 <meta name="application-name" content="Hanpu Li">
 <meta name="apple-mobile-web-app-title" content="Hanpu Li">
 <meta name="apple-mobile-web-app-capable" content="yes">

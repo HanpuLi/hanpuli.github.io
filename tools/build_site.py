@@ -71,15 +71,8 @@ CHINESE_LOCALES = {"zh", "zh-hans"}
 BASE_URL = IDENTITY["site_url"].rstrip("/")
 PERSON_ID = f"{BASE_URL}/#person"
 WEBSITE_ID = f"{BASE_URL}/#website"
-ICON_VERSION = "20261008a"
-SOCIAL_IMAGES = {
-    "site": ("assets/social/site.png", 1200, 630, "image/png"),
-    "ci": ("assets/social/ci.png", 1200, 630, "image/png"),
-    "shi": ("assets/social/shi.png", 1200, 630, "image/png"),
-    "about": ("assets/social/about.png", 1200, 630, "image/png"),
-    "contexts": ("assets/social/contexts.png", 1200, 630, "image/png"),
-    "poetry-voucher": ("assets/social/poetry-voucher.png", 1200, 630, "image/png"),
-}
+ICON_VERSION = "20261225a"
+SOCIAL_CARDS = json.loads((ROOT / "assets/social/cards.json").read_text(encoding="utf-8"))
 
 
 class BuildError(RuntimeError):
@@ -347,6 +340,11 @@ def icon_links() -> str:
     )
 
 
+def social_card(name: str) -> str:
+    """The address of a social card.  It carries the card's digest, so a card drawn anew is fetched anew."""
+    return f"{BASE_URL}/assets/social/{SOCIAL_CARDS.get(name, name + '.png')}"
+
+
 def social_meta_html(
     *,
     locale_id: str,
@@ -355,9 +353,6 @@ def social_meta_html(
     url: str,
     image_url: str,
     image_alt: str,
-    width: int,
-    height: int,
-    image_type: str,
     og_type: str,
 ) -> str:
     lang = LANG_BY_ID[locale_id]
@@ -372,9 +367,9 @@ def social_meta_html(
         f'<meta property="og:title" content="{title_attr}">',
         f'<meta property="og:description" content="{description_attr}">',
         f'<meta property="og:image" content="{image_attr}">',
-        f'<meta property="og:image:type" content="{html.escape(image_type, quote=True)}">',
-        f'<meta property="og:image:width" content="{width}">',
-        f'<meta property="og:image:height" content="{height}">',
+        f'<meta property="og:image:type" content="image/{"jpeg" if ".jpg?" in image_url else "png"}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
         f'<meta property="og:image:alt" content="{alt_attr}">',
         f'<meta property="og:url" content="{url_attr}">',
         f'<meta property="og:locale" content="{html.escape(lang["og_locale"], quote=True)}">',
@@ -629,12 +624,10 @@ def render_summer_page(locale_id: str, locale: dict[str, Any], template: str) ->
     poem_title = source.splitlines()[0]
     title = f'{poem_title} · {IDENTITY["primary_name"]}'
     absolute = BASE_URL + summer_page_path(locale_id)
-    photo_path, width, height, kind = SOCIAL_IMAGES["site"]
-    image_url = f"{BASE_URL}/{photo_path}"
+    image_url = social_card(f"poetry/{SUMMER_SLUG}")
     meta = social_meta_html(
         locale_id=locale_id, title=title, description=copy["description"],
-        url=absolute, image_url=image_url, image_alt=title,
-        width=width, height=height, image_type=kind, og_type="article",
+        url=absolute, image_url=image_url, image_alt=title, og_type="article",
     )
     poems = PoetryPages(sys.modules[__name__])
     structured = structured_data_html(
@@ -939,39 +932,34 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
     if page == "index":
         meta_title = locale["home"]["meta_title"]
         meta_description = locale["home"]["meta_description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["site"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card(f"home-{locale_id}")
         social_alt = meta_title
         og_type = "website"
         page_kind = "index"
     elif page == "poetry-voucher":
         meta_title = POETRY_VOUCHER[locale_id]["title"] + " · Hanpu Li"
         meta_description = POETRY_VOUCHER[locale_id]["description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["poetry-voucher"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("poetry-voucher")
         social_alt = meta_title
         og_type, page_kind = "article", "poetry-voucher"
     elif page == "about":
         meta_title = about["meta_title"]
         meta_description = about["meta_description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["about"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("about")
         social_alt = meta_title
         og_type = "website"
         page_kind = "about"
     elif page == "contexts":
         meta_title = CONTEXTS[locale_id]["meta_title"]
         meta_description = CONTEXTS[locale_id]["meta_description"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["contexts"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("contexts")
         social_alt = meta_title
         og_type = "website"
         page_kind = "contexts"
     elif page == "photographs":
         meta_title = f'{locale["home"]["sections"]["photo"]["title"]} · {IDENTITY["primary_name"]}'
         meta_description = locale["home"]["photos"]["note"]
-        social_path, social_width, social_height, social_type = SOCIAL_IMAGES["site"]
-        social_image = f"{BASE_URL}/{social_path}"
+        social_image = social_card("photographs")
         social_alt = meta_title
         og_type = "website"
         page_kind = "photographs"
@@ -980,7 +968,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         meta_description = ""
         social_image = ""
         social_alt = ""
-        social_width, social_height, social_type = 0, 0, ""
         og_type = "website"
         page_kind = "index"
 
@@ -993,9 +980,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
             url=canonical,
             image_url=social_image,
             image_alt=social_alt,
-            width=social_width,
-            height=social_height,
-            image_type=social_type,
             og_type=og_type,
         )
         if page != "404"
@@ -1343,7 +1327,7 @@ def build(check: bool = False) -> list[Path]:
         raise BuildError("essay registry must retain the trainspotting route")
     for item in ESSAY_REGISTRY:
         missing_fields = [
-            field for field in ("slug", "title", "source", "metadata", "social_image", "published", "revised")
+            field for field in ("slug", "title", "source", "metadata", "published", "revised")
             if not isinstance(item.get(field), str) or not item[field].strip()
         ]
         if missing_fields:
@@ -1445,8 +1429,6 @@ def build(check: bool = False) -> list[Path]:
     for essay in ESSAY_REGISTRY:
         slug = essay["slug"]
         essay_body = essay_article((CONTENT / essay["source"]).read_text(encoding="utf-8"), essay)
-        social_path = essay["social_image"]
-        social_width, social_height = png_dimensions(ROOT / social_path)
         for lid, locale in locales.items():
             lang = LANG_BY_ID[lid]
             essay_copy = ESSAY_METADATA[slug][lid]
@@ -1458,11 +1440,8 @@ def build(check: bool = False) -> list[Path]:
                 title=essay_title,
                 description=description,
                 url=essay_url,
-                image_url=f"{BASE_URL}/{social_path}",
+                image_url=social_card(slug),
                 image_alt=essay_title,
-                width=social_width,
-                height=social_height,
-                image_type="image/png",
                 og_type="article",
             )
             essay_structured_data = structured_data_html(
@@ -1471,7 +1450,7 @@ def build(check: bool = False) -> list[Path]:
                 title=essay_title,
                 description=description,
                 url=essay_url,
-                image_url=f"{BASE_URL}/{social_path}",
+                image_url=social_card(slug),
                 extra={"datePublished": essay["published"], "dateModified": essay["revised"]},
             )
             note = essay_copy["language_note"].strip()

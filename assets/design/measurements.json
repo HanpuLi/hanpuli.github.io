@@ -1199,8 +1199,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-b1816285bc831533",
-        "renderer_sha256": "b1816285bc83153310cd4b8d7253604bf46105f9c5550c2863d5b376c58db990",
+        "renderer": "pv-render-7fe91c2c0a2de3a7",
+        "renderer_sha256": "7fe91c2c0a2de3a7d6b3e17ab30be08140aa0f61c0e6a8e0283ccf815f5c4c0b",
         "catalogue_sha256": "7774666403af5b4fa1f7fdbc5d17bbf909bc6cbfec0e406729c5e88ceae86b66",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1242,7 +1242,7 @@
           "content/poetry-voucher-app/shop.css": "5924365a440714a940e59d283c3a5e4cfbfc9ba30bf1d79f2e5802d0c466503c",
           "content/poetry-voucher-app/shop.js": "437153428ff1455eb3f25d4da4051d6f6ef0bf7a9db01ce285e864857a38cfed",
           "content/poetry-voucher-app/studio.css": "253b8e0f500cfa8ca98c10468cca4c5ee5f5201c4926440bca47360fe3713a95",
-          "templates/poetry-voucher-shop.html": "62eded1b7eb088294883341f225ec723745b89da75c31be47b42846e08c7fa92"
+          "templates/poetry-voucher-shop.html": "8a2822ab6bb25100cf6cb5c563f1cfaa6460b2baaf519cc42bbcd5fa0ba5dda7"
         },
         "textSnapshotSha256": "f6e24f6ce9a034b4c44080f5784966afce008f97fafb74f9fa76617b3ab148b8"
       },
@@ -1931,12 +1931,12 @@
     "assets/fonts/shippori-mincho-subset.woff2": "1eb73942747fd69b6e53fbe34814e0642058fdeb7535be151eba5bad2643350f",
     "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
     "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-    "index.html": "010057956199dfd2dfdfb4c0685d3f58bd6cf0ec1929d3ce386a40dd3d5bd8ca",
-    "zh/index.html": "41e22418b6efab3bbab896c68ff79bde61fe493b1e5c1ca64bd01bd42bd495a7",
-    "zh-hans/index.html": "7a639e6d9f6de00f52c8603be0bbc6e26e897216a6349d96a8b763180ca0b5c2",
-    "ja/index.html": "9be824e7825ccc84aa6fdaa995315082f7bbc5db37b846d987ca2c66de1a3965",
-    "de/index.html": "c6c7e380d8c1aba104239977f337d825d9b51a4170f4eec1949fbd5980a2b4db",
-    "fr/index.html": "b3b8f014d90a3dadecb0b18ee2fc57f9a9c69a0c6a54c7d668a5ff474443464b",
-    "ru/index.html": "906615f39c724e9099e1fc621bc1b45da27ce9cf0ceb06cc65e0f3392d9893ae"
+    "index.html": "5538a872b205aeabb08d75eb797f5a0cebbab935ac107c05d9b1f43c00e1bf81",
+    "zh/index.html": "9da9d924d2cf234b60a17ada7f72762528497cef6a29849051a3098edf2f87ca",
+    "zh-hans/index.html": "4a24cdca888ccafd29b820978a2ea431d8078baf33b4dc335a9bfaf91586af3d",
+    "ja/index.html": "4a8c06fa8b78ec795c16cf3a0a880abaddfaa1f5285727b59f2ece12b4b94612",
+    "de/index.html": "1d36e45a4e24dec30cdbf9e7917de517c73beb515dc983bd0a8bc7c7085283e8",
+    "fr/index.html": "107f4666ec91edc4e0017d8d8b99d82f2d70ff0d7bc46d4f2a9f8398bd2cdfc0",
+    "ru/index.html": "f24250b335d8030b3052c1e54e365f404cd148e9dbeffaac9c5bd24261b515ca"
   }
 }
