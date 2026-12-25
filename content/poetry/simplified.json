@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "634fa23dbe0ad82aa4c7cfa98e52d8c0a998bb14bb2eba04ea2f82cbe0fa2e7b",
+  "source_sha256": "4a1e6d58cf91e8ea69a584abe841d67e9412356f1c74ba9f335aaebdc781aa78",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -49,7 +49,9 @@
     "river-on-the-moon-2019-text": "54ff4573f710fa7033bf4732fca0914ef51e2bf3b5787ed7a3a179baec85b03c",
     "sorry-2022-text": "d3c89b94b0ffaee5c2fd4e91e4a51702e77f527ddfe8112d9c9f162a6240c813",
     "a-little-further-2023-text": "4169a3db3d79ab9a97f677cc22c905ab7b4c13d50d40232344106710d5d40e40",
-    "turning-damp-2026-text": "d38708407f8e2a715fc8ac482b8d80efb282811049a42fddf4379d4883a38bdd"
+    "turning-damp-2026-text": "d38708407f8e2a715fc8ac482b8d80efb282811049a42fddf4379d4883a38bdd",
+    "yeyougong-20261225-text": "b5e74e08c0209336cb8ecb20b2411593212375d4d2518a562be968c1bd125601",
+    "chaitoufeng-20261225-text": "7d44c9f9e2d2d9b1fdc07d3a1e6d91f1e9293752441bbc112d9fc93c1f6bf0ce"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -243,6 +245,14 @@
     "turning-damp-2026-text": {
       "title": "回潮",
       "body": "冬至之后，夜一天长过一天\n火是有的，隔着玻璃。\n这边的草深一些，深到住得下人\n\n一抹盐 泡开 泡回原来的海 外面的灯 一盏一盏浮上去 愈沉愈温 树的另一半在这里 闷着头喝\n\n在海里，沉醉、沉醉。\n\n活着要每晚验一遍算\n余数是咸的\n\n从前的灯是会哭的，\n一夜一夜，红泪垂到天明。\n如今满城的灯都不流泪了\n亮得很干\n\n她身上也停过几盏 累年不灭 非咸不明 明不及面 把脸又递上去 再咸一点 再咸 咸到天明 咸到上面\n\n有一盏回潮"
+    },
+    "yeyougong-20261225-text": {
+      "title": "《夜游宫 · 车过某处》",
+      "body": "座上无端气促。是谁送、潺湲心曲。\n解却襟怀此中浴。渐低微，恐相惊，犹可掬。\n\n急把重裘束。一句也、不曾留宿。\n卿读平生侬睡熟。满车人，各垂头，如听哭。"
+    },
+    "chaitoufeng-20261225-text": {
+      "title": "《钗头凤 · 是夜》",
+      "body": "声偎被，枕中秘，隔山吟到人先睡。\n残更速，听难足。口脂轻动，梦边犹嘱。\n读，读，读。\n\n今醒矣，空如洗，再寻惟得忘侬誓。\n重瞑目，从兹续。拍衾成节，学君低读。\n读，读，读。"
     }
   }
 }

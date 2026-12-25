@@ -5,8 +5,35 @@
   <id>https://hanpuli.github.io/</id>
   <link rel="alternate" type="text/html" href="https://hanpuli.github.io/"/>
   <link rel="self" type="application/atom+xml" href="https://hanpuli.github.io/feed.xml"/>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <author><name>Hanpu Li</name><uri>https://hanpuli.github.io/</uri></author>
+  <entry>
+    <title>To the tune of Yeyougong · Riding past a certain place</title>
+    <id>https://hanpuli.github.io/poetry/yeyougong-20261225/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/yeyougong-20261225/"/>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>In my seat, for no reason, the breath comes short.</summary>
+  </entry>
+  <entry>
+    <title>Two poems · 25 December 2026</title>
+    <id>https://hanpuli.github.io/poetry/december-2026/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/december-2026/"/>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Two poems written on 25 December 2026.</summary>
+  </entry>
+  <entry>
+    <title>To the tune of Chaitoufeng · That night</title>
+    <id>https://hanpuli.github.io/poetry/chaitoufeng-20261225/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/chaitoufeng-20261225/"/>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>The voice nestles against the quilt, a secret kept in the pillow, murmuring verse across the mountains till one falls asleep first.</summary>
+  </entry>
   <entry>
     <title>Turning Damp</title>
     <id>https://hanpuli.github.io/poetry/turning-damp-2026/</id>

@@ -387,6 +387,18 @@ dialog .it-from a { display: none; }
   line-height: var(--t);
 }
 
+/* ── where a band of the list is too long for one row ── */
+/* Eight works across, each with its own units: the next eight start a new row of the sheet. A note of three lines is
+   wider than the column of its work, which then has the room for it. The signature stands at the left end, also when
+   the last work has filled its row. */
+@media (max-width: 999px) {
+  .rl-band { grid-auto-flow: row; grid-template: none / repeat(8, minmax(auto, 1fr)); justify-content: stretch; row-gap: 12px; }
+  .rl-band li { grid-row: auto / span 6; min-width: 0; padding-bottom: calc(var(--u) * 1.4); }
+  .rl-band li:has(.rl-3) { min-width: calc(3.42 * max(14px, var(--t) * .6) + 11px); }
+  .rl-band .rl-sign { grid-column: -2; justify-self: center; }
+  .rl-band i:not(.rl-own) { position: static; width: auto; height: auto; clip-path: none; }
+}
+
 /* ── narrow screens ── */
 @media (max-width: 899px) {
   /* The bag stands at the end of the line that has the name, the orders of this tab above it. */
@@ -408,16 +420,9 @@ dialog .it-from a { display: none; }
   html[data-reading-spacing] .rl-v .rl-h { gap: calc(var(--u) * .6); }
   .rl-v h1 { font-size: calc(var(--u) * 5); }
   .rl-v .rl-say { font-size: 16px; line-height: 29px; }
-  /* Eight works across, each with its own units: the next eight start a new row of the sheet. A note of three lines is
-     wider than the column of its work, which then has the room for it. */
-  .rl-band { grid-auto-flow: row; grid-template: none / repeat(8, minmax(auto, 1fr)); justify-content: stretch; row-gap: 12px; }
-  .rl-band li { grid-row: auto / span 6; min-width: 0; padding-bottom: calc(var(--u) * 1.4); }
-  .rl-band li:has(.rl-3) { min-width: calc(3.42 * max(14px, var(--t) * .6) + 11px); }
   .rl-v :is(.rl-t b, .rl-p) { font-size: 24px; }
   .rl-v .rl-n { font-size: 16px; }
   .rl-v .rl-key > span { font-size: 14px; }
-  .rl-v .rl-sign { align-self: end; }
-  .rl-band i:not(.rl-own) { position: static; width: auto; height: auto; clip-path: none; }
 
   .rl-r { padding-top: calc(var(--u) * 1.5); }
   .rl-r .rl-h { display: block; margin-bottom: calc(var(--u) * 2); }
@@ -479,7 +484,7 @@ dialog .it-from a { display: none; }
 @media (max-width: 339px) {
   .rl-band { grid-template: none / repeat(6, minmax(auto, 1fr)); }
 }
-@media (min-width: 600px) and (max-width: 899px) {
+@media (min-width: 600px) and (max-width: 999px) {
   .rl-band { grid-template: none / repeat(12, minmax(auto, 1fr)); }
 }
 

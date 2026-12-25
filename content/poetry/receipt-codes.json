@@ -196,6 +196,16 @@
       "code": "FEIWU 2026.12.06 3",
       "offer": "feiwu-20261206-qishi",
       "scheme": "dated"
+    },
+    {
+      "code": "YEYOUGONG 2026.12.25",
+      "offer": "yeyougong-20261225-text",
+      "scheme": "dated"
+    },
+    {
+      "code": "CHAITOUFENG 2026.12.25",
+      "offer": "chaitoufeng-20261225-text",
+      "scheme": "dated"
     }
   ]
 }

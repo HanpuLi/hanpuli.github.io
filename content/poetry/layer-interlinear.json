@@ -23861,6 +23861,839 @@
        "construe": "still spread [in the] old place"
       }
      ]
+    },
+    "yeyougong-20261225-text": {
+     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "segments": [
+      {
+       "start": 0,
+       "src": "座上無端氣促。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "seat",
+         "order": 2
+        },
+        {
+         "i": 1,
+         "gloss": "on",
+         "order": 1
+        },
+        {
+         "i": 2,
+         "gloss": "without",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "cause",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "breath",
+         "order": 5
+        },
+        {
+         "i": 5,
+         "gloss": "hurried",
+         "order": 6
+        }
+       ],
+       "construe": "on [the] seat without cause [the] breath [is] hurried"
+      },
+      {
+       "start": 7,
+       "src": "是誰送、",
+       "tokens": [
+        {
+         "i": 7,
+         "gloss": "is",
+         "order": 2
+        },
+        {
+         "i": 8,
+         "gloss": "who",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "sends",
+         "order": 3
+        }
+       ],
+       "construe": "who is [it that] sends"
+      },
+      {
+       "start": 11,
+       "src": "潺湲心曲。",
+       "tokens": [
+        {
+         "i": 11,
+         "gloss": "slow-flowing",
+         "order": 1
+        },
+        {
+         "i": 12,
+         "gloss": "—",
+         "order": null
+        },
+        {
+         "i": 13,
+         "gloss": "heart",
+         "order": 2
+        },
+        {
+         "i": 14,
+         "gloss": "tune",
+         "order": 3
+        }
+       ],
+       "construe": "[the] slow-flowing heart tune"
+      },
+      {
+       "start": 17,
+       "src": "解卻襟懷此中浴。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "loosen",
+         "order": 1
+        },
+        {
+         "i": 18,
+         "gloss": "away",
+         "order": 2
+        },
+        {
+         "i": 19,
+         "gloss": "lapel",
+         "order": 3
+        },
+        {
+         "i": 20,
+         "gloss": "bosom",
+         "order": 4
+        },
+        {
+         "i": 21,
+         "gloss": "this",
+         "order": 7
+        },
+        {
+         "i": 22,
+         "gloss": "within",
+         "order": 6
+        },
+        {
+         "i": 23,
+         "gloss": "bathe",
+         "order": 5
+        }
+       ],
+       "construe": "loosen away lapel [and] bosom [and] bathe within this"
+      },
+      {
+       "start": 25,
+       "src": "漸低微，",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "gradually",
+         "order": 1
+        },
+        {
+         "i": 26,
+         "gloss": "low",
+         "order": 2
+        },
+        {
+         "i": 27,
+         "gloss": "faint",
+         "order": 3
+        }
+       ],
+       "construe": "gradually low [and] faint"
+      },
+      {
+       "start": 29,
+       "src": "恐相驚，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "fear",
+         "order": 1
+        },
+        {
+         "i": 30,
+         "gloss": "someone",
+         "order": 3
+        },
+        {
+         "i": 31,
+         "gloss": "startle",
+         "order": 2
+        }
+       ],
+       "construe": "fear[ing to] startle someone"
+      },
+      {
+       "start": 33,
+       "src": "猶可掬。",
+       "tokens": [
+        {
+         "i": 33,
+         "gloss": "still",
+         "order": 1
+        },
+        {
+         "i": 34,
+         "gloss": "can",
+         "order": 2
+        },
+        {
+         "i": 35,
+         "gloss": "cupped-in-both-hands",
+         "order": 3
+        }
+       ],
+       "construe": "still can [be] cupped-in-both-hands"
+      },
+      {
+       "start": 39,
+       "src": "急把重裘束。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "in-haste",
+         "order": 1
+        },
+        {
+         "i": 40,
+         "gloss": "taking",
+         "order": 2
+        },
+        {
+         "i": 41,
+         "gloss": "layered",
+         "order": 3
+        },
+        {
+         "i": 42,
+         "gloss": "fur-coat",
+         "order": 4
+        },
+        {
+         "i": 43,
+         "gloss": "bind",
+         "order": 5
+        }
+       ],
+       "construe": "in-haste taking [the] layered fur-coat bind [it]"
+      },
+      {
+       "start": 45,
+       "src": "一句也、",
+       "tokens": [
+        {
+         "i": 45,
+         "gloss": "one",
+         "order": 2
+        },
+        {
+         "i": 46,
+         "gloss": "line",
+         "order": 3
+        },
+        {
+         "i": 47,
+         "gloss": "even",
+         "order": 1
+        }
+       ],
+       "construe": "even one line"
+      },
+      {
+       "start": 49,
+       "src": "不曾留宿。",
+       "tokens": [
+        {
+         "i": 49,
+         "gloss": "not",
+         "order": 1
+        },
+        {
+         "i": 50,
+         "gloss": "ever",
+         "order": 2
+        },
+        {
+         "i": 51,
+         "gloss": "stayed",
+         "order": 3
+        },
+        {
+         "i": 52,
+         "gloss": "overnight",
+         "order": 4
+        }
+       ],
+       "construe": "not ever stayed overnight"
+      },
+      {
+       "start": 55,
+       "src": "卿讀平生儂睡熟。",
+       "tokens": [
+        {
+         "i": 55,
+         "gloss": "you",
+         "order": 1
+        },
+        {
+         "i": 56,
+         "gloss": "read",
+         "order": 2
+        },
+        {
+         "i": 57,
+         "gloss": "whole",
+         "order": 3
+        },
+        {
+         "i": 58,
+         "gloss": "life",
+         "order": 4
+        },
+        {
+         "i": 59,
+         "gloss": "I",
+         "order": 5
+        },
+        {
+         "i": 60,
+         "gloss": "sleep",
+         "order": 6
+        },
+        {
+         "i": 61,
+         "gloss": "soundly",
+         "order": 7
+        }
+       ],
+       "construe": "you read [a] whole life I sleep soundly"
+      },
+      {
+       "start": 63,
+       "src": "滿車人，",
+       "tokens": [
+        {
+         "i": 63,
+         "gloss": "full",
+         "order": 1
+        },
+        {
+         "i": 64,
+         "gloss": "vehicle",
+         "order": 2
+        },
+        {
+         "i": 65,
+         "gloss": "people",
+         "order": 3
+        }
+       ],
+       "construe": "[a] full vehicle [of] people"
+      },
+      {
+       "start": 67,
+       "src": "各垂頭，",
+       "tokens": [
+        {
+         "i": 67,
+         "gloss": "each",
+         "order": 1
+        },
+        {
+         "i": 68,
+         "gloss": "hangs",
+         "order": 2
+        },
+        {
+         "i": 69,
+         "gloss": "head",
+         "order": 3
+        }
+       ],
+       "construe": "each hangs [the] head"
+      },
+      {
+       "start": 71,
+       "src": "如聽哭。",
+       "tokens": [
+        {
+         "i": 71,
+         "gloss": "as-if",
+         "order": 1
+        },
+        {
+         "i": 72,
+         "gloss": "listen",
+         "order": 2
+        },
+        {
+         "i": 73,
+         "gloss": "weeping",
+         "order": 3
+        }
+       ],
+       "construe": "as-if listen[ing to] weeping"
+      }
+     ]
+    },
+    "chaitoufeng-20261225-text": {
+     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "segments": [
+      {
+       "start": 0,
+       "src": "聲偎被，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "voice",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "nestles-against",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "quilt",
+         "order": 3
+        }
+       ],
+       "construe": "[the] voice nestles-against [the] quilt"
+      },
+      {
+       "start": 4,
+       "src": "枕中祕，",
+       "tokens": [
+        {
+         "i": 4,
+         "gloss": "pillow",
+         "order": 2
+        },
+        {
+         "i": 5,
+         "gloss": "in",
+         "order": 1
+        },
+        {
+         "i": 6,
+         "gloss": "secret",
+         "order": 3
+        }
+       ],
+       "construe": "in [the] pillow [a] secret"
+      },
+      {
+       "start": 8,
+       "src": "隔山吟到人先睡。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "across",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "mountains",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "chant",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "until",
+         "order": 4
+        },
+        {
+         "i": 12,
+         "gloss": "person",
+         "order": 5
+        },
+        {
+         "i": 13,
+         "gloss": "first",
+         "order": 6
+        },
+        {
+         "i": 14,
+         "gloss": "sleeps",
+         "order": 7
+        }
+       ],
+       "construe": "across [the] mountains chant[ing] until [a] person first sleeps"
+      },
+      {
+       "start": 17,
+       "src": "殘更速，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "remaining",
+         "order": 1
+        },
+        {
+         "i": 18,
+         "gloss": "night-watch",
+         "order": 2
+        },
+        {
+         "i": 19,
+         "gloss": "swift",
+         "order": 3
+        }
+       ],
+       "construe": "[the] remaining night-watch [is] swift"
+      },
+      {
+       "start": 21,
+       "src": "聽難足。",
+       "tokens": [
+        {
+         "i": 21,
+         "gloss": "listening",
+         "order": 1
+        },
+        {
+         "i": 22,
+         "gloss": "hard",
+         "order": 2
+        },
+        {
+         "i": 23,
+         "gloss": "satisfy",
+         "order": 3
+        }
+       ],
+       "construe": "listening [is] hard [to] satisfy"
+      },
+      {
+       "start": 25,
+       "src": "口脂輕動，",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "mouth",
+         "order": 1
+        },
+        {
+         "i": 26,
+         "gloss": "rouge",
+         "order": 2
+        },
+        {
+         "i": 27,
+         "gloss": "lightly",
+         "order": 3
+        },
+        {
+         "i": 28,
+         "gloss": "moves",
+         "order": 4
+        }
+       ],
+       "construe": "[the] mouth rouge lightly moves"
+      },
+      {
+       "start": 30,
+       "src": "夢邊猶囑。",
+       "tokens": [
+        {
+         "i": 30,
+         "gloss": "dream",
+         "order": 1
+        },
+        {
+         "i": 31,
+         "gloss": "edge",
+         "order": 2
+        },
+        {
+         "i": 32,
+         "gloss": "still",
+         "order": 3
+        },
+        {
+         "i": 33,
+         "gloss": "enjoins",
+         "order": 4
+        }
+       ],
+       "construe": "[at the] dream['s] edge still enjoins"
+      },
+      {
+       "start": 36,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "read",
+         "order": 1
+        }
+       ],
+       "construe": "read"
+      },
+      {
+       "start": 38,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 38,
+         "gloss": "read",
+         "order": 1
+        }
+       ],
+       "construe": "read"
+      },
+      {
+       "start": 40,
+       "src": "讀。",
+       "tokens": [
+        {
+         "i": 40,
+         "gloss": "read",
+         "order": 1
+        }
+       ],
+       "construe": "read"
+      },
+      {
+       "start": 44,
+       "src": "今醒矣，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "now",
+         "order": 1
+        },
+        {
+         "i": 45,
+         "gloss": "awake",
+         "order": 2
+        },
+        {
+         "i": 46,
+         "gloss": "—",
+         "order": null
+        }
+       ],
+       "construe": "now awake"
+      },
+      {
+       "start": 48,
+       "src": "空如洗，",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "empty",
+         "order": 1
+        },
+        {
+         "i": 49,
+         "gloss": "as-if",
+         "order": 2
+        },
+        {
+         "i": 50,
+         "gloss": "washed",
+         "order": 3
+        }
+       ],
+       "construe": "empty as-if washed"
+      },
+      {
+       "start": 52,
+       "src": "再尋惟得忘儂誓。",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "again",
+         "order": 1
+        },
+        {
+         "i": 53,
+         "gloss": "seek",
+         "order": 2
+        },
+        {
+         "i": 54,
+         "gloss": "only",
+         "order": 3
+        },
+        {
+         "i": 55,
+         "gloss": "obtain",
+         "order": 4
+        },
+        {
+         "i": 56,
+         "gloss": "forget",
+         "order": 6
+        },
+        {
+         "i": 57,
+         "gloss": "me",
+         "order": 7
+        },
+        {
+         "i": 58,
+         "gloss": "vow",
+         "order": 5
+        }
+       ],
+       "construe": "again seek [and] only obtain [a] vow [to] forget me"
+      },
+      {
+       "start": 61,
+       "src": "重瞑目，",
+       "tokens": [
+        {
+         "i": 61,
+         "gloss": "again",
+         "order": 1
+        },
+        {
+         "i": 62,
+         "gloss": "close",
+         "order": 2
+        },
+        {
+         "i": 63,
+         "gloss": "eyes",
+         "order": 3
+        }
+       ],
+       "construe": "again close [the] eyes"
+      },
+      {
+       "start": 65,
+       "src": "從茲續。",
+       "tokens": [
+        {
+         "i": 65,
+         "gloss": "from",
+         "order": 1
+        },
+        {
+         "i": 66,
+         "gloss": "this",
+         "order": 2
+        },
+        {
+         "i": 67,
+         "gloss": "continue",
+         "order": 3
+        }
+       ],
+       "construe": "from this continue"
+      },
+      {
+       "start": 69,
+       "src": "拍衾成節，",
+       "tokens": [
+        {
+         "i": 69,
+         "gloss": "pat",
+         "order": 1
+        },
+        {
+         "i": 70,
+         "gloss": "quilt",
+         "order": 2
+        },
+        {
+         "i": 71,
+         "gloss": "into",
+         "order": 3
+        },
+        {
+         "i": 72,
+         "gloss": "beat",
+         "order": 4
+        }
+       ],
+       "construe": "pat [the] quilt into [a] beat"
+      },
+      {
+       "start": 74,
+       "src": "學君低讀。",
+       "tokens": [
+        {
+         "i": 74,
+         "gloss": "imitate",
+         "order": 1
+        },
+        {
+         "i": 75,
+         "gloss": "you",
+         "order": 2
+        },
+        {
+         "i": 76,
+         "gloss": "low",
+         "order": 3
+        },
+        {
+         "i": 77,
+         "gloss": "read",
+         "order": 4
+        }
+       ],
+       "construe": "imitate you [in] low read[ing]"
+      },
+      {
+       "start": 80,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 80,
+         "gloss": "read",
+         "order": 1
+        }
+       ],
+       "construe": "read"
+      },
+      {
+       "start": 82,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 82,
+         "gloss": "read",
+         "order": 1
+        }
+       ],
+       "construe": "read"
+      },
+      {
+       "start": 84,
+       "src": "讀。",
+       "tokens": [
+        {
+         "i": 84,
+         "gloss": "read",
+         "order": 1
+        }
+       ],
+       "construe": "read"
+      }
+     ]
     }
    }
   },
@@ -41164,6 +41997,544 @@
         {
          "i": 282,
          "gloss": "ausbreiten"
+        }
+       ]
+      }
+     ]
+    },
+    "yeyougong-20261225-text": {
+     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "segments": [
+      {
+       "start": 0,
+       "src": "座上無端氣促。是誰送、潺湲心曲。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Sitz"
+        },
+        {
+         "i": 1,
+         "gloss": "auf"
+        },
+        {
+         "i": 2,
+         "gloss": "ohne"
+        },
+        {
+         "i": 3,
+         "gloss": "Anlass"
+        },
+        {
+         "i": 4,
+         "gloss": "Atem"
+        },
+        {
+         "i": 5,
+         "gloss": "gedrängt"
+        },
+        {
+         "i": 7,
+         "gloss": "sein"
+        },
+        {
+         "i": 8,
+         "gloss": "wer"
+        },
+        {
+         "i": 9,
+         "gloss": "schicken"
+        },
+        {
+         "i": 11,
+         "gloss": "rieseln"
+        },
+        {
+         "i": 12,
+         "gloss": "fließen"
+        },
+        {
+         "i": 13,
+         "gloss": "Herz"
+        },
+        {
+         "i": 14,
+         "gloss": "Weise"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "解卻襟懷此中浴。漸低微，恐相驚，猶可掬。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "lösen"
+        },
+        {
+         "i": 18,
+         "gloss": "weg"
+        },
+        {
+         "i": 19,
+         "gloss": "Gewandbrust"
+        },
+        {
+         "i": 20,
+         "gloss": "Brust"
+        },
+        {
+         "i": 21,
+         "gloss": "dies"
+        },
+        {
+         "i": 22,
+         "gloss": "in"
+        },
+        {
+         "i": 23,
+         "gloss": "baden"
+        },
+        {
+         "i": 25,
+         "gloss": "allmählich"
+        },
+        {
+         "i": 26,
+         "gloss": "leise"
+        },
+        {
+         "i": 27,
+         "gloss": "schwach"
+        },
+        {
+         "i": 29,
+         "gloss": "fürchten"
+        },
+        {
+         "i": 30,
+         "gloss": "jemanden"
+        },
+        {
+         "i": 31,
+         "gloss": "erschrecken"
+        },
+        {
+         "i": 33,
+         "gloss": "noch"
+        },
+        {
+         "i": 34,
+         "gloss": "können"
+        },
+        {
+         "i": 35,
+         "gloss": "mit-Händen-schöpfen"
+        }
+       ]
+      },
+      {
+       "start": 39,
+       "src": "急把重裘束。一句也、不曾留宿。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "hastig"
+        },
+        {
+         "i": 40,
+         "gloss": "nehmen"
+        },
+        {
+         "i": 41,
+         "gloss": "doppelt"
+        },
+        {
+         "i": 42,
+         "gloss": "Pelz"
+        },
+        {
+         "i": 43,
+         "gloss": "schnüren"
+        },
+        {
+         "i": 45,
+         "gloss": "ein"
+        },
+        {
+         "i": 46,
+         "gloss": "Satz"
+        },
+        {
+         "i": 47,
+         "gloss": "auch"
+        },
+        {
+         "i": 49,
+         "gloss": "nicht"
+        },
+        {
+         "i": 50,
+         "gloss": "einst"
+        },
+        {
+         "i": 51,
+         "gloss": "bleiben"
+        },
+        {
+         "i": 52,
+         "gloss": "übernachten"
+        }
+       ]
+      },
+      {
+       "start": 55,
+       "src": "卿讀平生儂睡熟。滿車人，各垂頭，如聽哭。",
+       "tokens": [
+        {
+         "i": 55,
+         "gloss": "du"
+        },
+        {
+         "i": 56,
+         "gloss": "lesen"
+        },
+        {
+         "i": 57,
+         "gloss": "ganz"
+        },
+        {
+         "i": 58,
+         "gloss": "Leben"
+        },
+        {
+         "i": 59,
+         "gloss": "ich"
+        },
+        {
+         "i": 60,
+         "gloss": "schlafen"
+        },
+        {
+         "i": 61,
+         "gloss": "fest"
+        },
+        {
+         "i": 63,
+         "gloss": "voll"
+        },
+        {
+         "i": 64,
+         "gloss": "Wagen"
+        },
+        {
+         "i": 65,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 67,
+         "gloss": "jeder"
+        },
+        {
+         "i": 68,
+         "gloss": "senken"
+        },
+        {
+         "i": 69,
+         "gloss": "Kopf"
+        },
+        {
+         "i": 71,
+         "gloss": "wie"
+        },
+        {
+         "i": 72,
+         "gloss": "hören"
+        },
+        {
+         "i": 73,
+         "gloss": "Weinen"
+        }
+       ]
+      }
+     ]
+    },
+    "chaitoufeng-20261225-text": {
+     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "segments": [
+      {
+       "start": 0,
+       "src": "聲偎被，枕中祕，隔山吟到人先睡。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Stimme"
+        },
+        {
+         "i": 1,
+         "gloss": "sich-schmiegen"
+        },
+        {
+         "i": 2,
+         "gloss": "Decke"
+        },
+        {
+         "i": 4,
+         "gloss": "Kissen"
+        },
+        {
+         "i": 5,
+         "gloss": "in"
+        },
+        {
+         "i": 6,
+         "gloss": "Geheimes"
+        },
+        {
+         "i": 8,
+         "gloss": "getrennt-durch"
+        },
+        {
+         "i": 9,
+         "gloss": "Berg"
+        },
+        {
+         "i": 10,
+         "gloss": "rezitieren"
+        },
+        {
+         "i": 11,
+         "gloss": "bis"
+        },
+        {
+         "i": 12,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 13,
+         "gloss": "zuerst"
+        },
+        {
+         "i": 14,
+         "gloss": "schlafen"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "殘更速，聽難足。口脂輕動，夢邊猶囑。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "restlich"
+        },
+        {
+         "i": 18,
+         "gloss": "Nachtwache"
+        },
+        {
+         "i": 19,
+         "gloss": "schnell"
+        },
+        {
+         "i": 21,
+         "gloss": "hören"
+        },
+        {
+         "i": 22,
+         "gloss": "schwer"
+        },
+        {
+         "i": 23,
+         "gloss": "genug"
+        },
+        {
+         "i": 25,
+         "gloss": "Mund"
+        },
+        {
+         "i": 26,
+         "gloss": "Schminke"
+        },
+        {
+         "i": 27,
+         "gloss": "leicht"
+        },
+        {
+         "i": 28,
+         "gloss": "sich-regen"
+        },
+        {
+         "i": 30,
+         "gloss": "Traum"
+        },
+        {
+         "i": 31,
+         "gloss": "Rand"
+        },
+        {
+         "i": 32,
+         "gloss": "noch"
+        },
+        {
+         "i": 33,
+         "gloss": "eindringlich-bitten"
+        }
+       ]
+      },
+      {
+       "start": 36,
+       "src": "讀，讀，讀。",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "lesen"
+        },
+        {
+         "i": 38,
+         "gloss": "lesen"
+        },
+        {
+         "i": 40,
+         "gloss": "lesen"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "今醒矣，空如洗，再尋惟得忘儂誓。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "jetzt"
+        },
+        {
+         "i": 45,
+         "gloss": "erwachen"
+        },
+        {
+         "i": 46,
+         "gloss": "—"
+        },
+        {
+         "i": 48,
+         "gloss": "leer"
+        },
+        {
+         "i": 49,
+         "gloss": "wie"
+        },
+        {
+         "i": 50,
+         "gloss": "waschen"
+        },
+        {
+         "i": 52,
+         "gloss": "noch-einmal"
+        },
+        {
+         "i": 53,
+         "gloss": "suchen"
+        },
+        {
+         "i": 54,
+         "gloss": "nur"
+        },
+        {
+         "i": 55,
+         "gloss": "erlangen"
+        },
+        {
+         "i": 56,
+         "gloss": "vergessen"
+        },
+        {
+         "i": 57,
+         "gloss": "ich"
+        },
+        {
+         "i": 58,
+         "gloss": "Schwur"
+        }
+       ]
+      },
+      {
+       "start": 61,
+       "src": "重瞑目，從茲續。拍衾成節，學君低讀。",
+       "tokens": [
+        {
+         "i": 61,
+         "gloss": "erneut"
+        },
+        {
+         "i": 62,
+         "gloss": "schließen"
+        },
+        {
+         "i": 63,
+         "gloss": "Auge"
+        },
+        {
+         "i": 65,
+         "gloss": "von"
+        },
+        {
+         "i": 66,
+         "gloss": "hier"
+        },
+        {
+         "i": 67,
+         "gloss": "fortsetzen"
+        },
+        {
+         "i": 69,
+         "gloss": "schlagen"
+        },
+        {
+         "i": 70,
+         "gloss": "Decke"
+        },
+        {
+         "i": 71,
+         "gloss": "werden"
+        },
+        {
+         "i": 72,
+         "gloss": "Takt"
+        },
+        {
+         "i": 74,
+         "gloss": "nachahmen"
+        },
+        {
+         "i": 75,
+         "gloss": "du"
+        },
+        {
+         "i": 76,
+         "gloss": "leise"
+        },
+        {
+         "i": 77,
+         "gloss": "lesen"
+        }
+       ]
+      },
+      {
+       "start": 80,
+       "src": "讀，讀，讀。",
+       "tokens": [
+        {
+         "i": 80,
+         "gloss": "lesen"
+        },
+        {
+         "i": 82,
+         "gloss": "lesen"
+        },
+        {
+         "i": 84,
+         "gloss": "lesen"
         }
        ]
       }
@@ -79119,6 +80490,1353 @@
        ]
       }
      ]
+    },
+    "yeyougong-20261225-text": {
+     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "segments": [
+      {
+       "start": 0,
+       "src": "座上無端氣促。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "siège ; place"
+        },
+        {
+         "i": 1,
+         "gloss": "sur"
+        },
+        {
+         "i": 2,
+         "gloss": "sans ; ne pas avoir"
+        },
+        {
+         "i": 3,
+         "gloss": "(dans 無端) cause, raison ; (seul) bout"
+        },
+        {
+         "i": 4,
+         "gloss": "souffle ; air"
+        },
+        {
+         "i": 5,
+         "gloss": "court ; pressé"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          1,
+          0
+         ],
+         "src": "上座",
+         "fr": "Sur le siège"
+        },
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "無端",
+         "fr": "sans raison"
+        },
+        {
+         "i": [
+          4
+         ],
+         "src": "氣",
+         "fr": "le souffle"
+        },
+        {
+         "i": [
+          5
+         ],
+         "src": "促",
+         "fr": "*est* court"
+        }
+       ]
+      },
+      {
+       "start": 7,
+       "src": "是誰送、",
+       "tokens": [
+        {
+         "i": 7,
+         "gloss": "être ; c'est"
+        },
+        {
+         "i": 8,
+         "gloss": "qui"
+        },
+        {
+         "i": 9,
+         "gloss": "envoyer ; accompagner"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          7,
+          8
+         ],
+         "src": "是誰",
+         "fr": "Qui est-ce *qui*"
+        },
+        {
+         "i": [
+          9
+         ],
+         "src": "送",
+         "fr": "envoie"
+        }
+       ]
+      },
+      {
+       "start": 11,
+       "src": "潺湲心曲。",
+       "tokens": [
+        {
+         "i": 11,
+         "gloss": "(dans 潺湲) couler lentement, en parlant de l'eau"
+        },
+        {
+         "i": 12,
+         "gloss": "(dans 潺湲) couler lentement ; murmure de l'eau"
+        },
+        {
+         "i": 13,
+         "gloss": "cœur"
+        },
+        {
+         "i": 14,
+         "gloss": "air, mélodie ; repli, recoin"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          11,
+          12
+         ],
+         "src": "潺湲",
+         "fr": "coulant-lentement"
+        },
+        {
+         "i": [
+          14,
+          13
+         ],
+         "src": "曲心",
+         "fr": "l'air du-cœur (le fond du cœur)"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "解卻襟懷此中浴。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "dénouer ; ouvrir"
+        },
+        {
+         "i": 18,
+         "gloss": "(après un verbe) tout à fait ; écarter"
+        },
+        {
+         "i": 19,
+         "gloss": "col, revers du vêtement ; poitrine"
+        },
+        {
+         "i": 20,
+         "gloss": "poitrine ; sein"
+        },
+        {
+         "i": 21,
+         "gloss": "ceci ; ici"
+        },
+        {
+         "i": 22,
+         "gloss": "dans ; milieu"
+        },
+        {
+         "i": 23,
+         "gloss": "se baigner"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          17,
+          18
+         ],
+         "src": "解卻",
+         "fr": "*J'*ouvre tout-à-fait"
+        },
+        {
+         "i": [
+          19,
+          20
+         ],
+         "src": "襟懷",
+         "fr": "le col *et* la poitrine"
+        },
+        {
+         "i": [
+          23
+         ],
+         "src": "浴",
+         "fr": "*et* me-baigne"
+        },
+        {
+         "i": [
+          22,
+          21
+         ],
+         "src": "中此",
+         "fr": "dans ceci"
+        }
+       ]
+      },
+      {
+       "start": 25,
+       "src": "漸低微，",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "peu à peu"
+        },
+        {
+         "i": 26,
+         "gloss": "baisser ; bas"
+        },
+        {
+         "i": 27,
+         "gloss": "faible ; ténu"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          25
+         ],
+         "src": "漸",
+         "fr": "Peu-à-peu"
+        },
+        {
+         "i": [
+          26,
+          27
+         ],
+         "src": "低微",
+         "fr": "*cela* baisse *et* faiblit"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "恐相驚，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "craindre"
+        },
+        {
+         "i": 30,
+         "gloss": "mutuellement ; (devant un verbe) envers quelqu'un"
+        },
+        {
+         "i": 31,
+         "gloss": "effrayer ; faire sursauter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          29
+         ],
+         "src": "恐",
+         "fr": "*comme* craignant"
+        },
+        {
+         "i": [
+          31,
+          30
+         ],
+         "src": "驚相",
+         "fr": "*d'*effaroucher quelqu'un"
+        }
+       ]
+      },
+      {
+       "start": 33,
+       "src": "猶可掬。",
+       "tokens": [
+        {
+         "i": 33,
+         "gloss": "encore"
+        },
+        {
+         "i": 34,
+         "gloss": "pouvoir"
+        },
+        {
+         "i": 35,
+         "gloss": "puiser à deux mains"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          34,
+          33
+         ],
+         "src": "可猶",
+         "fr": "*on* peut encore"
+        },
+        {
+         "i": [
+          35
+         ],
+         "src": "掬",
+         "fr": "puiser-à-deux-mains"
+        }
+       ]
+      },
+      {
+       "start": 39,
+       "src": "急把重裘束。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "en hâte ; pressé"
+        },
+        {
+         "i": 40,
+         "gloss": "— (marque de l'objet antéposé)"
+        },
+        {
+         "i": 41,
+         "gloss": "(chóng) double ; épais"
+        },
+        {
+         "i": 42,
+         "gloss": "pelisse ; vêtement de fourrure"
+        },
+        {
+         "i": 43,
+         "gloss": "serrer ; ceindre"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          39
+         ],
+         "src": "急",
+         "fr": "En-hâte"
+        },
+        {
+         "i": [
+          43
+         ],
+         "src": "束",
+         "fr": "*je* resserre"
+        },
+        {
+         "i": [
+          40,
+          42,
+          41
+         ],
+         "src": "把裘重",
+         "fr": "la pelisse épaisse"
+        }
+       ]
+      },
+      {
+       "start": 45,
+       "src": "一句也、",
+       "tokens": [
+        {
+         "i": 45,
+         "gloss": "un ; un seul"
+        },
+        {
+         "i": 46,
+         "gloss": "phrase"
+        },
+        {
+         "i": 47,
+         "gloss": "même ; aussi"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          47
+         ],
+         "src": "也",
+         "fr": "Même"
+        },
+        {
+         "i": [
+          45,
+          46
+         ],
+         "src": "一句",
+         "fr": "une-seule phrase"
+        }
+       ]
+      },
+      {
+       "start": 49,
+       "src": "不曾留宿。",
+       "tokens": [
+        {
+         "i": 49,
+         "gloss": "ne… pas"
+        },
+        {
+         "i": 50,
+         "gloss": "(avec négation) jamais, point"
+        },
+        {
+         "i": 51,
+         "gloss": "rester"
+        },
+        {
+         "i": 52,
+         "gloss": "passer la nuit"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          49,
+          50
+         ],
+         "src": "不曾",
+         "fr": "n'*est* point"
+        },
+        {
+         "i": [
+          51
+         ],
+         "src": "留",
+         "fr": "restée"
+        },
+        {
+         "i": [
+          52
+         ],
+         "src": "宿",
+         "fr": "passer-la-nuit"
+        }
+       ]
+      },
+      {
+       "start": 55,
+       "src": "卿讀平生儂睡熟。",
+       "tokens": [
+        {
+         "i": 55,
+         "gloss": "toi"
+        },
+        {
+         "i": 56,
+         "gloss": "lire (à voix haute)"
+        },
+        {
+         "i": 57,
+         "gloss": "(dans 平生) toute la vie ; (seul) plat, égal"
+        },
+        {
+         "i": 58,
+         "gloss": "vie"
+        },
+        {
+         "i": 59,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 60,
+         "gloss": "dormir"
+        },
+        {
+         "i": 61,
+         "gloss": "(après 睡) profondément ; (seul) mûr"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          55
+         ],
+         "src": "卿",
+         "fr": "Tu"
+        },
+        {
+         "i": [
+          56
+         ],
+         "src": "讀",
+         "fr": "lis"
+        },
+        {
+         "i": [
+          57,
+          58
+         ],
+         "src": "平生",
+         "fr": "toute-une vie"
+        },
+        {
+         "i": [
+          59
+         ],
+         "src": "儂",
+         "fr": "je"
+        },
+        {
+         "i": [
+          60,
+          61
+         ],
+         "src": "睡熟",
+         "fr": "dors profondément"
+        }
+       ]
+      },
+      {
+       "start": 63,
+       "src": "滿車人，",
+       "tokens": [
+        {
+         "i": 63,
+         "gloss": "plein"
+        },
+        {
+         "i": 64,
+         "gloss": "voiture ; char"
+        },
+        {
+         "i": 65,
+         "gloss": "personne ; gens"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          63,
+          64
+         ],
+         "src": "滿車",
+         "fr": "Une-pleine voiture"
+        },
+        {
+         "i": [
+          65
+         ],
+         "src": "人",
+         "fr": "*de* gens"
+        }
+       ]
+      },
+      {
+       "start": 67,
+       "src": "各垂頭，",
+       "tokens": [
+        {
+         "i": 67,
+         "gloss": "chacun"
+        },
+        {
+         "i": 68,
+         "gloss": "pendre ; baisser"
+        },
+        {
+         "i": 69,
+         "gloss": "tête"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          67
+         ],
+         "src": "各",
+         "fr": "chacun"
+        },
+        {
+         "i": [
+          68
+         ],
+         "src": "垂",
+         "fr": "baisse"
+        },
+        {
+         "i": [
+          69
+         ],
+         "src": "頭",
+         "fr": "la tête"
+        }
+       ]
+      },
+      {
+       "start": 71,
+       "src": "如聽哭。",
+       "tokens": [
+        {
+         "i": 71,
+         "gloss": "comme"
+        },
+        {
+         "i": 72,
+         "gloss": "écouter"
+        },
+        {
+         "i": 73,
+         "gloss": "pleurer ; pleurs"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          71
+         ],
+         "src": "如",
+         "fr": "comme"
+        },
+        {
+         "i": [
+          72
+         ],
+         "src": "聽",
+         "fr": "écoutant"
+        },
+        {
+         "i": [
+          73
+         ],
+         "src": "哭",
+         "fr": "pleurer"
+        }
+       ]
+      }
+     ]
+    },
+    "chaitoufeng-20261225-text": {
+     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "segments": [
+      {
+       "start": 0,
+       "src": "聲偎被，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "voix ; son"
+        },
+        {
+         "i": 1,
+         "gloss": "se blottir contre"
+        },
+        {
+         "i": 2,
+         "gloss": "couverture"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0
+         ],
+         "src": "聲",
+         "fr": "La voix"
+        },
+        {
+         "i": [
+          1
+         ],
+         "src": "偎",
+         "fr": "se-blottit-contre"
+        },
+        {
+         "i": [
+          2
+         ],
+         "src": "被",
+         "fr": "la couverture"
+        }
+       ]
+      },
+      {
+       "start": 4,
+       "src": "枕中祕，",
+       "tokens": [
+        {
+         "i": 4,
+         "gloss": "oreiller"
+        },
+        {
+         "i": 5,
+         "gloss": "dans ; milieu"
+        },
+        {
+         "i": 6,
+         "gloss": "secret ; chose tenue cachée"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          6
+         ],
+         "src": "祕",
+         "fr": "le secret"
+        },
+        {
+         "i": [
+          5,
+          4
+         ],
+         "src": "中枕",
+         "fr": "dans l'oreiller"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "隔山吟到人先睡。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "séparer ; de l'autre côté de"
+        },
+        {
+         "i": 9,
+         "gloss": "montagne"
+        },
+        {
+         "i": 10,
+         "gloss": "psalmodier ; dire des vers"
+        },
+        {
+         "i": 11,
+         "gloss": "arriver à ; jusqu'à"
+        },
+        {
+         "i": 12,
+         "gloss": "personne ; quelqu'un"
+        },
+        {
+         "i": 13,
+         "gloss": "d'abord ; avant"
+        },
+        {
+         "i": 14,
+         "gloss": "dormir ; s'endormir"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          8,
+          9
+         ],
+         "src": "隔山",
+         "fr": "de-l'autre-côté-de la montagne"
+        },
+        {
+         "i": [
+          10
+         ],
+         "src": "吟",
+         "fr": "*on* dit-des-vers"
+        },
+        {
+         "i": [
+          11
+         ],
+         "src": "到",
+         "fr": "jusqu'à *ce que*"
+        },
+        {
+         "i": [
+          12
+         ],
+         "src": "人",
+         "fr": "quelqu'un"
+        },
+        {
+         "i": [
+          14,
+          13
+         ],
+         "src": "睡先",
+         "fr": "s'endorme d'abord"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "殘更速，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "restant ; sur sa fin"
+        },
+        {
+         "i": 18,
+         "gloss": "(gēng) veille (division de la nuit)"
+        },
+        {
+         "i": 19,
+         "gloss": "rapide"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          18,
+          17
+         ],
+         "src": "更殘",
+         "fr": "Les veilles restantes"
+        },
+        {
+         "i": [
+          19
+         ],
+         "src": "速",
+         "fr": "*sont* rapides"
+        }
+       ]
+      },
+      {
+       "start": 21,
+       "src": "聽難足。",
+       "tokens": [
+        {
+         "i": 21,
+         "gloss": "écouter"
+        },
+        {
+         "i": 22,
+         "gloss": "difficile"
+        },
+        {
+         "i": 23,
+         "gloss": "suffire ; assez"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          22
+         ],
+         "src": "難",
+         "fr": "*il est* difficile"
+        },
+        {
+         "i": [
+          21,
+          23
+         ],
+         "src": "聽足",
+         "fr": "*d'*écouter assez"
+        }
+       ]
+      },
+      {
+       "start": 25,
+       "src": "口脂輕動，",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "bouche"
+        },
+        {
+         "i": 26,
+         "gloss": "graisse ; (口脂) fard à lèvres"
+        },
+        {
+         "i": 27,
+         "gloss": "léger ; légèrement"
+        },
+        {
+         "i": 28,
+         "gloss": "bouger"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          26,
+          25
+         ],
+         "src": "脂口",
+         "fr": "Le fard des-lèvres"
+        },
+        {
+         "i": [
+          28,
+          27
+         ],
+         "src": "動輕",
+         "fr": "bouge légèrement"
+        }
+       ]
+      },
+      {
+       "start": 30,
+       "src": "夢邊猶囑。",
+       "tokens": [
+        {
+         "i": 30,
+         "gloss": "rêve"
+        },
+        {
+         "i": 31,
+         "gloss": "bord"
+        },
+        {
+         "i": 32,
+         "gloss": "encore"
+        },
+        {
+         "i": 33,
+         "gloss": "recommander ; enjoindre"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          31,
+          30
+         ],
+         "src": "邊夢",
+         "fr": "au-bord du-rêve"
+        },
+        {
+         "i": [
+          33,
+          32
+         ],
+         "src": "囑猶",
+         "fr": "*on* recommande encore"
+        }
+       ]
+      },
+      {
+       "start": 36,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          36
+         ],
+         "src": "讀",
+         "fr": "Lis"
+        }
+       ]
+      },
+      {
+       "start": 38,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 38,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          38
+         ],
+         "src": "讀",
+         "fr": "lis"
+        }
+       ]
+      },
+      {
+       "start": 40,
+       "src": "讀。",
+       "tokens": [
+        {
+         "i": 40,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          40
+         ],
+         "src": "讀",
+         "fr": "lis"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "今醒矣，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "maintenant"
+        },
+        {
+         "i": 45,
+         "gloss": "se réveiller"
+        },
+        {
+         "i": 46,
+         "gloss": "— (particule finale : c'est désormais ainsi)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          44
+         ],
+         "src": "今",
+         "fr": "Maintenant"
+        },
+        {
+         "i": [
+          46,
+          45
+         ],
+         "src": "矣醒",
+         "fr": "voilà *que je* m'éveille"
+        }
+       ]
+      },
+      {
+       "start": 48,
+       "src": "空如洗，",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "vide"
+        },
+        {
+         "i": 49,
+         "gloss": "comme"
+        },
+        {
+         "i": 50,
+         "gloss": "laver"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          48
+         ],
+         "src": "空",
+         "fr": "*tout est* vide"
+        },
+        {
+         "i": [
+          49,
+          50
+         ],
+         "src": "如洗",
+         "fr": "comme lavé"
+        }
+       ]
+      },
+      {
+       "start": 52,
+       "src": "再尋惟得忘儂誓。",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "encore ; de nouveau"
+        },
+        {
+         "i": 53,
+         "gloss": "chercher"
+        },
+        {
+         "i": 54,
+         "gloss": "seulement ; ne… que"
+        },
+        {
+         "i": 55,
+         "gloss": "obtenir ; trouver"
+        },
+        {
+         "i": 56,
+         "gloss": "oublier"
+        },
+        {
+         "i": 57,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 58,
+         "gloss": "serment"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          53,
+          52
+         ],
+         "src": "尋再",
+         "fr": "*je* cherche encore"
+        },
+        {
+         "i": [
+          54,
+          55
+         ],
+         "src": "惟得",
+         "fr": "*et* ne trouve que"
+        },
+        {
+         "i": [
+          58
+         ],
+         "src": "誓",
+         "fr": "le serment"
+        },
+        {
+         "i": [
+          56,
+          57
+         ],
+         "src": "忘儂",
+         "fr": "*de* m'oublier"
+        }
+       ]
+      },
+      {
+       "start": 61,
+       "src": "重瞑目，",
+       "tokens": [
+        {
+         "i": 61,
+         "gloss": "(chóng) de nouveau"
+        },
+        {
+         "i": 62,
+         "gloss": "fermer les yeux"
+        },
+        {
+         "i": 63,
+         "gloss": "œil"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          62,
+          61
+         ],
+         "src": "瞑重",
+         "fr": "*Je* ferme de-nouveau"
+        },
+        {
+         "i": [
+          63
+         ],
+         "src": "目",
+         "fr": "les yeux"
+        }
+       ]
+      },
+      {
+       "start": 65,
+       "src": "從茲續。",
+       "tokens": [
+        {
+         "i": 65,
+         "gloss": "depuis ; à partir de"
+        },
+        {
+         "i": 66,
+         "gloss": "ceci ; ici"
+        },
+        {
+         "i": 67,
+         "gloss": "continuer ; renouer"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          65,
+          66
+         ],
+         "src": "從茲",
+         "fr": "à-partir-d'ici"
+        },
+        {
+         "i": [
+          67
+         ],
+         "src": "續",
+         "fr": "*je* continue"
+        }
+       ]
+      },
+      {
+       "start": 69,
+       "src": "拍衾成節，",
+       "tokens": [
+        {
+         "i": 69,
+         "gloss": "battre du plat de la main ; tapoter"
+        },
+        {
+         "i": 70,
+         "gloss": "couverture"
+        },
+        {
+         "i": 71,
+         "gloss": "devenir ; former"
+        },
+        {
+         "i": 72,
+         "gloss": "mesure, rythme"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          69
+         ],
+         "src": "拍",
+         "fr": "*Je* tapote"
+        },
+        {
+         "i": [
+          70
+         ],
+         "src": "衾",
+         "fr": "la couverture"
+        },
+        {
+         "i": [
+          71,
+          72
+         ],
+         "src": "成節",
+         "fr": "*jusqu'à* former *une* mesure"
+        }
+       ]
+      },
+      {
+       "start": 74,
+       "src": "學君低讀。",
+       "tokens": [
+        {
+         "i": 74,
+         "gloss": "apprendre ; imiter"
+        },
+        {
+         "i": 75,
+         "gloss": "toi ; vous (terme de respect)"
+        },
+        {
+         "i": 76,
+         "gloss": "bas"
+        },
+        {
+         "i": 77,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          74,
+          75
+         ],
+         "src": "學君",
+         "fr": "imitant toi"
+        },
+        {
+         "i": [
+          77,
+          76
+         ],
+         "src": "讀低",
+         "fr": "*je* lis bas"
+        }
+       ]
+      },
+      {
+       "start": 80,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 80,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          80
+         ],
+         "src": "讀",
+         "fr": "Lis"
+        }
+       ]
+      },
+      {
+       "start": 82,
+       "src": "讀，",
+       "tokens": [
+        {
+         "i": 82,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          82
+         ],
+         "src": "讀",
+         "fr": "lis"
+        }
+       ]
+      },
+      {
+       "start": 84,
+       "src": "讀。",
+       "tokens": [
+        {
+         "i": 84,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          84
+         ],
+         "src": "讀",
+         "fr": "lis"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -99292,6 +102010,694 @@
         }
        ],
        "podstrochnik": "[на] старом месте по-прежнему расстелен."
+      }
+     ]
+    },
+    "yeyougong-20261225-text": {
+     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "segments": [
+      {
+       "start": 0,
+       "src": "座上無端氣促。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "сиденье"
+        },
+        {
+         "i": 1,
+         "gloss": "верх; на (座上 — на сиденье)"
+        },
+        {
+         "i": 2,
+         "gloss": "не иметь"
+        },
+        {
+         "i": 3,
+         "gloss": "начало, причина (無端 — без причины)"
+        },
+        {
+         "i": 4,
+         "gloss": "дыхание"
+        },
+        {
+         "i": 5,
+         "gloss": "торопливый, частый"
+        }
+       ],
+       "podstrochnik": "на сиденье без причины дыхание частое."
+      },
+      {
+       "start": 7,
+       "src": "是誰送、",
+       "tokens": [
+        {
+         "i": 7,
+         "gloss": "быть (связка)"
+        },
+        {
+         "i": 8,
+         "gloss": "кто"
+        },
+        {
+         "i": 9,
+         "gloss": "посылать; провожать"
+        }
+       ],
+       "podstrochnik": "кто [это] посылает —"
+      },
+      {
+       "start": 11,
+       "src": "潺湲心曲。",
+       "tokens": [
+        {
+         "i": 11,
+         "gloss": "журчать"
+        },
+        {
+         "i": 12,
+         "gloss": "медленно течь (潺湲 — медленно течь, журча)"
+        },
+        {
+         "i": 13,
+         "gloss": "сердце"
+        },
+        {
+         "i": 14,
+         "gloss": "изгиб, потаённое место; мелодия (心曲 — глубина сердца)"
+        }
+       ],
+       "podstrochnik": "журча текущий напев глубины сердца."
+      },
+      {
+       "start": 17,
+       "src": "解卻襟懷此中浴。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "развязывать, расстёгивать"
+        },
+        {
+         "i": 18,
+         "gloss": "прочь (результатив)"
+        },
+        {
+         "i": 19,
+         "gloss": "отворот одежды, грудь"
+        },
+        {
+         "i": 20,
+         "gloss": "пазуха, грудь; душа"
+        },
+        {
+         "i": 21,
+         "gloss": "этот"
+        },
+        {
+         "i": 22,
+         "gloss": "середина, в (此中 — внутри этого)"
+        },
+        {
+         "i": 23,
+         "gloss": "купаться, омываться"
+        }
+       ],
+       "podstrochnik": "распахнуть ворот [и] грудь, внутри этого купаться."
+      },
+      {
+       "start": 25,
+       "src": "漸低微，",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "постепенно"
+        },
+        {
+         "i": 26,
+         "gloss": "низкий, тихий"
+        },
+        {
+         "i": 27,
+         "gloss": "слабый, тихий"
+        }
+       ],
+       "podstrochnik": "постепенно тише, слабее,"
+      },
+      {
+       "start": 29,
+       "src": "恐相驚，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "бояться, опасаться"
+        },
+        {
+         "i": 30,
+         "gloss": "взаимно; (相: действие направлено на другого)"
+        },
+        {
+         "i": 31,
+         "gloss": "пугать, тревожить"
+        }
+       ],
+       "podstrochnik": "[словно] боится потревожить,"
+      },
+      {
+       "start": 33,
+       "src": "猶可掬。",
+       "tokens": [
+        {
+         "i": 33,
+         "gloss": "всё ещё"
+        },
+        {
+         "i": 34,
+         "gloss": "можно"
+        },
+        {
+         "i": 35,
+         "gloss": "черпать двумя ладонями"
+        }
+       ],
+       "podstrochnik": "всё ещё можно зачерпнуть [двумя] ладонями."
+      },
+      {
+       "start": 39,
+       "src": "急把重裘束。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "быстрый, спешный"
+        },
+        {
+         "i": 40,
+         "gloss": "брать (把 — предлог прямого дополнения)"
+        },
+        {
+         "i": 41,
+         "gloss": "слой; многослойный, толстый (chóng)"
+        },
+        {
+         "i": 42,
+         "gloss": "шуба, меховая одежда"
+        },
+        {
+         "i": 43,
+         "gloss": "стягивать, подпоясывать"
+        }
+       ],
+       "podstrochnik": "спешно толстую шубу стянуть."
+      },
+      {
+       "start": 45,
+       "src": "一句也、",
+       "tokens": [
+        {
+         "i": 45,
+         "gloss": "один"
+        },
+        {
+         "i": 46,
+         "gloss": "фраза"
+        },
+        {
+         "i": 47,
+         "gloss": "тоже, даже"
+        }
+       ],
+       "podstrochnik": "[и] одной фразы даже —"
+      },
+      {
+       "start": 49,
+       "src": "不曾留宿。",
+       "tokens": [
+        {
+         "i": 49,
+         "gloss": "не (отрицание)"
+        },
+        {
+         "i": 50,
+         "gloss": "когда-либо (不曾 — ни разу не)"
+        },
+        {
+         "i": 51,
+         "gloss": "оставаться"
+        },
+        {
+         "i": 52,
+         "gloss": "ночевать, ночлег"
+        }
+       ],
+       "podstrochnik": "не осталось ночевать."
+      },
+      {
+       "start": 55,
+       "src": "卿讀平生儂睡熟。",
+       "tokens": [
+        {
+         "i": 55,
+         "gloss": "ты (卿)"
+        },
+        {
+         "i": 56,
+         "gloss": "читать (вслух)"
+        },
+        {
+         "i": 57,
+         "gloss": "ровный (平生 — вся жизнь)"
+        },
+        {
+         "i": 58,
+         "gloss": "жизнь"
+        },
+        {
+         "i": 59,
+         "gloss": "я"
+        },
+        {
+         "i": 60,
+         "gloss": "спать"
+        },
+        {
+         "i": 61,
+         "gloss": "зрелый; глубоко, крепко (睡熟 — крепко спать)"
+        }
+       ],
+       "podstrochnik": "ты читаешь [вслух] целую жизнь — я сплю крепко."
+      },
+      {
+       "start": 63,
+       "src": "滿車人，",
+       "tokens": [
+        {
+         "i": 63,
+         "gloss": "полный"
+        },
+        {
+         "i": 64,
+         "gloss": "повозка; всякий колёсный экипаж"
+        },
+        {
+         "i": 65,
+         "gloss": "человек, люди"
+        }
+       ],
+       "podstrochnik": "полная повозка людей,"
+      },
+      {
+       "start": 67,
+       "src": "各垂頭，",
+       "tokens": [
+        {
+         "i": 67,
+         "gloss": "каждый"
+        },
+        {
+         "i": 68,
+         "gloss": "свисать; опускать"
+        },
+        {
+         "i": 69,
+         "gloss": "голова"
+        }
+       ],
+       "podstrochnik": "каждый опускает голову,"
+      },
+      {
+       "start": 71,
+       "src": "如聽哭。",
+       "tokens": [
+        {
+         "i": 71,
+         "gloss": "как, словно"
+        },
+        {
+         "i": 72,
+         "gloss": "слушать"
+        },
+        {
+         "i": 73,
+         "gloss": "плакать; плач"
+        }
+       ],
+       "podstrochnik": "словно слушают плач."
+      }
+     ]
+    },
+    "chaitoufeng-20261225-text": {
+     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "segments": [
+      {
+       "start": 0,
+       "src": "聲偎被，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "голос, звук"
+        },
+        {
+         "i": 1,
+         "gloss": "приникать, льнуть"
+        },
+        {
+         "i": 2,
+         "gloss": "одеяло"
+        }
+       ],
+       "podstrochnik": "голос приникает [к] одеялу,"
+      },
+      {
+       "start": 4,
+       "src": "枕中祕，",
+       "tokens": [
+        {
+         "i": 4,
+         "gloss": "подушка, изголовье"
+        },
+        {
+         "i": 5,
+         "gloss": "середина, в"
+        },
+        {
+         "i": 6,
+         "gloss": "тайный, сокровенный (枕中祕 — тайная книга, хранимая в изголовье)"
+        }
+       ],
+       "podstrochnik": "в подушке — сокровенное,"
+      },
+      {
+       "start": 8,
+       "src": "隔山吟到人先睡。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "отделять; через"
+        },
+        {
+         "i": 9,
+         "gloss": "гора"
+        },
+        {
+         "i": 10,
+         "gloss": "декламировать, напевать"
+        },
+        {
+         "i": 11,
+         "gloss": "до, достигать"
+        },
+        {
+         "i": 12,
+         "gloss": "человек"
+        },
+        {
+         "i": 13,
+         "gloss": "первым, сначала"
+        },
+        {
+         "i": 14,
+         "gloss": "спать, засыпать"
+        }
+       ],
+       "podstrochnik": "через горы читать нараспев, пока человек первым [не] уснёт."
+      },
+      {
+       "start": 17,
+       "src": "殘更速，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "остаток; на исходе"
+        },
+        {
+         "i": 18,
+         "gloss": "ночная стража"
+        },
+        {
+         "i": 19,
+         "gloss": "быстрый"
+        }
+       ],
+       "podstrochnik": "остаток ночных страж быстр,"
+      },
+      {
+       "start": 21,
+       "src": "聽難足。",
+       "tokens": [
+        {
+         "i": 21,
+         "gloss": "слушать"
+        },
+        {
+         "i": 22,
+         "gloss": "трудно"
+        },
+        {
+         "i": 23,
+         "gloss": "достаточно, насытиться"
+        }
+       ],
+       "podstrochnik": "слушать — трудно насытиться."
+      },
+      {
+       "start": 25,
+       "src": "口脂輕動，",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "рот, губы"
+        },
+        {
+         "i": 26,
+         "gloss": "жир; помада (口脂 — помада для губ)"
+        },
+        {
+         "i": 27,
+         "gloss": "лёгкий, легко"
+        },
+        {
+         "i": 28,
+         "gloss": "двигаться"
+        }
+       ],
+       "podstrochnik": "помада [на] губах легко движется,"
+      },
+      {
+       "start": 30,
+       "src": "夢邊猶囑。",
+       "tokens": [
+        {
+         "i": 30,
+         "gloss": "сон"
+        },
+        {
+         "i": 31,
+         "gloss": "край, у"
+        },
+        {
+         "i": 32,
+         "gloss": "всё ещё"
+        },
+        {
+         "i": 33,
+         "gloss": "наставлять, давать наказ"
+        }
+       ],
+       "podstrochnik": "[у] края сна всё ещё наказ."
+      },
+      {
+       "start": 36,
+       "src": "讀，讀，讀。",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "читать (вслух)"
+        },
+        {
+         "i": 38,
+         "gloss": "читать (вслух)"
+        },
+        {
+         "i": 40,
+         "gloss": "читать (вслух)"
+        }
+       ],
+       "podstrochnik": "читай, читай, читай."
+      },
+      {
+       "start": 44,
+       "src": "今醒矣，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "теперь"
+        },
+        {
+         "i": 45,
+         "gloss": "просыпаться"
+        },
+        {
+         "i": 46,
+         "gloss": "частица завершённости (矣)"
+        }
+       ],
+       "podstrochnik": "теперь — пробуждение,"
+      },
+      {
+       "start": 48,
+       "src": "空如洗，",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "пустой"
+        },
+        {
+         "i": 49,
+         "gloss": "как, словно"
+        },
+        {
+         "i": 50,
+         "gloss": "мыть"
+        }
+       ],
+       "podstrochnik": "пусто, словно вымыто,"
+      },
+      {
+       "start": 52,
+       "src": "再尋惟得忘儂誓。",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "ещё, снова"
+        },
+        {
+         "i": 53,
+         "gloss": "искать"
+        },
+        {
+         "i": 54,
+         "gloss": "только"
+        },
+        {
+         "i": 55,
+         "gloss": "получить"
+        },
+        {
+         "i": 56,
+         "gloss": "забывать"
+        },
+        {
+         "i": 57,
+         "gloss": "я"
+        },
+        {
+         "i": 58,
+         "gloss": "клятва"
+        }
+       ],
+       "podstrochnik": "ещё [раз] искать — получить лишь клятву забыть меня."
+      },
+      {
+       "start": 61,
+       "src": "重瞑目，",
+       "tokens": [
+        {
+         "i": 61,
+         "gloss": "снова (chóng)"
+        },
+        {
+         "i": 62,
+         "gloss": "смыкать (глаза)"
+        },
+        {
+         "i": 63,
+         "gloss": "глаз"
+        }
+       ],
+       "podstrochnik": "снова сомкнуть глаза,"
+      },
+      {
+       "start": 65,
+       "src": "從茲續。",
+       "tokens": [
+        {
+         "i": 65,
+         "gloss": "от"
+        },
+        {
+         "i": 66,
+         "gloss": "это, здесь (從茲 — отсюда)"
+        },
+        {
+         "i": 67,
+         "gloss": "продолжать"
+        }
+       ],
+       "podstrochnik": "отсюда продолжить."
+      },
+      {
+       "start": 69,
+       "src": "拍衾成節，",
+       "tokens": [
+        {
+         "i": 69,
+         "gloss": "хлопать, похлопывать"
+        },
+        {
+         "i": 70,
+         "gloss": "одеяло"
+        },
+        {
+         "i": 71,
+         "gloss": "становиться, получаться"
+        },
+        {
+         "i": 72,
+         "gloss": "такт, ритм"
+        }
+       ],
+       "podstrochnik": "похлопывать [по] одеялу — получается такт,"
+      },
+      {
+       "start": 74,
+       "src": "學君低讀。",
+       "tokens": [
+        {
+         "i": 74,
+         "gloss": "учиться, подражать"
+        },
+        {
+         "i": 75,
+         "gloss": "ты, вы (вежливое)"
+        },
+        {
+         "i": 76,
+         "gloss": "низкий, тихий"
+        },
+        {
+         "i": 77,
+         "gloss": "читать (вслух)"
+        }
+       ],
+       "podstrochnik": "подражая тебе, тихо читать [вслух]."
+      },
+      {
+       "start": 80,
+       "src": "讀，讀，讀。",
+       "tokens": [
+        {
+         "i": 80,
+         "gloss": "читать (вслух)"
+        },
+        {
+         "i": 82,
+         "gloss": "читать (вслух)"
+        },
+        {
+         "i": 84,
+         "gloss": "читать (вслух)"
+        }
+       ],
+       "podstrochnik": "читай, читай, читай."
       }
      ]
     }

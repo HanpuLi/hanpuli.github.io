@@ -128,37 +128,48 @@ try{
  // ── as a page opens, no column of words stands against the next one ──
  // WebKit lets an upright block keep the width it had before its words were there, until something lays it out anew. So
  // each page opens in the width it is looked at in, and no window and no option is changed before.
- const APART=8,against=[];
+ // The works of a wide list have a little more between them, and rather start a new row than come closer. The signature
+ // stands at the left end of the list, under the last column where it has a row of its own.
+ const against=[],look=page=>page.evaluate(async()=>{
+  await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  const columns=[],texts=document.createTreeWalker(document.querySelector('[data-price-list],.it-line'),NodeFilter.SHOW_TEXT);
+  while(texts.nextNode()){
+   const text=texts.currentNode,host=text.parentElement,style=getComputedStyle(host);
+   if(!text.data.trim()||!style.writingMode.startsWith('vertical')||!host.checkVisibility({visibilityProperty:true})||host.getBoundingClientRect().width<=1)continue;
+   const words=document.createRange();words.selectNodeContents(text);
+   for(const box of words.getClientRects())if(box.height>2)columns.push({host,middle:(box.left+box.right)/2,em:parseFloat(style.fontSize),top:box.top,bottom:box.bottom});
+  }
+  let least=[Infinity];
+  for(const [i,a] of columns.entries())for(const b of columns.slice(i+1)){
+   const apart=Math.abs(a.middle-b.middle);if(a.host===b.host||apart<2||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<4)continue;
+   const gap=apart-(a.em+b.em)/2;if(gap<least[0])least=[gap,...[a,b].map(column=>column.host.textContent.trim().slice(0,10))];
+  }
+  const sign=document.querySelector('.rl-sign'),middle=node=>{const box=node.getBoundingClientRect();return (box.left+box.right)/2;};
+  return {least,sign:sign&&middle(sign)-Math.min(...[...sign.parentElement.querySelectorAll('.rl-t b')].map(middle))};
+ });
  for(const engine of [chromium,webkit]){
   const fresh=await engine.launch(),wanted=['zh-Hant','zh-Hans'].flatMap(lang=>['shop.html?',...works.map(work=>`edition.html?work=${work.id}&`)].map(path=>path+'lang='+lang));
-  await Promise.all([320,390,430].flatMap(width=>[0,1].map(async half=>{
+  const visit=async(page,path,width,apart)=>{
+   await open(page,path,()=>window.poetryShop&&works.length>0&&!document.querySelector('main .it-wait'));
+   const {least:[gap,...words],sign}=await look(page),at=`${engine.name()} ${path} @ ${width}: `;
+   if(!Number.isFinite(gap)||gap<apart)against.push(at+(Number.isFinite(gap)?`${gap.toFixed(1)} px between ${words.join(' and ')}`:'no columns'));
+   if(path.startsWith('shop')&&!(sign<1))against.push(`${at}the signature is ${sign} px to the right of the last column`);
+  };
+  await Promise.all([...[320,390,430].flatMap(width=>[0,1].map(async half=>{
    const context=await fresh.newContext({viewport:{width,height:844}}),page=await context.newPage();
-   for(const path of wanted.filter((_,i)=>i%2===half)){
-    await open(page,path,()=>window.poetryShop&&works.length>0&&!document.querySelector('main .it-wait'));
-    const [gap,...words]=await page.evaluate(async()=>{
-     await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-     const columns=[],texts=document.createTreeWalker(document.querySelector('[data-price-list],.it-line'),NodeFilter.SHOW_TEXT);
-     while(texts.nextNode()){
-      const text=texts.currentNode,host=text.parentElement,style=getComputedStyle(host);
-      if(!text.data.trim()||!style.writingMode.startsWith('vertical')||!host.checkVisibility({visibilityProperty:true})||host.getBoundingClientRect().width<=1)continue;
-      const words=document.createRange();words.selectNodeContents(text);
-      for(const box of words.getClientRects())if(box.height>2)columns.push({host,middle:(box.left+box.right)/2,em:parseFloat(style.fontSize),top:box.top,bottom:box.bottom});
-     }
-     let least=[Infinity];
-     for(const [i,a] of columns.entries())for(const b of columns.slice(i+1)){
-      const apart=Math.abs(a.middle-b.middle);if(a.host===b.host||apart<2||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<4)continue;
-      const gap=apart-(a.em+b.em)/2;if(gap<least[0])least=[gap,...[a,b].map(column=>column.host.textContent.trim().slice(0,10))];
-     }
-     return least;
-    });
-    if(!Number.isFinite(gap)||gap<APART)against.push(`${engine.name()} ${path} @ ${width}: ${Number.isFinite(gap)?`${gap.toFixed(1)} px between ${words.join(' and ')}`:'no columns'}`);
-   }
+   for(const path of wanted.filter((_,i)=>i%2===half))await visit(page,path,width,8);
    await context.close();
-  })));
+  })),(async()=>{
+   for(const width of [768,900,1000,1100,1280,1440]){
+    const context=await fresh.newContext({viewport:{width,height:900}}),page=await context.newPage();
+    for(const path of wanted.filter(path=>path.startsWith('shop')))await visit(page,path,width,10);
+    await context.close();
+   }
+  })()]);
   await fresh.close();
  }
- assert.equal(against.length,0,`${against.length} pages open with one column against the next\n${against.slice(0,10).join('\n')}`);
- console.log(`${works.length} works and the list open on a phone with every column clear of the next, in Chromium and WebKit`);
+ assert.equal(against.length,0,`${against.length} places where one column stands against the next, or the signature out of its own\n${against.slice(0,10).join('\n')}`);
+ console.log(`${works.length} works and the list open with every column clear of the next, on a phone and the list also in wider windows, in Chromium and WebKit`);
 
  // ── nothing leaves its place: list, product, bag, till and order, with the reading options on or off ──
  // In both engines; on narrow screens once more with 15 px kept for a scrollbar, as Windows and Linux do; and the upright
