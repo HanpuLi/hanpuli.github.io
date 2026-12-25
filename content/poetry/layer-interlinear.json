@@ -8951,6 +8951,314 @@
       }
      ]
     },
+    "chaozhongcuo-20181023-another-202611": {
+     "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+     "segments": [
+      {
+       "start": 0,
+       "src": "鷦金梳作暗香英，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "wren",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "gold",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "combed",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "into",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "hidden",
+         "order": 5
+        },
+        {
+         "i": 5,
+         "gloss": "scent",
+         "order": 6
+        },
+        {
+         "i": 6,
+         "gloss": "blossom",
+         "order": 7
+        }
+       ],
+       "construe": "wren gold combed into [a] hidden scent blossom"
+      },
+      {
+       "start": 8,
+       "src": "來去亦無聲。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "coming",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "going",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "too",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "without",
+         "order": 4
+        },
+        {
+         "i": 12,
+         "gloss": "sound",
+         "order": 5
+        }
+       ],
+       "construe": "[its] coming [and] going too [are] without sound"
+      },
+      {
+       "start": 15,
+       "src": "偶影欄前晝暮，",
+       "tokens": [
+        {
+         "i": 15,
+         "gloss": "partnering",
+         "order": 1
+        },
+        {
+         "i": 16,
+         "gloss": "shadow",
+         "order": 2
+        },
+        {
+         "i": 17,
+         "gloss": "railing",
+         "order": 4
+        },
+        {
+         "i": 18,
+         "gloss": "before",
+         "order": 3
+        },
+        {
+         "i": 19,
+         "gloss": "day",
+         "order": 5
+        },
+        {
+         "i": 20,
+         "gloss": "dusk",
+         "order": 6
+        }
+       ],
+       "construe": "partnering shadow before [the] railing [by] day [and at] dusk"
+      },
+      {
+       "start": 22,
+       "src": "風梳朱髮成旌。",
+       "tokens": [
+        {
+         "i": 22,
+         "gloss": "wind",
+         "order": 1
+        },
+        {
+         "i": 23,
+         "gloss": "combs",
+         "order": 2
+        },
+        {
+         "i": 24,
+         "gloss": "red",
+         "order": 3
+        },
+        {
+         "i": 25,
+         "gloss": "hair",
+         "order": 4
+        },
+        {
+         "i": 26,
+         "gloss": "into",
+         "order": 5
+        },
+        {
+         "i": 27,
+         "gloss": "pennant",
+         "order": 6
+        }
+       ],
+       "construe": "[the] wind combs red hair into [a] pennant"
+      },
+      {
+       "start": 31,
+       "src": "簪纓十尺，",
+       "tokens": [
+        {
+         "i": 31,
+         "gloss": "hatpin",
+         "order": 1
+        },
+        {
+         "i": 32,
+         "gloss": "tassels",
+         "order": 2
+        },
+        {
+         "i": 33,
+         "gloss": "ten",
+         "order": 3
+        },
+        {
+         "i": 34,
+         "gloss": "feet",
+         "order": 4
+        }
+       ],
+       "construe": "hatpin [and] tassels ten feet [long]"
+      },
+      {
+       "start": 36,
+       "src": "鳳鳴尚可，",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "phoenix",
+         "order": 1
+        },
+        {
+         "i": 37,
+         "gloss": "call",
+         "order": 2
+        },
+        {
+         "i": 38,
+         "gloss": "still",
+         "order": 3
+        },
+        {
+         "i": 39,
+         "gloss": "passable",
+         "order": 4
+        }
+       ],
+       "construe": "[the] phoenix call still passable"
+      },
+      {
+       "start": 41,
+       "src": "眸未曾青。",
+       "tokens": [
+        {
+         "i": 41,
+         "gloss": "eye-pupil",
+         "order": 1
+        },
+        {
+         "i": 42,
+         "gloss": "not",
+         "order": 2
+        },
+        {
+         "i": 43,
+         "gloss": "ever",
+         "order": 3
+        },
+        {
+         "i": 44,
+         "gloss": "dark",
+         "order": 4
+        }
+       ],
+       "construe": "[the] pupils not ever [turned] dark [in welcome]"
+      },
+      {
+       "start": 47,
+       "src": "脣呡自懸銀磬，",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "lips",
+         "order": 1
+        },
+        {
+         "i": 48,
+         "gloss": "mouth",
+         "order": 2
+        },
+        {
+         "i": 49,
+         "gloss": "of-itself",
+         "order": 3
+        },
+        {
+         "i": 50,
+         "gloss": "hangs",
+         "order": 4
+        },
+        {
+         "i": 51,
+         "gloss": "silver",
+         "order": 5
+        },
+        {
+         "i": 52,
+         "gloss": "chime-stone",
+         "order": 6
+        }
+       ],
+       "construe": "[at the] lips [and] mouth of itself hangs [a] silver chime-stone"
+      },
+      {
+       "start": 54,
+       "src": "所鍾正在鐘鈴。",
+       "tokens": [
+        {
+         "i": 54,
+         "gloss": "that-which",
+         "order": 1
+        },
+        {
+         "i": 55,
+         "gloss": "gathers",
+         "order": 2
+        },
+        {
+         "i": 56,
+         "gloss": "just",
+         "order": 3
+        },
+        {
+         "i": 57,
+         "gloss": "is-in",
+         "order": 4
+        },
+        {
+         "i": 58,
+         "gloss": "bell",
+         "order": 5
+        },
+        {
+         "i": 59,
+         "gloss": "hand-bell",
+         "order": 6
+        }
+       ],
+       "construe": "that which [love] gathers [on] just is in bells [and] hand-bells"
+      }
+     ]
+    },
     "fengrusong-20181102-revised-202610": {
      "source_body_sha256": "daf4a83ba03b4edee117b0316474d33f157c41c0b2373ef4973e150e459be81b",
      "segments": [
@@ -31241,6 +31549,227 @@
         {
          "i": 59,
          "gloss": "Klang"
+        }
+       ]
+      }
+     ]
+    },
+    "chaozhongcuo-20181023-another-202611": {
+     "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+     "segments": [
+      {
+       "start": 0,
+       "src": "鷦金梳作暗香英，來去亦無聲。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Zaunkönig"
+        },
+        {
+         "i": 1,
+         "gloss": "Gold"
+        },
+        {
+         "i": 2,
+         "gloss": "kämmen"
+        },
+        {
+         "i": 3,
+         "gloss": "werden"
+        },
+        {
+         "i": 4,
+         "gloss": "verborgen"
+        },
+        {
+         "i": 5,
+         "gloss": "Duft"
+        },
+        {
+         "i": 6,
+         "gloss": "Blume"
+        },
+        {
+         "i": 8,
+         "gloss": "kommen"
+        },
+        {
+         "i": 9,
+         "gloss": "gehen"
+        },
+        {
+         "i": 10,
+         "gloss": "auch"
+        },
+        {
+         "i": 11,
+         "gloss": "ohne"
+        },
+        {
+         "i": 12,
+         "gloss": "Laut"
+        }
+       ]
+      },
+      {
+       "start": 15,
+       "src": "偶影欄前晝暮，風梳朱髮成旌。",
+       "tokens": [
+        {
+         "i": 15,
+         "gloss": "sich-gesellen"
+        },
+        {
+         "i": 16,
+         "gloss": "Schatten"
+        },
+        {
+         "i": 17,
+         "gloss": "Geländer"
+        },
+        {
+         "i": 18,
+         "gloss": "vor"
+        },
+        {
+         "i": 19,
+         "gloss": "Tag"
+        },
+        {
+         "i": 20,
+         "gloss": "Abend"
+        },
+        {
+         "i": 22,
+         "gloss": "Wind"
+        },
+        {
+         "i": 23,
+         "gloss": "kämmen"
+        },
+        {
+         "i": 24,
+         "gloss": "zinnoberrot"
+        },
+        {
+         "i": 25,
+         "gloss": "Haar"
+        },
+        {
+         "i": 26,
+         "gloss": "werden"
+        },
+        {
+         "i": 27,
+         "gloss": "Banner"
+        }
+       ]
+      },
+      {
+       "start": 31,
+       "src": "簪纓十尺，鳳鳴尚可，眸未曾青。",
+       "tokens": [
+        {
+         "i": 31,
+         "gloss": "Hutnadel"
+        },
+        {
+         "i": 32,
+         "gloss": "Kappenband"
+        },
+        {
+         "i": 33,
+         "gloss": "zehn"
+        },
+        {
+         "i": 34,
+         "gloss": "Fuß"
+        },
+        {
+         "i": 36,
+         "gloss": "Phönix"
+        },
+        {
+         "i": 37,
+         "gloss": "rufen"
+        },
+        {
+         "i": 38,
+         "gloss": "noch"
+        },
+        {
+         "i": 39,
+         "gloss": "leidlich"
+        },
+        {
+         "i": 41,
+         "gloss": "Pupille"
+        },
+        {
+         "i": 42,
+         "gloss": "nicht"
+        },
+        {
+         "i": 43,
+         "gloss": "je"
+        },
+        {
+         "i": 44,
+         "gloss": "dunkel"
+        }
+       ]
+      },
+      {
+       "start": 47,
+       "src": "脣呡自懸銀磬，所鍾正在鐘鈴。",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "Lippe"
+        },
+        {
+         "i": 48,
+         "gloss": "Mund"
+        },
+        {
+         "i": 49,
+         "gloss": "selbst"
+        },
+        {
+         "i": 50,
+         "gloss": "hängen"
+        },
+        {
+         "i": 51,
+         "gloss": "Silber"
+        },
+        {
+         "i": 52,
+         "gloss": "Klangstein"
+        },
+        {
+         "i": 54,
+         "gloss": "was"
+        },
+        {
+         "i": 55,
+         "gloss": "sich-sammeln"
+        },
+        {
+         "i": 56,
+         "gloss": "eben"
+        },
+        {
+         "i": 57,
+         "gloss": "liegen-in"
+        },
+        {
+         "i": 58,
+         "gloss": "Glocke"
+        },
+        {
+         "i": 59,
+         "gloss": "Schelle"
         }
        ]
       }
@@ -56866,6 +57395,473 @@
          ],
          "src": "猶護",
          "fr": "*est* encore protégé"
+        }
+       ]
+      }
+     ]
+    },
+    "chaozhongcuo-20181023-another-202611": {
+     "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+     "segments": [
+      {
+       "start": 0,
+       "src": "鷦金梳作暗香英，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "roitelet (petit oiseau)"
+        },
+        {
+         "i": 1,
+         "gloss": "or"
+        },
+        {
+         "i": 2,
+         "gloss": "peigner"
+        },
+        {
+         "i": 3,
+         "gloss": "faire ; en faire"
+        },
+        {
+         "i": 4,
+         "gloss": "caché ; secret"
+        },
+        {
+         "i": 5,
+         "gloss": "parfum"
+        },
+        {
+         "i": 6,
+         "gloss": "fleur"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          1,
+          0
+         ],
+         "src": "金鷦",
+         "fr": "L'or de-roitelet"
+        },
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "梳作",
+         "fr": "peigné en"
+        },
+        {
+         "i": [
+          6,
+          5,
+          4
+         ],
+         "src": "英香暗",
+         "fr": "fleur *au* parfum secret"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "來去亦無聲。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "venir"
+        },
+        {
+         "i": 9,
+         "gloss": "aller"
+        },
+        {
+         "i": 10,
+         "gloss": "aussi"
+        },
+        {
+         "i": 11,
+         "gloss": "sans"
+        },
+        {
+         "i": 12,
+         "gloss": "son ; voix"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          8,
+          9
+         ],
+         "src": "來去",
+         "fr": "venir *et* aller"
+        },
+        {
+         "i": [
+          10
+         ],
+         "src": "亦",
+         "fr": "aussi"
+        },
+        {
+         "i": [
+          11,
+          12
+         ],
+         "src": "無聲",
+         "fr": "sans bruit"
+        }
+       ]
+      },
+      {
+       "start": 15,
+       "src": "偶影欄前晝暮，",
+       "tokens": [
+        {
+         "i": 15,
+         "gloss": "compagnon ; faire couple avec"
+        },
+        {
+         "i": 16,
+         "gloss": "ombre"
+        },
+        {
+         "i": 17,
+         "gloss": "balustrade"
+        },
+        {
+         "i": 18,
+         "gloss": "devant"
+        },
+        {
+         "i": 19,
+         "gloss": "jour"
+        },
+        {
+         "i": 20,
+         "gloss": "soir"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          15,
+          16
+         ],
+         "src": "偶影",
+         "fr": "*En* compagnie *de* l'ombre"
+        },
+        {
+         "i": [
+          18,
+          17
+         ],
+         "src": "前欄",
+         "fr": "devant la balustrade"
+        },
+        {
+         "i": [
+          19,
+          20
+         ],
+         "src": "晝暮",
+         "fr": "jour *et* soir"
+        }
+       ]
+      },
+      {
+       "start": 22,
+       "src": "風梳朱髮成旌。",
+       "tokens": [
+        {
+         "i": 22,
+         "gloss": "vent"
+        },
+        {
+         "i": 23,
+         "gloss": "peigner"
+        },
+        {
+         "i": 24,
+         "gloss": "vermillon ; rouge"
+        },
+        {
+         "i": 25,
+         "gloss": "cheveux"
+        },
+        {
+         "i": 26,
+         "gloss": "devenir"
+        },
+        {
+         "i": 27,
+         "gloss": "bannière à plumes"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          22,
+          23
+         ],
+         "src": "風梳",
+         "fr": "le vent peigne"
+        },
+        {
+         "i": [
+          25,
+          24
+         ],
+         "src": "髮朱",
+         "fr": "*des* cheveux vermillon"
+        },
+        {
+         "i": [
+          26,
+          27
+         ],
+         "src": "成旌",
+         "fr": "*ils* deviennent bannière"
+        }
+       ]
+      },
+      {
+       "start": 31,
+       "src": "簪纓十尺，",
+       "tokens": [
+        {
+         "i": 31,
+         "gloss": "épingle de coiffe"
+        },
+        {
+         "i": 32,
+         "gloss": "brides"
+        },
+        {
+         "i": 33,
+         "gloss": "dix"
+        },
+        {
+         "i": 34,
+         "gloss": "pied (mesure)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          31,
+          32
+         ],
+         "src": "簪纓",
+         "fr": "épingle *et* brides"
+        },
+        {
+         "i": [
+          33,
+          34
+         ],
+         "src": "十尺",
+         "fr": "dix pieds"
+        }
+       ]
+      },
+      {
+       "start": 36,
+       "src": "鳳鳴尚可，",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "phénix"
+        },
+        {
+         "i": 37,
+         "gloss": "cri ; chant"
+        },
+        {
+         "i": 38,
+         "gloss": "encore"
+        },
+        {
+         "i": 39,
+         "gloss": "acceptable"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          37,
+          36
+         ],
+         "src": "鳴鳳",
+         "fr": "le chant du-phénix"
+        },
+        {
+         "i": [
+          38,
+          39
+         ],
+         "src": "尚可",
+         "fr": "*est* encore passable"
+        }
+       ]
+      },
+      {
+       "start": 41,
+       "src": "眸未曾青。",
+       "tokens": [
+        {
+         "i": 41,
+         "gloss": "prunelle"
+        },
+        {
+         "i": 42,
+         "gloss": "ne… pas"
+        },
+        {
+         "i": 43,
+         "gloss": "déjà ; une fois"
+        },
+        {
+         "i": 44,
+         "gloss": "noir ; sombre"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          41
+         ],
+         "src": "眸",
+         "fr": "la prunelle"
+        },
+        {
+         "i": [
+          42,
+          43
+         ],
+         "src": "未曾",
+         "fr": "pas une-fois"
+        },
+        {
+         "i": [
+          44
+         ],
+         "src": "青",
+         "fr": "*ne fut* sombre"
+        }
+       ]
+      },
+      {
+       "start": 47,
+       "src": "脣呡自懸銀磬，",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "lèvre"
+        },
+        {
+         "i": 48,
+         "gloss": "commissure ; bouche"
+        },
+        {
+         "i": 49,
+         "gloss": "soi-même"
+        },
+        {
+         "i": 50,
+         "gloss": "suspendre"
+        },
+        {
+         "i": 51,
+         "gloss": "argent"
+        },
+        {
+         "i": 52,
+         "gloss": "pierre sonore"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          47,
+          48
+         ],
+         "src": "脣呡",
+         "fr": "*aux* lèvres"
+        },
+        {
+         "i": [
+          49,
+          50
+         ],
+         "src": "自懸",
+         "fr": "d'elle-même pend"
+        },
+        {
+         "i": [
+          52,
+          51
+         ],
+         "src": "磬銀",
+         "fr": "*une* pierre-sonore d’argent"
+        }
+       ]
+      },
+      {
+       "start": 54,
+       "src": "所鍾正在鐘鈴。",
+       "tokens": [
+        {
+         "i": 54,
+         "gloss": "ce que"
+        },
+        {
+         "i": 55,
+         "gloss": "se rassembler sur"
+        },
+        {
+         "i": 56,
+         "gloss": "justement"
+        },
+        {
+         "i": 57,
+         "gloss": "se trouver dans"
+        },
+        {
+         "i": 58,
+         "gloss": "cloche"
+        },
+        {
+         "i": 59,
+         "gloss": "clochette"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          54,
+          55
+         ],
+         "src": "所鍾",
+         "fr": "ce-où *le cœur* se-rassemble"
+        },
+        {
+         "i": [
+          56,
+          57
+         ],
+         "src": "正在",
+         "fr": "justement est-dans"
+        },
+        {
+         "i": [
+          58,
+          59
+         ],
+         "src": "鐘鈴",
+         "fr": "cloches *et* clochettes"
         }
        ]
       }
@@ -89385,6 +90381,266 @@
         }
        ],
        "podstrochnik": "между губами всё ещё оберегать отзвук."
+      }
+     ]
+    },
+    "chaozhongcuo-20181023-another-202611": {
+     "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+     "segments": [
+      {
+       "start": 0,
+       "src": "鷦金梳作暗香英，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "крапивник (мелкая птица)"
+        },
+        {
+         "i": 1,
+         "gloss": "золото"
+        },
+        {
+         "i": 2,
+         "gloss": "расчёсывать"
+        },
+        {
+         "i": 3,
+         "gloss": "делать; становиться"
+        },
+        {
+         "i": 4,
+         "gloss": "скрытый, тайный"
+        },
+        {
+         "i": 5,
+         "gloss": "аромат"
+        },
+        {
+         "i": 6,
+         "gloss": "цветок"
+        }
+       ],
+       "podstrochnik": "золото крапивника расчесать в цветок скрытого аромата,"
+      },
+      {
+       "start": 8,
+       "src": "來去亦無聲。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "приходить"
+        },
+        {
+         "i": 9,
+         "gloss": "уходить"
+        },
+        {
+         "i": 10,
+         "gloss": "тоже"
+        },
+        {
+         "i": 11,
+         "gloss": "без"
+        },
+        {
+         "i": 12,
+         "gloss": "звук"
+        }
+       ],
+       "podstrochnik": "приход и уход тоже без звука."
+      },
+      {
+       "start": 15,
+       "src": "偶影欄前晝暮，",
+       "tokens": [
+        {
+         "i": 15,
+         "gloss": "пара; (偶影 — с тенью в паре)"
+        },
+        {
+         "i": 16,
+         "gloss": "тень"
+        },
+        {
+         "i": 17,
+         "gloss": "перила"
+        },
+        {
+         "i": 18,
+         "gloss": "перед"
+        },
+        {
+         "i": 19,
+         "gloss": "день"
+        },
+        {
+         "i": 20,
+         "gloss": "сумерки"
+        }
+       ],
+       "podstrochnik": "[с] тенью [в] паре перед перилами днём [и в] сумерки,"
+      },
+      {
+       "start": 22,
+       "src": "風梳朱髮成旌。",
+       "tokens": [
+        {
+         "i": 22,
+         "gloss": "ветер"
+        },
+        {
+         "i": 23,
+         "gloss": "расчёсывать"
+        },
+        {
+         "i": 24,
+         "gloss": "алый"
+        },
+        {
+         "i": 25,
+         "gloss": "волос"
+        },
+        {
+         "i": 26,
+         "gloss": "становиться"
+        },
+        {
+         "i": 27,
+         "gloss": "знамя с перьями"
+        }
+       ],
+       "podstrochnik": "ветер расчёсывает алые волосы [они] становятся знаменем."
+      },
+      {
+       "start": 31,
+       "src": "簪纓十尺，",
+       "tokens": [
+        {
+         "i": 31,
+         "gloss": "шпилька для шапки"
+        },
+        {
+         "i": 32,
+         "gloss": "завязки шапки"
+        },
+        {
+         "i": 33,
+         "gloss": "десять"
+        },
+        {
+         "i": 34,
+         "gloss": "чи (мера длины)"
+        }
+       ],
+       "podstrochnik": "шпилька [и] завязки [в] десять чи,"
+      },
+      {
+       "start": 36,
+       "src": "鳳鳴尚可，",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "феникс"
+        },
+        {
+         "i": 37,
+         "gloss": "крик, пение"
+        },
+        {
+         "i": 38,
+         "gloss": "ещё"
+        },
+        {
+         "i": 39,
+         "gloss": "годится"
+        }
+       ],
+       "podstrochnik": "пение феникса ещё годится,"
+      },
+      {
+       "start": 41,
+       "src": "眸未曾青。",
+       "tokens": [
+        {
+         "i": 41,
+         "gloss": "зрачок"
+        },
+        {
+         "i": 42,
+         "gloss": "не"
+        },
+        {
+         "i": 43,
+         "gloss": "прежде, хоть раз"
+        },
+        {
+         "i": 44,
+         "gloss": "тёмный"
+        }
+       ],
+       "podstrochnik": "зрачки ни разу не [были] темны."
+      },
+      {
+       "start": 47,
+       "src": "脣呡自懸銀磬，",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "губа"
+        },
+        {
+         "i": 48,
+         "gloss": "край рта"
+        },
+        {
+         "i": 49,
+         "gloss": "сам"
+        },
+        {
+         "i": 50,
+         "gloss": "вешать, висеть"
+        },
+        {
+         "i": 51,
+         "gloss": "серебро"
+        },
+        {
+         "i": 52,
+         "gloss": "цин (каменный гонг)"
+        }
+       ],
+       "podstrochnik": "[у] губ сам висит серебряный цин,"
+      },
+      {
+       "start": 54,
+       "src": "所鍾正在鐘鈴。",
+       "tokens": [
+        {
+         "i": 54,
+         "gloss": "то, что"
+        },
+        {
+         "i": 55,
+         "gloss": "сосредоточиваться"
+        },
+        {
+         "i": 56,
+         "gloss": "как раз"
+        },
+        {
+         "i": 57,
+         "gloss": "находиться в"
+        },
+        {
+         "i": 58,
+         "gloss": "колокол"
+        },
+        {
+         "i": 59,
+         "gloss": "колокольчик"
+        }
+       ],
+       "podstrochnik": "то, на чём сосредоточено [чувство], как раз в колоколе [и] колокольчике."
       }
      ]
     },
