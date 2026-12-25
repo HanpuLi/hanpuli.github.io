@@ -9,7 +9,7 @@
 import {spawn} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {chromium} from '@playwright/test';
+import {chromium, webkit} from '@playwright/test';
 
 const PORT = Number(process.env.PORT || (28000 + (process.pid % 10000)));
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -20,7 +20,7 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
 const NAME_GAP = 14;
 const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
-const SCROLLBAR = 17; // the widest classic scrollbar; browsers here draw none
+const SCROLLBAR = 17; // the widest classic scrollbar; Linux draws one of 15 here, macOS none
 const FIRST_LOVE_KB = 200;
 const FOLD = 664; // what Safari shows of an iPhone's 844 before the reader scrolls
 const TARGET = 24; // the least side of something to press
@@ -217,13 +217,13 @@ try {
           words.setEnd(texts.currentNode, sentence.index + sentence[0].length);
           sentences.push([sentence[0], [...new Set([...words.getClientRects()].map(box => Math.round(box.top)))], words.getBoundingClientRect().width]);
         }
-        return {sentences, column: document.querySelector('.z-hero .z-lede').getBoundingClientRect().width, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
+        return {sentences, bar: innerWidth - document.documentElement.clientWidth, column: document.querySelector('.z-hero .z-lede').getBoundingClientRect().width, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
       });
       const split = line.sentences.length > 1 ? line.sentences.filter(([, lines]) => lines.length > 1) : [];
       // From 900 to 959 px the column beside the photograph is narrower than any sentence.
       if (width !== 900 && split.length) fail('the opening line breaks between its sentences', `/${locale} @ ${width}: ${split.map(([words]) => words).join(' ')}`);
-      const spare = line.column / Math.max(...line.sentences.map(([, , size]) => size)) - 1;
-      if (width >= 1000 && line.sentences.length > 1 && !split.length && spare < 0.04) fail('the opening line has room to spare', `/${locale} @ ${width}: ${(spare * 100).toFixed(1)}%`);
+      const fills = Math.max(...line.sentences.map(([, , size]) => size)) / (line.column - Math.max(0, SCROLLBAR - line.bar));
+      if (width >= 1000 && line.sentences.length > 1 && fills > 0.96) fail('the opening line has room to spare beside a scrollbar', `/${locale} @ ${width}: it fills ${(fills * 100).toFixed(1)}% of its line`);
       const above = line.photograph - line.sentences[0][1][0];
       if (width >= 900 && Math.abs(above) > 24) fail('the opening line stands level with the photograph', `/${locale} @ ${width}: ${Math.round(above)}px above its top`);
     }
@@ -263,6 +263,34 @@ try {
     }
     await page.context().close();
   }));
+
+  // The two lines of the opening are as far apart as their line height says. WebKit trims the first line
+  // of a block in its own way, so it is asked as well.
+  for (const engine of [chromium, webkit]) {
+    const other = await engine.launch();
+    await Promise.all(LOCALES.map(async locale => {
+      const page = await (await other.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'})).newPage();
+      await page.route(/workers\.dev/, route => route.abort());
+      await page.goto(`${BASE}/${locale}`, {waitUntil: 'load'});
+      for (const width of [1728, 1440, 1100, 1000, 900, 390, 320]) {
+        await page.setViewportSize({width, height: 900});
+        await settled(page);
+        const [apart, height] = await page.evaluate(() => {
+          const line = document.querySelector('.z-hero .z-lede'), texts = document.createTreeWalker(line, NodeFilter.SHOW_TEXT), tops = [];
+          while (texts.nextNode()) {
+            const words = document.createRange();
+            words.selectNodeContents(texts.currentNode);
+            for (const box of words.getClientRects()) if (box.width > 1 && !tops.some(top => Math.abs(top - box.top) < 2)) tops.push(box.top);
+          }
+          tops.sort((a, b) => a - b);
+          return [tops.slice(1).map((top, i) => top - tops[i]), parseFloat(getComputedStyle(line).lineHeight)];
+        });
+        const wrong = apart.filter(gap => Math.abs(gap - height) > 1);
+        if (wrong.length) fail('the lines of the opening keep their distance', `/${locale} @ ${width} in ${engine.name()}: ${wrong.map(gap => gap.toFixed(1)).join(', ')}px, set at ${height}`);
+      }
+    }));
+    await other.close();
+  }
 
   // Tables: whole on wide screens; on phones they scroll and show that they do.
   for (const locale of LOCALES) for (const slug of ['hogg-auteur', 'final-e-history']) {

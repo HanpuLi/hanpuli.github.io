@@ -170,11 +170,12 @@ class HomeZi:
         mark = '<sup class="z-fn-mark" aria-hidden="true">*</sup>' if note else ""
         foot = (f'<p class="z-fn" role="note"><span aria-hidden="true">*</span> {E(note)}</p>' if note else "")
         # The opening line comes before the photograph: on a phone it has to be on the first screen. Where it is
-        # two sentences each keeps together, so a line ends between them and the note's mark stays with the last.
+        # two sentences each keeps to one line, so a line ends between them and the note's mark stays with the last.
         sentence = r"[^\s.。][^.。]*(?:[.。]|$)"
         lede = h["lede"] + mark
         if len(re.findall(sentence, h["lede"])) > 1:
             lede = re.sub(sentence, r'<span class="z-sent">\g<0></span>', h["lede"]).removesuffix("</span>") + mark + "</span>"
+            lede = lede.replace("</span><span", "</span><wbr><span")
         return (f'<section class="z-hero" aria-labelledby="hero-title"><div class="z-name">{"".join(rows)}</div>'
                 f'<p class="z-lede z-s1">{lede}</p>{cover}<div class="z-s2"><p>{h["intro"]}</p></div>'
                 f'<div class="z-s3"><p class="z-hn">{h["method"]}</p>{foot}</div></section>')

@@ -5592,21 +5592,30 @@ figcaption {
 :is(.locale-zh, .locale-zh-hans, .locale-ja) .z-lede {
   font-size: calc(var(--t) * 1.25);
 }
-/* The opening line breaks between its sentences, and inside one only where it is longer than the line.
-   Held by their tops, so that a sentence that does wrap leaves the first line where it was. */
+/* The opening line breaks between its sentences. With a reading option on, and just above 900 px where the column
+   is narrower than a sentence, it breaks like any other. */
 .z-sent {
-  display: inline-block;
-  vertical-align: top;
+  white-space: nowrap;
 }
-/* The German and French sentences are as long as their column at the common size. Smaller, they fit with room for
-   the systems that round each letter to a whole pixel and so set a line up to a tenth wider. */
+html:is([data-reading-sans], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .z-sent {
+  white-space: normal;
+}
+/* The German and French sentences are as long as their column. Their line may run into the page margin, as the
+   navigation may, so that a scrollbar that takes its own width does not break them. */
 @media (min-width: 900px) {
-  :is(.locale-de, .locale-fr) .z-lede {
-    font-size: calc(var(--t) * 1.3);
+  :is(.locale-de, .locale-fr) .z-hero > .z-lede {
+    max-width: none;
+    margin-right: calc(var(--u) * -1.5);
+  }
+  .locale-de .z-lede {
+    font-size: calc(var(--t) * 1.45);
   }
 }
-/* Just above 900 px the column is narrower than a sentence: smaller type, so that four lines clear what follows. */
+/* Just above 900 px: smaller type as well, so that four lines clear what follows. */
 @media (min-width: 900px) and (max-width: 959px) {
+  .z-lede .z-sent {
+    white-space: normal;
+  }
   :is(.locale-de, .locale-fr, .locale-ru) .z-lede {
     font-size: calc(var(--t) * 1.25);
     line-height: calc(var(--t) * 1.6);
