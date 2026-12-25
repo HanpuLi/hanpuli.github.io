@@ -38,10 +38,31 @@
     }
   }
 
+  // Some Chinese faces have no height when they are set upright, WenQuanYi Zen Hei on Linux among them, and a column
+  // in one of them falls in on itself.
+  function standsUpright(family) {
+    const word = document.createElement("span");
+    word.textContent = "文";
+    word.style.cssText = `position:absolute;writing-mode:vertical-rl;font-family:${family}`;
+    document.body.append(word);
+    const { height } = word.getBoundingClientRect();
+    word.remove();
+    return height >= 1;
+  }
+  window.standsUpright = standsUpright;
+
+  // Where the typeface a reader asks for is one of those, what is upright keeps the face of the site.
+  function keepUpright() {
+    if (!document.body) return;
+    const asked = root.matches("[data-reading-sans], [data-reading-dyslexia]");
+    root.toggleAttribute("data-han-own", asked && !standsUpright("var(--readable-sans)"));
+  }
+
   function applyPreferences(preferences) {
     for (const name of PREFERENCES) {
       root.toggleAttribute(`data-reading-${name}`, preferences[name] === true);
     }
+    keepUpright();
   }
 
   function savePreferences(preferences) {
@@ -171,6 +192,7 @@
   }
 
   function initControls() {
+    keepUpright();
     syncControls();
     initAnchorAlignment();
 

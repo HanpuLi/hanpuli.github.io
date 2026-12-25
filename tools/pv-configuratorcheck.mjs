@@ -219,7 +219,7 @@ try{
     // Chinese has no height when it is set upright do the columns keep the face of the site.
     const word=document.createElement('span');word.textContent='文';word.style.cssText='position:absolute;writing-mode:vertical-rl;font-family:system-ui,sans-serif';body.append(word);
     const flat=word.getBoundingClientRect().height<1,asked=root.matches('[data-reading-sans],[data-reading-dyslexia]');word.remove();
-    if(root.hasAttribute('data-han-own')!==(asked&&flat&&root.dataset.uiLocale.startsWith('zh')))out.push('the columns '+(flat?'fall in on themselves':'keep the face of the site for no reason'));
+    if(root.hasAttribute('data-han-own')!==(asked&&flat))out.push('the columns '+(flat?'fall in on themselves':'keep the face of the site for no reason'));
     if(asked){
      const own=[...new Set(boxes.filter(box=>!(flat&&box.upright)&&!/^("?OpenDyslexic|system-ui)/.test(box.face)).map(box=>box.text))];
      if(own.length)out.push('not in the typeface the reader asked for: '+own.slice(0,5).join(', '));

@@ -656,6 +656,13 @@ html[data-reading-dyslexia] :is([lang="zh-Hant-HK"], [lang="zh-Hans"], [lang="ja
   font-family: var(--readable-dyslexia);
 }
 
+/* What is upright keeps the face of the site where the system's Chinese has no height when it is set so
+   (standsUpright in accessibility.js). */
+html[data-han-own] :is(.z-vp, .z-vp *),
+html[data-han-own][data-poetry-layout="vertical"] :is(.poetry-composition > h2, .poetry-composition > h2 *, .poetry-stanza, .poetry-stanza *) {
+  font-family: var(--han);
+}
+
 html[data-reading-sans] :is(em, i) {
   font-style: normal;
   font-weight: 650;
