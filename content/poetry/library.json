@@ -59,6 +59,28 @@
         "start": "2026-09-09",
         "end": "2026-09-09"
       }
+    },
+    {
+      "id": "december-2026",
+      "kind": "pair",
+      "route": "december-2026",
+      "title": {
+        "en": "Two poems · 25 December 2026",
+        "zh": "十二月廿五日二首",
+        "zh-hans": "十二月廿五日二首",
+        "ja": "十二月二十五日の二首",
+        "de": "Zwei Gedichte · 25. Dezember 2026",
+        "fr": "Deux poèmes · 25 décembre 2026",
+        "ru": "Два стихотворения · 25 декабря 2026"
+      },
+      "members": [
+        "yeyougong-20261225",
+        "chaitoufeng-20261225"
+      ],
+      "dates": {
+        "start": "2026-12-25",
+        "end": "2026-12-25"
+      }
     }
   ],
   "works": [
@@ -825,6 +847,42 @@
       "authorial_label": null,
       "versions": [
         "turning-damp-2026-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "yeyougong-20261225",
+      "kind": "poem",
+      "form": "ci",
+      "composed": {
+        "start": "2026-12-25",
+        "end": "2026-12-25",
+        "basis": "work-date"
+      },
+      "route": "yeyougong-20261225",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "yeyougong-20261225-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "chaitoufeng-20261225",
+      "kind": "poem",
+      "form": "ci",
+      "composed": {
+        "start": "2026-12-25",
+        "end": "2026-12-25",
+        "basis": "work-date"
+      },
+      "route": "chaitoufeng-20261225",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "chaitoufeng-20261225-text"
       ],
       "related": []
     }
@@ -1703,6 +1761,44 @@
       },
       "parts": [
         "turning-damp-2026-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "yeyougong-20261225-text",
+      "work": "yeyougong-20261225",
+      "date": "2026-12-25",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "yeyougong-20261225-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "chaitoufeng-20261225-text",
+      "work": "chaitoufeng-20261225",
+      "date": "2026-12-25",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "chaitoufeng-20261225-text"
       ],
       "fragment": ""
     }
@@ -3241,6 +3337,70 @@
         "ru": {
           "title": "Прилив сырости",
           "body": "После зимнего солнцестояния ночь с каждым днём длиннее\nогонь есть, за стеклом.\nТрава с этой стороны чуть глубже, так глубоко, что в ней может жить человек\n\nМазок соли, размокнуть, размокнуть обратно в прежнее море, лампы снаружи всплывают одна за другой, чем глубже, тем теплее, другая половина дерева здесь, пьёт, не поднимая головы\n\nВ море, хмелея, хмелея.\n\nЖизнь надо каждую ночь разок перепроверить счётом\nостаток солёный\n\nРаньше лампы умели плакать,\nночь за ночью, красные слёзы стекали до рассвета.\nТеперь лампы по всему городу больше не льют слёз\nсветят очень сухо\n\nНа неё тоже садились несколько, годами не гаснут, не солоны, так не светят, свет не достаёт до лица, снова подать лицо наверх, ещё немного солонее, ещё солонее, солоно до рассвета, солоно доверху\n\nУ одной прилив сырости"
+        }
+      }
+    },
+    {
+      "id": "yeyougong-20261225-text",
+      "version": "yeyougong-20261225-text",
+      "part": null,
+      "source_date": "二〇二六年十二月二十五日作",
+      "editions": {
+        "zh": {
+          "title": "《夜遊宮 · 車過某處》",
+          "body": "座上無端氣促。是誰送、潺湲心曲。\n解卻襟懷此中浴。漸低微，恐相驚，猶可掬。\n\n急把重裘束。一句也、不曾留宿。\n卿讀平生儂睡熟。滿車人，各垂頭，如聽哭。"
+        },
+        "en": {
+          "title": "To the tune of Yeyougong · Riding past a certain place",
+          "body": "In my seat, for no reason, the breath comes short.\nWho sends it, this slow stream, the tune of the inmost heart?\nI loosen collar and breast, and bathe in it.\nLittle by little lower, fainter, afraid to startle;\nstill it can be cupped in two hands.\n\nIn haste I bind the thick furs close.\nNot one line ever stayed the night.\nYou read a whole life aloud; I was sound asleep.\nEveryone aboard, each head bowed,\nas if listening to weeping."
+        },
+        "ja": {
+          "title": "夜遊宮の調べ · 車がとある場所を過ぎる",
+          "body": "席にいて、わけもなく息がせく。\n誰が送ってくるのか、せせらぎ流れる、心の奥の調べを。\n襟を解き、胸をひらいて、このなかに身を浸す。\nしだいに低く、かすかになる。驚かすのを恐れるように。\nまだ両手にすくえる。\n\n急いで、厚い毛皮の衣をきつく締める。\n一句さえ、泊まってはいかなかった。\nあなたは一生を声に出して読み、私はぐっすり眠っていた。\n車いっぱいの人が、それぞれ頭を垂れ、\n泣き声を聴いているかのようだ。"
+        },
+        "de": {
+          "title": "Nach der Melodie Yeyougong · Der Wagen fährt an einem bestimmten Ort vorbei",
+          "body": "Auf dem Sitz wird ohne Anlass der Atem kurz.\nWer schickt sie, diese sacht strömende Weise aus dem Innersten?\nGewand und Brust aufgetan, darin baden.\nAllmählich leiser, schwächer, als fürchte sie, jemanden aufzuschrecken;\nnoch mit beiden Händen zu schöpfen.\n\nHastig den dicken Pelz zugeschnürt.\nNicht ein einziger Satz ist über Nacht geblieben.\nDu last ein ganzes Leben vor, ich schlief fest.\nEin Wagen voll Menschen, jeder den Kopf gesenkt,\nals lauschten sie einem Weinen."
+        },
+        "fr": {
+          "title": "Sur l’air de Yeyougong · La voiture passe par un certain lieu",
+          "body": "Sur le siège, sans raison, le souffle court.\nQui envoie, lent ruissellement, cet air du fond du cœur ?\nJ’ouvre le col, la poitrine, et je m’y baigne.\nPeu à peu cela baisse, faiblit, comme de peur d’effaroucher ;\nles deux mains peuvent encore y puiser.\n\nVite, je resserre l’épaisse pelisse.\nPas même une phrase n’est restée passer la nuit.\nTu lisais à voix haute toute une vie ; je dormais profondément.\nUne pleine voiture de gens, chacun la tête baissée,\ncomme écoutant pleurer."
+        },
+        "ru": {
+          "title": "На мелодию Yeyougong · Проезжая мимо некоего места",
+          "body": "На сиденье без причины сбивается дыхание.\nКто это шлёт журчащий напев из глубины сердца?\nРаспахнув ворот и грудь, купаюсь в нём.\nВсё тише, всё слабее, словно боится потревожить;\nещё можно зачерпнуть ладонями.\n\nСпешу наглухо запахнуть толстую шубу.\nНи одна фраза не осталась на ночлег.\nТы читаешь вслух о целой жизни — я крепко сплю.\nПолно попутчиков; каждый опустил голову,\nсловно слушает плач."
+        }
+      }
+    },
+    {
+      "id": "chaitoufeng-20261225-text",
+      "version": "chaitoufeng-20261225-text",
+      "part": null,
+      "source_date": "二〇二六年十二月二十五日作",
+      "editions": {
+        "zh": {
+          "title": "《釵頭鳳 · 是夜》",
+          "body": "聲偎被，枕中祕，隔山吟到人先睡。\n殘更速，聽難足。口脂輕動，夢邊猶囑。\n讀，讀，讀。\n\n今醒矣，空如洗，再尋惟得忘儂誓。\n重瞑目，從茲續。拍衾成節，學君低讀。\n讀，讀，讀。"
+        },
+        "en": {
+          "title": "To the tune of Chaitoufeng · That night",
+          "body": "The voice nestles against the quilt, a secret kept in the pillow,\nmurmuring verse across the mountains till one falls asleep first.\nThe night’s last watches run fast, and the ear is hard to fill.\nRouged lips lightly stir, at the edge of dream still urging.\nRead, read, read.\n\nAwake now. All empty, as if washed;\nI search again and find only a vow to forget me.\nI close my eyes again, and go on from here.\nPatting the quilt to keep time, I read low, as you read.\nRead, read, read."
+        },
+        "ja": {
+          "title": "釵頭鳳の調べ · その夜",
+          "body": "声は布団に寄り添う。枕のなかに秘めたもの。\n山を隔てて、人が先に眠るまで吟じる。\n尽きかけた夜は速く過ぎ、いくら聴いても聴き足りない。\n紅をさした唇がかすかに動き、夢のほとりで、なお頼んでいる。\n読んで、読んで、読んで。\n\nいま、醒めた。洗われたように、何もない。\nもう一度探しても、見つかるのは、私を忘れるという誓いだけ。\nふたたび目を閉じ、ここから続ける。\n布団をたたいて拍子をとり、あなたをまねて、低く読む。\n読んで、読んで、読んで。"
+        },
+        "de": {
+          "title": "Nach der Melodie Chaitoufeng · In dieser Nacht",
+          "body": "Die Stimme in die Decke geschmiegt, Geheimes im Kissen;\nüber Berge hinweg Verse gesprochen, bis jemand zuerst einschläft.\nDie letzten Nachtwachen eilen; man hört sich nicht satt.\nLeicht regt sich das Lippenrot; noch am Rand des Traums die Bitte.\nLies, lies, lies.\n\nJetzt erwacht, leer wie ausgewaschen;\nnoch einmal gesucht, gefunden nur der Schwur, mich zu vergessen.\nDie Augen wieder geschlossen, von hier aus weiter.\nAuf der Decke schlage ich den Takt und lese mit leiser Stimme, wie du.\nLies, lies, lies."
+        },
+        "fr": {
+          "title": "Sur l’air de Chaitoufeng · Cette nuit-là",
+          "body": "La voix blottie contre la couverture, le secret dans l’oreiller ;\npar-delà la montagne, dire des vers jusqu’à ce que quelqu’un s’endorme d’abord.\nLes dernières veilles passent vite ; l’oreille a peine à se rassasier.\nLes lèvres fardées remuent doucement et, au bord du rêve, insistent encore.\nLis, lis, lis.\n\nMaintenant, le réveil ; tout est vide, comme lavé ;\nje cherche encore et ne trouve que le serment de m’oublier.\nJe referme les yeux ; d’ici, je reprends.\nJe bats la mesure sur la couverture ; comme toi, à voix basse, je lis.\nLis, lis, lis."
+        },
+        "ru": {
+          "title": "На мелодию Chaitoufeng · В эту ночь",
+          "body": "Голос льнёт к одеялу, в подушке — сокровенное;\nчерез горы звучит нараспев, пока кто-то не уснёт первым.\nБыстра последняя ночная стража; слушать — не наслушаться.\nЧуть движется помада на губах; на краю сна — всё ещё наказ.\nЧитай, читай, читай.\n\nТеперь уже явь, пусто, словно вымыто;\nищу опять — нахожу лишь клятву забыть меня.\nСнова закрываю глаза, с этого места продолжаю.\nПохлопываю по одеялу, отбивая такт; подражая тебе, читаю вполголоса.\nЧитай, читай, читай."
         }
       }
     }

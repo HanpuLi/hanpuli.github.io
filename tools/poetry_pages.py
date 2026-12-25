@@ -506,7 +506,7 @@ class Pages:
             rows.append(f'<li><a href="{self.lib.work_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
         rows.append('</ol></nav>')
         rows.extend(self.work_contents(wid,locale,sequence=True) for wid in group['members'])
-        note=ui['jia_note'] if cid=='jia-yi' else ui['september_note']
+        note=ui[{'jia-yi':'jia_note','september-2026':'september_note','december-2026':'december_note'}[cid]]
         intro='<p>'+esc(note)+'</p><p>'+esc(ui['count'].replace('{n}',str(len(group['members']))))+' · '+date_range(group['dates'])+'</p>'
         return self.shell(route=group['route'],locale=locale,copy=copy,heading=group['title'][locale],description=note,intro=intro,content='\n'.join(rows),breadcrumbs=self.breadcrumbs(locale))
 
