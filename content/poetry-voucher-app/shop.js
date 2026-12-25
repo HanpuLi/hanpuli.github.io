@@ -100,7 +100,8 @@
   // The name of the poem the address asks for is on the page before the catalogue has arrived.
   const asked=new URL(location.href).searchParams.get('work');
   const shownWork=()=>currentWork()?.id||(editionPage&&SITE_LABELS[uiLocale].names[asked]?asked:null);
-  // A poem is called on its page and in the bag as in the list: its name, then its number and what tells it from the others.
+  // A poem is called on its page, in the bag, at the till and in an order as in the list: its name, then its number and
+  // what tells it from the others. The paper has its full title.
   function listName(id,withNote=true){const [number,name,note]=SITE_LABELS[uiLocale].names[id];return [name,[number,withNote?note:''].filter(Boolean).join('\u2003')];}
   function productHeading(){
     const id=shownWork();if(!id)return;
@@ -147,6 +148,14 @@
   function localeTitle(work){const title=work.translations?.[uiLocale]?.title||work.title,full=work.part_id?`${title} · ${(work.edition_labels?.[uiLocale]||work.edition).split(' · ')[0]}`:title;return full.replaceAll(' · ','\u00a0· ');}
   const contentLang=locale=>locale==='zh-Hant'?'zh-Hant-HK':locale;
   const lineTitle=line=>line.work?localeTitle(line.work):workFor(line)?localeTitle(workFor(line)):line.title;
+  // One no longer in the list, or a reader's own, has the title it was sold under, in the language of that title.
+  const nameOf=line=>{const id=line.workId||line.work?.id;return SITE_LABELS[uiLocale].names[id]?[...listName(id),'']:[lineTitle(line),'',displayLang(line)];};
+  const lineLabel=line=>{
+    const [head,preface,lang]=nameOf(line),label=node('span',head);if(lang)label.lang=lang;
+    if(line.quantity>1)label.append(' ',node('span','× '+line.quantity,'line-qty'));
+    if(preface)label.append(node('small',preface));
+    label.append(node('small',lineSummary(line),'micro'));return label;
+  };
   const displayLang=line=>(line.work||workFor(line))?.translations?.[uiLocale]?contentLang(uiLocale):contentLang(line.locale);
   const languageName=locale=>new Intl.DisplayNames([document.documentElement.lang],{type:'language'}).of(locale);
   function editorLanguage(){
@@ -302,21 +311,21 @@
     el('bag-count').textContent=String(units());const container=el('bag-lines');container.replaceChildren();
     if(!bag.length)container.append(node('p',t('empty'),'empty-bag'));
     for(const line of bag){
-      const q=quote(line),row=node('article',undefined,'bag-line'),[head,preface]=listName(line.workId),heading=node('h3',head),details=specList(line),thumb=node('img',undefined,'bag-thumb'),body=node('div',undefined,'bag-line-body');
+      const q=quote(line),row=node('article',undefined,'bag-line'),[head,preface,lang]=nameOf(line),heading=node('h3',head),details=specList(line),thumb=node('img',undefined,'bag-thumb'),body=node('div',undefined,'bag-line-body');
       thumb.alt='';thumb.width=96;thumb.height=120;thumb.hidden=true;thumbnail(line,thumb);
-      heading.lang=displayLang(line);
+      if(lang)heading.lang=lang;
       const charges=node('details',undefined,'bag-charges'),cost=node('summary',t('priceBreakdown'));charges.append(cost);for(const item of q.items)charges.append(node('span',`${tr(item.label)} ${uiMoney(itemAmount(item))}`));
-      const actions=node('div',undefined,'bag-actions'),label=node('label',t('quantity')),input=node('input');input.type='number';input.min='1';input.max=String(MAX_UNITS);input.step='1';input.value=line.quantity;input.id='qty-'+line.id;input.setAttribute('aria-label',t('quantity')+' · '+lineTitle(line));
+      const actions=node('div',undefined,'bag-actions'),label=node('label',t('quantity')),input=node('input');input.type='number';input.min='1';input.max=String(MAX_UNITS);input.step='1';input.value=line.quantity;input.id='qty-'+line.id;input.setAttribute('aria-label',[t('quantity'),head,preface].filter(Boolean).join(', '));
       input.addEventListener('change',()=>{const quantity=Number(input.value);if(!Number.isInteger(quantity)||quantity<1||units()-line.quantity+quantity>MAX_UNITS){input.value=line.quantity;notify('limit');return;}line.quantity=quantity;pendingOrder=null;pendingPlan=null;persist();renderBag(input.id);});label.append(input);
       actions.append(label,button(t('edit'),()=>editLine(line)),button(t('remove'),()=>{bag=bag.filter(x=>x.id!==line.id);pendingOrder=null;pendingPlan=null;persist();renderBag();notify('updated');el('to-checkout').focus();},'text-button remove-line'),node('strong',uiMoney(q.price*line.quantity),'line-total'));
-      body.append(heading);if(preface){const note=node('p',preface,'bag-preface');note.lang=heading.lang;body.append(note);}body.append(details,charges,actions);row.append(thumb,body);container.append(row);
+      body.append(heading);if(preface)body.append(node('p',preface,'bag-preface'));body.append(details,charges,actions);row.append(thumb,body);container.append(row);
     }
     el('bag-total').textContent=uiMoney(bag.reduce((sum,line)=>sum+quote(line).price*line.quantity,0));el('to-checkout').disabled=!bag.length||busy;
     el('storage-note').textContent=t(storageOK?'storage':'storageError');if(focusId)el(focusId)?.focus();
   }
   function renderCheckout(){
     const summary=el('checkout-summary');summary.replaceChildren();
-    for(const line of bag){const row=node('div',undefined,'checkout-line'),name=node('span',lineTitle(line));if(line.quantity>1)name.append(' ',node('span','× '+line.quantity,'line-qty'));name.append(node('small',lineSummary(line),'micro'));row.append(name,node('strong',uiMoney(quote(line).price*line.quantity)));summary.append(row);}
+    for(const line of bag){const row=node('div',undefined,'checkout-line');row.append(lineLabel(line),node('strong',uiMoney(quote(line).price*line.quantity)));summary.append(row);}
     el('checkout-total').textContent=el('bag-total').textContent;
   }
   const adapter=()=>window.poetryCheckoutAdapter;
@@ -473,7 +482,7 @@
     section.refreshReading();
     section.querySelectorAll('[data-shop]').forEach(n=>n.textContent=t(n.dataset.shop));
     section.querySelector('[data-order-field="title"]').textContent=t('order')+' '+order.ref;
-    section.querySelector('[data-order-field="lines"]').replaceChildren(...order.lines.map(line=>{const item=node('li'),name=node('span',lineTitle(line));if(line.quantity>1)name.append(' ',node('span','× '+line.quantity,'line-qty'));name.lang=displayLang(line);name.append(node('small',lineSummary(line),'micro'));item.append(name,node('strong',uiMoney(line.unitPrice*line.quantity)));return item;}));
+    section.querySelector('[data-order-field="lines"]').replaceChildren(...order.lines.map(line=>{const item=node('li');item.append(lineLabel(line),node('strong',uiMoney(line.unitPrice*line.quantity)));return item;}));
     section.querySelector('[data-order-field="meta"]').textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(order.created)+'\u2003'+uiMoney(order.total);
     const payment=order.payment,paid=section.querySelector('[data-order-field="payment"]'),slip=(order.receiptMetadata||receiptMeta(order.ref));
     const detail=payment.method==='card'?`${t('card')} ****${slip.cardEnding}`:[t('cash'),t('received')+' '+uiMoney(payment.tender),t('change')+' '+uiMoney(payment.change)].join('\u2003');
@@ -561,7 +570,7 @@
   // the width it had, and its last column leaves the page. Laid out anew, it has the width it needs.
   let laidOutAt=innerWidth;
   const layAnew=()=>{
-    const top=scrollY,blocks=document.querySelectorAll('.rl,.it-line');
+    uprightFace();const top=scrollY,blocks=document.querySelectorAll('.rl,.it-line');
     for(const block of blocks)block.hidden=true;
     void document.body.offsetHeight;
     for(const block of blocks)block.hidden=false;

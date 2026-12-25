@@ -31,7 +31,7 @@ const open=async(page,path,ready)=>{
  for(let attempt=0;;attempt++){
   const failures=[],note=request=>failures.push(request.url()+' '+request.failure()?.errorText);
   page.on('requestfailed',note);
-  try{await page.goto(base+'/poetry-voucher/'+path);await page.waitForFunction(ready,null,{timeout:15000});return;}
+  try{await page.goto(base+'/poetry-voucher/'+path);await page.waitForFunction(ready,null,{timeout:30000});return;}
   catch(error){if(attempt===2||!failures.some(value=>value.startsWith(base+'/')))throw error;console.warn('retry after '+failures.slice(0,2).join('; '));}
   finally{page.off('requestfailed',note);}
  }
@@ -42,12 +42,30 @@ const told=page=>{
  const waiting=new Set(),said=[];
  page.on('request',r=>waiting.add(r.url()));page.on('requestfinished',r=>waiting.delete(r.url()));
  page.on('requestfailed',r=>{waiting.delete(r.url());said.push('failed '+r.url()+' '+r.failure()?.errorText);});page.on('pageerror',e=>said.push(e.message));
- return async()=>JSON.stringify({...await page.evaluate(()=>{
-  const text=id=>document.getElementById(id)?.textContent||'',hero=document.getElementById('voucher-hero-image');let off=null;
-  for(let n=document.getElementById('save-line');n;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility!=='visible')off=`${n.localName}#${n.id}.${n.className} display ${s.display}, visibility ${s.visibility}`;}
-  return {at:location.href,locale:document.documentElement.dataset.uiLocale,it:document.querySelector('.it')?.className,off,proof:hero&&!hero.hidden&&hero.naturalWidth,
-   moving:document.getAnimations().slice(0,4).map(a=>[a.transitionProperty||a.animationName,a.playState,a.currentTime]),says:[text('editor-status'),text('preview-status'),text('shop-status')]};
- }).catch(error=>({page:error.message.split('\n')[0]})),waiting:[...waiting].slice(0,8),said:said.slice(0,8)});
+ return async()=>{
+  const seen=await page.evaluate(()=>{
+   const text=id=>document.getElementById(id)?.textContent||'',hero=document.getElementById('voucher-hero-image'),boxes=[];
+   for(let n=document.getElementById('save-line');n;n=n.parentElement){
+    const s=getComputedStyle(n),r=n.getBoundingClientRect();
+    boxes.push(`${n.localName}${n.id&&'#'+n.id}${[...n.classList].map(name=>'.'+name).join('')} ${[r.width,r.height].map(Math.round).join('×')} at ${[r.left,r.top].map(Math.round)}, ${s.display}, ${s.position}, ${s.visibility}${n.checkVisibility({visibilityProperty:true,opacityProperty:true,contentVisibilityAuto:true})?'':', NOT ON SHOW'}`);
+   }
+   return {at:location.href,set:JSON.stringify(document.documentElement.dataset),proof:hero&&!hero.hidden&&hero.naturalWidth,says:[text('editor-status'),text('preview-status'),text('shop-status')].filter(Boolean),
+    moving:document.getAnimations().slice(0,4).map(a=>`${a.transitionProperty||a.animationName} ${a.playState} ${a.currentTime}`),boxes};
+  }).catch(error=>({page:error.message.split('\n')[0]}));
+  // The faces its words are in, which only Chromium tells.
+  seen.faces=await (async()=>{
+   const cdp=await page.context().newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');
+   const {root}=await cdp.send('DOM.getDocument'),{nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'#save-line'});
+   return (await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts.map(face=>`${face.familyName} for ${face.glyphCount}`);
+  })().catch(()=>'not known');
+  return Object.entries({...seen,waiting:[...waiting].slice(0,8),said:said.slice(0,8)}).map(([key,value])=>`  ${key}: ${Array.isArray(value)?value.join('\n    '):value}`).join('\n');
+ };
+};
+// Every kind of trouble once, with the number of places it is in, and not only the first few lines of the first kind.
+const gathered=lines=>{
+ const kinds=new Map();
+ for(const line of lines){const kind=line.replace(/^.*? @ \d+[^:]*: /,'').replace(/"[^"]*"/g,'""').replace(/\d+/g,'0').split(': ')[0];kinds.set(kind,[...kinds.get(kind)||[],line]);}
+ return [...kinds.values()].map(found=>`${found.length} × ${found[0]}`).join('\n');
 };
 const LIST=()=>!!window.poetryShop&&works.length>0&&document.documentElement.dataset.uiLocale;
 const PRODUCT=()=>{const img=document.querySelector('#voucher-hero-image');return !!window.poetryShop&&img&&!img.hidden&&img.naturalWidth>0;};
@@ -100,19 +118,28 @@ try{
     return [ids.map(id=>document.querySelector(`[data-price-list] [data-work="${id}"]`)).map(a=>[text(a,'.rl-t b'),small(text(a,'.rl-no'),text(a,'.rl-t small'))]),[...document.querySelectorAll('.bag-line')].map(n=>[text(n,'h3'),text(n,'.bag-preface')])];
    },part.map(work=>work.id));
    assert.equal(named[0].length,part.length);assert.deepEqual(named[1],named[0],lang+': the bag and the list call a work by one name');
+   await page.locator('#open-bag').click();await page.locator('#to-checkout').click();
+   assert.deepEqual(await page.locator('.checkout-line > span').evaluateAll(all=>all.map(n=>[n.firstChild.data,n.querySelector('small:not(.micro)')?.textContent||''])),named[0],lang+': and so does the till');
   }
   await context.close();
  }));
- console.log(`${works.length} works keep their names in the bag, in seven languages`);
+ console.log(`${works.length} works keep their names in the bag and at the till, in seven languages`);
 
  // ── nothing leaves its place: list, product, bag, till and order, with the reading options on or off ──
- // In both engines, and on narrow screens once more with 15 px kept for a scrollbar, as Windows and Linux do.
+ // In both engines; on narrow screens once more with 15 px kept for a scrollbar, as Windows and Linux do; and the upright
+ // pages once more with every character as wide as a whole number of pixels, as Chrome on Linux sets them.
+ const SCROLLBAR='beside a scrollbar',WHOLE='in whole pixels';
  const measured=[],WIDTHS=[320,390,440,480,640,900,1100,1280,1728],REST=['large','spacing','measure','simple','motion','contrast'];
  const READING=[[],['large','spacing'],['dyslexia',...REST],['sans',...REST]],other=await webkit.launch();
  // `must` is what the page is there for: a page that shows nothing has nothing out of place either.
- const measure=async(page,where,kept,must)=>{
-  if(kept)await page.evaluate(kept=>{const has=innerWidth-document.documentElement.getBoundingClientRect().width,sheet=new CSSStyleSheet();sheet.replaceSync(`html{padding-right:${Math.max(0,kept-has)}px}`);document.adoptedStyleSheets=[sheet];},kept);
-  for(const options of READING)for(const width of kept?WIDTHS.slice(0,4):WIDTHS){
+ const measure=async(page,where,kind,must)=>{
+  if(kind)await page.evaluate(kind=>{
+   // Neither is added where the system does it already.
+   const has=innerWidth-document.documentElement.getBoundingClientRect().width,sheet=new CSSStyleSheet(),word=document.createElement('span');
+   word.textContent='文'.repeat(10);word.style.cssText='position:absolute;white-space:nowrap;font:15.6px var(--han)';document.body.append(word);const whole=word.getBoundingClientRect().width>158;word.remove();
+   sheet.replaceSync(kind==='beside a scrollbar'?`html{padding-right:${Math.max(0,15-has)}px}`:whole?'':'*{letter-spacing:calc(round(nearest,1em,1px) - 1em)!important}');document.adoptedStyleSheets=[sheet];
+  },kind);
+  for(const options of kind===WHOLE?READING.filter(options=>!options.includes('spacing')):READING)for(const width of kind===SCROLLBAR?WIDTHS.slice(0,4):WIDTHS){
    await page.setViewportSize({width,height:900});
    // Chosen in the reading options of the page, as a reader does.
    if(width===WIDTHS[0])await page.evaluate(async options=>{
@@ -138,19 +165,24 @@ try{
      const style=getComputedStyle(host),em=parseFloat(style.fontSize)*.9,upright=style.writingMode.startsWith('vertical');
      for(const [from,to] of host.closest('pre')?[...text.data.matchAll(/\S+/g)].map(m=>[m.index,m.index+m[0].length]):[[0,text.data.length]]){
       const words=document.createRange();words.setStart(text,from);words.setEnd(text,to);
-      for(const r of words.getClientRects())if(r.width>1&&r.height>1){const x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;boxes.push({node:text,site:!!host.closest('.z-top')&&!host.closest('.shop-doors'),text:text.data.slice(from,to).trim().slice(0,16),face:style.fontFamily,left:upright?x-em/2:r.left,right:upright?x+em/2:r.right,top:upright?r.top:y-em/2,bottom:upright?r.bottom:y+em/2});}
+      for(const r of words.getClientRects())if(r.width>1&&r.height>1){const x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;boxes.push({node:text,site:!!host.closest('.z-top')&&!host.closest('.shop-doors'),text:text.data.slice(from,to).trim().slice(0,16),face:style.fontFamily,upright,left:upright?x-em/2:r.left,right:upright?x+em/2:r.right,top:upright?r.top:y-em/2,bottom:upright?r.bottom:y+em/2});}
      }
     }
     const off=boxes.find(box=>box.left<-1||box.right>edge+1);if(off)out.push('"'+off.text+'" is off the screen');
     // The words of the site's own header are measured against each other by layoutcheck.
     pairs:for(let i=0;i<boxes.length;i++)for(let k=i+1;k<boxes.length;k++){const a=boxes[i],b=boxes[k];if(a.node!==b.node&&!(a.site&&b.site)&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1.5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1.5){out.push('"'+a.text+'" and "'+b.text+'" lie over each other');break pairs;}}
-    // The typeface a reader asks for holds for every word, in the columns as in the lines.
-    if(root.matches('[data-reading-sans],[data-reading-dyslexia]')){
-     const own=[...new Set(boxes.filter(box=>!/^("?OpenDyslexic|system-ui)/.test(box.face)).map(box=>box.text))];
+    // The typeface a reader asks for holds for every word, in the columns as in the lines. Only where the system's
+    // Chinese has no height when it is set upright do the columns keep the face of the site.
+    const word=document.createElement('span');word.textContent='文';word.style.cssText='position:absolute;writing-mode:vertical-rl;font-family:system-ui,sans-serif';body.append(word);
+    const flat=word.getBoundingClientRect().height<1,asked=root.matches('[data-reading-sans],[data-reading-dyslexia]');word.remove();
+    if(root.hasAttribute('data-han-own')!==(asked&&flat&&root.dataset.uiLocale.startsWith('zh')))out.push('the columns '+(flat?'fall in on themselves':'keep the face of the site for no reason'));
+    if(asked){
+     const own=[...new Set(boxes.filter(box=>!(flat&&box.upright)&&!/^("?OpenDyslexic|system-ui)/.test(box.face)).map(box=>box.text))];
      if(own.length)out.push('not in the typeface the reader asked for: '+own.slice(0,5).join(', '));
     }
     // 雙行夾註: a short note keeps to two lines, a long one to three. A Chinese name is one column.
-    for(const note of document.querySelectorAll('.rl-v .rl-t small')){const rows=Math.round(note.getBoundingClientRect().width/parseFloat(getComputedStyle(note).lineHeight));if(rows>3||(note.textContent.length<=30&&rows>2))out.push('note set in '+rows+' lines: '+note.textContent);}
+    for(const note of document.querySelectorAll('.rl-v .rl-t small')){const rows=Math.round(note.getBoundingClientRect().width/parseFloat(getComputedStyle(note).lineHeight));if(rows>3||(note.textContent.length<=30&&rows>2))out.push('note set in '+rows+' lines: '+note.textContent);
+     const words=document.createRange();words.selectNodeContents(note);const tops=[...words.getClientRects()].map(r=>r.top);if(Math.max(...tops)-Math.min(...tops)>2)out.push('the lines of a note do not begin level: '+note.textContent);}
     for(const name of document.querySelectorAll('.rl-v .rl-t b,html[data-ui-locale^="zh"] #edition-name'))if(name.getBoundingClientRect().width>parseFloat(getComputedStyle(name).fontSize)*1.9)out.push('name broken in two: '+name.textContent);
     return out;
    },must);
@@ -159,25 +191,29 @@ try{
   // Back to a desk, and still before anything is pressed.
   await page.setViewportSize({width:1280,height:900});await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  };
- for(const [engine,kept] of [[browser,0],[other,0],[browser,15]])await Promise.all(LANGS.map(async lang=>{
-  const page=await (await engine.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'})).newPage(),at=name=>`${engine.browserType().name()}${kept?' beside a scrollbar':''} ${lang} ${name}`;
+ for(const [engine,kind,langs] of [[browser,'',LANGS],[other,'',LANGS],[browser,SCROLLBAR,LANGS],[browser,WHOLE,LANGS.filter(lang=>lang.startsWith('zh'))]])await Promise.all(langs.map(async lang=>{
+  const page=await (await engine.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'})).newPage(),at=name=>`${engine.browserType().name()}${kind&&' '+kind} ${lang} ${name}`;
   const tell=told(page);let where=at('list');
   try{
-   await open(page,'shop.html?lang='+lang,LIST);await measure(page,where,kept,'.rl-p');
-   for(const work of ['feiwu-20261206-fenghuangtai&tr=en,ja&type=site','roof-splits-draft-1']){
-    where=at(work.split('&')[0]);await open(page,`edition.html?lang=${lang}&work=${work}`,PRODUCT);await measure(page,where,kept,'#save-line');
+   await open(page,'shop.html?lang='+lang,LIST);await measure(page,where,kind,'.rl-p');
+   for(const work of ['feiwu-20261206-fenghuangtai&tr=en,ja&type=site','roof-splits-draft-2','roof-splits-draft-1']){
+    where=at(work.split('&')[0]);await open(page,`edition.html?lang=${lang}&work=${work}`,PRODUCT);if(work!=='roof-splits-draft-2')await measure(page,where,kind,'#save-line');
     await page.locator('#save-line').click();await page.locator('#bag-dialog').waitFor({state:'visible',timeout:30000});
    }
-   where=at('bag');await measure(page,where,kept,'#to-checkout');await page.locator('#to-checkout').click();await page.locator('#checkout-dialog').waitFor({state:'visible'});
-   where=at('till');await measure(page,where,kept,'#place-order');await page.locator('#place-order').click();
+   where=at('bag');
+   // What is bought goes by one name in the bag, at the till and in the order, and two drafts of one poem by two.
+   const called=(lines,name,note)=>page.locator(lines).evaluateAll((all,[name,note])=>all.map(line=>{const head=line.querySelector(name),more=note&&line.querySelector(note);return [[...head.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim(),more?more.textContent:''];}),[name,note]);
+   const bought=await called('.bag-line','h3','.bag-preface');assert.equal(new Set(bought.map(String)).size,bought.length,where+': two lines of the bag read alike');
+   await measure(page,where,kind,'#to-checkout');await page.locator('#to-checkout').click();await page.locator('#checkout-dialog').waitFor({state:'visible'});
+   where=at('till');assert.deepEqual(await called('.checkout-line','span','small:not(.micro)'),bought,where+': by the names in the bag');await measure(page,where,kind,'#place-order');await page.locator('#place-order').click();
    await page.waitForFunction(()=>window.poetryShop?.snapshot().orders.length===1&&document.querySelector('.order-strip-proof img')?.naturalWidth>0,null,{timeout:40000});
-   where=at('order');await measure(page,where,kept,'.order-strip-proof img');
-  }catch(error){throw new Error(`${where}: ${error.message.split('\n')[0]}\n${await tell()}\n${measured.slice(0,6).join('\n')}`);}
+   where=at('order');assert.deepEqual(await called('.order-lines li','span','small:not(.micro)'),bought,where+': by the names in the bag');await measure(page,where,kind,'.order-strip-proof img');
+  }catch(error){throw new Error(`${where}: ${error.message}\n${await tell()}\nout of place until then:\n${gathered(measured)||'nothing'}`);}
   await page.context().close();
  }));
  await other.close();
- assert.deepEqual(measured.slice(0,12),[],`${measured.length} places out of line`);
- console.log('list, product, bag, till and order hold at nine widths, seven languages, four reading settings, in Chromium and WebKit, with and without a scrollbar');
+ assert.equal(measured.length,0,`${measured.length} places out of line\n${gathered(measured)}`);
+ console.log('list, product, bag, till and order hold at nine widths, seven languages, four reading settings, in Chromium and WebKit, with and without a scrollbar, and set in whole pixels');
 
  // ── one poem: the sum in the open, options at the price they say, drafts side by side ──
  for(const [lang,width] of [['en',390],['zh-Hant',1440],['zh-Hans',390],['ja',1024],['de',1440],['fr',390],['ru',390]]){

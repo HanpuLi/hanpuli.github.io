@@ -403,7 +403,15 @@ try {
       await page.route(/editions\.json|woff2/, async route => { await sleep(/json/.test(route.request().url()) ? 900 : 400); await route.continue(); });
       await page.addInitScript(() => {
         window.shifted = 0;
-        new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifted += entry.value; }).observe({type: 'layout-shift', buffered: true});
+        window.moved = [];
+        const place = box => `${Math.round(box.width)}×${Math.round(box.height)} at ${Math.round(box.x)},${Math.round(box.y)}`;
+        const called = node => { const part = node?.nodeType === 3 ? node.parentElement : node; return part ? `${part.localName}${part.className && '.' + part.className} “${part.textContent.trim().slice(0, 12)}”` : 'something gone'; };
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+            window.shifted += entry.value;
+            for (const {node, previousRect, currentRect} of entry.sources) window.moved.push(`${called(node)} ${place(previousRect)} → ${place(currentRect)}, ${Math.round(entry.startTime)} ms`);
+          }
+        }).observe({type: 'layout-shift', buffered: true});
       });
       await page.goto(`${BASE}/poetry-voucher/${path}lang=${locale}`, {waitUntil: 'load'});
       const listed = path.startsWith('shop');
@@ -415,12 +423,12 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await sleep(listed ? 700 : 0);
       await twoFrames(page);
-      const shift = await page.evaluate(() => window.shifted);
+      const [shift, moved] = await page.evaluate(() => [window.shifted, window.moved]);
       let kb = 0;
       const whole = [...fonts.keys()].filter(name => listed ? /^fusion/.test(name) : /^fusion-pixel-12px-(latin|ja|zh-hans|zh-hk)\.woff2$/.test(name));
       for (const size of fonts.values()) kb += await size;
       if (whole.length || (locale === 'en' && kb > SHOP_FONT_KB)) fail('the shop loads only the faces it prints with', `${where}: ${Math.round(kb)} KB (${[...fonts.keys()].join(', ')})`);
-      if (shift > SHOP_SHIFT) fail('the shop holds still while it loads', `${where}: layout shift ${shift.toFixed(3)}`);
+      if (shift > SHOP_SHIFT) fail('the shop holds still while it loads', `${where}: layout shift ${shift.toFixed(3)}\n        ${moved.slice(0, 8).join('\n        ')}`);
       await page.context().close();
     }
   }));

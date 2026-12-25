@@ -215,5 +215,69 @@ try{
  assert.deepEqual(await quiet.evaluate(()=>[...document.querySelectorAll('*')].filter(n=>{const style=getComputedStyle(n);return style.transitionProperty!=='none'&&style.transitionDuration.split(',').some(time=>parseFloat(time)>0);}).slice(0,3).map(n=>n.localName+'#'+n.id)),[],'a reader who asked for less motion gets no transitions');
  await calm.close();
  console.log('Slow, failed and missing files are told to the reader; less motion means no transitions');
+ // Some Chinese faces have no height when they are set upright, WenQuanYi Zen Hei on Linux among them. In one of them
+ // a column falls in on itself, and a button in it cannot be pressed. Flat is a face of that kind: a box for every
+ // Chinese character, as wide as it is high in a line, and nothing at all in a column.
+ const FLAT='d09GMgABAAAAAAE4AAwAAAAAAtAAAADtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAWAocNwE2AiQDBgsGAAQgBVcHIBckGAYbDwIAHge5OelaLumPZmLxUL/f7+zbi5iUwJCsMTQ8i1kohEqjBGrgT4dmCVmiWYiwT4/j5gm3IPPEM4lDzShOMIxPdxvDo06x2Y9+lVkL6hSmRmB+gSnv/3n1j7zyBACYBInEqBQdmvmMYhIlB/uv//989RcB2sAoIJjC+z8CVKAgUFAPKIAoGw1d9UtLV4tXQCD4mG1gs2PmuzGzBp/ra+2YLf/Pt5xEqkCwqK5Ztpxv4ioQWcOyQKUIUAEAoJgWIBQEqDQoUpQmoVHLHJV2Pad2/lSqteDMtjur9h26V+FGChHE118r80dewQAA';
+ const withFlat=async(rule,face)=>{
+  const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage();
+  await page.addInitScript(([flat,rule])=>{
+   document.fonts.add(new FontFace('Flat',Uint8Array.from(atob(flat),char=>char.charCodeAt(0))));
+   const sheet=new CSSStyleSheet();sheet.replaceSync(rule);document.adoptedStyleSheets=[sheet];
+   window.shifted=0;new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)shifted+=entry.value;}).observe({type:'layout-shift',buffered:true});
+  },[FLAT,rule]);
+  if(face)await page.route(/\/(hanpu-c|noto-serif)[^/]*woff2/,face);
+  return page;
+ };
+ await Promise.all(['zh-Hant','zh-Hans'].flatMap(lang=>['sans','dyslexia'].map(async pref=>{
+  const page=await withFlat(':root{--readable-sans:Flat!important}'),where=`${lang}, ${pref}, in a face without height`;
+  await page.goto(`${base}/poetry-voucher/edition.html?lang=${lang}&work=jia-yi-b3-text`);await page.locator('#voucher-hero-image').waitFor({state:'visible',timeout:30000});
+  await page.locator('.reading-tools summary').click();await page.locator(`[data-reading-pref="${pref}"]`).check();await page.keyboard.press('Escape');
+  const sizes=await page.evaluate(()=>['#save-line','#edition-name'].map(name=>{const n=document.querySelector(name);return [name,Math.round(n.getBoundingClientRect().height),Math.round(parseFloat(getComputedStyle(n).fontSize)*n.textContent.trim().length*.9)];}));
+  for(const [name,high,least] of sizes)assert(high>=least,`${where}: ${name} is ${high} px high and its characters need ${least}`);
+  // What stands in a line is in the typeface the reader asked for, which has nothing wrong with it there.
+  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.it *')].filter(n=>[...n.childNodes].some(text=>text.nodeType===3&&text.data.trim())&&n.checkVisibility({visibilityProperty:true})&&getComputedStyle(n).writingMode==='horizontal-tb'&&!/^("?OpenDyslexic|"?Flat)/.test(getComputedStyle(n).fontFamily)).map(n=>n.textContent.trim().slice(0,16))),[],where+': a line of words is not in the typeface the reader asked for');
+  await page.locator('#save-line').click({timeout:10000});await page.locator('#bag-dialog').waitFor({state:'visible'});
+  // The list as well, for a reader who comes with the choice already made: each name stands, and leads to its page.
+  await page.goto(`${base}/poetry-voucher/shop.html?lang=${lang}`);await page.waitForFunction(()=>window.poetryShop&&document.querySelector('.rl-t b')?.checkVisibility({visibilityProperty:true}));
+  const fallen=await page.evaluate(()=>[...document.querySelectorAll('.rl-v :is(h1,.rl-t b,.rl-t small,.rl-p)')].filter(n=>n.getBoundingClientRect().height<parseFloat(getComputedStyle(n).fontSize)*1.8).map(n=>n.textContent.trim()));
+  assert.deepEqual(fallen,[],where+': words of the list without height');
+  await page.locator('.shop-line').nth(3).click({timeout:10000});await page.waitForURL(/edition\.html\?/);await page.context().close();
+ })));
+ for(const [what,face,from] of [['a second late',async route=>{await sleep(1000);await route.continue();},900],['that never comes',()=>{},2500]]){
+  const page=await withFlat(':root{--han:"Hanpu Chinese Common","Hanpu Chinese","Hanpu CJK Gap",Flat!important}',face),where=`the list with a face ${what}`;
+  await page.goto(`${base}/poetry-voucher/shop.html?lang=zh-Hant`,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('.rl-t b')?.checkVisibility({visibilityProperty:true}),null,{timeout:20000}).catch(()=>assert.fail(where+': the words never come'));
+  const [after,shifted]=await page.evaluate(()=>[performance.now(),window.shifted]);
+  assert(after>from,`${where}: columns without height are on show after ${Math.round(after)} ms`);
+  assert(shifted<=.02,`${where}: the page shifts by ${shifted.toFixed(3)}`);await page.context().close();
+ }
+ console.log('A Chinese face without height leaves the columns standing, and the button in them can be pressed');
+ // The column of choices may stay beside the paper only while it fits the window. Otherwise its foot, where the way into
+ // the bag is, would come into view only after all the paper has gone by.
+ const behind=[];
+ await Promise.all(['en','zh-Hant','zh-Hans','ja','de','fr','ru'].map(async lang=>{
+  const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'}),page=await context.newPage();
+  await page.goto(`${base}/poetry-voucher/edition.html?lang=${lang}&work=feiwu-20261206-fenghuangtai&tr=en,ja,de,fr,ru&type=site`);await page.locator('#voucher-hero-image').waitFor({state:'visible',timeout:30000});
+  for(const options of [[],['sans'],['dyslexia'],['large'],['large','spacing'],['dyslexia','large','spacing'],['simple']]){
+   await page.evaluate(async options=>{
+    for(const control of document.querySelectorAll('[data-reading-pref]'))if(control.checked!==options.includes(control.dataset.readingPref)){control.checked=!control.checked;control.dispatchEvent(new Event('change',{bubbles:true}));}
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));await document.fonts.ready;await new Promise(done=>setTimeout(done,150));
+   },options);
+   for(const [width,height] of [[900,820],[1100,900],[1280,820],[1440,900],[1728,1000]]){
+    await page.setViewportSize({width,height});
+    const [need,shown]=await page.evaluate(async()=>{
+     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+     const button=document.getElementById('save-line'),to=top=>scrollTo({top,behavior:'instant'});to(0);
+     const need=Math.max(0,Math.ceil(button.getBoundingClientRect().bottom-innerHeight));to(need+60);
+     const {top,bottom}=button.getBoundingClientRect();to(0);return [need,top>=0&&bottom<=innerHeight+1];
+    });
+    if(!shown)behind.push(`${lang} ${width}×${height}${options.length?' with '+options.join(' '):''}: ${need} px down and still not on show`);
+   }
+  }
+  await context.close();
+ }));
+ assert.equal(behind.length,0,`the way into the bag waits for the end of the paper in ${behind.length} windows\n${behind.slice(0,10).join('\n')}`);
+ console.log('The way into the bag comes into view where it stands, in seven languages, with seven settings, in five windows');
  assert.deepEqual(errors,[],'JavaScript errors');
 }finally{await browser.close();server.kill();}

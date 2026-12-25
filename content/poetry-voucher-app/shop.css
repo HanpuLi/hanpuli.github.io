@@ -5,7 +5,7 @@
    it shows its paper alone; the words appear by themselves after three seconds should the script never arrive.
    Nothing moves when they do, so this holds for a reader who has asked for no motion. */
 @media (scripting: enabled) {
-  html:not([data-ui-locale]) .shop-page > * { visibility: hidden; animation: shop-text 0s 3s forwards !important; }
+  html:is(:not([data-ui-locale]), [data-han-wait]) .shop-page > * { visibility: hidden; animation: shop-text 0s 3s forwards !important; }
 }
 @keyframes shop-text { to { visibility: visible; } }
 /* Nor is a Chinese or Japanese face asked for before then: an English reader would fetch it for words that
@@ -29,8 +29,9 @@
   font-size: var(--z-body);
   line-height: var(--z-body-lh);
 }
-/* A reader who chooses another typeface has it in the columns too. OpenDyslexic has no Chinese in it. */
-html:is([data-reading-sans], [data-reading-dyslexia]) .shop-page { --han: var(--readable-sans); }
+/* A reader who chooses another typeface has it in the columns too. OpenDyslexic has no Chinese in it.
+   Where the system's own has no height when it is set upright, they keep the face of the site: uprightFace in i18n.js. */
+html:is([data-reading-sans], [data-reading-dyslexia]):not([data-han-own]) .shop-page { --han: var(--readable-sans); }
 .shop-page :is(h1, h2, h3, b, strong) { font-weight: 400; }
 .shop-page :is(h1, h2, h3) { margin: 0; letter-spacing: 0; line-height: 1.2; }
 .shop-page main p, .shop-page dialog p { margin: 0; }
@@ -96,7 +97,8 @@ html[data-reading-spacing] body[class] main :is(.rl-v .rl-say, .it-d) p { margin
   justify-content: space-between;
 }
 .rl-band li, .rl-band .shop-line { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
-.rl-band :is(.rl-no, .rl-t, .rl-n, .rl-p) { writing-mode: vertical-rl; direction: ltr; justify-self: center; align-self: start; }
+/* WebKit gives a list item the side its list starts from, which here is the right, and to a column that is its foot. */
+.rl-band :is(.rl-no, .rl-t, .rl-n, .rl-p) { writing-mode: vertical-rl; direction: ltr; text-align: start; justify-self: center; align-self: start; }
 .rl-v .rl-no { font-size: calc(var(--t) * .62); line-height: 1.2; min-height: 2.4em; }
 .rl-v .rl-t { line-height: 1; display: flex; gap: calc(var(--u) * .35); align-items: center; padding-inline-end: calc(var(--u) * .5); }
 .rl-v .rl-t b { font-size: calc(var(--t) * 1.16); white-space: nowrap; }
@@ -105,8 +107,9 @@ html[data-reading-spacing] body[class] main :is(.rl-v .rl-say, .it-d) p { margin
 .rl-v .rl-p { font-size: calc(var(--t) * 1.16); line-height: 1; }
 .rl-v .rl-key > span { font-size: max(14px, calc(var(--t) * .6)); line-height: 1.3; padding-inline-end: .6em; }
 .rl-v .rl-sign { writing-mode: vertical-rl; direction: ltr; align-self: end; display: block; font-size: calc(var(--t) * .75); line-height: 1.3; }
-/* 雙行夾註 are set as wide as two or three short lines need (shop_pages.small). */
-.rl-v .rl-t small { inline-size: calc(var(--k) * var(--zi, 1em) + .05em); }
+/* 雙行夾註 are set as wide as two or three short lines need (shop_pages.small). Chrome on Linux sets a character to a
+   whole pixel, up to half a pixel more than its size: there is room for that, and it takes none from what follows. */
+.rl-v .rl-t small { inline-size: calc(var(--k) * (var(--zi, 1em) + .5px) + .05em); margin-inline-end: calc(var(--k) * -.5px); }
 html[data-reading-spacing] .rl-v .rl-t small { --zi: 1.045em; letter-spacing: .045em; }
 .rl-k2 { --k: 2; } .rl-k3 { --k: 3; } .rl-k4 { --k: 4; } .rl-k5 { --k: 5; } .rl-k6 { --k: 6; } .rl-k7 { --k: 7; } .rl-k8 { --k: 8; } .rl-k9 { --k: 9; }
 .rl-k10 { --k: 10; } .rl-k11 { --k: 11; } .rl-k12 { --k: 12; } .rl-k13 { --k: 13; } .rl-k14 { --k: 14; } .rl-k15 { --k: 15; } .rl-k16 { --k: 16; }
@@ -223,11 +226,13 @@ html[data-ui-locale="ja"]:is([data-reading-large], [data-reading-spacing]) .shop
   html:not([data-ui-locale^="zh"]) :is(.it-a, .it-d) { grid-column: 1 / -1; }
 }
 @media (min-width: 900px) and (min-height: 820px) {
-  .it-line { position: sticky; top: calc(var(--u) * 1.5); }
+  /* Larger or wider set, the column can be taller than the window, and its foot would come only after all the paper. */
+  html:not([data-reading-simple], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .it-line { position: sticky; top: calc(var(--u) * 1.5); }
 }
 
 /* Chinese: the column of the list, enlarged. Four blocks from right to left; what does not fit goes below. */
 html[data-ui-locale^="zh"] .it { font-family: var(--han); }
+html[data-han-own] .it-proof { font-family: var(--serif); }
 html[data-ui-locale^="zh"] .it-line { display: flex; flex-wrap: wrap; direction: rtl; align-items: flex-start; gap: calc(var(--u) * 2) calc(var(--u) * 1.4); }
 html[data-ui-locale^="zh"] :is(.it-a, .it-b, .it-c, .it-d) { writing-mode: vertical-rl; direction: ltr; max-height: calc(var(--u) * 25); }
 html[data-ui-locale^="zh"] .it-a { display: flex; flex-direction: column; gap: calc(var(--u) * .8); }
@@ -307,6 +312,8 @@ dialog .it-from a { display: none; }
 .shop-page dialog .till-go { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--u) * .4) calc(var(--u) * 1.5); margin-block: calc(var(--u) * .8); }
 .checkout-line { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1.5); padding-block: calc(var(--u) * .4); }
 #checkout-summary { margin-top: calc(var(--u) * .8); }
+/* A name is not set smaller than the words under it. */
+.checkout-line, .order-lines li { font-size: max(1em, var(--z-small)); }
 .checkout-line small, .order-lines small { display: block; }
 :is(.checkout-line, .order-lines li) > :last-child { flex: none; white-space: nowrap; }
 
@@ -458,7 +465,7 @@ dialog .it-from a { display: none; }
 
 /* One column for readers who ask for it: the paper follows the choices. */
 html[data-reading-simple] .it, html[data-reading-simple] .completed-order { display: block; }
-html[data-reading-simple] .it-line { position: static; margin-bottom: calc(var(--u) * 2); }
+html[data-reading-simple] .it-line { margin-bottom: calc(var(--u) * 2); }
 
 @media (forced-colors: active) {
   .it-pick :is([aria-current], [aria-pressed="true"], label:has(:checked))::before { background: CanvasText; }
