@@ -50,6 +50,13 @@ IPA = {
 NUMERALS = "一二三四五六七八九十"
 
 
+def language_name(language: dict[str, str]) -> str:
+    """What the link to a language is called: its name, after the letters the link shows where the name has not got them.
+    Who asks for "DE" aloud is then given Deutsch."""
+    short, name = language["short"], language["label"]
+    return html.escape(name if short in name else f"{short} {name}", quote=True)
+
+
 def glyph(key: str, locale_id: str) -> str:
     return (GLYPHS_HANS if locale_id == "zh-hans" else GLYPHS)[key]
 
