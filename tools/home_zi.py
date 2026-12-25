@@ -4,6 +4,7 @@ Every string comes from the authored locale data; this module only arranges it.
 """
 from __future__ import annotations
 
+import functools
 import html
 import json
 import struct
@@ -13,6 +14,7 @@ from typing import Any
 import zi_layout as Z
 
 ROOT = Path(__file__).resolve().parents[1]
+PHOTO_DIR = ROOT / "assets/photos"
 RECEIPT = "assets/projects/poetry-voucher/poetry-voucher-receipt.png"
 
 
@@ -23,22 +25,41 @@ def png_size(path: Path) -> tuple[int, int]:
         raise ValueError(f"{path}: not a PNG")
     return struct.unpack(">II", data[16:24])
 
+
+@functools.cache
+def jpeg_size(path: Path) -> tuple[int, int]:
+    """Width and height from a JPEG frame header."""
+    data, i = path.read_bytes(), 2
+    if data[:2] != b"\xff\xd8":
+        raise ValueError(f"{path}: not a JPEG")
+    while i + 9 <= len(data) and data[i] == 0xFF:
+        marker = data[i + 1]
+        if marker == 0xFF:  # fill byte
+            i += 1
+        elif 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            height, width = struct.unpack(">HH", data[i + 5:i + 9])
+            return width, height
+        else:
+            i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise ValueError(f"{path}: no JPEG frame header")
+
+
 E = html.escape
 
-# id: (webp widths, [(jpg file, width)], intrinsic width, intrinsic height)
-PHOTOS: dict[str, tuple[list[int], list[tuple[str, int]], int, int]] = {
-    "01": ([480, 660, 800, 990], [("01-800.jpg", 660), ("01-800w.jpg", 800), ("01.jpg", 990)], 990, 1200),
-    "02": ([480, 660, 800, 1200], [("02-800.jpg", 800), ("02.jpg", 1200)], 1200, 800),
-    "03": ([480, 660, 800, 1200], [("03-800.jpg", 800), ("03.jpg", 1200)], 1200, 800),
-    "04": ([480, 660, 800, 1200], [("04-800.jpg", 800), ("04.jpg", 1200)], 1200, 800),
-    "05": ([480, 660, 800, 1200], [("05-800.jpg", 800), ("05.jpg", 1200)], 1200, 796),
-    "06": ([480, 660, 800], [("06-800.jpg", 533), ("06.jpg", 800)], 800, 1200),
-    "07": ([480, 660, 800, 817], [("07-800.jpg", 545), ("07.jpg", 817)], 817, 1200),
-    "08": ([480, 660, 800, 1200, 1600], [("08-800.jpg", 800), ("08.jpg", 1200), ("08-1600.jpg", 1600)], 1200, 800),
-    "09": ([480, 660, 800, 1200, 1600], [("09-800.jpg", 800), ("09.jpg", 1200), ("09-1600.jpg", 1600)], 1200, 800),
-    "10": ([480, 660, 735], [("10-800.jpg", 490), ("10.jpg", 735)], 735, 1200),
-    "11": ([480, 660, 800, 1200], [("11-800.jpg", 800), ("11.jpg", 1200)], 1200, 796),
-    "12": ([480, 660, 800, 1158], [("12-800.jpg", 772), ("12.jpg", 1158)], 1158, 1192),
+# id: (webp widths, jpg files). <id>.jpg is the intrinsic frame; sizes are read from the files.
+PHOTOS: dict[str, tuple[list[int], list[str]]] = {
+    "01": ([480, 660, 800, 990], ["01-800.jpg", "01-800w.jpg", "01.jpg"]),
+    "02": ([480, 660, 800, 1200], ["02-800.jpg", "02.jpg"]),
+    "03": ([480, 660, 800, 1200], ["03-800.jpg", "03.jpg"]),
+    "04": ([480, 660, 800, 1200], ["04-800.jpg", "04.jpg"]),
+    "05": ([480, 660, 800, 1200], ["05-800.jpg", "05.jpg"]),
+    "06": ([480, 660, 800], ["06-800.jpg", "06.jpg"]),
+    "07": ([480, 660, 800, 817], ["07-800.jpg", "07.jpg"]),
+    "08": ([480, 660, 800, 1200, 1600], ["08-800.jpg", "08.jpg", "08-1600.jpg"]),
+    "09": ([480, 660, 800, 1200, 1600], ["09-800.jpg", "09.jpg", "09-1600.jpg"]),
+    "10": ([480, 660, 735], ["10-800.jpg", "10.jpg"]),
+    "11": ([480, 660, 800, 1200], ["11-800.jpg", "11.jpg"]),
+    "12": ([480, 660, 800, 1158], ["12-800.jpg", "12.jpg"]),
 }
 # Both photo sequences open on 08 (inside Soto's Pénétrable BBL Jaune). The
 # photographs page then orders the rest by strength, with media mixed inside each
@@ -47,8 +68,7 @@ PHOTO_ROWS = [["08"], ["02", "09"], ["12", "04", "01"], ["07", "05", "10"],
               ["06", "yrose", "11"], ["03", "yhigh", "yclock"]]
 # The home page keeps 08 and the strongest row; 01, instant film, is its cover.
 HOME_PHOTO_ROWS = PHOTO_ROWS[:2]
-YORK = [("high", "high-petergate.jpg", 800, 1200), ("rose", "rose-window.jpg", 800, 1200),
-        ("clock", "street-clock.jpg", 1200, 800)]
+YORK = {"high": "high-petergate.jpg", "rose": "rose-window.jpg", "clock": "street-clock.jpg"}
 PLATES = [
     ("spatial", [480, 720, 1200], 1800, 720, 403),
     ("ndvi", [480, 720, 1200], 1341, 720, 360),
@@ -59,9 +79,23 @@ PLATES = [
 MEASURE_VW = 76.6
 
 
-def _shares(ids: list[str], ratio) -> dict[str, float]:
-    total = sum(ratio(i) for i in ids)
-    return {i: ratio(i) / total for i in ids}
+def frame_size(pid: str) -> tuple[int, int]:
+    """Intrinsic size of one photograph: 01 to 12, or a York frame as y<name>."""
+    return jpeg_size(PHOTO_DIR / (f"york/{YORK[pid[1:]]}" if pid.startswith("y") else f"{pid}.jpg"))
+
+
+def ratio_css() -> str:
+    """The aspect ratio of every frame that stands in a row, for the marked block of site.css.
+    With it a row has its height before an image arrives, and one height once they all have."""
+    sizes = {f"z-ph-{pid}": frame_size(pid) for pid in [*PHOTOS, *("y" + key for key in YORK)]}
+    sizes.update({f"z-pl-{key}": (width, height) for key, _widths, _full, width, height in PLATES})
+    return "\n".join(f".{name} {{ --a: {f'{width / height:.4f}'.rstrip('0').rstrip('.')}; }}"
+                     for name, (width, height) in sizes.items())
+
+
+def _shares(ids: list[str]) -> dict[str, float]:
+    ratios = {i: frame_size(i)[0] / frame_size(i)[1] for i in ids}
+    return {i: value / sum(ratios.values()) for i, value in ratios.items()}
 
 
 class HomeZi:
@@ -72,12 +106,13 @@ class HomeZi:
     def picture(self, pid: str, alt: str, share: float, *, eager: bool = False,
                 sizes: str | None = None) -> str:
         p = self.prefix
-        webp, jpgs, w, h = PHOTOS[pid]
+        webp, jpgs = PHOTOS[pid]
+        w, h = frame_size(pid)
         if sizes is None:
             sizes = (f"(max-width: 599px) calc(100vw - 40px), (max-width: 899px) {share * 96:.1f}vw, "
                      f"{share * MEASURE_VW:.1f}vw")
         source = ", ".join(f"{p}assets/photos/webp/{pid}-{x}.webp {x}w" for x in webp)
-        jpg = ", ".join(f"{p}assets/photos/{f} {x}w" for f, x in jpgs)
+        jpg = ", ".join(f"{p}assets/photos/{f} {jpeg_size(PHOTO_DIR / f)[0]}w" for f in jpgs)
         load = ' fetchpriority="high"' if eager else ' loading="lazy"'
         return (f'<picture><source type="image/webp" srcset="{source}" sizes="{sizes}">'
                 f'<img src="{p}assets/photos/{pid}.jpg" srcset="{jpg}" sizes="{sizes}" width="{w}" height="{h}" '
@@ -153,6 +188,9 @@ class HomeZi:
             meta = b.ESSAY_METADATA[slug][lid]
             href = E(b.essay_page_path(lid, slug), quote=True)
             title = b.essay_display_title_html(meta["display_title"], slug=slug, locale_id=lid)
+            english = E(essay["title"])
+            if lid != b.ROOT_LOCALE and title.startswith(english):
+                title = f'<span lang="en-GB">{english}</span>{title[len(english):]}'
             items.append(f'<article class="z-tk"><h3 class="z-tt"><a href="{href}">{title}</a></h3>'
                          f'<div class="z-ab"><p>{E(meta["meta_description"])}</p></div></article>')
         return (f'<section id="writing" class="z-sec" aria-labelledby="writing-heading">{head}'
@@ -185,8 +223,11 @@ class HomeZi:
         tr = (f'<div class="z-tr"><div><p class="z-tu">{title}</p><div class="z-st">{render(first)}</div></div>'
               f'<div><div class="z-st">{render(rest)}</div><p class="z-date">{h["poetry"]["preview_date"]}</p></div></div>')
         p = h["poetry"]
-        idx = (f'<p class="z-ci-idx"><span>{E(p["recent"])}: <a href="{s["POETRY_FIRST_HREF"]}">{p["translation_w2"]}</a>'
-               f'<span class="z-sep" aria-hidden="true"> · </span><a href="{s["POETRY_SECOND_HREF"]}">{p["translation_w3"]}</a></span>'
+        latest = sorted((w for w in b.POETRY.works.values() if w["form"] == "ci"),
+                        key=lambda w: (w["composed"]["start"], w["id"]), reverse=True)[:2]
+        recent = '<span class="z-sep" aria-hidden="true"> · </span>'.join(
+            f'<a href="{b.POETRY.work_url(w["id"], lid)}">{E(b.POETRY.short_title(w["id"], lid))}</a>' for w in latest)
+        idx = (f'<p class="z-ci-idx"><span>{E(p["recent"])}{Z.label_colon(lid)}{recent}</span>'
                f'<a href="{s["POETRY_COLLECTION_HREF"]}">{p["cycle"]}</a><a href="{s["CI_HREF"]}">{p["full_cycle"]}</a>'
                f'<a href="{s["SHI_HREF"]}chronology/">{p["poem_link"]}</a></p>')
         return (f'<section id="ci" class="z-sec" aria-labelledby="ci-heading">{head}'
@@ -236,35 +277,29 @@ class HomeZi:
                      f'<div class="z-wide"><ol class="z-flow">{flow}</ol></div></article>')
         return f'<section id="work" class="z-sec" aria-labelledby="work-heading">{head}{voucher}{material}{scoperail}</section>'
 
-    def frame(self, pid: str, share: float) -> tuple[str, str]:
+    def frame(self, pid: str, share: float, *, eager: bool = False) -> tuple[str, str]:
         """One photograph as a figure, and the caption its row note repeats."""
         h = self.home
         if pid.startswith("y"):
             key = pid[1:]
             y = h["york"]
-            _k, f, w, hh = next(item for item in YORK if item[0] == key)
+            w, hh = frame_size(pid)
             digital = Z.caption_body(h["photos"]["caption"]["02"]).split(" · ")[0]
             cap = f'{digital} · {y["caption"][key]}'
             sizes = f"(max-width: 599px) calc(100vw - 40px), (max-width: 899px) {share * 96:.1f}vw, {share * MEASURE_VW:.1f}vw"
-            img = (f'<img src="{self.prefix}assets/photos/york/{f}" width="{w}" height="{hh}" sizes="{sizes}" '
+            img = (f'<img src="{self.prefix}assets/photos/york/{YORK[key]}" width="{w}" height="{hh}" sizes="{sizes}" '
                    f'alt="{E(y["alt"][key], quote=True)}" loading="lazy" decoding="async">')
         else:
             cap = Z.caption_body(h["photos"]["caption"][pid])
-            img = self.picture(pid, h["photos"]["alt"][pid], share)
+            img = self.picture(pid, h["photos"]["alt"][pid], share, eager=eager)
         return (f'<figure class="z-ph-{pid}">{img}<figcaption class="z-each">{E(cap)}</figcaption></figure>', cap)
 
-    @staticmethod
-    def ratio(pid: str) -> float:
-        if pid.startswith("y"):
-            _k, _f, w, hh = next(item for item in YORK if item[0] == pid[1:])
-            return w / hh
-        return PHOTOS[pid][2] / PHOTOS[pid][3]
-
-    def photo_rows(self, rows: list[list[str]]) -> str:
+    def photo_rows(self, rows: list[list[str]], *, opening: str | None = None) -> str:
+        """Rows of photographs; ``opening`` names the frame on the first screen, which loads at once."""
         out = []
         for row in rows:
-            sh = _shares(row, self.ratio)
-            frames = [self.frame(i, sh[i]) for i in row]
+            sh = _shares(row)
+            frames = [self.frame(i, sh[i], eager=i == opening) for i in row]
             out.append(f'<div class="z-prow-r"><p class="z-mg z-rn">{self.row_note([c for _f, c in frames])}</p>'
                        f'<div class="z-prow">{"".join(f for f, _c in frames)}</div></div>')
         return "".join(out)
@@ -285,7 +320,7 @@ class HomeZi:
         head = Z.section_head("photo", locale_id, "photo-heading", E(self.home["sections"]["photo"]["title"]),
                               specials["PHOTO_NOTE"], level_tag="h1")
         return (f'<section id="photo" class="z-sec z-dark" aria-labelledby="photo-heading">{head}'
-                + self.photo_rows(PHOTO_ROWS) + "</section>")
+                + self.photo_rows(PHOTO_ROWS, opening=PHOTO_ROWS[0][0]) + "</section>")
 
     def other(self) -> str:
         h, lid = self.home, self.locale_id

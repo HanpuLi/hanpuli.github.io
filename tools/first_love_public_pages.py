@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import html
-import zi_layout as ZI
 import json
 from pathlib import Path
+
+import page_dates
+import zi_layout as ZI
 
 RETIRED_READER_URL = "https://node.tail95239f.ts.net:10000/first-love-reader/v/first-love-v113-2026-08-27/"
 PAGES = ("request", "status", "read")
@@ -34,9 +36,9 @@ def _language_nav(languages: list[dict], locale_id: str, page: str) -> str:
         short = html.escape(language["short"])
         label = html.escape(language["label"], quote=True)
         lang = html.escape(language["html_lang"], quote=True)
-        visible = f'<span class="language-short" aria-hidden="true">{short}</span><span class="visually-hidden">{label}</span>'
+        visible = f'<span class="language-short" aria-hidden="true">{short}</span>'
         if lid == locale_id:
-            rows.append(f'<span class="current" lang="{lang}" aria-current="page" title="{label}">{visible}</span>')
+            rows.append(f'<span class="current" lang="{lang}" aria-current="page" title="{label}">{visible}<span class="visually-hidden">{label}</span></span>')
         else:
             rows.append(f'<a href="{html.escape(path_for(lid, page), quote=True)}" hreflang="{lang}" lang="{lang}" aria-label="{label}" title="{label}">{visible}</a>')
     return "\n        ".join(rows)
@@ -97,6 +99,7 @@ def _structured_data(
     description: str,
     url: str,
     data: dict,
+    dates: dict,
 ) -> str:
     person_id = f"{site}/#person"
     website_id = f"{site}/#website"
@@ -133,6 +136,8 @@ def _structured_data(
                 "isPartOf": {"@id": website_id},
                 "inLanguage": language["html_lang"],
                 "author": {"@id": person_id},
+                "datePublished": dates["published"],
+                "dateModified": dates["revised"],
             },
             {
                 "@type": "SoftwareSourceCode",
@@ -187,6 +192,18 @@ def _data_note(copy: dict, data: dict) -> str:
     return f"{html.escape(before)}{link}{html.escape(after)}"
 
 
+def _record(copy: dict, english: dict, url: str, dates: dict, locale_id: str) -> str:
+    """When the abstract appeared, and how to cite it: always by its English title and address."""
+    shown = html.escape(copy["dates"])
+    for key, value in dates.items():
+        shown = shown.replace("{" + key + "}", page_dates.time_tag(value, locale_id))
+    label = html.escape(copy["cite_label"]) + (" " if locale_id == "en" else ZI.label_colon(locale_id))
+    cited = page_dates.citation(html.escape(english["title"]), url, dates["published"], dates["revised"],
+                                "abstract of a working manuscript")
+    return (f'<p class="data-note essay-dates">{shown}</p>'
+            f'<p class="data-note essay-cite">{label}<span lang="en-GB">{cited}</span></p>')
+
+
 def render(
     site: str,
     languages: list[dict],
@@ -195,11 +212,12 @@ def render(
     identity: dict,
     locale_id: str,
     page: str,
-    copy: dict,
-    data: dict,
+    copies: dict[str, dict],
+    writing: dict,
 ) -> str:
     language = next(item for item in languages if item["id"] == locale_id)
-    locale = locales[locale_id]
+    locale, copy = locales[locale_id], copies[locale_id]
+    data, dates = writing["first_love_data"], writing["first_love_dates"]
     legacy = page != "request"
     title = copy["legacy_title"] if legacy else copy["title"]
     intro = copy["legacy_intro"] if legacy else copy["intro"]
@@ -223,7 +241,8 @@ def render(
             f'{html.escape(copy["verification"])}</a></p>'
             f'<p class="access-companion access-data">{html.escape(copy["data_label"])}'
             f'{"" if copy["data_label"].endswith("：") else " "}<a href="{html.escape(data["concept_doi_url"], quote=True)}">{html.escape(data["concept_doi_url"])}</a></p>'
-            f'<p class="data-note">{_data_note(copy, data)}</p></section>'
+            f'<p class="data-note">{_data_note(copy, data)}</p>'
+            f'{_record(copy, copies["en"], site + path_for("en", page), dates, locale_id)}</section>'
         )
     robots = '<meta name="robots" content="noindex,noarchive,nosnippet">' if legacy else ""
     seo_meta = ""
@@ -245,6 +264,7 @@ def render(
             copy["description"],
             url,
             data,
+            dates,
         )
         seo_meta = "\n" + social_meta + "\n" + structured_data
     home = _home(locale_id)
@@ -305,7 +325,7 @@ def build(root: Path, check: bool = False) -> list[Path]:
     copy = json.loads((root / "content/first-love-public.json").read_text(encoding="utf-8"))
     about = json.loads((root / "content/about-site.json").read_text(encoding="utf-8"))
     identity = json.loads((root / "content/identity.json").read_text(encoding="utf-8"))
-    data = json.loads((root / "content/shared.json").read_text(encoding="utf-8"))["writing"]["first_love_data"]
+    writing = json.loads((root / "content/shared.json").read_text(encoding="utf-8"))["writing"]
     locales = {item["id"]: json.loads((root / "content/locales" / f'{item["id"]}.json').read_text(encoding="utf-8")) for item in languages}
     expected = {item["id"] for item in languages}
     if set(copy) != expected:
@@ -326,8 +346,8 @@ def build(root: Path, check: bool = False) -> list[Path]:
                 identity,
                 lid,
                 page,
-                copy[lid],
-                data,
+                copy,
+                writing,
             )
             rendered = "\n".join(line.rstrip() for line in rendered.splitlines()) + "\n"
             old = target.read_text(encoding="utf-8") if target.exists() else None

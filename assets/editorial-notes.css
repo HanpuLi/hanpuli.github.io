@@ -117,7 +117,7 @@
 .pv-contents ol {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}
 .pv-contents li {border-block-start:1px solid var(--line);min-inline-size:0}
 .pv-contents a {display:flex;align-items:baseline;gap:.7rem;padding-block:.8rem;min-block-size:44px;line-height:1.45;text-decoration:none}
-.pv-contents a span {flex:none;font:.75rem/1.5 var(--mono);color:var(--muted)}
+.pv-contents a span {flex:none;font:1em/1 var(--han);color:var(--muted)}
 .pv-contents a:hover {text-decoration:underline;text-underline-offset:.2em}
 .pv-specimen {display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1.25rem;margin:0;align-items:start;min-inline-size:0}
 .pv-specimen-image {display:block;padding:0;background:white;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.08)}

@@ -1,0 +1,169 @@
+#!/usr/bin/env node
+// Text that is present, contrasty and inside the page can still be unreadable: a heading
+// squeezed into a column of no width, a photograph a third shorter than its neighbour, a
+// table whose last column is cut by its own frame. These are measured here, in Chromium,
+// on every language edition.
+//
+// 退出码(两字段约定):0 = 全部规则成立;1 = 意外错误(浏览器或本地服务起不来);3 = 有规则不成立(逐条列在 stderr);4 = 五分钟内没跑完。
+// 失败时 stderr 打一行 layoutcheck: ok=0 code=<n> reason=<标识>。
+import {spawn} from 'node:child_process';
+import {gzipSync} from 'node:zlib';
+import {setTimeout as sleep} from 'node:timers/promises';
+import {chromium} from '@playwright/test';
+
+const PORT = Number(process.env.PORT || (28000 + (process.pid % 10000)));
+const BASE = `http://127.0.0.1:${PORT}`;
+const LOCALES = ['', 'zh/', 'zh-hans/', 'ja/', 'de/', 'fr/', 'ru/'];
+const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/', 'poetry/chronology/', 'poetry/jia-yi/',
+  'poetry/feiwu-20261206/', 'poetry/zhegutian-20261017/', 'poetry/roof-splits/', 'poetry/summer-2017/', 'poetry-voucher/',
+  'writing/first-love/', 'writing/final-e-history/', 'writing/hogg-auteur/', 'writing/trainspotting/', '404.html'];
+const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
+const NAME_GAP = 14;
+const SCROLLBAR = 17; // the widest classic scrollbar; browsers here draw none
+const FIRST_LOVE_KB = 200;
+
+const failures = new Map();
+const fail = (rule, message) => failures.set(rule, [...(failures.get(rule) || []), message]);
+const twoFrames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+
+const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], {stdio: 'ignore'});
+let browser, measured = 0, tightest = {spare: Infinity};
+setTimeout(() => { console.error('layoutcheck: ok=0 code=4 reason=timeout'); server.kill('SIGTERM'); process.exit(4); }, 300_000).unref();
+process.on('uncaughtExceptionMonitor', () => console.error('layoutcheck: ok=0 code=1 reason=unexpected'));
+try {
+  for (let i = 0; i < 50; i += 1) { try { if ((await fetch(BASE)).ok) break; } catch { /* starting */ } await sleep(100); }
+  browser = await chromium.launch();
+
+  // One text column, one navigation row, one heading style.
+  const queue = LOCALES.flatMap(locale => PAGES.map(name => '/' + locale + name));
+  await Promise.all(Array.from({length: 4}, async () => {
+    const page = await (await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/\.(?:webp|jpe?g|png)(?:\?|$)/, route => route.abort());
+    await page.route(/workers\.dev/, route => route.abort());
+    while (queue.length) {
+      const path = queue.shift();
+      await page.goto(BASE + path, {waitUntil: 'load'});
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of WIDTHS) {
+        await page.setViewportSize({width, height: 900});
+        await twoFrames(page);
+        measured += 1;
+        const seen = await page.evaluate(() => {
+          const collapsed = [];
+          for (const el of document.querySelectorAll('main :is(h1,h2,h3,h4,p,li,dt,dd,figcaption,td,th,blockquote), header a, footer a, footer p')) {
+            if (el.closest('.visually-hidden, details:not([open]), [hidden], template')) continue;
+            const style = getComputedStyle(el);
+            if (style.display === 'none' || style.display === 'inline' || style.visibility === 'hidden' || style.position === 'absolute' || style.writingMode.startsWith('vertical')) continue;
+            const words = el.textContent.trim();
+            const box = el.getBoundingClientRect(), size = parseFloat(style.fontSize);
+            const line = parseFloat(style.lineHeight) || size * 1.2;
+            if (words.length > 5 && box.width < size * 3 && box.height > line * 6) collapsed.push(`${el.tagName.toLowerCase()} "${words.slice(0, 24)}" ${Math.round(box.width)}x${Math.round(box.height)}`);
+          }
+          const ink = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect(); };
+          const label = document.querySelector('.z-bar .z-brand .z-label'), items = [...document.querySelectorAll('.z-bar .z-nav > *')];
+          let nav = null;
+          if (items.length) {
+            const tops = items.map(item => Math.round(item.getBoundingClientRect().top));
+            const glyphs = ink(document.querySelector('.z-bar .z-brand .z-big'));
+            const shown = label && label.getBoundingClientRect().width > 1 && getComputedStyle(label).visibility !== 'hidden' && getComputedStyle(label.parentElement).position !== 'absolute';
+            const bar = document.querySelector('.z-bar .z-nav').getBoundingClientRect();
+            nav = {rows: new Set(tops).size, spare: Math.round(bar.right - items.at(-1).getBoundingClientRect().right), shown, gap: ink(items[0]).left - (shown ? ink(label).right : glyphs.right)};
+          }
+          const about = document.body.classList.contains('about-page') ? [...document.querySelectorAll('main .z-asec')].map(section => {
+            const heading = section.querySelector('h2'), copy = section.querySelector('.z-abody'), h = getComputedStyle(heading), c = getComputedStyle(copy);
+            return {id: section.id, look: [Math.round(heading.getBoundingClientRect().left), h.fontSize, h.lineHeight, h.letterSpacing, Math.round(copy.getBoundingClientRect().left), Math.round(copy.getBoundingClientRect().width), c.fontSize, c.lineHeight].join(' / ')};
+          }) : [];
+          return {collapsed, nav, about};
+        });
+        for (const item of seen.collapsed) fail('no text column narrower than three characters', `${path} @ ${width}: ${item}`);
+        if (seen.nav && width >= 900) {
+          if (seen.nav.rows > 1) fail('the navigation keeps one row', `${path} @ ${width}: ${seen.nav.rows} rows`);
+          else if (seen.nav.spare < SCROLLBAR) fail('the navigation keeps one row', `${path} @ ${width}: ${seen.nav.spare}px to spare, a scrollbar takes ${SCROLLBAR}`);
+          if (seen.nav.rows === 1 && seen.nav.spare < tightest.spare) tightest = {spare: seen.nav.spare, at: `${path} @ ${width}`};
+          if (seen.nav.rows === 1 && seen.nav.gap < NAME_GAP) fail('the name stands clear of the navigation', `${path} @ ${width}: ${seen.nav.gap.toFixed(1)}px${seen.nav.shown ? '' : ' (romanised name hidden)'}`);
+        }
+        const looks = new Set(seen.about.map(item => item.look));
+        if (looks.size > 1) fail('the About sections share one heading style', `${path} @ ${width}: ${[...looks].join('  ≠  ')}`);
+      }
+    }
+    await page.context().close();
+  }));
+
+  // Photographs: one height per row, held before the images arrive.
+  for (const path of ['/photographs.html', '/zh/photographs.html', '/', '/zh/']) {
+    const rows = page => page.evaluate(() => [...document.querySelectorAll('.z-dark .z-prow')].map(row => [...row.querySelectorAll('img')].map(img => img.getBoundingClientRect().height)));
+    for (const width of [1728, 1440, 1024, 700]) {
+      const heights = [];
+      for (const blocked of [true, false]) {
+        const page = await (await browser.newContext({viewport: {width, height: 900}, reducedMotion: 'reduce'})).newPage();
+        await page.route(/workers\.dev/, route => route.abort());
+        if (blocked) await page.route(/\.(?:webp|jpe?g|png)(?:\?|$)/, () => { /* never answered: the row as it stands while loading */ });
+        await page.goto(BASE + path, {waitUntil: blocked ? 'domcontentloaded' : 'load'});
+        if (!blocked) await page.evaluate(async () => {
+          const images = [...document.querySelectorAll('.z-dark img')];
+          images.forEach(img => { img.loading = 'eager'; });
+          await Promise.all(images.map(img => img.decode().catch(() => {})));
+        });
+        await twoFrames(page);
+        heights.push(await rows(page));
+        await page.context().close();
+      }
+      heights[1].forEach((row, i) => {
+        const spread = Math.max(...row) - Math.min(...row);
+        if (spread > 1) fail('photographs in a row share one height', `${path} @ ${width} row ${i + 1}: ${row.map(h => h.toFixed(1)).join(' / ')}`);
+        const before = Math.max(...heights[0][i]), after = Math.max(...row);
+        if (Math.abs(before - after) > 1) fail('a photograph row keeps its height while loading', `${path} @ ${width} row ${i + 1}: ${before.toFixed(1)} → ${after.toFixed(1)}`);
+      });
+    }
+  }
+
+  // Tables: whole on wide screens; on phones they scroll and show that they do.
+  for (const locale of LOCALES) for (const slug of ['hogg-auteur', 'final-e-history']) {
+    const path = `/${locale}writing/${slug}/`;
+    const page = await (await browser.newContext({reducedMotion: 'reduce'})).newPage();
+    await page.route(/workers\.dev/, route => route.abort());
+    await page.goto(BASE + path, {waitUntil: 'load'});
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1728, 1440, 1280, 1024, 768, 390, 360]) {
+      await page.setViewportSize({width, height: 900});
+      await twoFrames(page);
+      const table = await page.evaluate(() => {
+        const frame = document.querySelector('.essay-table-wrap'), edge = frame.getBoundingClientRect();
+        const cells = [...frame.querySelectorAll('thead th')].map(cell => cell.getBoundingClientRect());
+        return {over: frame.scrollWidth - frame.clientWidth, page: document.documentElement.scrollWidth - innerWidth,
+          cut: cells.some(cell => cell.left < edge.right - 24 && cell.right > edge.right + 24)};
+      });
+      if (table.page > 1) fail('tables stay inside the page', `${path} @ ${width}: page overflows by ${table.page}px`);
+      if (width >= 1024 && table.over > 1) fail('wide screens show the whole table', `${path} @ ${width}: ${table.over}px of the table is cut off`);
+      if (width < 600 && table.over > 1 && !table.cut) fail('a scrolling table shows part of the next column', `${path} @ ${width}`);
+    }
+    await page.context().close();
+  }
+
+  // The First Love abstract is one screen of text; it must not fetch a whole Chinese face.
+  for (const locale of ['', 'de/', 'fr/', 'ru/']) {
+    const page = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
+    const bodies = [];
+    page.on('response', response => bodies.push(response.body().then(body => [response.url().split('/').pop() || 'index.html', /woff2|png|webp|jpe?g/.test(response.url()) ? body.length : gzipSync(body).length]).catch(() => ['', 0])));
+    const path = `/${locale}writing/first-love/`;
+    await page.goto(BASE + path, {waitUntil: 'load'});
+    await page.evaluate(() => document.fonts.ready);
+    const sizes = await Promise.all(bodies), kb = sizes.reduce((sum, [, bytes]) => sum + bytes, 0) / 1024;
+    if (kb > FIRST_LOVE_KB) fail('the First Love abstract stays light', `${path}: ${Math.round(kb)} KB, largest ${sizes.sort((a, b) => b[1] - a[1]).slice(0, 2).map(([name, bytes]) => `${name} ${Math.round(bytes / 1024)} KB`).join(', ')}`);
+    await page.context().close();
+  }
+} finally {
+  await browser?.close();
+  server.kill('SIGTERM');
+}
+
+if (failures.size) {
+  for (const [rule, messages] of failures) {
+    console.error(`✗ ${rule}: ${messages.length}`);
+    for (const message of messages.slice(0, 12)) console.error(`    ${message}`);
+    if (messages.length > 12) console.error(`    … and ${messages.length - 12} more`);
+  }
+  console.error(`layoutcheck: ok=0 code=3 reason=rules ${failures.size} fail`);
+  process.exit(3);
+}
+console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables and the First Love page weight passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);

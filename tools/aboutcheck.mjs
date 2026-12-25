@@ -52,7 +52,7 @@ try{
         siteVisual:document.querySelectorAll('.site-visual-grammar').length,
         projectStructure:document.querySelectorAll('.pv-structure-diagram').length,
         projectAesthetic:document.querySelectorAll('.pv-aesthetic-diagram').length}));
-      assert.equal(counts.sections,kind==='site'?6:9,`${locale}/${kind}: section count`);
+      assert.equal(counts.sections,kind==='site'?7:9,`${locale}/${kind}: section count`);
       assert(!counts.placeholders,`${locale}/${kind}: unexpanded copy`);
       const minimumCopy=['zh','zh-hans','ja'].includes(locale)?60:120; // CJK carries the same sentence in about a third of the characters
       assert(counts.texts.every(n=>n>minimumCopy),`${locale}/${kind}: missing paragraphs`);
@@ -64,7 +64,7 @@ try{
         assert.equal(await page.locator('.pv-implementation').count(),1,`${locale}: implementation figure`);
         assert.equal(await page.locator('.pv-implementation ol > li').count(),6,`${locale}: six steps`);
         assert((await page.locator('.pv-implementation li strong,.pv-implementation li div span').allTextContents()).every(s=>s.trim().length>0));
-        assert.deepEqual(await page.locator('.pv-implementation-no').allTextContents(),['01','02','03','04','05','06']);
+        assert.deepEqual(await page.locator('.pv-implementation-no').allTextContents(),['1','2','3','4','5','6']);
         assert.equal(await page.locator('.pv-implementation-meta dd').first().innerText(),renderer);
         assert.equal(await page.locator('.pv-implementation-meta dd').nth(1).innerText(),paperSpec);
         assert.equal(await page.locator('.pv-implementation-links a').first().getAttribute('href'),'https://github.com/HanpuLi/hanpuli.github.io/tree/main/content/poetry-voucher-app/');

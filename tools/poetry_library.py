@@ -204,6 +204,11 @@ class Library:
         tid = self.first_text(wid)
         return (self.edition(tid, locale) or self.edition(tid, 'zh'))['title']
 
+    def short_title(self, wid: str, locale: str) -> str:
+        """The title without its occasion: the tune name, or the work's own title. Chinese sets it in 《》."""
+        name = re.split(r'\s*·\s*', self.title(wid, locale).strip('《》'), maxsplit=1)[0]
+        return f'《{name}》' if locale in ('zh', 'zh-hans') else name
+
     @staticmethod
     def path(route: str, locale: str = 'en') -> str:
         prefix = '/' if locale == 'en' else '/' + locale + '/'

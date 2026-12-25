@@ -9,7 +9,7 @@
       "work": "research",
       "photo": "photographs",
       "writing": "writing",
-      "ci": "Poetry",
+      "ci": "poetry",
       "profile": "contexts",
       "other": "other"
     },
@@ -149,8 +149,6 @@
     "poetry": {
       "recent": "two recent pieces",
       "preview_title": "To the tune of <em>Zhegutian</em> · Several evenings at the lamp, trying to write; unfinished",
-      "translation_w2": "<em>Zhegutian</em> · translation",
-      "translation_w3": "<em>Linjiangxian</em> · translation",
       "cycle": "A and B",
       "full_cycle": "All poetry",
       "poem_link": "By date",

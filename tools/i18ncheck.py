@@ -566,10 +566,10 @@ def main() -> int:
                 if '<caption>Texts analysed and their role in the argument</caption>' not in essay_text:
                     errors.append(f"{essay_path.relative_to(ROOT)}: missing Hogg corpus caption")
             essay_home_href = "/" if locale == "en" else f"/{locale}/"
-            if '<footer class="page-footer essay-footer">' not in essay_text:
+            if '<footer class="page-footer essay-footer" translate="no">' not in essay_text:
                 errors.append(f"{essay_path.relative_to(ROOT)}: missing shared page footer")
             elif not re.search(
-                rf'<footer class="page-footer essay-footer">.*?<a href="{re.escape(essay_home_href)}">',
+                rf'<footer class="page-footer essay-footer" translate="no">.*?<a href="{re.escape(essay_home_href)}">',
                 essay_text,
                 flags=re.S,
             ):
@@ -578,7 +578,7 @@ def main() -> int:
                 )
             essay_about_href = "/about.html" if locale == "en" else f"/{locale}/about.html"
             if not re.search(
-                rf'<footer class="page-footer essay-footer">.*?<a href="{re.escape(essay_about_href)}">',
+                rf'<footer class="page-footer essay-footer" translate="no">.*?<a href="{re.escape(essay_about_href)}">',
                 essay_text,
                 flags=re.S,
             ):
@@ -670,8 +670,8 @@ def main() -> int:
                 about = about_site[locale]
                 if about["title"] not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing localized about title")
-                if sum('about-section' in classes.split() for classes in re.findall(r'<section\b[^>]*class="([^"]*)"', text)) != 6:
-                    errors.append(f"{path.relative_to(ROOT)}: expected six editorial sections")
+                if sum('about-section' in classes.split() for classes in re.findall(r'<section\b[^>]*class="([^"]*)"', text)) != 7:
+                    errors.append(f"{path.relative_to(ROOT)}: expected seven editorial sections")
                 if 'z-atoc-row' not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing about table of contents")
                 if 'id="principles"' not in text or 'href="#principles"' not in text:

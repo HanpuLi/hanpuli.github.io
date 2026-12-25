@@ -5,6 +5,8 @@ import hashlib
 import html
 import json
 import re
+import unicodedata
+from collections import Counter
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
@@ -29,6 +31,22 @@ def date_span(value: str) -> str:
 def date_range(dates: dict[str, str]) -> str:
     start, end = dates['start'], dates['end']
     return date_span(start) + (' – ' + date_span(end) if start != end else '')
+
+
+CJK_STOPS = '。，、；：！？」』）》'
+SENTENCE_END = re.compile(r'[.!?。！？…]+(?:\s?[“”’»」』）)])*(?=\s|$|[^\x00-\u2fff])')
+
+
+def shorten(text: str, limit: int) -> str:
+    """At most ``limit`` characters and an ellipsis, ending on a whole word or phrase.
+    Only Chinese or Japanese without a space or stop is cut between two characters."""
+    if len(text) <= limit:
+        return text
+    end = next((i for i in range(limit, 0, -1) if text[i].isspace() or text[i - 1] in CJK_STOPS), limit)
+    text = text[:end]
+    while text and (text[-1].isspace() or text[-1] in ',;:.、，；：—–-'):
+        text = text[:-1]
+    return text + '…'
 
 
 class Pages:
@@ -63,20 +81,73 @@ class Pages:
         links.append(f'<link rel="alternate" hreflang="x-default" href="{self.base.BASE_URL}{self.lib.path(route)}">')
         return '\n'.join(links)
 
-    def shell(self, *, route: str, locale: str, copy: dict[str, Any], heading: str,
-              content: str, intro: str = '', switcher: str = '', breadcrumbs: str = '',
-              extra_head: str = '', page_class: str = 'poetry-reader', canonical: str | None = None) -> str:
-        b, ui = self.base, self.ui[locale]
-        title = heading + ' · ' + b.IDENTITY['primary_name']
+    def document_title(self, heading: str, route: str) -> str:
+        """The <title> of a page; past 70 characters a heading keeps its tune name and year."""
+        author = self.base.IDENTITY['primary_name']
+        title = heading + ' · ' + author
         if len(title)>70:
             short=re.split(r'\s+·\s+',heading,maxsplit=1)[0]
             year=re.search(r'20\d{2}',route)
-            title=short+(' · '+year[0] if year else '')+' · '+b.IDENTITY['primary_name']
+            title=short+(' · '+year[0] if year else '')+' · '+author
+        return title
+
+    def work_titles(self, locale: str) -> dict[str, str]:
+        """The <title> of every work with a page of its own. Works to one tune that would share a title
+        take their first phrase in Chinese, as ci without a preface are cited, and their date elsewhere."""
+        lib = self.lib
+        routes = {c['route'] for c in lib.collections.values()}
+        titles = {w['id']: self.document_title(lib.title(w['id'],locale),w['route'])
+                  for w in lib.works.values() if w['route'] not in routes}
+        shared = {title for title, n in Counter(titles.values()).items() if n>1}
+        for wid in [w for w, title in titles.items() if title in shared]:
+            if locale in ('zh','zh-hans'):
+                phrase = re.split(r'[，。；：！？\s]', lib.edition(lib.first_text(wid),locale)['body'].lstrip(), maxsplit=1)[0]
+                name = f'{lib.short_title(wid,locale)}（{phrase}）'
+            else:
+                name = lib.short_title(wid,locale) + ' · ' + lib.works[wid]['composed']['start'].replace('-','.')
+            titles[wid] = name + ' · ' + self.base.IDENTITY['primary_name']
+        return titles
+
+    def opening(self, wid: str, locale: str) -> str:
+        """How a work begins, in the page's language and the poem's own words: its first sentence, and the
+        next while that is very short. A line without a stop counts as a sentence and ends in a space."""
+        tid = self.lib.first_text(wid)
+        translated = self.lib.edition(tid,locale)
+        edition = translated or self.lib.edition(tid,'zh')
+        wide = locale in ('zh','zh-hans','ja') or not translated
+        least, most = (12, 75) if wide else (40, 155)
+        lines = [line.strip() for line in edition['body'].splitlines() if line.strip()]
+        text, ends = '', []
+        for line in lines[1:] if lines[0]==edition['title'] else lines:
+            text += (' ' if text and not (wide and unicodedata.category(text[-1])[0]=='P') else '') + line
+            ends += [len(text)-len(line)+match.end() for match in SENTENCE_END.finditer(line)]
+            if unicodedata.category(line[-1])[0]!='P':
+                ends.append(len(text))
+        text = text[:next((end for end in ends if end>=least), len(text))]
+        return shorten(text, most - 1) if len(text) > most else text
+
+    def work_record(self, wid: str, locale: str) -> dict[str, Any]:
+        """Structured-data fields of a work: its author, first date, and the languages on its page."""
+        composed, tags = self.lib.works[wid]['composed'], self.base.LANG_BY_ID
+        original = 'zh-hans' if locale=='zh-hans' else 'zh'
+        record = {'author':{'@id':self.base.PERSON_ID},
+                  'inLanguage':list(dict.fromkeys([tags[locale]['html_lang'], tags[original]['html_lang']]))}
+        if composed['basis']!='not-later-than':
+            record['dateCreated'] = composed['start']
+        return record
+
+    def shell(self, *, route: str, locale: str, copy: dict[str, Any], heading: str,
+              content: str, title: str | None = None, description: str | None = None,
+              work: str | None = None, intro: str = '', switcher: str = '', breadcrumbs: str = '',
+              extra_head: str = '', page_class: str = 'poetry-reader', canonical: str | None = None) -> str:
+        b, ui = self.base, self.ui[locale]
+        title = title or self.document_title(heading,route)
+        description = description or heading + ' · ' + b.IDENTITY['primary_name']
         canonical = canonical or b.BASE_URL + self.lib.path(route,locale)
-        description = ui['intro'] if not route or route=='chronology' else heading + ' · Hanpu Li'
         image = b.BASE_URL + '/assets/social/ci.png'
-        metadata = b.structured_data_html(locale_id=locale,page_kind='ci',title=title,
-                    description=description,url=canonical,image_url=image)
+        metadata = b.structured_data_html(locale_id=locale,page_kind='poem' if work else 'ci',title=title,
+                    description=description,url=canonical,image_url=image,
+                    extra=self.work_record(work,locale) if work else None)
         social = b.social_meta_html(locale_id=locale,title=title,description=description,url=canonical,
                     image_url=image,image_alt=title,width=1200,height=630,image_type='image/png',og_type='article')
         if locale == 'ja' and 'data-poetry-kanbun-viewer=' in content:
@@ -195,7 +266,7 @@ class Pages:
         if lines and lines[0]==edition['title']:
             lines=[line for line in lines[1:] if line.strip()]
         text = '\n'.join(lines[:2])
-        if len(text)>210: text = text[:207].rstrip()+'…'
+        if len(text)>210: text = shorten(text,207)
         tag = self.base.LANG_BY_ID[locale]['html_lang'] if self.lib.edition(tid,locale) else 'zh-Hant-HK'
         return f'<p class="poetry-excerpt" lang="{tag}">{esc(text)}</p>'
 
@@ -224,7 +295,7 @@ class Pages:
         groups.append('<section class="poetry-index-section" aria-labelledby="poetry-modern"><h2 id="poetry-modern">'+esc(ui['modern'])+'</h2><ol class="poetry-catalogue">')
         groups.extend(self.work_entry(w,locale) for w in standalone if w['form']=='modern-poem')
         groups.append('</ol></section>')
-        return self.shell(route='',locale=locale,copy=copy,heading=ui['heading'],intro='<p>'+esc(ui['intro'])+'</p>',content='\n'.join(groups),switcher=self.view_switch(locale),page_class='poetry-index')
+        return self.shell(route='',locale=locale,copy=copy,heading=ui['heading'],description=ui['index_description'],intro='<p>'+esc(ui['intro'])+'</p>',content='\n'.join(groups),switcher=self.view_switch(locale),page_class='poetry-index')
 
     def chronology(self, locale: str, copy: dict[str, Any]) -> str:
         ui = self.ui[locale]
@@ -234,7 +305,7 @@ class Pages:
         for _,dates,title,url,label in sorted(entries,key=lambda x:(x[0],x[2])):
             rows.append('<li><div class="poetry-entry-meta">'+self.dated(dates,locale)+f'<span>{esc(label)}</span></div><h2><a href="{url}">{esc(title)}</a></h2></li>')
         rows.append('</ol>')
-        return self.shell(route='chronology',locale=locale,copy=copy,heading=ui['by_date'],content='\n'.join(rows),intro='<p>'+esc(ui['original_date'])+'</p>',switcher=self.view_switch(locale,True),page_class='poetry-index')
+        return self.shell(route='chronology',locale=locale,copy=copy,heading=ui['by_date'],description=ui['chronology_description'],content='\n'.join(rows),intro='<p>'+esc(ui['original_date'])+'</p>',switcher=self.view_switch(locale,True),page_class='poetry-index')
 
     def metadata(self, work: dict[str, Any], version: dict[str, Any], locale: str) -> str:
         ui = self.ui[locale]
@@ -421,12 +492,12 @@ class Pages:
                         f'<div class="body">{esc(reading["body"])}</div>{note_html}</div></details>')
         return ''.join(rows)
 
-    def work_page(self, wid: str, locale: str, copy: dict[str, Any]) -> str:
+    def work_page(self, wid: str, locale: str, copy: dict[str, Any], title: str) -> str:
         work, ui = self.lib.works[wid],self.ui[locale]
         intro = self.work_preface(wid, locale) + '<p>'+esc(ui[work['form']])+'</p>'
         # A work's own overall title is not a repeat of the poem's title, so it stays visible.
         page_class = 'poetry-reader poetry-single' + (' poetry-titled' if 'title' in work else '')
-        return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
+        return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),title=title,work=wid,description=self.opening(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
 
     def collection_page(self, cid: str, locale: str, copy: dict[str, Any]) -> str:
         group, ui = self.lib.collections[cid],self.ui[locale]
@@ -439,8 +510,9 @@ class Pages:
             rows.append(f'<li><a href="{self.lib.work_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
         rows.append('</ol></nav>')
         rows.extend(self.work_contents(wid,locale,sequence=True) for wid in group['members'])
-        intro='<p>'+esc(ui['jia_note'] if cid=='jia-yi' else ui['september_note'])+'</p><p>'+esc(ui['count'].replace('{n}',str(len(group['members']))))+' · '+date_range(group['dates'])+'</p>'
-        return self.shell(route=group['route'],locale=locale,copy=copy,heading=group['title'][locale],intro=intro,content='\n'.join(rows),breadcrumbs=self.breadcrumbs(locale))
+        note=ui['jia_note'] if cid=='jia-yi' else ui['september_note']
+        intro='<p>'+esc(note)+'</p><p>'+esc(ui['count'].replace('{n}',str(len(group['members']))))+' · '+date_range(group['dates'])+'</p>'
+        return self.shell(route=group['route'],locale=locale,copy=copy,heading=group['title'][locale],description=note,intro=intro,content='\n'.join(rows),breadcrumbs=self.breadcrumbs(locale))
 
     def legacy(self, page: str, locale: str, copy: dict[str, Any]) -> str:
         targets=self.lib.legacy_targets(page,locale)
@@ -462,7 +534,7 @@ class Pages:
         rows.append('</ul>')
         payload=json.dumps(targets,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
         rows.append('<script id="poetry-legacy-map" type="application/json">'+payload+'</script>')
-        return self.shell(route='' if page=='ci' else 'roof-splits',locale=locale,copy=copy,heading=self.ui[locale]['heading'],content='\n'.join(rows),extra_head='<meta name="robots" content="noindex,follow">',canonical=self.base.BASE_URL+default,page_class='poetry-legacy')
+        return self.shell(route='' if page=='ci' else 'roof-splits',locale=locale,copy=copy,heading=self.ui[locale]['heading'],description=self.ui[locale]['intro'] if page=='ci' else None,content='\n'.join(rows),extra_head='<meta name="robots" content="noindex,follow">',canonical=self.base.BASE_URL+default,page_class='poetry-legacy')
 
     def moved(self, route: str, vid: str, locale: str, copy: dict[str, Any]) -> str:
         """A former work address: noindex, canonical to its new page, script and no-script link onward."""
@@ -486,6 +558,7 @@ class Pages:
         collection_routes={c['route']:c['id'] for c in self.lib.collections.values()}
         for locale,copy in locales.items():
             pages=[]
+            titles=self.work_titles(locale)
             for route in self.lib.routes():
                 if route=='summer-2017': continue  # Keeps the existing author-approved mirrored layout.
                 if route=='': rendered=self.index(locale,copy)
@@ -493,7 +566,7 @@ class Pages:
                 elif route in collection_routes: rendered=self.collection_page(collection_routes[route],locale,copy)
                 else:
                     work=next(w for w in self.lib.works.values() if w['route']==route)
-                    rendered=self.work_page(work['id'],locale,copy)
+                    rendered=self.work_page(work['id'],locale,copy,titles[work['id']])
                 pages.append((route,rendered))
             pages += [(route,self.moved(route,vid,locale,copy)) for route,vid in self.lib.moved().items()]
             for route,rendered in pages:

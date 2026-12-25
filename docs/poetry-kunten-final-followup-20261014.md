@@ -2,11 +2,11 @@
 
 2026-10-14。独立分支：`feat/kanbun-betagumi-20261013`。
 
-本记录是对 `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/docs/poetry-kunten-final-audit.md` 的后续校勘。原台账的「暂不可发表」判断继续有效，除非另有逐篇验收证据。此文件只记录本轮实际发生的修改、独立验证和仍未取得的证据，不用机器检查替代古典日语与汉文训读审阅。
+本记录是对 `docs/poetry-kunten-final-audit.md` 的后续校勘。原台账的「暂不可发表」判断继续有效，除非另有逐篇验收证据。此文件只记录本轮实际发生的修改、独立验证和仍未取得的证据，不用机器检查替代古典日语与汉文训读审阅。
 
 ## 本轮实修
 
-全部变更均在 `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013` 工作树内进行；原始中文正典、字序、分行和分阕保持原样。
+全部变更均在 `hanpuli-kanbun-betagumi-20261013` 工作树内进行；原始中文正典、字序、分行和分阕保持原样。
 
 | 作品 | 先前缺陷 | 目前处理 | 证据边界 |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 
 ## 不以配对测试代替真实返读
 
-`/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/tools/poetry_kunten_manuscript.py` 增加了独立的基本返读顺序模拟。通过逐字索引推演，不从当前书き下し直接反向复制答案。已覆盖：
+`tools/poetry_kunten_manuscript.py` 增加了独立的基本返读顺序模拟。通过逐字索引推演，不从当前书き下し直接反向复制答案。已覆盖：
 
 - 甲三「未敢喚真真」：真真 → 喚 → 敢 → 未。
 - 甲四「逢人怕説西窗」：人 → 逢 → 西窗 → 説 → 怕。
@@ -43,17 +43,17 @@
 
 新增文件：
 
-`/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/content/poetry/kunten-reader-notes.json`
+`content/poetry/kunten-reader-notes.json`
 
 逐篇精选29份简短日语校注（多数1至2条），仅解释实际阅读所需的字义、双关、特殊义训或词组范围。较长的133条开发期注释仍保存在 `content/poetry/kunten.json` 内作编者证据，不再无差别作为网页正文呈现。
 
-`/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/tools/poetry_kunten.py` 检查读者校注与29份训点覆盖相同，`tools/poetry_pages.py` 把简短校注渲染为独立的「訓点校注（編集）」折叠区。这样既不在每首诗下面塞进整份审稿日志，也不会把关乎理解的义训藏在编辑数据里。
+`tools/poetry_kunten.py` 检查读者校注与29份训点覆盖相同，`tools/poetry_pages.py` 把简短校注渲染为独立的「訓点校注（編集）」折叠区。这样既不在每首诗下面塞进整份审稿日志，也不会把关乎理解的义训藏在编辑数据里。
 
 ## 授权边界
 
 修改：
 
-`/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/assets/kanbun-viewer/NOTICE.md`
+`assets/kanbun-viewer/NOTICE.md`
 
 及相关实现说明，明确上游AGPL程序与新增查看器代码/模板所受许可证，与作为独立输入的作者文学作品版权属于不同对象。参照GNU GPL FAQ「GPLOutput」：程序输出通常继承输入内容的版权性质，程序本身的许可证不会自动授予他人复制文学输入作品的权利。
 
@@ -71,7 +71,7 @@
 - `POETRY_LAYOUT_ENGINE=webkit npm run qa:poetry-layout`：210组纵横布局、键盘控制与原文字形回归通过。
 - `python3 tools/poetrykuntenreadercheck.py`（已注册为 `npm run qa:poetry-kunten-reader`）：29篇公开校注与独立编辑的短注文件逐字一致，正文原文仍保持不变。
 
-WebKit 390px 实际校注截图：`/Users/caitlye/Desktop/_Audits/hanpuli-kunten-engines-20261013/post-audit-gloss-b5-webkit390.png`、`post-audit-gloss-w8-webkit390.png` 和 `post-audit-gloss-yingtian-webkit390.png`。三份页面均无横向溢出，校注实际可读。Playwright WebKit 不等于实机 iPhone Safari，也不替代 VoiceOver 检查。
+WebKit 390px 实际校注截图：`hanpuli-kunten-engines-20261013/post-audit-gloss-b5-webkit390.png`、`post-audit-gloss-w8-webkit390.png` 和 `post-audit-gloss-yingtian-webkit390.png`。三份页面均无横向溢出，校注实际可读。Playwright WebKit 不等于实机 iPhone Safari，也不替代 VoiceOver 检查。
 
 ## 尚未签发的事项
 
@@ -82,8 +82,8 @@ WebKit 390px 实际校注截图：`/Users/caitlye/Desktop/_Audits/hanpuli-kunten
 
 ## 全篇逐行校勘底稿与字体样张
 
-- 新增 `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/docs/poetry-kunten-full-line-alignment.md`：29份、188条有字行，每条列中文正典、人工字旁训点、日语書き下し文和中文零起始字位，保留诗节分隔。相较此前每篇一行的抽样报告，这份材料可以直接供后续逐句语言复核；它的自动生成并不认证日语文法。
-- 新增校验工具 `/Users/caitlye/Desktop/_Code/hanpuli-kanbun-betagumi-20261013/tools/poetrykuntenlinecheck.py`（`npm run qa:poetry-kunten-lines`），通过逐行与字位往返校验后才允许本表维持为当前版；29篇读者校注也由独立工具 `tools/poetrykuntenreadercheck.py` 验证，且已加入全站 QA。
+- 新增 `docs/poetry-kunten-full-line-alignment.md`：29份、188条有字行，每条列中文正典、人工字旁训点、日语書き下し文和中文零起始字位，保留诗节分隔。相较此前每篇一行的抽样报告，这份材料可以直接供后续逐句语言复核；它的自动生成并不认证日语文法。
+- 新增校验工具 `tools/poetrykuntenlinecheck.py`（`npm run qa:poetry-kunten-lines`），通过逐行与字位往返校验后才允许本表维持为当前版；29篇读者校注也由独立工具 `tools/poetrykuntenreadercheck.py` 验证，且已加入全站 QA。
 - 由于 `assets/fonts/shippori-mincho-subset.woff2` 变动使旧设计样张的来源 SHA 过期，运行 `node tools/build_design_specimens.mjs` 重生七语言浏览器样张并更新 `assets/design/measurements.json`。真实 `python3 tools/designcheck.py` 退出码0，14个几何样张、字体来源及版权指纹与当前字体一致。原有样张失配不能简单通过放宽检查处理。
 - 另一次完整 `npm run qa` 停于 `shoplocalecheck.mjs`；从失败处以后各测试逐项串行复跑，已到 `qa:about`，后续独立结果以真实日志为准。无证据说明该超时由训点改动引起，也无证据可以排除服务器／资源时序问题。
 

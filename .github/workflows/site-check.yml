@@ -34,13 +34,21 @@ jobs:
         run: node --check assets/accessibility.js
       - name: Validate static site
         run: python tools/sitecheck.py
+      - name: Validate what readers and crawlers get
+        run: python tools/publishedcheck.py
+      - name: Verify that the browser groups cover every check
+        run: python tools/qaplancheck.py
       - name: Validate poetry studio invariants
         run: node tools/poetrycheck.mjs
 
   browser-qa:
     needs: site-check
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,4 +65,4 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium webkit
       - name: Validate HTML and browser behaviour
-        run: npm run qa
+        run: npm run qa:group-${{ matrix.group }}

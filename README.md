@@ -65,16 +65,20 @@ python3 tools/a11ycheck.py
 node --check assets/accessibility.js
 python3 tools/sitecheck.py
 python3 tools/firstlovecheck.py
+python3 tools/publishedcheck.py
+python3 tools/qaplancheck.py
 node tools/poetrycheck.mjs
 ```
 
-The localisation checker enforces locale-schema parity, the complete literary corpus, Simplified-Chinese script data and line/stanza parity, generated `hreflang` metadata and the shared social/structured-data contract. The accessibility checker covers landmark and heading structure, accessible names, labelled controls, skip-link targets, keyboard-order hazards and reading-preference controls. The site checker verifies local links and fragments, image/CSS assets, duplicate IDs, image alt text, document language, titles, viewport metadata and valid JSON-LD without making network requests.
+The localisation checker enforces locale-schema parity, the complete literary corpus, Simplified-Chinese script data and line/stanza parity, generated `hreflang` metadata and the shared social/structured-data contract. The accessibility checker covers landmark and heading structure, accessible names, labelled controls, skip-link targets, keyboard-order hazards and reading-preference controls. `publishedcheck.py` reads the generated pages as a reader or a crawler meets them: excerpts end between words, no two indexable pages share a title or description, live pages skip retired addresses, essays carry their dates and a citation, and the sitemaps agree. The site checker verifies local links and fragments, image/CSS assets, duplicate IDs, image alt text, document language, titles, viewport metadata and valid JSON-LD without making network requests.
 
 Browser QA is pinned in `package-lock.json`. After `npm ci`, run:
 
 ```sh
 npm run qa
 ```
+
+The same checks are split into four groups, `npm run qa:group-1` to `qa:group-4`, which CI runs side by side; `tools/qaplancheck.py` fails when a check is missing from the groups or runs twice. `npm run qa:layout` measures what a page can get wrong while its text is present: a column squeezed to no width, photographs of unequal height in a row, a table cut by its own frame.
 
 ## First Love public abstract
 
@@ -167,7 +171,7 @@ Then open http://127.0.0.1:8000/.
 
 The index and portfolio pages use repository-local 1200×630 Open Graph cards carrying the shared site mark. Social platforms use these cards rather than the favicon, so the mark is composed into the card artwork itself. The site icon sets a red ink stroke across two dark editorial rules, echoing the home page’s question of whether evidence supports a claim.
 
-`docs/site-icon/site-mark-web.svg` is the paper-free vector source, preserving the original mark's curved contours, ink variation and dry-brush texture. `docs/site-icon/site-mark-layered.svg` keeps the independently editable paper layer hidden by default. These full-detail SVG sources are excluded from GitHub Pages; `assets/site-mark.svg` retains the original bitmap reference.
+`docs/site-icon/site-mark-web.svg` is the paper-free vector source, preserving the original mark's curved contours, ink variation and dry-brush texture. `docs/site-icon/site-mark-layered.svg` keeps the independently editable paper layer hidden by default. `docs/site-icon/site-mark.svg` retains the original bitmap reference. These full-detail SVG sources are excluded from GitHub Pages.
 
 The icon build produces 16/32/48/64 px browser PNGs, 32/64 px dark-mode variants, the root `favicon.ico` fallback, a 180 px Apple touch icon, 192/512 px web-app icons and a padded 512 px maskable icon. Browser icons use the website's plain light or dark background without paper texture. `site.webmanifest` supplies the installable-web-app identity. Rebuild the icons with the pinned browser dependencies after `npm ci`:
 
@@ -183,7 +187,7 @@ uv run --with fonttools --with brotli --with pillow python tools/build_social_ca
 
 A separate scheduled workflow runs `tools/linkcheck_external.py` weekly against external links in the generated personal-site pages. It is intentionally independent of deployment: genuine 404/410 responses fail that audit, while rate limits, bot blocks, timeouts and 5xx responses are reported as indeterminate instead of breaking ordinary site publication.
 
-`tools/build_site.py` also generates `sitemap.xml` for every indexable canonical portfolio route. Each localized URL carries the complete reciprocal `hreflang` family plus `x-default`; `robots.txt` advertises the sitemap. `tools/sitecheck.py` verifies sitemap membership, reciprocal locale mappings, canonical URLs, the absence of `noindex` on sitemap entries, descriptions, social metadata, JSON-LD, manifest fields and install-icon dimensions so discovery and app identity cannot silently drift from generated pages. GitHub Pages is configured through `_config.yml` to exclude the source-only `content/`, `docs/`, `templates/`, `tools/`, package metadata and repository documentation from the deployed site; those files remain available in the repository but are not part of the public web tree.
+`tools/build_site.py` also generates `sitemap.xml` for every indexable canonical portfolio route, the same entries in one file per language, and `sitemap-index.xml` over those seven. Each `lastmod` is the day the page's own text last changed, kept in `content/page-dates.json` by `tools/page_dates.py`; layout, navigation and reading controls do not count as a change. Each localized URL carries the complete reciprocal `hreflang` family plus `x-default`; `robots.txt` advertises the sitemap. `tools/sitecheck.py` verifies sitemap membership, reciprocal locale mappings, canonical URLs, the absence of `noindex` on sitemap entries, descriptions, social metadata, JSON-LD, manifest fields and install-icon dimensions so discovery and app identity cannot silently drift from generated pages. GitHub Pages is configured through `_config.yml` to exclude the source-only `content/`, `docs/`, `templates/`, `tools/`, package metadata and repository documentation from the deployed site; those files remain available in the repository but are not part of the public web tree.
 
 ## Content and rights
 

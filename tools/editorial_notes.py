@@ -120,7 +120,7 @@ def implementation_html(copy: dict) -> str:
         ("print", "print_note"),
     )
     items = "".join(
-        '<li><span class="pv-implementation-no">' + f'{number:02d}' + '</span><div><strong>'
+        '<li><span class="pv-implementation-no">' + str(number) + '</span><div><strong>'
         + html.escape(copy[f"implementation_{label}"]) + '</strong><span>'
         + html.escape(copy[f"implementation_{note}"]) + '</span></div></li>'
         for number, (label, note) in enumerate(steps, 1)
@@ -172,10 +172,16 @@ def sections_html(sections: list[dict], copy: dict, project: bool = False, local
     return "\n".join(blocks)
 
 
-def references_html(sections: list[dict], copy: dict) -> str:
+def references_html(sections: list[dict], copy: dict, locale_id: str = "en") -> str:
+    """The numbered sources. ``{sections}`` in the introduction becomes links to the sections that cite them."""
     used = reference_ids(sections)
     if not used:
         return ""
+    cited = ("、" if locale_id in {"zh", "zh-hans", "ja"} else ", ").join(
+        f'<a href="#{html.escape(s["id"], quote=True)}" '
+        f'aria-label="{ZI.numeral(s["number"])} · {html.escape(s["title"], quote=True)}">'
+        f'<span lang="{ZI.han_lang(locale_id)}">{ZI.numeral(s["number"])}</span></a>'
+        for s in sections if reference_ids([s]))
     entries = []
     for key in used:
         item = REFERENCES[key]
@@ -190,12 +196,12 @@ def references_html(sections: list[dict], copy: dict) -> str:
         )
     return ('<section id="references" class="editorial-references" aria-labelledby="references-heading">'
             '<h2 id="references-heading">' + html.escape(copy["references_title"]) + '</h2><p>'
-            + html.escape(copy["references_intro"]) + '</p><ol>' + ''.join(entries) + '</ol></section>')
+            + html.escape(copy["references_intro"]).replace("{sections}", cited) + '</p><ol>' + ''.join(entries) + '</ol></section>')
 
 
-def project_toc(copy: dict) -> str:
-    links = ''.join('<li><a href="#' + html.escape(s["id"], quote=True) + '"><span>'
-                    + html.escape(s["number"]) + '</span> ' + html.escape(s["title"]) + '</a></li>'
+def project_toc(copy: dict, locale_id: str = "en") -> str:
+    links = ''.join('<li><a href="#' + html.escape(s["id"], quote=True) + f'"><span lang="{ZI.han_lang(locale_id)}" aria-hidden="true">'
+                    + ZI.numeral(s["number"]) + '</span> ' + html.escape(s["title"]) + '</a></li>'
                     for s in copy["notes"])
     return ('<nav class="pv-contents" aria-label="' + html.escape(copy["toc_label"], quote=True)
             + '"><h2>' + html.escape(copy["toc_label"]) + '</h2><ol>' + links + '</ol></nav>')
