@@ -33,6 +33,11 @@ try{
   }
   assert(loaded,'shop scripts loaded');
   const expected=await page.evaluate(()=>{const w=works[0];const simple=uiLocale==='zh-Hans'?w.translations['zh-Hans']:null;return {title:w.translations?.[uiLocale]?.title||w.title,body:w.translations?.[uiLocale]?.body||w.poem,original:{title:simple?.title||w.title,body:simple?.body||w.poem}};});
+  // The dialogs open on their headings, which no ring is drawn round; the next stop is the button that closes them.
+  const opened=async(id,where)=>{
+   assert.deepEqual(await page.evaluate(()=>[document.activeElement.id,getComputedStyle(document.activeElement).outlineStyle]),[id,'none'],`${lang} ${where} opens on its heading`);
+   await page.keyboard.press('Tab');assert(await page.evaluate(()=>document.activeElement.matches('dialog[open] .dialog-heading [data-close]')&&getComputedStyle(document.activeElement).outlineStyle!=='none'),`${lang} ${where}: Tab goes on to the button that closes it`);
+  };
   await page.locator('.shop-line').first().click();await page.waitForURL(/\/poetry-voucher\/edition\.html\?/);await page.locator('#voucher-hero-image').waitFor({state:'visible',timeout:30000});
   // The original can be read on the product page, and the poem in the reader's own language is one link away.
   await page.locator('[data-view="text"]').click();assert.equal(await page.locator('#reading-title').textContent(),expected.original.title);assert.equal(await page.locator('#reading-poem').textContent(),expected.original.body);
@@ -41,8 +46,9 @@ try{
   await page.locator('#font').selectOption('site');await page.locator('#original-script').selectOption(lang==='zh-Hans'?'zh-Hans':'zh-Hant');
   if(['en','ja','de','fr','ru'].includes(lang))await page.locator(`#translation-options input[value="${lang}"]`).check();
   await page.locator('#save-line').click();await page.locator('#bag-dialog').waitFor({state:'visible',timeout:30000});
-  assert.equal(await page.locator('.bag-line').first().evaluate(n=>[n.querySelector('h3').textContent,n.querySelector('.bag-preface')?.textContent].filter(Boolean).join(' · ').replaceAll('\u00a0',' ')),expected.title,'bag shows the whole title (tune name + preface)');await page.locator('.bag-line input[type=number]').fill('2');await page.locator('.bag-line input[type=number]').press('Tab');
-  await page.locator('#to-checkout').click();assert((await page.locator('#checkout-summary').textContent()).replaceAll('\u00a0',' ').includes(expected.title));assert.equal(await page.locator('#place-order').textContent(),copy.SHOP_COPY.place[index]);
+  assert.equal(await page.locator('#bag-dialog #shop-status').textContent(),copy.SHOP_COPY.added[index]);await opened('bag-heading','bag');
+  await page.locator('.bag-line input[type=number]').fill('2');await page.locator('.bag-line input[type=number]').press('Tab');
+  await page.locator('#to-checkout').click();assert.equal(await page.locator('#shop-status').textContent(),'',lang+': what was said about the bag is not said again at the till');await opened('checkout-heading','till');assert((await page.locator('#checkout-summary').textContent()).replaceAll('\u00a0',' ').includes(expected.title));assert.equal(await page.locator('#place-order').textContent(),copy.SHOP_COPY.place[index]);
   const a11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']).analyze();assert.deepEqual(a11y.violations.map(v=>({id:v.id,target:v.nodes.map(n=>n.target)})),[],lang+' checkout axe');
   await page.locator('#place-order').click();await page.waitForFunction(()=>window.poetryShop?.snapshot().orders.length===1,{},{timeout:30000});assert.equal(await page.locator('.order-record a').first().textContent(),copy.SHOP_COPY.orderPdf[index]);assert((await page.locator('.order-strip-proof figcaption').first().textContent()).includes(copy.SHOP_COPY.continuousEdition[index]));
   const snapshot=await page.evaluate(()=>poetryShop.snapshot().orders[0]),href=await page.locator('.order-record a').first().getAttribute('href');

@@ -36,6 +36,19 @@ const open=async(page,path,ready)=>{
   finally{page.off('requestfailed',note);}
  }
 };
+// What a page was showing when the step after it did not come: where it is, which box keeps the bag's button off it and
+// how, what is still in transition, what it says to the reader, and what the network and the scripts had to say.
+const told=page=>{
+ const waiting=new Set(),said=[];
+ page.on('request',r=>waiting.add(r.url()));page.on('requestfinished',r=>waiting.delete(r.url()));
+ page.on('requestfailed',r=>{waiting.delete(r.url());said.push('failed '+r.url()+' '+r.failure()?.errorText);});page.on('pageerror',e=>said.push(e.message));
+ return async()=>JSON.stringify({...await page.evaluate(()=>{
+  const text=id=>document.getElementById(id)?.textContent||'',hero=document.getElementById('voucher-hero-image');let off=null;
+  for(let n=document.getElementById('save-line');n;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility!=='visible')off=`${n.localName}#${n.id}.${n.className} display ${s.display}, visibility ${s.visibility}`;}
+  return {at:location.href,locale:document.documentElement.dataset.uiLocale,it:document.querySelector('.it')?.className,off,proof:hero&&!hero.hidden&&hero.naturalWidth,
+   moving:document.getAnimations().slice(0,4).map(a=>[a.transitionProperty||a.animationName,a.playState,a.currentTime]),says:[text('editor-status'),text('preview-status'),text('shop-status')]};
+ }).catch(error=>({page:error.message.split('\n')[0]})),waiting:[...waiting].slice(0,8),said:said.slice(0,8)});
+};
 const LIST=()=>!!window.poetryShop&&works.length>0&&document.documentElement.dataset.uiLocale;
 const PRODUCT=()=>{const img=document.querySelector('#voucher-hero-image');return !!window.poetryShop&&img&&!img.hidden&&img.naturalWidth>0;};
 
@@ -72,11 +85,32 @@ try{
  }
  console.log(`${works.length} lines in seven languages agree with the till`);
 
+ // ── in the bag a work goes by the name it has in the list, with the same small words beside it ──
+ await Promise.all(LANGS.map(async lang=>{
+  const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage();
+  for(const part of [works.slice(0,24),works.slice(24)]){
+   await open(page,'shop.html?lang='+lang,LIST);
+   await page.evaluate(ids=>{
+    const lines=ids.map(id=>{const work=works.find(one=>one.id===id);return {workId:id,title:work.title,author:work.author,poem:work.poem,locale:'zh-Hant',translations:[],font:'bitmap',size:TYPE_CONFIG.defaultSize,quantity:1};});
+    sessionStorage.clear();localStorage.setItem('poetry-voucher-bag-v1',JSON.stringify({version:1,savedAt:Date.now(),lines}));
+   },part.map(work=>work.id));
+   await open(page,'shop.html?lang='+lang,LIST);
+   const named=await page.evaluate(ids=>{
+    const text=(n,s)=>n.querySelector(s)?.textContent.trim()||'',small=(...words)=>words.filter(Boolean).join('\u2003');
+    return [ids.map(id=>document.querySelector(`[data-price-list] [data-work="${id}"]`)).map(a=>[text(a,'.rl-t b'),small(text(a,'.rl-no'),text(a,'.rl-t small'))]),[...document.querySelectorAll('.bag-line')].map(n=>[text(n,'h3'),text(n,'.bag-preface')])];
+   },part.map(work=>work.id));
+   assert.equal(named[0].length,part.length);assert.deepEqual(named[1],named[0],lang+': the bag and the list call a work by one name');
+  }
+  await context.close();
+ }));
+ console.log(`${works.length} works keep their names in the bag, in seven languages`);
+
  // ── nothing leaves its place: list, product, bag, till and order, with the reading options on or off ──
  // In both engines, and on narrow screens once more with 15 px kept for a scrollbar, as Windows and Linux do.
  const measured=[],WIDTHS=[320,390,440,480,640,900,1100,1280,1728],REST=['large','spacing','measure','simple','motion','contrast'];
  const READING=[[],['large','spacing'],['dyslexia',...REST],['sans',...REST]],other=await webkit.launch();
- const measure=async(page,where,kept)=>{
+ // `must` is what the page is there for: a page that shows nothing has nothing out of place either.
+ const measure=async(page,where,kept,must)=>{
   if(kept)await page.evaluate(kept=>{const has=innerWidth-document.documentElement.getBoundingClientRect().width,sheet=new CSSStyleSheet();sheet.replaceSync(`html{padding-right:${Math.max(0,kept-has)}px}`);document.adoptedStyleSheets=[sheet];},kept);
   for(const options of READING)for(const width of kept?WIDTHS.slice(0,4):WIDTHS){
    await page.setViewportSize({width,height:900});
@@ -88,9 +122,11 @@ try{
     await document.fonts.ready;
    },options);
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
-   const found=await page.evaluate(()=>{
-    const root=document.documentElement,edge=document.body.getBoundingClientRect().right,open=document.querySelector('dialog[open]'),out=[];
-    const over=root.scrollWidth-Math.round(root.getBoundingClientRect().width);if(over>0)out.push('page wider than the screen by '+over+' px');
+   const found=await page.evaluate(must=>{
+    const root=document.documentElement,body=document.body,edge=body.getBoundingClientRect().right,open=document.querySelector('dialog[open]'),out=[];
+    const wanted=document.querySelector(must),size=wanted?.getBoundingClientRect();
+    if(!wanted?.checkVisibility({visibilityProperty:true,opacityProperty:true})||!size.width||!size.height)out.push(must+' is not on show');
+    const over=Math.max(root.scrollWidth-Math.round(root.getBoundingClientRect().width),body.scrollWidth-body.clientWidth);if(over>0)out.push('page wider than the screen by '+over+' px');
     if(open&&open.scrollWidth>open.clientWidth+1)out.push('dialog wider than itself by '+(open.scrollWidth-open.clientWidth)+' px');
     // Every word on show, as tall as its letters and not as its line.
     const texts=document.createTreeWalker(open||document.body,NodeFilter.SHOW_TEXT),boxes=[];
@@ -117,22 +153,27 @@ try{
     for(const note of document.querySelectorAll('.rl-v .rl-t small')){const rows=Math.round(note.getBoundingClientRect().width/parseFloat(getComputedStyle(note).lineHeight));if(rows>3||(note.textContent.length<=30&&rows>2))out.push('note set in '+rows+' lines: '+note.textContent);}
     for(const name of document.querySelectorAll('.rl-v .rl-t b,html[data-ui-locale^="zh"] #edition-name'))if(name.getBoundingClientRect().width>parseFloat(getComputedStyle(name).fontSize)*1.9)out.push('name broken in two: '+name.textContent);
     return out;
-   });
+   },must);
    for(const text of found)measured.push(`${where} @ ${width}${options.length?' with '+options.join(' '):''}: ${text}`);
   }
-  await page.setViewportSize({width:1280,height:900});
+  // Back to a desk, and still before anything is pressed.
+  await page.setViewportSize({width:1280,height:900});await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  };
  for(const [engine,kept] of [[browser,0],[other,0],[browser,15]])await Promise.all(LANGS.map(async lang=>{
   const page=await (await engine.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'})).newPage(),at=name=>`${engine.browserType().name()}${kept?' beside a scrollbar':''} ${lang} ${name}`;
-  await open(page,'shop.html?lang='+lang,LIST);await measure(page,at('list'),kept);
-  for(const work of ['feiwu-20261206-fenghuangtai&tr=en,ja&type=site','roof-splits-draft-1']){
-   await open(page,`edition.html?lang=${lang}&work=${work}`,PRODUCT);await measure(page,at(work.split('&')[0]),kept);
-   await page.locator('#save-line').click();await page.locator('#bag-dialog').waitFor({state:'visible',timeout:30000});
-  }
-  await measure(page,at('bag'),kept);await page.locator('#to-checkout').click();await page.locator('#checkout-dialog').waitFor({state:'visible'});
-  await measure(page,at('till'),kept);await page.locator('#place-order').click();
-  await page.waitForFunction(()=>window.poetryShop?.snapshot().orders.length===1&&document.querySelector('.order-strip-proof img')?.naturalWidth>0,null,{timeout:40000});
-  await measure(page,at('order'),kept);await page.context().close();
+  const tell=told(page);let where=at('list');
+  try{
+   await open(page,'shop.html?lang='+lang,LIST);await measure(page,where,kept,'.rl-p');
+   for(const work of ['feiwu-20261206-fenghuangtai&tr=en,ja&type=site','roof-splits-draft-1']){
+    where=at(work.split('&')[0]);await open(page,`edition.html?lang=${lang}&work=${work}`,PRODUCT);await measure(page,where,kept,'#save-line');
+    await page.locator('#save-line').click();await page.locator('#bag-dialog').waitFor({state:'visible',timeout:30000});
+   }
+   where=at('bag');await measure(page,where,kept,'#to-checkout');await page.locator('#to-checkout').click();await page.locator('#checkout-dialog').waitFor({state:'visible'});
+   where=at('till');await measure(page,where,kept,'#place-order');await page.locator('#place-order').click();
+   await page.waitForFunction(()=>window.poetryShop?.snapshot().orders.length===1&&document.querySelector('.order-strip-proof img')?.naturalWidth>0,null,{timeout:40000});
+   where=at('order');await measure(page,where,kept,'.order-strip-proof img');
+  }catch(error){throw new Error(`${where}: ${error.message.split('\n')[0]}\n${await tell()}\n${measured.slice(0,6).join('\n')}`);}
+  await page.context().close();
  }));
  await other.close();
  assert.deepEqual(measured.slice(0,12),[],`${measured.length} places out of line`);

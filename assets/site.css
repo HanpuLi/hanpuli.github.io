@@ -4616,7 +4616,7 @@ html[data-reading-large] .essay-page :is(
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+    transition: none !important;
   }
 
   .site-home::before {

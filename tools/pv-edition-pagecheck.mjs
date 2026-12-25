@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
 import {chromium} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -183,5 +184,36 @@ try{
   await blocked.close();
  }
  console.log('Blocked-localStorage and blocked-all-storage regression paths OK');
+ // Files that are slow, or never come: the page says so by itself, to a reader without motion as well.
+ const {SHOP_LANGS,SHOP_COPY}=vm.runInNewContext(await readFile(new URL('../content/poetry-voucher-app/shop-copy.js',import.meta.url),'utf8')+';({SHOP_LANGS,SHOP_COPY})');
+ await Promise.all([
+  ['the catalogue does not answer',/\/editions\.json/,()=>{},'late'],
+  ['the shop script is lost',/\/shop\.js/,route=>route.abort(),'late'],
+  ['the catalogue fails',/\/editions\.json/,route=>route.fulfill({status:503}),'error'],
+  ['the catalogue fails before the shop script is there',/\/(editions\.json|shop\.js)/,route=>route.request().url().includes('/shop.js')?setTimeout(()=>route.continue(),900):route.fulfill({status:503}),'error'],
+  ['the words are lost',/\/i18n\.js/,route=>route.abort(),'words'],
+ ].flatMap(([what,file,answer,then],i)=>[false,true].map(async still=>{
+  const at=(i*2+still)%7,where=`${SHOP_LANGS[at]}, ${what}${still?', no motion':''}`,lost=await browser.newContext({viewport:{width:390,height:844}}),page=await lost.newPage();
+  if(still)await page.addInitScript(()=>localStorage.setItem('hanpuli.readingPreferences.v1','{"motion":true}'));
+  await page.route(file,answer);await page.goto(`${base}/poetry-voucher/edition.html?lang=${SHOP_LANGS[at]}&work=jia-yi-b3-text`,{waitUntil:'domcontentloaded'});
+  const comes=async selector=>{try{await page.locator(selector).waitFor({state:'visible',timeout:20000});}catch{assert.fail(`${where}: ${selector} is not on the page twenty seconds later`);}};
+  const late=page.locator('.it-late'),[after,early]=await page.evaluate(()=>[performance.now(),!!document.querySelector('.it-late')?.checkVisibility({visibilityProperty:true})]);
+  if(after<3500)assert.equal(early,false,where+': nothing is said while it may still come');
+  if(then==='error'){
+   await comes('#editor-status');assert.equal(await page.locator('#editor-status').textContent(),SHOP_COPY.loadError[at],where);assert.equal(await late.count(),0,where+': one message, not two');
+  }else{
+   await comes('.it-late');const said=await late.textContent();
+   if(then==='late')assert.equal(said,SHOP_COPY.stillLoading[at],where);else assert(said.includes(SHOP_COPY.stillLoading[1])&&said.includes(SHOP_COPY.stillLoading[0]),where+': in Chinese and in English');
+  }
+  assert(await page.locator('#edition-name').isVisible(),where+': the page has its name');assert.equal(await page.locator('#save-line').isVisible(),false,where+': nothing to press that would not work');
+  await lost.close();
+ })));
+ // Less motion is no transitions. A very short one on everything holds each box back a frame behind the box around it:
+ // a page that has been hidden comes back box by box, and a button may still be moving when it is pressed.
+ const calm=await browser.newContext({reducedMotion:'reduce'}),quiet=await calm.newPage();
+ await quiet.goto(base+'/poetry-voucher/edition.html?lang=en&work=jia-yi-b3-text');await quiet.locator('#voucher-hero-image').waitFor({state:'visible'});
+ assert.deepEqual(await quiet.evaluate(()=>[...document.querySelectorAll('*')].filter(n=>{const style=getComputedStyle(n);return style.transitionProperty!=='none'&&style.transitionDuration.split(',').some(time=>parseFloat(time)>0);}).slice(0,3).map(n=>n.localName+'#'+n.id)),[],'a reader who asked for less motion gets no transitions');
+ await calm.close();
+ console.log('Slow, failed and missing files are told to the reader; less motion means no transitions');
  assert.deepEqual(errors,[],'JavaScript errors');
 }finally{await browser.close();server.kill();}

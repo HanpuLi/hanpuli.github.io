@@ -83,7 +83,12 @@
     const open=document.querySelector('dialog[open]'),heading=open?.querySelector('.dialog-heading'),notice=el('shop-status');
     if(heading)heading.after(notice);else (open||document.body).append(notice);
   }
-  function show(id){el(id).showModal();placeNotice();}
+  // The heading has the focus first: nothing is ringed before the reader has done anything, and Tab goes on from there.
+  function show(id){
+    const dialog=el(id),heading=el(dialog.getAttribute('aria-labelledby'));
+    dialog.showModal();heading.tabIndex=-1;heading.focus({preventScroll:true});placeNotice();
+  }
+  function clearNotice(){clearTimeout(toastTimer);toastKey=null;el('shop-status').classList.remove('visible');el('shop-status').replaceChildren();}
   function close(id){el(id).close();}
   const isEditorActive=()=>editionPage||el('product-editor').open;
   // Leaving a product returns to its line in the list; leaving after an edit returns to the bag that was being edited.
@@ -95,14 +100,13 @@
   // The name of the poem the address asks for is on the page before the catalogue has arrived.
   const asked=new URL(location.href).searchParams.get('work');
   const shownWork=()=>currentWork()?.id||(editionPage&&SITE_LABELS[uiLocale].names[asked]?asked:null);
-  // A long lyric title is a tune name plus a preface; only the tune name takes heading size.
-  function splitTitle(title){const cut=title.indexOf('\u00a0· ');return title.length>44&&cut>0&&!/[《「『]/.test(title.slice(0,cut))?[title.slice(0,cut),title.slice(cut+3)]:[title,''];}
+  // A poem is called on its page and in the bag as in the list: its name, then its number and what tells it from the others.
+  function listName(id,withNote=true){const [number,name,note]=SITE_LABELS[uiLocale].names[id];return [name,[number,withNote?note:''].filter(Boolean).join('\u2003')];}
   function productHeading(){
     const id=shownWork();if(!id)return;
-    const site=SITE_LABELS[uiLocale],[number,,note]=site.names[id];
+    const site=SITE_LABELS[uiLocale];
     headProduct(id,site);
-    const chosenBelow=drafts(id);
-    el('edition-note').textContent=[number,chosenBelow?'':note].filter(Boolean).join('\u2003');
+    el('edition-note').textContent=listName(id,!drafts(id))[1];
     el('edition-back').href=backToList(!!editingId);el('edition-back').textContent=editingId?t('backToBag'):site.list;
     el('edition-editing').hidden=!editingId;
     const work=currentWork();if(!work)return;
@@ -298,7 +302,7 @@
     el('bag-count').textContent=String(units());const container=el('bag-lines');container.replaceChildren();
     if(!bag.length)container.append(node('p',t('empty'),'empty-bag'));
     for(const line of bag){
-      const q=quote(line),row=node('article',undefined,'bag-line'),[head,preface]=splitTitle(lineTitle(line)),heading=node('h3',head),details=specList(line),thumb=node('img',undefined,'bag-thumb'),body=node('div',undefined,'bag-line-body');
+      const q=quote(line),row=node('article',undefined,'bag-line'),[head,preface]=listName(line.workId),heading=node('h3',head),details=specList(line),thumb=node('img',undefined,'bag-thumb'),body=node('div',undefined,'bag-line-body');
       thumb.alt='';thumb.width=96;thumb.height=120;thumb.hidden=true;thumbnail(line,thumb);
       heading.lang=displayLang(line);
       const charges=node('details',undefined,'bag-charges'),cost=node('summary',t('priceBreakdown'));charges.append(cost);for(const item of q.items)charges.append(node('span',`${tr(item.label)} ${uiMoney(itemAmount(item))}`));
@@ -318,7 +322,7 @@
   const adapter=()=>window.poetryCheckoutAdapter;
   async function checkout(){
     if(!bag.length||busy)return;
-    renderCheckout();checkoutStatusKey=null;el('checkout-status').textContent='';close('bag-dialog');show('checkout-dialog');
+    renderCheckout();checkoutStatusKey=null;el('checkout-status').textContent='';close('bag-dialog');clearNotice();show('checkout-dialog');
     if(!adapter())return;
     busy=true;el('place-order').disabled=true;el('back-to-bag').disabled=true;
     try{await preparedCheckout();el('place-order').disabled=false;}
@@ -567,8 +571,14 @@
   document.addEventListener('change',event=>{if(event.target.closest?.('[data-reading-pref]'))layAnew();});
   document.addEventListener('click',event=>{if(event.target.closest?.('[data-reading-reset]'))layAnew();});
   document.addEventListener('catalogueready',initialise);
-  document.addEventListener('catalogueerror',()=>{notify('loadError');if(editionPage)el('editor-status').textContent=t('loadError');});
-  translateUI();renderBag();if(works.length)initialise();
+  const lost=()=>{
+    notify('loadError');document.querySelector('.it-late')?.remove();
+    if(editionPage){editorStatusKey='loadError';el('editor-status').textContent=t('loadError');}
+    if(orderPage){orderPageStatus='loadError';el('order-page-status').textContent=t('loadError');}
+  };
+  document.addEventListener('catalogueerror',lost);
+  // The catalogue may have come, or failed, before this script was here to hear of it.
+  translateUI();renderBag();if(works.length)initialise();else if(catalogueLost)lost();
   function recoverBasket(purchased){
     if(busy||!Array.isArray(purchased)||purchased.length>24)return false;
     let selections;

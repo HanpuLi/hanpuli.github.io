@@ -2,9 +2,10 @@
    assets/site.css carries the header, the colours, the type and the reading options. */
 
 /* The page is written in Chinese and i18n.js puts it into the reader's language a frame later. Until then
-   it shows its paper alone; the words appear by themselves after three seconds should the script never arrive. */
+   it shows its paper alone; the words appear by themselves after three seconds should the script never arrive.
+   Nothing moves when they do, so this holds for a reader who has asked for no motion. */
 @media (scripting: enabled) {
-  html:not([data-ui-locale]) .shop-page > * { visibility: hidden; animation: shop-text 0s 3s forwards; }
+  html:not([data-ui-locale]) .shop-page > * { visibility: hidden; animation: shop-text 0s 3s forwards !important; }
 }
 @keyframes shop-text { to { visibility: visible; } }
 /* Nor is a Chinese or Japanese face asked for before then: an English reader would fetch it for words that
@@ -17,7 +18,10 @@
   }
 }
 /* A product page has its name at once. What the catalogue fills in arrives together, so nothing moves aside. */
-.shop-page .it-wait :is(.it-b, .it-c, .it-d, .it-proof) { display: none; }
+.shop-page .it-wait :is(.it-b, .it-c, .it-d, .it-proof), .it:not(.it-wait) ~ .it-late { display: none; }
+/* Four seconds without it, for whatever reason, and the page says so. It needs no script to do that. */
+.shop-page .it-late { margin-top: var(--u); visibility: hidden; animation: shop-text 0s 4s forwards !important; }
+@media (scripting: none) { .it-late { display: none; } }
 .shop-page main#product-editor { min-height: 100vh; }
 #voucher-view:not([hidden]):has(img[hidden]) ~ .it-paper { visibility: hidden; }
 
@@ -192,7 +196,7 @@ html:not([data-ui-locale="ja"]) .rl-rows .rl-t b { font-style: italic; }
 .shop-page :is(.it-buy, .primary):hover { color: var(--accent); }
 
 .it-proof { width: 384px; max-width: 100%; }
-.it-proof:focus { outline: 0; }
+.it-proof:focus, .shop-page dialog :is(h1, h2):focus { outline: 0; }
 .view-switch { margin-bottom: calc(var(--u) * .6); font-size: var(--z-small); line-height: var(--t); }
 /* Four words of Chinese or Japanese make one row; the longer ones two of two. */
 .shop-page .view-switch { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: start; gap: 0 1.8em; }
@@ -376,6 +380,7 @@ dialog .it-from a { display: none; }
   .shop-doors :is(a, button) { line-height: 24px; }
   .rl-v { padding-top: calc(var(--u) * 1.5); row-gap: calc(var(--u) * 2); }
   .rl-v .rl-h { height: calc(var(--u) * 17); }
+  html[data-reading-spacing] .rl-v .rl-h { gap: calc(var(--u) * .6); }
   .rl-v h1 { font-size: calc(var(--u) * 5); }
   .rl-v .rl-say { font-size: 16px; line-height: 29px; }
   /* Eight works across, each with its own units: the next eight start a new row of the sheet. */
