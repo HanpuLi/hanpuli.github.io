@@ -17,8 +17,8 @@ from typing import Any
 
 import page_dates
 from first_love_public_pages import build as build_first_love_pages, path_for as first_love_page_path
-from design_plates import site_html as design_site, voucher_html as design_voucher, specimen_css
-from editorial_notes import sections_html as editorial_sections, references_html as editorial_references, project_toc
+from design_plates import load as design_copy, site_html as design_site, voucher_html as design_voucher, specimen_css
+from editorial_notes import sections_html as editorial_sections, references_html as editorial_references, prints_note, project_toc
 from poetry_library import Library, materialize as materialize_poetry
 from poetry_pages import Pages as PoetryPages
 from poetry_kunten import Kunten
@@ -468,6 +468,9 @@ def about_toc_html(locale_id: str) -> str:
                               html.escape(section["dek"]), locale_id)
              for section in about["sections"]]
     items.append(ZI.contents_item("07", "#principles", html.escape(about["scope_title"]), "", locale_id))
+    plates = design_copy(locale_id)
+    items.append(ZI.contents_item(ZI.plates_glyph(locale_id), "#plates", html.escape(plates["site_title"]),
+                                  html.escape(plates["site_dek"]), locale_id))
     label = html.escape(about["toc_label"])
     return (
         f'<nav class="z-wrow z-atoc-row" aria-label="{html.escape(about["toc_label"], quote=True)}">\n'
@@ -1005,37 +1008,25 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         if lede_note
         else ""
     )
-    pv_receipt_width, pv_receipt_height = png_dimensions(ROOT / "poetry-voucher" / "sample-receipt.png")
-    pv_voucher_width, pv_voucher_height = png_dimensions(ROOT / "poetry-voucher" / "sample-voucher.png")
-    pv_full_path = ROOT / "poetry-voucher" / "sample-full.png"
-    pv_full_width, pv_full_height = png_dimensions(pv_full_path)
     physical_dimensions = {}
     for edition in ("b3", "b4"):
         width, height = png_dimensions(ROOT / "assets/projects/poetry-voucher" / f"physical-{edition}.png")
         physical_dimensions.update({f"PV_PHYSICAL_{edition.upper()}_WIDTH": str(width), f"PV_PHYSICAL_{edition.upper()}_HEIGHT": str(height),
                                     f"PV_PHYSICAL_{edition.upper()}_LABEL": POETRY.name(f"jia-yi-{edition}", locale_id)})
-    pv_editorial_width, pv_editorial_height = png_dimensions(ROOT / "assets" / "projects" / "poetry-voucher" / "poetry-voucher-paper-960.png")
     return {
         **{"PV_" + key.upper(): html.escape(value, quote=True) for key, value in POETRY_VOUCHER[locale_id].items() if isinstance(value, str)},
         **physical_dimensions,
         "DESIGN_SITE": design_site(locale_id),
         "DESIGN_VOUCHER": design_voucher(locale_id, POETRY.text_url("jia-yi-b3-text", locale_id)),
         "PV_HREF": page_path(locale_id, "poetry-voucher"),
-        "PV_TOC": project_toc(POETRY_VOUCHER[locale_id], locale_id),
-        "PV_NOTES": editorial_sections(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], project=True, locale_id=locale_id),
+        "PV_TOC": project_toc(POETRY_VOUCHER[locale_id], locale_id, design_copy(locale_id)["pv_title"]),
+        "PV_NOTES": editorial_sections(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], POETRY, locale_id),
+        "PV_PRINTS_NOTE": prints_note(POETRY_VOUCHER[locale_id], locale_id),
         "PV_REFERENCES": editorial_references(POETRY_VOUCHER[locale_id]["notes"], POETRY_VOUCHER[locale_id], locale_id),
         "MATERIAL_PROJECT_NUMBER": project_number("material"),
         "SCOPERAIL_PROJECT_NUMBER": project_number("scoperail"),
         "PHOTO_NOTE": photography_note_html(locale_id, locale["home"]["photos"]["note"]),
         "PV_MAKE_URL": "/poetry-voucher/shop.html?lang=" + {"zh":"zh-Hant", "zh-hans":"zh-Hans"}.get(locale_id, locale_id),
-        "PV_RECEIPT_WIDTH": str(pv_receipt_width),
-        "PV_RECEIPT_HEIGHT": str(pv_receipt_height),
-        "PV_VOUCHER_WIDTH": str(pv_voucher_width),
-        "PV_VOUCHER_HEIGHT": str(pv_voucher_height),
-        "PV_FULL_WIDTH": str(pv_full_width),
-        "PV_FULL_HEIGHT": str(pv_full_height),
-        "PV_EDITORIAL_WIDTH": str(pv_editorial_width),
-        "PV_EDITORIAL_HEIGHT": str(pv_editorial_height),
         "HTML_LANG": html.escape(lang["html_lang"], quote=True),
         "GOOGLE_SITE_VERIFICATION": (
             f'\n<meta name="google-site-verification" content="{html.escape(IDENTITY["google_site_verification"], quote=True)}">'
@@ -1116,9 +1107,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "MATERIAL_TITLE": material_title_html(
             locale_id, locale["home"]["projects"]["material"]["title"]
         ),
-        "MATERIAL_GREEN_VALUE": html.escape(SHARED["projects"]["material"]["proof_values"]["green"]),
-        "MATERIAL_NDVI_VALUE": html.escape(SHARED["projects"]["material"]["proof_values"]["ndvi"]),
-        "MATERIAL_S106_VALUE": html.escape(SHARED["projects"]["material"]["proof_values"]["s106"]),
         "MATERIAL_STACK": html.escape(SHARED["projects"]["material"]["stack"]),
         "SCOPERAIL_URL": html.escape(SHARED["projects"]["scoperail"]["url"], quote=True),
         "SCOPERAIL_TITLE": html.escape(SHARED["projects"]["scoperail"]["title"]),
@@ -1143,7 +1131,7 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "PORTFOLIO_NAV": portfolio_nav_html(
             locale_id,
             locale,
-            current="ci" if page == "ci" else "shi" if page == "shi" else "photo" if page == "photographs" else None,
+            current="ci" if page in {"ci", "shi"} else "photo" if page == "photographs" else None,
             home_page=page == "index",
         ),
         "SCOPERAIL_FLOW": flow_html(locale["home"]["projects"]["scoperail"]["flow"]),

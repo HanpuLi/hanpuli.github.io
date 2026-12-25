@@ -1,15 +1,15 @@
 {
   "site_title": "Eine Seite vermessen",
+  "site_dek": "Spalten und Schrift, nach Messwerten gezeichnet.",
   "site_intro": "Diese Tafeln zerlegen den Forschungseintrag auf der Startseite, so wie er veröffentlicht ist, bei zwei Bildschirmbreiten. Die farbigen Linien sind Anmerkungen.",
   "layout_title": "Spalten schaffen Beziehungen",
   "desktop": "Desktop · Viewport 1440 CSS px",
   "mobile": "Mobil · Viewport 390 CSS px",
-  "layout_note": "Die nummerierten Bezugspunkte gehören zum selben Eintrag darunter. In der breiten Ansicht hat der Eintrag zwei Spalten: eine Randspalte mit der Randnotiz und eine Hauptspalte für Titel, Beschreibung, Zahlen und Tafeln. In der schmalen Ansicht läuft alles in einer Spalte, die Randnotiz zuerst.",
+  "layout_note": "Die nummerierten Bezugspunkte gehören zum selben Eintrag darunter. In der breiten Ansicht hat der Eintrag zwei Spalten: eine Randspalte mit der Randnotiz und eine Hauptspalte für Titel, Beschreibung und Tafeln. In der schmalen Ansicht läuft alles in einer Spalte, die Randnotiz zuerst.",
   "anchors": [
     "Randnotiz",
     "Titel und Beschreibung",
-    "Zahlen",
-    "Aufklappbare Forschungstafeln"
+    "Forschungstafeln, die Zahlen in den Bildunterschriften"
   ],
   "grid_label": "Gemessene Spalten",
   "gap_label": "Spaltenabstand",
@@ -28,7 +28,7 @@
   "leading": "Zeilenhöhe der Quelle",
   "tracking": "Zeichenabstand",
   "face": "Gerenderte Schriften",
-  "site_end": "Andere Seiten nutzen dieselben zwei Spalten anders. Hier sagt die Randspalte, um welche Art von Arbeit es sich handelt, und die Zahlen unter der Beschreibung enthalten die Daten hinter dem Titel.",
+  "site_end": "Andere Seiten nutzen dieselben zwei Spalten anders. Hier sagt die Randspalte, um welche Art von Arbeit es sich handelt, und die Bildunterschriften der Tafeln enthalten die Daten hinter der Beschreibung.",
   "pv_title": "Eine Ausgabe zerlegt",
   "pv_intro": "Ein {jia-yi-b3}-Muster aus dem aktuellen Shop-Renderer: ein Exemplar, traditionelles Chinesisch, Basispixelschrift mit 24 Punkten, ohne Übersetzung, simulierte Barzahlung. Die Anmerkungen folgen der Ausgabe vom Bon bis zum Gedicht.",
   "anatomy_title": "Dem Streifen folgen",

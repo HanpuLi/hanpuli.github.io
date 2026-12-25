@@ -116,8 +116,8 @@ not survive the move back to the catalogue. There is no real payment,
 upload or delivery. The order page can hand its receipt and all poem vouchers to an H10S only when it is open inside that device's paired local wrapper and the user taps the print button; the public site has no remote print endpoint.
 
 The work is intended to be encountered on paper. The project overview now shows
-scans of two actual B3 and B4 thermal-paper editions printed on 26 September 2026,
-alongside the separately labelled, historical digital specimen. Scan geometry is
+scans of two actual B3 and B4 thermal-paper editions printed on 26 September 2026
+at the top, and measured plates of a current digital edition after the text. Scan geometry is
 corrected without reconstructing printed text. These two objects do not establish
 physical calibration of every output configuration.
 Production decisions and the boundary between the author's intention and untested

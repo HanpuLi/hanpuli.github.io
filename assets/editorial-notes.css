@@ -34,6 +34,7 @@
 }
 .voucher-project .pv-notes.pv-essay {
   display:block;
+  margin-block-start:calc(var(--u) * 2);
   padding:0;
   border:0;
 }
@@ -75,7 +76,6 @@
 .editorial-citation a:focus-visible {color:var(--ink);text-decoration:underline}
 .editorial-references {
   padding-block:2.5rem;
-  border-block-start:1px solid var(--line);
   max-inline-size:72ch;
   margin-inline-start:auto;
   scroll-margin-block-start:8rem;
@@ -99,17 +99,23 @@
 .editorial-references li::marker {font-family:var(--mono);font-size:.8em;color:var(--muted)}
 .editorial-references a {text-underline-offset:.18em;text-decoration-thickness:1px}
 .editorial-references .reference-copy {display:inline-block;font:.8rem/1.6 var(--mono)}
+/* On wide pages the sources stand as the sections do: what they are on the left, the list beside it. */
+@media (min-width:1100px) {
+  html:not([data-reading-simple]) .editorial-references {
+    display:grid;
+    grid-template-columns:calc(var(--u) * 24) minmax(0,calc(var(--u) * 28));
+    grid-template-rows:auto 1fr;
+    column-gap:calc(var(--u) * 2);
+    max-inline-size:none;
+    margin-inline:0;
+  }
+  html:not([data-reading-simple]) .editorial-references > :is(h2,p) {grid-column:1;margin-inline-start:calc(var(--u) * 10)}
+  html:not([data-reading-simple]) .editorial-references > ol {grid-column:2;grid-row:1 / span 2}
+}
 .pv-entry-links {display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-block-start:.75rem}
 .pv-entry-links .pv-text-link {margin-inline-start:0}
-.pv-entry {
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  gap:clamp(1.75rem,4vw,4.5rem);
-  padding-block:2rem 3.5rem;
-  border-block-start:1px solid var(--line);
-}
-.pv-contents {min-inline-size:0}
-.pv-contents h2,.pv-specimen h2 {
+.pv-contents {min-inline-size:0;margin-block-start:calc(var(--u) * 3)}
+.pv-contents h2 {
   margin:0 0 1.15rem;
   font: .8125rem/1.6 var(--mono);
   letter-spacing:.04em;
@@ -119,22 +125,6 @@
 .pv-contents a {display:flex;align-items:baseline;gap:.7rem;padding-block:.8rem;min-block-size:44px;line-height:1.45;text-decoration:none}
 .pv-contents a span {flex:none;font:1em/1 var(--han);color:var(--muted)}
 .pv-contents a:hover {text-decoration:underline;text-underline-offset:.2em}
-.pv-specimen {display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1.25rem;margin:0;align-items:start;min-inline-size:0}
-.pv-specimen-image {display:block;padding:0;background:white;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.08)}
-.pv-specimen-image img {display:block;inline-size:100%;block-size:auto}
-.pv-specimen figcaption {min-inline-size:0}
-.pv-specimen p {margin:0;color:var(--muted);font-size:.9375rem;line-height:1.65}
-.pv-specimen p + p {margin-block-start:1rem}
-.pv-specimen .specimen-date {font-size:.8125rem;line-height:1.6}
-.pv-specimen figcaption > a {display:inline-block;margin-block-start:1rem;min-block-size:44px;padding-block:.5rem;font:.8125rem/1.6 var(--mono);text-underline-offset:.2em}
-.editorial-tariff {margin-block-start:1.5rem;border-block:1px solid var(--line)}
-.editorial-tariff summary {padding-block:1rem;cursor:pointer;font:.8125rem/1.6 var(--mono);min-block-size:44px}
-.editorial-tariff .pv-tariff {font:.875rem/1.6 var(--mono);margin:0;border-block-start:1px solid var(--line)}
-.editorial-tariff .pv-tariff > div {padding-block:.65rem;grid-template-columns:minmax(0,1fr) max-content}
-.editorial-tariff .pv-tariff dd {text-align:end;white-space:nowrap}
-.editorial-tariff .pv-tariff .tariff-rounding {grid-template-columns:minmax(0,1fr);gap:.2rem}
-.editorial-tariff .tariff-rounding dd {text-align:start;white-space:normal;font-family:var(--serif,serif);font-size:1rem}
-.voucher-project .pv-essay .editorial-tariff > p {font-size:.9375rem;line-height:1.7;margin:1rem 0;color:var(--muted)}
 .pv-implementation {margin:2rem 0 0;min-inline-size:0;border-block:1px solid var(--line)}
 .pv-implementation figcaption {padding-block:1rem;font:.75rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
 .pv-implementation ol {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}
@@ -150,23 +140,14 @@
 .pv-implementation-meta code {font:inherit}
 .pv-implementation-links {display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-block:1rem 0}
 .pv-implementation-links a {display:inline-block;min-block-size:44px;padding-block:.5rem;font:.8125rem/1.6 var(--mono);text-underline-offset:.2em}
-.pv-source-reading {display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding-block:1.5rem 2.5rem;border-block-start:1px solid var(--line)}
-.pv-source-reading a {display:inline-block;min-block-size:44px;padding-block:.5rem;font:.8125rem/1.6 var(--mono)}
 .voucher-project .page-footer-context {display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .6rem}
 .voucher-project .page-footer-context a {overflow-wrap:normal}
 html[data-reading-measure] .editorial-section .about-section-copy {max-inline-size:54ch}
-html[data-reading-simple] .editorial-section,
-html[data-reading-simple] .pv-entry {display:block}
+html[data-reading-simple] .editorial-section {display:block}
 html[data-reading-simple] .editorial-section .about-section-head {margin-block-end:1.75rem}
-html[data-reading-simple] .pv-specimen {margin-block-start:2rem;max-inline-size:40rem}
 html[data-reading-simple] .editorial-references {margin-inline:0}
 html[data-reading-sans] .editorial-section :is(p,h2),
 html[data-reading-sans] .editorial-references {font-family:var(--readable-sans,sans-serif)}
-@media (max-width:900px) {
-  .pv-entry {grid-template-columns:minmax(0,1fr)}
-  .pv-specimen {max-inline-size:36rem}
-  .pv-contents ol {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media (max-width:760px) {
   .pv-implementation ol,.pv-implementation-meta {grid-template-columns:minmax(0,1fr)}
   .about-page .editorial-section,
@@ -179,10 +160,6 @@ html[data-reading-sans] .editorial-references {font-family:var(--readable-sans,s
   .voucher-project .pv-notes.pv-essay section {max-inline-size:none}
   .editorial-references {margin-inline:0}
   .pv-contents ol {gap:0 1rem}
-}
-@media (max-width:420px) {
-  .pv-contents ol {grid-template-columns:minmax(0,1fr)}
-  .pv-specimen {grid-template-columns:4.75rem minmax(0,1fr);gap:1rem}
 }
 
 /* Give the seven editions one intentional line, rather than a stranded RU.
@@ -210,7 +187,6 @@ body:is(.about-page,.voucher-project) .page-topbar > .reading-tools {
 }
 body:is(.about-page,.voucher-project) .page-topbar a {margin-block:0}
 .voucher-project main {padding-block-start:0}
-.voucher-project .pv-intro {padding-block:clamp(2.5rem,5vw,4.5rem)}
 .about-page .about-hero {padding-block:clamp(2.5rem,5vw,4.75rem)}
 .editorial-related {padding-block:1.25rem;border-block-start:1px solid var(--line)}
 .editorial-related a {display:inline-flex;align-items:center;min-block-size:44px;font:.875rem/1.6 var(--mono)}

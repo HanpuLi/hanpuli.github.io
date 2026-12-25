@@ -178,10 +178,14 @@ Renderer policy and artwork constants have one source in `gallery.js`: `TARIFF`,
 or translated copy; dynamic pricing/type/payment notes are formatted from those
 objects. The stable documentation fixtures are named separately as
 `BASIC_SPECIMEN` in `tools/vouchertypecheck.mjs` and `EDITORIAL_SPECIMEN` in
-`tools/build_poetry_voucher_editorial.mjs`. The overview shows B3 as an
-original-text, cash-payment basic specimen; the homepage shows B3 with the
-published English translation and a simulated card-payment editorial specimen.
-Both are frozen documentation scenes, not two views of one transaction. The
+`tools/build_poetry_voucher_editorial.mjs`. Both are frozen documentation
+scenes, not two views of one transaction. The homepage shows the editorial
+specimen (B3 with the published English translation, a simulated card payment)
+down to CUT HERE: `RECEIPT_CUT` in `tools/home_zi.py` is a row of blank paper
+under that line, and `tools/layoutcheck.mjs` looks for it. The overview shows
+scans of the printed B3 and B4, and its plates measure a B3 order of the current
+shop. The two drafts it prices, their counts and the prices on the homepage come
+from `tools/editorial_notes.py`, which reads the constants in `gallery.js`. The
 CUSTOM prefix remains only for frozen historical reader editions and internal tests;
 the public shop cannot issue new custom or edited-author texts.
 

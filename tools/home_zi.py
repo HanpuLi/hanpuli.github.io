@@ -13,10 +13,12 @@ from pathlib import Path
 from typing import Any
 
 import zi_layout as Z
+from editorial_notes import draft_quotes, money
 
 ROOT = Path(__file__).resolve().parents[1]
 PHOTO_DIR = ROOT / "assets/photos"
 RECEIPT = "assets/projects/poetry-voucher/poetry-voucher-receipt.png"
+RECEIPT_CUT = 1262  # rows of the receipt the home page shows: down to the blank under CUT HERE
 
 
 def png_size(path: Path) -> tuple[int, int]:
@@ -86,10 +88,12 @@ def frame_size(pid: str) -> tuple[int, int]:
 
 
 def ratio_css() -> str:
-    """The aspect ratio of every frame that stands in a row, for the marked block of site.css.
-    With it a row has its height before an image arrives, and one height once they all have."""
+    """The aspect ratio of every frame that stands in a row, and of the receipt as far as it is shown,
+    for the marked block of site.css. With it a row has its height before an image arrives, and one
+    height once they all have."""
     sizes = {f"z-ph-{pid}": frame_size(pid) for pid in [*PHOTOS, *("y" + key for key in YORK)]}
     sizes.update({f"z-pl-{key}": (width, height) for key, _widths, _full, width, height in PLATES})
+    sizes["z-rcpt"] = (png_size(ROOT / RECEIPT)[0], RECEIPT_CUT)
     return "\n".join(f".{name} {{ --a: {f'{width / height:.4f}'.rstrip('0').rstrip('.')}; }}"
                      for name, (width, height) in sizes.items())
 
@@ -165,11 +169,10 @@ class HomeZi:
         note = h["lede_note"].strip()
         mark = '<sup class="z-fn-mark" aria-hidden="true">*</sup>' if note else ""
         foot = (f'<p class="z-fn" role="note"><span aria-hidden="true">*</span> {E(note)}</p>' if note else "")
-        say = (f'<div class="z-say"><p class="z-lede z-s1">{h["lede"]}{mark}</p>'
-               f'<div class="z-s2"><p>{h["intro"]}</p></div>'
-               f'<div class="z-s3"><p class="z-hn">{h["method"]}</p>{foot}</div></div>')
+        # The first sentence comes before the photograph: on a phone it has to be on the first screen.
         return (f'<section class="z-hero" aria-labelledby="hero-title"><div class="z-name">{"".join(rows)}</div>'
-                f'{cover}{say}</section>')
+                f'<p class="z-lede z-s1">{h["lede"]}{mark}</p>{cover}<div class="z-s2"><p>{h["intro"]}</p></div>'
+                f'<div class="z-s3"><p class="z-hn">{h["method"]}</p>{foot}</div></section>')
 
     def writing(self) -> str:
         b, s, h, lid = self.b, self.s, self.home, self.locale_id
@@ -243,17 +246,18 @@ class HomeZi:
         first, middle, last = sentences[0], sentences[1:-1], sentences[-1] if len(sentences) > 1 else ""
         gl = (f'<p class="z-gl z-gl1">{E(pv["subtitle"])}</p><p class="z-gl z-gl2">{E(first)}</p>'
               f'<div class="z-gl z-gl3">{"".join(f"<p>{E(x)}</p>" for x in middle)}</div>'
-              f'<p class="z-gl z-gl4">{E(last)}</p><p class="z-gl z-gl5 z-cap-line">{E(pv["editorial_sample"])}</p>')
+              f'<p class="z-gl z-gl4">{E(last)}</p><p class="z-gl z-gl5"><a href="{s["PV_MAKE_URL"]}">{E(pv["pick"])}</a></p>')
+        comma = "，" if lid in {"zh", "zh-hans"} else "、" if lid == "ja" else ", "
+        drafts = draft_quotes(b.POETRY, lid)
+        prices = (f'<div class="z-two"><p>{Z.poem_title(E(drafts[0]["title"]), lid)}</p>'
+                  + "".join(f'<p><b>{money(d["price"])}</b><span>{E(d["label"] + comma + pv["count_characters"].replace("{n}", str(d["characters"])))}</span></p>'
+                            for d in drafts) + "</div>")
         rw, rh = png_size(ROOT / RECEIPT)
         voucher = (f'<article id="poetry-voucher" class="z-vrow"><p class="z-mg">{E(pv["type"])}</p>'
                    f'<figure class="z-rcpt"><img src="{self.prefix}{RECEIPT}" '
                    f'width="{rw}" height="{rh}" alt="{E(pv["editorial_preview_alt"], quote=True)}" loading="lazy" decoding="async"></figure>'
-                   f'<div class="z-vgl"><h3 class="z-tt"><a href="{s["PV_HREF"]}">{E(pv["title"])}</a></h3>{gl}</div></article>')
+                   f'<div class="z-vgl"><h3 class="z-tt"><a href="{s["PV_HREF"]}">{E(pv["title"])}</a></h3>{gl}</div>{prices}</article>')
         m = h["projects"]["material"]
-        proof = {k: Z.decimals(v, lid) for k, v in b.SHARED["projects"]["material"]["proof_values"].items()}
-        data = "".join(Z.unit(proof[k], f'<span class="z-label">{E(m["proof_" + k])}</span>', 2,
-                              tag="div", cls="z-datum", lang="", big_hidden=False, big_cls="z-lat")
-                       for k in ("green", "ndvi", "s106"))
         plates = []
         for key, widths, full, w, hh in PLATES:
             src = ", ".join(f"{self.prefix}assets/projects/shepperton/{key}-{x}.webp {x}w" for x in widths)
@@ -266,7 +270,6 @@ class HomeZi:
         material = (f'<article class="z-ent z-feature"><p class="z-mg">{E(m["type"])}</p>'
                     f'<div class="z-tk"><h3 class="z-tt">{Z.ext_link(s["MATERIAL_URL"], s["MATERIAL_TITLE"])}</h3>'
                     f'<div class="z-ab"><p>{E(m["description"])}</p><p class="z-stk"><span class="z-rec">{s["MATERIAL_STACK"]}</span></p></div></div>'
-                    f'<div class="z-wide"><div class="z-data">{data}</div></div>'
                     f'<p class="z-mg z-mg-plates">{E(self.locale["common"]["evidence"])}</p>'
                     f'<div class="z-wide"><div class="z-prow">{"".join(plates)}</div></div></article>')
         sr = h["projects"]["scoperail"]

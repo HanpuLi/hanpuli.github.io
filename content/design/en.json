@@ -1,15 +1,15 @@
 {
   "site_title": "A page, measured",
+  "site_dek": "Columns and type, drawn from measurements.",
   "site_intro": "The following plates take apart the research entry on the home page, as published, at two screen widths. The tinted rules are annotations.",
   "layout_title": "Columns become relationships",
   "desktop": "Desktop · 1440 CSS px viewport",
   "mobile": "Mobile · 390 CSS px viewport",
-  "layout_note": "Read the numbered anchors against the same entry below. At the wider size, the entry has two tracks: a margin column for the note, and a main column for the title, description, figures and plates. At the narrow size, everything runs in one column, with the note first.",
+  "layout_note": "Read the numbered anchors against the same entry below. At the wider size, the entry has two tracks: a margin column for the note, and a main column for the title, description and plates. At the narrow size, everything runs in one column, with the note first.",
   "anchors": [
     "Margin note",
     "Title and description",
-    "Figures",
-    "Expandable research plates"
+    "Research plates, with the numbers in their captions"
   ],
   "grid_label": "Measured tracks",
   "gap_label": "Column gap",
@@ -28,7 +28,7 @@
   "leading": "Source line height",
   "tracking": "Letter spacing",
   "face": "Rendered faces",
-  "site_end": "Other pages use the same two columns differently. Here the margin column says what kind of work the entry is, and the figures under the description carry the data behind the title.",
+  "site_end": "Other pages use the same two columns differently. Here the margin column says what kind of work the entry is, and the captions under the plates carry the data behind the description.",
   "pv_title": "An edition, taken apart",
   "pv_intro": "A {jia-yi-b3} specimen made by the current shop renderer: one copy, Traditional Chinese, base pixel type at 24 dots, no translation, simulated cash payment. The annotation follows the output from receipt to poem.",
   "anatomy_title": "Read along the strip",

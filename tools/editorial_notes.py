@@ -11,6 +11,7 @@ import html
 import zi_layout as ZI
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from voucher_publication import publication_data
@@ -71,23 +72,61 @@ def tariff_values() -> dict[str, int | str]:
     return values
 
 
+def money(pence: int) -> str:
+    return f"£{pence // 100}.{pence % 100:02d}"
+
+
+def quote(text: str) -> dict[str, int]:
+    """What the shop asks for one source text, and the count behind it: the tariff of gallery.js, read there."""
+    tariff = tariff_values()
+    characters = lines = stanzas = 0
+    inside = False
+    for line in unicodedata.normalize("NFC", text).split("\n"):
+        characters += sum(unicodedata.category(mark)[0] in "LN" for mark in line)
+        if line.strip():
+            lines += 1
+            stanzas += not inside
+        inside = bool(line.strip())
+    total = (tariff["base"] + characters * tariff["character"] + lines * tariff["line"] + stanzas * tariff["stanza"])
+    unit, ending = tariff["roundUnit"], tariff["roundEnding"]
+    return {"characters": characters, "lines": lines, "stanzas": stanzas, "total": total,
+            "price": -((ending - total) // unit) * unit + ending}
+
+
+def draft_quotes(library, locale_id: str) -> list[dict]:
+    """The two drafts of The Roof Splits Open: title, label, first stanzas in the reader's language, and what each costs."""
+    drafts = []
+    for ident in library.works["roof-splits"]["versions"]:
+        parts = library.versions[ident]["parts"]
+        drafts.append({"title": library.title("roof-splits", locale_id), "label": library.name(ident, locale_id),
+                       "opening": library.edition(parts[0], locale_id)["body"].split("\n\n")[:3],
+                       **quote(library.offered_edition(parts, "zh")["body"])})
+    return drafts
+
+
 def tariff_html(copy: dict) -> str:
-    values = tariff_values()
-    money = lambda value: f"£{int(value) // 100}.{int(value) % 100:02d}"
-    entries = [("tariff_base", "base"), ("tariff_char", "character"),
-               ("tariff_line", "line"), ("tariff_stanza", "stanza")]
-    rows = []
-    for label, key in entries:
-        amount = ("" if key == "base" else "+") + money(values[key])
-        rows.append(f'<div><dt>{html.escape(copy[label])}</dt><dd>{amount}</dd></div>')
-    rows.append(f'<div class="tariff-rounding"><dt>{html.escape(copy["tariff_price"])}</dt>'
-                f'<dd>{html.escape(copy["tariff_rounding"])}</dd></div>')
-    for label in ["tariff_font", "tariff_translation"]:
-        rows.append(f'<div><dt>{html.escape(copy[label])}</dt><dd>+{money(values["addOn"])}</dd></div>')
-    return ('<details class="editorial-tariff"><summary>'
-            + html.escape(copy["tariff_detail"]) + ' · ' + html.escape(str(values["version"]))
-            + '</summary><dl class="pv-tariff">' + ''.join(rows) + '</dl><p>'
-            + html.escape(copy["tariff_note"]) + '</p></details>')
+    extra = money(int(tariff_values()["addOn"]))
+    return ('<p class="pv-rule">' + html.escape(copy["tariff_note"]) + " " + html.escape(copy["tariff_extras"].replace("{extra}", extra)) + "</p>")
+
+
+COLON = {"zh": "：", "zh-hans": "：", "ja": "：", "fr": "\u202f: "}
+
+
+def drafts_html(copy: dict, library, locale_id: str) -> str:
+    """The formula in the open: each draft's first stanzas, its count, and the price the count comes to."""
+    tariff = tariff_values()
+    drafts = []
+    for draft in draft_quotes(library, locale_id):
+        lines = "".join("<p>" + "<br>".join(html.escape(line) for line in stanza.split("\n")) + "</p>"
+                        for stanza in draft["opening"])
+        rows = [(copy["count_" + part].replace("{n}", str(draft[part])), copy["count_unit"].replace("{n}", str(tariff[unit])),
+                 draft[part] * tariff[unit]) for part, unit in (("characters", "character"), ("lines", "line"), ("stanzas", "stanza"))]
+        rows += [(copy["tariff_base"], "", tariff["base"]), (copy["count_total"], "", draft["total"])]
+        drafts.append(f'<section><h3>{ZI.poem_draft(html.escape(draft["title"]), html.escape(draft["label"]), locale_id)}</h3>'
+                      f'<div class="pv-draft-lines">{lines}</div><dl class="pv-count">'
+                      + "".join(f"<div><dt>{html.escape(label)}</dt><dd>{html.escape(unit)}</dd><dd>{money(amount)}</dd></div>" for label, unit, amount in rows)
+                      + f'</dl><p class="pv-price"><span class="visually-hidden">{html.escape(copy["tariff_price"])}{COLON.get(locale_id, ": ")}</span>{money(draft["price"])}</p></section>')
+    return '<div class="pv-drafts">' + "".join(drafts) + "</div>"
 
 
 def paper_values() -> dict[str, int]:
@@ -144,16 +183,18 @@ def implementation_html(copy: dict) -> str:
     )
 
 
-def sections_html(sections: list[dict], copy: dict, project: bool = False, locale_id: str = "en") -> str:
+def sections_html(sections: list[dict], copy: dict, library=None, locale_id: str = "en") -> str:
     used = reference_ids(sections)
     blocks: list[str] = []
     for section in sections:
         sid = html.escape(section["id"], quote=True)
         body = "\n".join('<p>' + paragraph_html(p, used, copy["references_title"]) + '</p>'
                          for p in section["body"])
-        feature_kind = section.get("feature")
+        if section.get("subhead"):
+            body = f'<h3>{html.escape(section["subhead"])}</h3>\n' + body
+        feature_kind, below = section.get("feature"), ""
         if feature_kind == "tariff":
-            feature = tariff_html(copy)
+            feature, below = tariff_html(copy), drafts_html(copy, library, locale_id)
         elif feature_kind == "implementation":
             feature = implementation_html(copy)
         else:
@@ -167,7 +208,7 @@ def sections_html(sections: list[dict], copy: dict, project: bool = False, local
             f'<section class="about-section editorial-section z-asec" id="{sid}" aria-labelledby="heading-{sid}">'
             + ZI.numbered_head(section["number"], f"heading-{section['id']}", html.escape(section["title"]),
                                html.escape(section["dek"]), locale_id)
-            + f'<div class="about-section-copy z-abody">{body}{feature}</div></section>'
+            + f'<div class="about-section-copy z-abody">{body}{feature}</div>{below}</section>'
         )
     return "\n".join(blocks)
 
@@ -199,9 +240,16 @@ def references_html(sections: list[dict], copy: dict, locale_id: str = "en") -> 
             + html.escape(copy["references_intro"]).replace("{sections}", cited) + '</p><ol>' + ''.join(entries) + '</ol></section>')
 
 
-def project_toc(copy: dict, locale_id: str = "en") -> str:
-    links = ''.join('<li><a href="#' + html.escape(s["id"], quote=True) + f'"><span lang="{ZI.han_lang(locale_id)}" aria-hidden="true">'
-                    + ZI.numeral(s["number"]) + '</span> ' + html.escape(s["title"]) + '</a></li>'
-                    for s in copy["notes"])
+def project_toc(copy: dict, locale_id: str, plates_title: str) -> str:
+    entries = [(s["id"], ZI.numeral(s["number"]), s["title"]) for s in copy["notes"]]
+    entries.append(("plates", ZI.plates_glyph(locale_id), plates_title))
+    links = ''.join(f'<li><a href="#{html.escape(ident, quote=True)}"><span lang="{ZI.han_lang(locale_id)}" aria-hidden="true">'
+                    f'{glyph}</span> {html.escape(title)}</a></li>' for ident, glyph, title in entries)
     return ('<nav class="pv-contents" aria-label="' + html.escape(copy["toc_label"], quote=True)
             + '"><h2>' + html.escape(copy["toc_label"]) + '</h2><ol>' + links + '</ol></nav>')
+
+
+def prints_note(copy: dict, locale_id: str) -> str:
+    """What the two scans show, as one line of sentences."""
+    stop = "。" if locale_id in {"zh", "zh-hans", "ja"} else ". "
+    return html.escape(copy["physical_material"] + stop + copy["physical_configuration"] + stop + copy["physical_provenance"])

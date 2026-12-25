@@ -14,19 +14,20 @@
 .pv-context a:hover{
   color:var(--accent)
 }
-.pv-intro{
+/* The opening: what the work is and where to go, beside the two prints. */
+.pv-opening{
   display:grid;
-  grid-template-columns:1.2fr 1fr;
-  gap:clamp(2rem,6vw,7rem);
-  padding-block:clamp(3rem,7vw,7rem);
-  align-items:end
+  grid-template-columns:calc(var(--u) * 22) minmax(0,1fr);
+  column-gap:calc(var(--u) * 4);
+  align-items:start;
+  padding-block-start:calc(var(--u) * 2.5)
 }
 .pv-heading h1{
   font-size:clamp(4rem,9vw,9rem);
   font-weight:400;
   line-height:.85;
   letter-spacing:-.04em;
-  margin:1.5rem 0 2rem
+  margin:var(--u) 0 calc(var(--u) * 1.4)
 }
 .pv-heading h1 em{
   position:relative;
@@ -42,8 +43,8 @@ html[data-reading-sans] .pv-heading h1 em{
   margin:0
 }
 .pv-description{
-  max-inline-size:37ch;
-  justify-self:end;
+  max-inline-size:calc(var(--u) * 24);
+  margin-block-start:calc(var(--u) * 1.6);
   font-size:1.15rem;
   line-height:1.9
 }
@@ -64,6 +65,9 @@ html[data-reading-sans] .pv-heading h1 em{
 }
 .pv-text-link{
   margin-inline-start:1.25rem
+}
+.pv-end .pv-text-link{
+  margin-inline-start:0
 }
 .pv-cta:hover,.pv-text-link:hover{
   color:var(--accent);
@@ -143,26 +147,6 @@ html[data-reading-sans] .pv-heading h1 em{
   line-height:1.85;
   color:var(--muted)
 }
-.pv-tariff{
-  margin:1.25rem 0 0;
-  border-top:1px solid var(--line);
-  font:10px/1.45 var(--mono);
-  color:var(--muted)
-}
-.pv-tariff>div{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:1rem;
-  padding:.42rem 0;
-  border-bottom:1px solid var(--line)
-}
-.pv-tariff dt,.pv-tariff dd{
-  margin:0
-}
-.pv-tariff dd{
-  text-align:right;
-  font-variant-numeric:tabular-nums
-}
 .pv-references{
   list-style:none;
   padding:0;
@@ -209,7 +193,7 @@ html[data-reading-sans] .pv-heading h1 em{
 .voucher-project .page-nav{
   flex-wrap:wrap
 }
-html[data-reading-simple] .pv-intro,html[data-reading-simple] .pv-notes,html[data-reading-simple] .pv-papers{
+html[data-reading-simple] .pv-opening,html[data-reading-simple] .pv-notes,html[data-reading-simple] .pv-papers{
   display:block
 }
 html[data-reading-simple] .pv-papers>div:nth-child(2){
@@ -220,11 +204,7 @@ html[data-reading-simple] .pv-end{
   flex-direction:column
 }
 @media(max-width:760px){
-  .pv-intro{
-    grid-template-columns:1fr
-  }
   .pv-description{
-    justify-self:start;
     max-inline-size:100%
   }
   .pv-notes{
@@ -250,24 +230,52 @@ html[data-reading-simple] .pv-end{
   }
 }
 
-/* Actual paper editions: the scan carries the image; the page supplies no fake paper effects. */
-.pv-physical{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:2rem clamp(2rem,5vw,6rem);padding-block:clamp(2.5rem,5vw,5rem);border-block:1px solid var(--line)}
-.pv-physical-intro{align-self:start;max-inline-size:30rem}
-.pv-physical h2{white-space:pre-line;font-size:clamp(2rem,3.5vw,3.8rem);font-weight:400;line-height:1.12;letter-spacing:-.025em;margin:1.4rem 0 2rem;text-wrap:balance}
-.pv-physical-body{max-inline-size:32ch;font-size:1.05rem;line-height:1.85}
-.pv-physical-material,.pv-physical-provenance{font:.75rem/1.8 var(--mono);color:var(--muted)}
-.pv-physical-material{margin-block-start:2rem}
-.pv-physical-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);align-items:start;max-inline-size:38rem;justify-self:center}
-.pv-physical-prints figure{margin:0;min-inline-size:0}
-.pv-physical-prints figure:nth-child(2){padding-block-start:4rem}
-.pv-physical-image{display:block;background:white;outline-offset:6px}
-.pv-physical-image img{display:block;width:100%;height:auto}
-.pv-physical-prints figcaption{display:flex;flex-direction:column;align-items:start;border-top:1px solid var(--line);margin-top:1.25rem;padding-top:.6rem;font:.72rem/1.6 var(--mono)}
-.pv-physical-number{display:block;color:var(--muted);margin-block:.25rem .5rem}
-.pv-physical-prints figcaption a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:.25em}
-.pv-physical-provenance{grid-column:2;margin:0;max-inline-size:55ch}
-html[data-reading-simple] .pv-physical{display:block}
-html[data-reading-simple] .pv-physical-prints{margin-block:2rem}
-@media(max-width:760px){.pv-physical{grid-template-columns:1fr}.pv-physical-intro{max-inline-size:none}.pv-physical-body{max-inline-size:46ch}.pv-physical-provenance{grid-column:1}.pv-physical-prints{width:100%;max-inline-size:32rem}.pv-physical-prints figure:nth-child(2){padding-block-start:2.5rem}}
+/* The scans carry the image; the page adds no paper effects. */
+.pv-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u) * 2)}
+.pv-prints figure{margin:0;min-inline-size:0}
+.pv-print{display:block;background:white;outline-offset:6px}
+.pv-print img{display:block;inline-size:100%;block-size:auto}
+.pv-prints figcaption{display:flex;flex-wrap:wrap;gap:0 var(--u);margin-block-start:calc(var(--u) * .4);font:var(--z-small)/var(--t) var(--serif);color:var(--muted)}
+.pv-prints figcaption :is(a,span){padding-block:.3rem}
+.pv-prints-note{grid-column:1/-1;margin:calc(var(--u) * .4) 0 0;font-size:var(--z-small);line-height:var(--t);color:var(--muted);text-wrap:balance}
+html[data-reading-simple] .pv-prints{display:block;margin-block-start:2rem}
+html[data-reading-simple] .pv-prints figure{max-inline-size:20rem;margin-block-end:2rem}
+@media(max-width:899px){
+  .pv-opening{display:block;padding-block-start:calc(var(--u) * 1.5)}
+  .pv-prints{display:block;margin-block-start:calc(var(--u) * 2)}
+  .pv-prints figure{inline-size:min(100%,300px)}
+  .pv-prints figure + figure{margin-block-start:calc(var(--u) * 1.6)}
+  /* Above CUT HERE the second print is the same kind of receipt as the first. */
+  .pv-prints figure + figure img{aspect-ratio:620/1452;object-fit:cover;object-position:bottom}
+}
+
+/* The formula in the open: two drafts, the count, and the price each comes to. */
+.voucher-project .pv-essay .about-section-copy > .pv-rule{font-size:var(--z-small);line-height:var(--t);color:var(--muted)}
+.pv-drafts{--pv-col:calc(50cqi - var(--u) * 2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:calc(var(--u) * 4);margin-block-start:calc(var(--u) * 2.5);container-type:inline-size}
+.pv-drafts section{display:grid;grid-row:1/span 3;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:subgrid;column-gap:calc(var(--u) * 1.5);align-items:end}
+.pv-drafts :is(h3,.pv-draft-lines){align-self:start}
+.pv-drafts h3{grid-column:1/-1;margin:0 0 calc(var(--u) * .6);font-size:calc(var(--t) * 1.0625);font-weight:400;line-height:calc(var(--t) * 1.4)}
+.pv-draft-lines{grid-column:1/-1;margin-block-end:calc(var(--u) * 1.2);font-size:var(--z-body);line-height:var(--z-body-lh)}
+.voucher-project .pv-notes .pv-draft-lines p{margin:0;color:var(--ink);line-height:inherit}
+.voucher-project .pv-notes .pv-draft-lines p + p{margin-block-start:calc(var(--u) * .7)}
+.pv-count{display:grid;grid-template-columns:repeat(3,max-content);column-gap:var(--u);margin:0;font-size:var(--z-small);line-height:calc(var(--t) * 1.05);font-variant-numeric:lining-nums tabular-nums}
+.pv-count > div{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+.pv-count dd{margin:0;text-align:end}
+.pv-count dd:nth-child(2){color:var(--muted)}
+/* As large as the room beside the count allows, in every language. */
+.voucher-project .pv-notes .pv-price{margin:0;color:var(--ink);font-size:min(calc((var(--pv-col) - var(--u) * 1.5 - 12.6rem) / 2.6),calc(var(--u) * 4.2));white-space:nowrap;font-variant-numeric:lining-nums;line-height:.86;letter-spacing:-.01em}
+html[data-reading-simple] .pv-drafts{display:block}
+html[data-reading-simple] .pv-drafts section + section{margin-block-start:calc(var(--u) * 2.4)}
+@media(min-width:1100px){
+  .pv-drafts{--pv-col:calc(var(--u) * 22);grid-template-columns:var(--pv-col) minmax(0,1fr)}
+}
+@media(max-width:899px){
+  .pv-drafts{display:block}
+  .pv-drafts section + section{margin-block-start:calc(var(--u) * 2.4)}
+  /* The price goes under the count where the two do not fit beside each other. */
+  .pv-drafts section{display:flex;flex-wrap:wrap;justify-content:space-between;gap:calc(var(--u) * .8) 12px}
+  .pv-drafts :is(h3,.pv-draft-lines){flex:0 0 100%;margin-block-end:0}
+  .voucher-project .pv-notes .pv-price{margin-inline-start:auto;font-size:56px}
+}
 #pv-title .pv-period{color:var(--accent);font-style:normal}
 #pv-title .pv-period{margin-inline-start:-.14em}

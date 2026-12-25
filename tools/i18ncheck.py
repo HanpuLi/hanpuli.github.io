@@ -679,8 +679,8 @@ def main() -> int:
                 about = about_site[locale]
                 if about["title"] not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing localized about title")
-                if sum('about-section' in classes.split() for classes in re.findall(r'<section\b[^>]*class="([^"]*)"', text)) != 7:
-                    errors.append(f"{path.relative_to(ROOT)}: expected seven editorial sections")
+                if sum('about-section' in classes.split() for classes in re.findall(r'<section\b[^>]*class="([^"]*)"', text)) != 8:
+                    errors.append(f"{path.relative_to(ROOT)}: expected seven editorial sections and the plates")
                 if 'z-atoc-row' not in text:
                     errors.append(f"{path.relative_to(ROOT)}: missing about table of contents")
                 if 'id="principles"' not in text or 'href="#principles"' not in text:

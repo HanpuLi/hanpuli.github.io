@@ -643,6 +643,31 @@ def a_thing_has_one_name_on_every_page() -> list[str]:
     return errors
 
 
+# ── the study of the studios: its numbers stand under its plates, where they say what they measure ──
+def the_study_keeps_its_numbers_in_the_captions() -> list[str]:
+    errors = []
+    for locale in LANGS:
+        name, source = page(locale, "")
+        article = re.search(r'<article class="[^"]*z-feature.*?</article>', source, re.S).group()
+        captions = " ".join(re.findall(r"<figcaption>(.*?)</figcaption>", article, re.S)).replace(",", ".")
+        errors += [f"{name}: {number} is not in a caption" for number in ("39", "0.365", "0.72", "0.0062") if number not in captions]
+        if "z-datum" in article:
+            errors.append(f"{name}: a row of bare numbers")
+    return errors
+
+
+def drafts_cost_the_same_on_both_pages() -> list[str]:
+    errors = []
+    for locale in LANGS:
+        (home, front), (project, notes) = page(locale, ""), page(locale, "poetry-voucher/")
+        block = re.search(r'<div class="z-two">.*?</div>', front, re.S)
+        asked = re.findall(r"<b>(£[\d.]+)</b>", block.group()) if block else []
+        priced = re.findall(r'<p class="pv-price">.*?(£[\d.]+)</p>', notes)
+        if len(asked) != 2 or asked != priced:
+            errors.append(f"{home} asks {asked}, {project} {priced}")
+    return errors
+
+
 RULES = (
     excerpts_end_between_words,
     titles_and_descriptions_are_distinct,
@@ -670,6 +695,8 @@ RULES = (
     numbers_and_dates_follow_the_language,
     traditional_copy_writes_a_word_one_way,
     a_thing_has_one_name_on_every_page,
+    the_study_keeps_its_numbers_in_the_captions,
+    drafts_cost_the_same_on_both_pages,
 )
 
 

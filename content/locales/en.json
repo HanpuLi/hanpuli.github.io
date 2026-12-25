@@ -64,18 +64,15 @@
       "material": {
         "type": "research · remote sensing · political economy",
         "title": "The Material Footprint of Virtual Production",
-        "description": "The completed spatial phase of an ongoing study of the Shepperton Studios expansion, testing low-carbon discourse against land-cover change, thermal evidence and the planning record.",
-        "proof_green": "green-belt conversion",
-        "proof_ndvi": "NDVI DiD",
-        "proof_s106": "S106 ecological contribution",
+        "description": "The Shepperton Studios expansion took about 39 hectares of green belt. Vegetation collapsed, the ground warmed by day, and the planning agreement asked for no ecological contribution. None of this is specific to virtual production; any green-belt site paved to that density would look much the same. What the study pursues is the low-carbon story told about it.",
         "evidence_spatial": "spatial footprint",
-        "evidence_spatial_note": "OSM topology + impervious-surface mapping",
+        "evidence_spatial_note": "about 39 ha of green belt, OSM topology + impervious-surface mapping",
         "evidence_spatial_alt": "Spatial heatmap of the Shepperton Studios expansion footprint",
         "evidence_vegetation": "vegetation",
-        "evidence_vegetation_note": "ΔNDVI regime shift −0.365",
+        "evidence_vegetation_note": "NDVI difference-in-differences −0.365",
         "evidence_vegetation_alt": "NDVI chart comparing vegetation before and after the Shepperton expansion",
         "evidence_thermal": "independent sensor",
-        "evidence_thermal_note": "day ΔT +0.72 °C · HAC p=0.0062",
+        "evidence_thermal_note": "day ΔT +0.72 °C, HAC p=0.0062",
         "evidence_thermal_alt": "ECOSTRESS chart showing the independent daytime thermal comparison"
       },
       "scoperail": {

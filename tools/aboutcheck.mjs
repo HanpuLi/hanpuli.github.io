@@ -37,6 +37,8 @@ try{
   if(capture)await mkdir(capture,{recursive:true});
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext();
+  const shop=await browser.newPage();await shop.goto(base+'/poetry-voucher/shop.html?lang=en');await shop.waitForSelector('.product-card',{state:'attached'});
+  const quotes=await shop.evaluate(()=>({drafts:['roof-splits-draft-1','roof-splits-draft-2'].map(id=>{const w=works.find(w=>w.id===id);const q=quotePoem(w.poem,'','bitmap');return [q.characters,q.lines,q.stanzas,q.price];}),threshold:[quotePoem('x'.repeat(40),'','bitmap').price,quotePoem('x'.repeat(20)+'\n'+'x'.repeat(20),'','bitmap').price],unchanged:[quotePoem(works.find(w=>w.id==='jia-yi-b3-text').poem,'','bitmap').price,quotePoem(works.find(w=>w.id==='jia-yi-b3-text').poem.replace(/\n/g,''),'','bitmap').price],tariff:TARIFF}));
   for(const locale of ['en','zh','zh-hans','ja','de','fr','ru']){
     for(const kind of ['site','project']){
       const prefix=locale==='en'?'':locale+'/';
@@ -50,11 +52,16 @@ try{
       const counts=await page.evaluate(()=>({sections:document.querySelectorAll('.editorial-section').length,
         placeholders:document.body.innerText.includes('[[')||document.body.innerText.includes('{{'),
         citations:[...document.querySelectorAll('.editorial-citation a')].map(a=>({href:a.getAttribute('href'),exists:!!document.querySelector(a.getAttribute('href'))})),
-        texts:[...document.querySelectorAll('.editorial-section .about-section-copy')].map(n=>n.textContent.length),
+        texts:[...document.querySelectorAll('.editorial-section:not(#plates) .about-section-copy')].map(n=>n.textContent.length),
         siteVisual:document.querySelectorAll('.site-visual-grammar').length,
+        order:[...document.querySelectorAll('main :is(.z-asec,.pv-plates)')].map(n=>n.id),
+        contents:[...document.querySelectorAll(':is(.z-atoc,.pv-contents) a')].map(a=>a.getAttribute('href').slice(1)),
         projectStructure:document.querySelectorAll('.pv-structure-diagram').length,
         projectAesthetic:document.querySelectorAll('.pv-aesthetic-diagram').length}));
-      assert.equal(counts.sections,kind==='site'?7:9,`${locale}/${kind}: section count`);
+      assert.equal(counts.sections,kind==='site'?8:9,`${locale}/${kind}: section count`);
+      // The argument comes first; the plates close both pages, and the contents name them last.
+      assert.equal(counts.order.at(-1),'plates',`${locale}/${kind}: the plates follow the text`);
+      assert.deepEqual(counts.contents,counts.order,`${locale}/${kind}: contents and sections agree`);
       assert(!counts.placeholders,`${locale}/${kind}: unexpanded copy`);
       const minimumCopy=['zh','zh-hans','ja'].includes(locale)?60:120; // CJK carries the same sentence in about a third of the characters
       assert(counts.texts.every(n=>n>minimumCopy),`${locale}/${kind}: missing paragraphs`);
@@ -74,16 +81,22 @@ try{
         assert.equal((await context.request.get(base+'/poetry-voucher/publication-build.js')).status(),200);
         for(const anchor of ['origin','pricing','configuration','documents','reading','material','comparisons','status'])
           assert.equal(await page.locator('#'+anchor).count(),1,`${locale}: legacy anchor ${anchor}`);
-        await page.locator('.editorial-tariff summary').click();
-        assert.equal(await page.locator('.pv-tariff > div').count(),7);
-        assert.match(await page.locator('.pv-tariff').innerText(),/£1\.00/);
-        assert.equal(await page.locator('.pv-tariff').innerText().then(s=>(s.match(/£1\.99/g)||[]).length),2);
+        // The formula stands in the open: both drafts, counted and priced as the shop does it.
+        const drafts=await page.locator('.pv-drafts section').evaluateAll(nodes=>nodes.map(n=>({counts:[...n.querySelectorAll('dt')].slice(0,3).map(d=>Number(d.textContent.match(/\d+/)[0])),
+          sums:[...n.querySelectorAll('dd:last-child')].map(d=>Math.round(parseFloat(d.textContent.replace('£',''))*100)),price:Math.round(parseFloat(n.querySelector('.pv-price').textContent.split('£')[1])*100)})));
+        assert.deepEqual(drafts.map(d=>[...d.counts,d.price]),quotes.drafts,`${locale}: the drafts and the shop agree`);
+        for(const d of drafts)assert.equal(d.sums.slice(0,-1).reduce((x,y)=>x+y,0),d.sums.at(-1),`${locale}: the sum adds up`);
+        assert.equal(await page.locator('.pv-rule').innerText().then(s=>(s.match(/£1\.99/g)||[]).length),2,`${locale}: what the extras cost`);
+        // Said once, where receipt and poem are taken apart; and a title of one size.
+        const said=await page.locator('#documents .z-abody > h3').innerText();
+        assert.equal(await page.locator('main').innerText().then(s=>s.split(said).length-1),1,`${locale}: “${said}” is said once`);
+        assert.equal(...await page.locator('#pv-title').evaluate(n=>[getComputedStyle(n).fontSize,getComputedStyle(n.querySelector('em')).fontSize]),`${locale}: one size of title`);
       }
       for(const width of [320,390,520,768,900,1024,1440]){
         await page.setViewportSize({width,height:1000});await settled(page);
         const geometry=await page.evaluate(()=>{
           const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
-          const clipped=[...document.querySelectorAll('.page-nav a,:is(.page-languages,.z-langs) a,.pv-contents a,.editorial-section h2,.pv-tariff dd,.pv-implementation li strong,.pv-implementation-meta dd,.pv-implementation-links a,.design-atlas h3,.design-atlas h4,.plate-metrics dd,.plate-type-metrics dd')]
+          const clipped=[...document.querySelectorAll('.page-nav a,:is(.page-languages,.z-langs) a,.pv-contents a,.editorial-section h2,.pv-count :is(dt,dd),.pv-price,.pv-implementation li strong,.pv-implementation-meta dd,.pv-implementation-links a,.design-atlas h3,.design-atlas h4,.plate-metrics dd,.plate-type-metrics dd')]
             .filter(n=>n.getBoundingClientRect().width>0&&n.scrollWidth>n.clientWidth+1)
             .map(n=>({text:n.textContent.trim(),scroll:n.scrollWidth,client:n.clientWidth}));
           return {overflow,clipped};
@@ -148,12 +161,10 @@ try{
     if(endpoint.includes('voucher')){
       assert.equal(await page.locator('#implementation .about-section-copy > p').count(),3);
       assert.equal(await page.locator('.pv-implementation ol > li').count(),6);
-      await page.locator('.editorial-tariff summary').click();assert(await page.locator('.pv-tariff').isVisible());
+      assert(await page.locator('.pv-drafts').isVisible());
     }
   }
   await nojs.close();
-  const shop=await browser.newPage();await shop.goto(base+'/poetry-voucher/shop.html?lang=en');await shop.waitForSelector('.product-card',{state:'attached'});
-  const quotes=await shop.evaluate(()=>({drafts:['roof-splits-draft-1','roof-splits-draft-2'].map(id=>{const w=works.find(w=>w.id===id);const q=quotePoem(w.poem,'','bitmap');return [q.characters,q.lines,q.stanzas,q.price];}),threshold:[quotePoem('x'.repeat(40),'','bitmap').price,quotePoem('x'.repeat(20)+'\n'+'x'.repeat(20),'','bitmap').price],unchanged:[quotePoem(works.find(w=>w.id==='jia-yi-b3-text').poem,'','bitmap').price,quotePoem(works.find(w=>w.id==='jia-yi-b3-text').poem.replace(/\n/g,''),'','bitmap').price],tariff:TARIFF}));
   assert.deepEqual(quotes.drafts,[[380,41,16,1299],[225,41,16,999]],'Published comparison must track the real renderer');
   assert.deepEqual(quotes.threshold,[199,299]);assert.deepEqual(quotes.unchanged,[299,299]);
   if(capture)await writeFile(path.join(capture,'aboutcheck.json'),JSON.stringify({rows,failures,quotes},null,2)+'\n');

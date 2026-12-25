@@ -108,20 +108,26 @@ def numeral(number: str) -> str:
     return NUMERALS[n - 1] if 1 <= n <= len(NUMERALS) else number
 
 
+def plates_glyph(locale_id: str) -> str:
+    """圖 stands where the numbered sections have their numeral."""
+    return "图" if locale_id == "zh-hans" else "圖"
+
+
 def numbered_head(number: str, heading_id: str, title_html: str, desc_html: str = "",
                   locale_id: str = "en") -> str:
     """A numbered section inside a page: the numeral at 8u, heading and description beside it.
-    The numeral is the section's place in the contents, so speech output reads only the heading."""
+    The numeral is the section's place in the contents, so speech output reads only the heading.
+    ``number`` may also be a character, for the plates at the end."""
     desc = f'<p class="z-desc">{desc_html}</p>' if desc_html else ""
     note = f'<div class="z-g"><h2 id="{E(heading_id, quote=True)}">{title_html}</h2>{desc}</div>'
-    return unit(numeral(number), note, 8, tag="header", cls="z-head z-ahead", lang=han_lang(locale_id))
+    return unit(numeral(number) if number.isdigit() else number, note, 8, tag="header", cls="z-head z-ahead", lang=han_lang(locale_id))
 
 
 def contents_item(number: str, href: str, title_html: str, dek_html: str = "",
                   locale_id: str = "en") -> str:
     dek = f'<span class="z-dk">{dek_html}</span>' if dek_html else ""
     note = f'<span class="z-label">{title_html}</span>{dek}'
-    return "<li>" + unit(numeral(number), note, 2, href=href, lang=han_lang(locale_id)) + "</li>"
+    return "<li>" + unit(numeral(number) if number.isdigit() else number, note, 2, href=href, lang=han_lang(locale_id)) + "</li>"
 
 
 def kicker_text(kicker: str, locale_id: str) -> str:
@@ -212,6 +218,22 @@ def stop(locale_id: str) -> str:
 def decimals(text: str, locale_id: str) -> str:
     """Measured values as the language writes them: a decimal comma in German, French and Russian."""
     return re.sub(r"(?<=\d)\.(?=\d)", ",", text) if locale_id in {"de", "fr", "ru"} else text
+
+
+TITLE_MARKS = {"zh": "《》", "zh-hans": "《》", "ja": "「」", "de": "„“", "fr": ("«\u202f", "\u202f»"), "ru": "«»"}
+
+
+def poem_title(title_html: str, locale_id: str) -> str:
+    """A poem's title as each language marks one: 《…》, 「…」, „…“, « … », «…», and italics in English."""
+    if locale_id == "en":
+        return f"<em>{title_html}</em>"
+    left, right = TITLE_MARKS[locale_id]
+    return left + title_html + right
+
+
+def poem_draft(title_html: str, draft_html: str, locale_id: str) -> str:
+    """'《屋頂裂開》稿一', '<em>The Roof Splits Open</em>, Draft 1'."""
+    return poem_title(title_html, locale_id) + ("" if locale_id in {"zh", "zh-hans", "ja"} else ", ") + draft_html
 
 
 def label_colon(locale_id: str) -> str:

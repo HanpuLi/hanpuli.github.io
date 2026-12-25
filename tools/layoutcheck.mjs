@@ -22,6 +22,9 @@ const NAME_GAP = 14;
 const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
 const SCROLLBAR = 17; // the widest classic scrollbar; browsers here draw none
 const FIRST_LOVE_KB = 200;
+const FOLD = 664; // what Safari shows of an iPhone's 844 before the reader scrolls
+const TARGET = 24; // the least side of something to press
+const VOUCHER_SCREENS = locale => (/^(ja|de|fr|ru)/.test(locale) ? 12 : 11); // the same sentences run longer there
 const HOME_FONT_KB = locale => (/^(zh|ja)/.test(locale) ? 130 : 100); // a Chinese or Japanese home page sets some 550 characters of its own
 
 const failures = new Map();
@@ -75,8 +78,21 @@ try {
             const heading = section.querySelector('h2'), copy = section.querySelector('.z-abody'), h = getComputedStyle(heading), c = getComputedStyle(copy);
             return {id: section.id, look: [Math.round(heading.getBoundingClientRect().left), h.fontSize, h.lineHeight, h.letterSpacing, Math.round(copy.getBoundingClientRect().left), Math.round(copy.getBoundingClientRect().width), c.fontSize, c.lineHeight].join(' / ')};
           }) : [];
-          return {collapsed, nav, about};
+          const languages = [...document.querySelectorAll(':is(.z-langs, .page-languages) a')].map(link => link.getBoundingClientRect());
+          const press = languages.length ? Math.min(...languages.map(box => Math.min(box.width, box.height))) : Infinity;
+          let poem = null;
+          if (document.body.matches('.poetry-reader, .summer-poem-page')) {
+            const here = document.querySelector('.z-nav .is-current')?.getBoundingClientRect();
+            poem = {here: Boolean(here && here.left >= 0 && here.right <= innerWidth), title: Math.round(document.querySelector('main h1').getBoundingClientRect().top)};
+          }
+          return {collapsed, nav, about, press, poem};
         });
+        if (seen.press < TARGET) fail('a language is easy to press', `${path} @ ${width}: ${seen.press.toFixed(1)}px`);
+        if (seen.poem && width < 600) {
+          if (seen.nav.rows > 1) fail('a poem page keeps its navigation to one line on a phone', `${path} @ ${width}: ${seen.nav.rows} rows`);
+          else if (!seen.poem.here) fail('a poem page shows where it is in the navigation', `${path} @ ${width}`);
+          if (seen.poem.title > 300) fail('a poem page reaches its title early on a phone', `${path} @ ${width}: ${seen.poem.title}px down`);
+        }
         for (const item of seen.collapsed) fail('no text column narrower than three characters', `${path} @ ${width}: ${item}`);
         if (seen.nav && width >= 900) {
           if (seen.nav.rows > 1) fail('the navigation keeps one row', `${path} @ ${width}: ${seen.nav.rows} rows`);
@@ -118,6 +134,61 @@ try {
       });
     }
   }
+
+  // The home page: its first sentence is on a phone's first screen, with four more lines beside the
+  // name as well; what opens something is underlined; the voucher takes one laptop screen, and its
+  // receipt is cut in the blank paper under CUT HERE. The project page keeps each price on one line.
+  await Promise.all(LOCALES.map(async locale => {
+    const page = await (await browser.newContext({viewport: {width: 390, height: FOLD}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/workers\.dev/, route => route.abort());
+    await page.goto(`${BASE}/${locale}`, {waitUntil: 'load'});
+    await page.evaluate(() => document.fonts.ready);
+    for (const more of [0, 4]) {
+      const bottom = await page.evaluate(count => {
+        const place = [...document.querySelectorAll('.z-name .z-g')].at(-1);
+        for (let i = 0; i < count; i += 1) place.prepend(Object.assign(document.createElement('p'), {textContent: 'One more line'}));
+        const words = document.createRange();
+        words.selectNodeContents(document.querySelector('.z-hero .z-lede'));
+        return words.getClientRects()[0].bottom + scrollY;
+      }, more);
+      if (bottom > FOLD) fail('the first sentence is on the first screen of a phone', `/${locale}${more ? ` with ${more} more lines` : ''}: ends ${Math.round(bottom)}px down`);
+    }
+    const plain = await page.evaluate(() => [...document.querySelectorAll('main :is(.z-tt, .z8 :is(h1, h2, h3)) a[href]')]
+      .filter(link => !getComputedStyle(link).textDecorationLine.includes('underline')).map(link => link.textContent.trim().slice(0, 28)));
+    if (plain.length) fail('a title that opens something is underlined', `/${locale}: ${plain.join(', ')}`);
+
+    await page.setViewportSize({width: 1440, height: 900});
+    await twoFrames(page);
+    const voucher = await page.evaluate(async () => {
+      const img = document.querySelector('.z-rcpt img');
+      img.loading = 'eager';
+      await img.decode();
+      const box = img.getBoundingClientRect(), sheet = Object.assign(document.createElement('canvas'), {width: img.naturalWidth, height: img.naturalHeight});
+      const pen = sheet.getContext('2d', {willReadFrequently: true}), cut = Math.round(box.height * img.naturalWidth / box.width);
+      pen.drawImage(img, 0, 0);
+      const inked = (from, to) => { for (let y = Math.max(0, from); y < Math.min(sheet.height, to); y += 1) if (pen.getImageData(0, y, sheet.width, 1).data.some((value, i) => i % 4 === 0 && value < 128)) return true; return false; };
+      return {height: Math.round(img.closest('.z-vrow').getBoundingClientRect().height), cut, clean: !inked(cut - 6, cut + 6) && inked(cut - 40, cut - 6) && inked(cut + 6, sheet.height)};
+    });
+    if (voucher.height > 900) fail('the voucher takes one screen of the home page', `/${locale}: ${voucher.height}px`);
+    if (!voucher.clean) fail('the home receipt is cut under CUT HERE', `/${locale}: cut at row ${voucher.cut}`);
+
+    await page.goto(`${BASE}/${locale}poetry-voucher/`, {waitUntil: 'load'});
+    await page.addStyleTag({content: '*{content-visibility:visible!important}'});
+    await page.evaluate(() => document.fonts.ready);
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    if (screens > VOUCHER_SCREENS(locale)) fail('the voucher project is read in eleven screens', `/${locale}poetry-voucher/: ${screens.toFixed(1)}`);
+    for (const width of [1728, 1280, 1100, 900, 390, 320]) {
+      await page.setViewportSize({width, height: 900});
+      await twoFrames(page);
+      const broken = await page.evaluate(() => [...document.querySelectorAll('.pv-price')].filter(price => {
+        const words = document.createRange();
+        words.selectNode(price.lastChild);
+        return words.getClientRects().length > 1 || words.getBoundingClientRect().right > price.parentElement.getBoundingClientRect().right + 1;
+      }).length);
+      if (broken) fail('a price keeps to one line', `/${locale}poetry-voucher/ @ ${width}`);
+    }
+    await page.context().close();
+  }));
 
   // Tables: whole on wide screens; on phones they scroll and show that they do.
   for (const locale of LOCALES) for (const slug of ['hogg-auteur', 'final-e-history']) {
@@ -259,4 +330,4 @@ if (failures.size) {
   console.error(`layoutcheck: ok=0 code=3 reason=rules ${failures.size} fail`);
   process.exit(3);
 }
-console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables, the First Love page weight, the home page fonts, the navigation without them and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);
+console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, the home page's first screen and its receipt, essay tables, the First Love page weight, the home page fonts, the navigation without them and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);

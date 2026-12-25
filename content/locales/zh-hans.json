@@ -64,18 +64,15 @@
       "material": {
         "type": "研究 · 遥感 · 政治经济学",
         "title": "虚拟制作的物质足迹",
-        "description": "一项仍在进行的研究，空间部分已完成：以 Shepperton Studios 扩建为对象，把低碳叙事与地表覆盖变化、热环境证据及规划记录逐一对照。",
-        "proof_green": "绿带用地转换",
-        "proof_ndvi": "NDVI 双重差分",
-        "proof_s106": "S106 生态贡献款",
+        "description": "Shepperton Studios 的扩建占去约 39 公顷绿带。植被锐减，白天地表升温，规划协议没有要求任何生态贡献。这些都不是虚拟制作独有的：任何一块绿带铺到这个密度，结果都差不多。研究追问的，是围绕它讲的那套低碳叙事。",
         "evidence_spatial": "空间足迹",
-        "evidence_spatial_note": "OSM 拓扑 + 不透水面制图",
+        "evidence_spatial_note": "绿带转为建设用地约 39 公顷，OSM 拓扑 + 不透水面制图",
         "evidence_spatial_alt": "Shepperton Studios 扩建范围的空间热图",
         "evidence_vegetation": "植被",
-        "evidence_vegetation_note": "ΔNDVI 结构转变 −0.365",
+        "evidence_vegetation_note": "NDVI 双重差分 −0.365",
         "evidence_vegetation_alt": "比较 Shepperton 扩建前后植被状况的 NDVI 图表",
         "evidence_thermal": "独立传感器",
-        "evidence_thermal_note": "日间 ΔT +0.72 °C · HAC p=0.0062",
+        "evidence_thermal_note": "日间 ΔT +0.72 °C，HAC p=0.0062",
         "evidence_thermal_alt": "显示独立日间热环境比较的 ECOSTRESS 图表"
       },
       "scoperail": {

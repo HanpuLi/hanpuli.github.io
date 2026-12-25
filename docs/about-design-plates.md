@@ -1,8 +1,9 @@
 # Measured About plates — 24 September 2026
 
 Replaces the abstract box diagrams and the Courier receipt imitation with
-current-renderer specimens and measured page anatomy. The older project
-specimen at the top of its essay remains separately dated and unchanged.
+current-renderer specimens and measured page anatomy. Since December 2026 the
+plates stand after the text on both pages, as the last entry of each contents
+list, and the older project specimen is no longer shown.
 
 - Site: the actual research entry in seven languages, measured at 1440 and
   390 CSS px. The parent grid supplies inherited subgrid track sizes; they
