@@ -64,7 +64,7 @@
       "material": {
         "type": "research · remote sensing · political economy",
         "title": "The Material Footprint of Virtual Production",
-        "description": "The Shepperton Studios expansion took about 39 hectares of green belt. Vegetation collapsed, the ground warmed by day, and the planning agreement asked for no ecological contribution. None of this is specific to virtual production; any green-belt site paved to that density would look much the same. What the study pursues is the low-carbon story told about it.",
+        "description": "The Shepperton Studios expansion took about 39 hectares of green belt. Vegetation collapsed, the ground warmed by day, and the planning agreement asked for no ecological contribution. None of this is specific to virtual production; any green-belt site paved to that density would look much the same. The spatial phase is complete; the study now turns to the low-carbon story told about the expansion.",
         "evidence_spatial": "spatial footprint",
         "evidence_spatial_note": "about 39 ha of green belt, OSM topology + impervious-surface mapping",
         "evidence_spatial_alt": "Spatial heatmap of the Shepperton Studios expansion footprint",

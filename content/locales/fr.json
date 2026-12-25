@@ -63,7 +63,7 @@
       "material": {
         "type": "recherche · télédétection · économie politique",
         "title": "L’empreinte matérielle de la production virtuelle",
-        "description": "L’agrandissement des Shepperton Studios a pris environ 39 hectares de ceinture verte. La végétation s’est effondrée, le sol s’est réchauffé le jour, et l’accord d’urbanisme n’a exigé aucune contribution écologique. Rien de tout cela n’est propre à la production virtuelle ; tout terrain de ceinture verte imperméabilisé à cette densité donnerait à peu près le même résultat. Ce que l’étude poursuit, c’est le récit bas carbone qu’on en fait.",
+        "description": "L’agrandissement des Shepperton Studios a pris environ 39 hectares de ceinture verte. La végétation s’est effondrée, le sol s’est réchauffé le jour, et l’accord d’urbanisme n’a exigé aucune contribution écologique. Rien de tout cela n’est propre à la production virtuelle ; tout terrain de ceinture verte imperméabilisé à cette densité donnerait à peu près le même résultat. La phase spatiale est achevée ; l’étude se tourne maintenant vers le récit bas carbone que l’on fait de cet agrandissement.",
         "evidence_spatial": "empreinte spatiale",
         "evidence_spatial_note": "environ 39 ha de ceinture verte, topologie OSM + cartographie des surfaces imperméables",
         "evidence_vegetation": "végétation",

@@ -64,7 +64,7 @@
       "material": {
         "type": "研究 · 遥感 · 政治经济学",
         "title": "虚拟制作的物质足迹",
-        "description": "Shepperton Studios 的扩建占去约 39 公顷绿带。植被锐减，白天地表升温，规划协议没有要求任何生态贡献。这些都不是虚拟制作独有的：任何一块绿带铺到这个密度，结果都差不多。研究追问的，是围绕它讲的那套低碳叙事。",
+        "description": "Shepperton Studios 的扩建占去约 39 公顷绿带。植被锐减，白天地表升温，规划协议没有要求任何生态贡献。这些都不是虚拟制作独有的：任何一块绿带铺到这个密度，结果都差不多。空间部分已完成，接下来追问的，是围绕这次扩建讲的那套低碳叙事。",
         "evidence_spatial": "空间足迹",
         "evidence_spatial_note": "绿带转为建设用地约 39 公顷，OSM 拓扑 + 不透水面制图",
         "evidence_spatial_alt": "Shepperton Studios 扩建范围的空间热图",

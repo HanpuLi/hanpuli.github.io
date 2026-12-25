@@ -65,7 +65,7 @@
         mark.dataset.regionalFootnoteMark = "";
         mark.setAttribute("aria-hidden", "true");
         mark.textContent = "*";
-        lede.append(mark);
+        (lede.querySelector(".z-sent:last-of-type") || lede).append(mark);
       }
       const holder = document.querySelector(".z-hero .z-s3");
       if (holder && !document.querySelector("[data-regional-footnote]")) {

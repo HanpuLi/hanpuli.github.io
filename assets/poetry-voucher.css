@@ -258,7 +258,7 @@ html[data-reading-simple] .pv-prints figure{max-inline-size:20rem;margin-block-e
 .pv-draft-lines{grid-column:1/-1;margin-block-end:calc(var(--u) * 1.2);font-size:var(--z-body);line-height:var(--z-body-lh)}
 .voucher-project .pv-notes .pv-draft-lines p{margin:0;color:var(--ink);line-height:inherit}
 .voucher-project .pv-notes .pv-draft-lines p + p{margin-block-start:calc(var(--u) * .7)}
-.pv-count{display:grid;grid-template-columns:repeat(3,max-content);column-gap:var(--u);margin:0;font-size:var(--z-small);line-height:calc(var(--t) * 1.05);font-variant-numeric:lining-nums tabular-nums}
+.pv-count{display:grid;grid-template-columns:minmax(min-content,max-content) repeat(2,max-content);column-gap:var(--u);margin:0;font-size:var(--z-small);line-height:calc(var(--t) * 1.05);font-variant-numeric:lining-nums tabular-nums}
 .pv-count > div{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .pv-count dd{margin:0;text-align:end}
 .pv-count dd:nth-child(2){color:var(--muted)}
