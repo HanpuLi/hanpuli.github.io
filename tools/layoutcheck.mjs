@@ -388,8 +388,9 @@ try {
     }
     await page.context().close();
   }));
-  // The shop draws its samples in the small pixel faces, and nothing the reader sees moves while the
-  // catalogue and the type are on their way: in German, whose labels are the longest, as in Chinese.
+  // The list is type and needs none of the paper's faces; a product draws its paper in the small ones; and
+  // nothing the reader sees moves while the catalogue and the type are on their way: in German, whose labels
+  // are the longest, as in Chinese.
   const visits = [];
   for (const locale of ['en', 'de', 'ja', 'zh-Hant']) for (const width of [1440, 820, 390]) visits.push(['shop.html?', locale, width], ['edition.html?work=jia-yi-b3-text&', locale, width]);
   await Promise.all(Array.from({length: 4}, async () => {
@@ -402,20 +403,32 @@ try {
       await page.route(/editions\.json|woff2/, async route => { await sleep(/json/.test(route.request().url()) ? 900 : 400); await route.continue(); });
       await page.addInitScript(() => {
         window.shifted = 0;
-        new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifted += entry.value; }).observe({type: 'layout-shift', buffered: true});
+        window.moved = [];
+        const place = box => `${Math.round(box.width)}×${Math.round(box.height)} at ${Math.round(box.x)},${Math.round(box.y)}`;
+        const called = node => { const part = node?.nodeType === 3 ? node.parentElement : node; return part ? `${part.localName}${part.className && '.' + part.className} “${part.textContent.trim().slice(0, 12)}”` : 'something gone'; };
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+            window.shifted += entry.value;
+            for (const {node, previousRect, currentRect} of entry.sources) window.moved.push(`${called(node)} ${place(previousRect)} → ${place(currentRect)}, ${Math.round(entry.startTime)} ms`);
+          }
+        }).observe({type: 'layout-shift', buffered: true});
       });
       await page.goto(`${BASE}/poetry-voucher/${path}lang=${locale}`, {waitUntil: 'load'});
-      await page.waitForFunction(selector => {
-        const drawn = [...document.querySelectorAll(selector)];
-        return drawn.length && drawn.every(img => !img.hidden && img.src.startsWith('data:'));
-      }, path.startsWith('shop') ? '.collection-sample' : '#voucher-hero-image');
+      const listed = path.startsWith('shop');
+      await page.waitForFunction(([listed, locale]) => {
+        if (listed) return window.poetryShop && document.querySelector('[data-price-list]')?.dataset.priceList === locale;
+        const img = document.querySelector('#voucher-hero-image');
+        return !img.hidden && img.src.startsWith('data:');
+      }, [listed, locale]);
+      await page.evaluate(() => document.fonts.ready);
+      await sleep(listed ? 700 : 0);
       await twoFrames(page);
-      const shift = await page.evaluate(() => window.shifted);
+      const [shift, moved] = await page.evaluate(() => [window.shifted, window.moved]);
       let kb = 0;
-      const whole = [...fonts.keys()].filter(name => /^fusion-pixel-12px-(latin|ja|zh-hans|zh-hk)\.woff2$/.test(name));
+      const whole = [...fonts.keys()].filter(name => listed ? /^fusion/.test(name) : /^fusion-pixel-12px-(latin|ja|zh-hans|zh-hk)\.woff2$/.test(name));
       for (const size of fonts.values()) kb += await size;
       if (whole.length || (locale === 'en' && kb > SHOP_FONT_KB)) fail('the shop loads only the faces it prints with', `${where}: ${Math.round(kb)} KB (${[...fonts.keys()].join(', ')})`);
-      if (shift > SHOP_SHIFT) fail('the shop holds still while it loads', `${where}: layout shift ${shift.toFixed(3)}`);
+      if (shift > SHOP_SHIFT) fail('the shop holds still while it loads', `${where}: layout shift ${shift.toFixed(3)}\n        ${moved.slice(0, 8).join('\n        ')}`);
       await page.context().close();
     }
   }));

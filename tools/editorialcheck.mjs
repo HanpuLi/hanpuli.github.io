@@ -304,25 +304,14 @@ try {
   await ciPage.locator('[data-reading-pref="sans"]').check();
   await ciPage.goto(base + '/poetry-voucher/', { waitUntil: 'load' });
   const overviewSansCorrection = await ciPage.locator('.pv-heading h1 em').evaluate((element) => getComputedStyle(element).insetInlineStart);
-  await ciPage.goto(base + '/poetry-voucher/shop.html?lang=en', { waitUntil: 'load' });
-  const shopSansCorrection = await ciPage.locator('.shop-title-italic').evaluate((element) => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
-  if (parseFloat(overviewSansCorrection) !== 0 || shopSansCorrection !== 0) {
-    failures.push(`Voucher optical correction should switch off in sans mode: overview=${overviewSansCorrection}, shop=${shopSansCorrection}px`);
+  if (parseFloat(overviewSansCorrection) !== 0) {
+    failures.push(`Voucher optical correction should switch off in sans mode: overview=${overviewSansCorrection}`);
   }
   await ciContext.close();
 
-  await open(page, '/poetry-voucher/shop.html?lang=en', 1440);
-  const shopItalicCorrection = await page.locator('.shop-title-italic').evaluate((element) => ({
-    transformX: new DOMMatrixReadOnly(getComputedStyle(element).transform).m41,
-    size: parseFloat(getComputedStyle(element).fontSize),
-  }));
-  if (Math.abs(shopItalicCorrection.transformX / shopItalicCorrection.size + .137) > .002) {
-    failures.push(`Shop Voucher italic optical correction: ${JSON.stringify(shopItalicCorrection)}`);
-  }
-
   for (const path of ['/poetry-voucher/', '/poetry-voucher/shop.html?lang=en']) {
     await open(page, path, 1440);
-    for (const selector of ['.pv-cta', '.pv-text-link', '.shop-enter']) {
+    for (const selector of ['.pv-cta', '.pv-text-link', '.shop-line']) {
       const link = page.locator(selector).first();
       if (await link.count()) {
         const decoration = await link.evaluate((element) => getComputedStyle(element).textDecorationLine);

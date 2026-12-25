@@ -23,6 +23,7 @@ from poetry_library import Library, materialize as materialize_poetry
 from poetry_pages import Pages as PoetryPages
 from poetry_kunten import Kunten
 from poetry_kunten_manuscript import main as verify_kunten_manuscripts
+import shop_pages
 import zi_layout as ZI
 from home_zi import HomeZi, ratio_css
 
@@ -250,6 +251,15 @@ def photography_note_html(locale_id: str, note: str) -> str:
     return rendered
 
 
+def portfolio_href(locale_id: str, key: str, anchor: str, home_page: bool = False) -> str:
+    home = page_path(locale_id, "index")
+    if key == "ci":
+        return "#ci" if home_page else POETRY.path("", locale_id)
+    if key == "photo":
+        return "#photo" if home_page else page_path(locale_id, "photographs")
+    return f"#{anchor}" if home_page else f"{home}#{anchor}"
+
+
 def portfolio_nav_html(
     locale_id: str,
     locale: dict[str, Any],
@@ -257,20 +267,9 @@ def portfolio_nav_html(
     current: str | None = None,
     home_page: bool = False,
 ) -> str:
-    home = page_path(locale_id, "index")
-    rows = []
-    for _number, key, anchor in PORTFOLIO_NAV_ITEMS:
-        label = locale["common"]["nav"][key]
-        if key == "ci":
-            href = "#ci" if home_page else POETRY.path("", locale_id)
-        elif key == "photo":
-            href = "#photo" if home_page else page_path(locale_id, "photographs")
-        elif key == "other":
-            href = "#other-work" if home_page else f"{home}#other-work"
-        else:
-            href = f"#{anchor}" if home_page else f"{home}#{anchor}"
-        rows.append(ZI.nav_item(key, label, locale_id, href, key == current))
-    return "\n      ".join(rows)
+    return "\n      ".join(
+        ZI.nav_item(key, locale["common"]["nav"][key], locale_id, portfolio_href(locale_id, key, anchor, home_page), key == current)
+        for _number, key, anchor in PORTFOLIO_NAV_ITEMS)
 
 
 def asset_prefix(locale_id: str) -> str:
@@ -815,6 +814,39 @@ def reading_tools(locale: dict[str, Any], *, inert: bool = False, locale_id: str
         '  </details>\n'
         f'</{container}>'
     )
+
+
+def shop_documents() -> dict[str, str]:
+    """The shop's three pages, cut from one template, and the two files written for them. Every language is on
+    the same address: i18n.js puts the words of site-labels.js and shop-copy.js into the page."""
+    works = json.loads((CONTENT / "poetry-voucher-app/editions.json").read_text(encoding="utf-8"))["works"]
+    locales = {lid: load_locale(lid) for lid in LANG_BY_ID}
+    places = {lid: {
+        **{key: portfolio_href(lid, key, anchor) for _number, key, anchor in PORTFOLIO_NAV_ITEMS},
+        "home": page_path(lid, "index"), "project": page_path(lid, "poetry-voucher"), "title": POETRY_VOUCHER[lid]["title"],
+        "foot": [[POETRY_VOUCHER[lid]["read"], POETRY.path("", lid)], [CONTEXTS[lid]["link_label"], page_path(lid, "contexts")],
+                 [ABOUT_SITE[lid]["footer_link"], page_path(lid, "about")]],
+    } for lid in LANG_BY_ID}
+    written, waiting = shop_pages.front(POETRY, works, POETRY_VOUCHER, {lid: place["project"] for lid, place in places.items()})
+    languages = "\n      ".join(
+        f'<a href="?lang={shop_pages.SHOP_LANGS[language["id"]]}" data-locale="{shop_pages.SHOP_LANGS[language["id"]]}" lang="{language["html_lang"]}" '
+        f'aria-label="{html.escape(language["label"], quote=True)}" title="{html.escape(language["label"], quote=True)}">'
+        f'<span class="language-short" aria-hidden="true">{html.escape(language["short"])}</span></a>' for language in LANGUAGES)
+    foot = '<span aria-hidden="true"> · </span>'.join(f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' for label, href in places["zh"]["foot"])
+    values = {"ICON_LINKS": icon_links().rstrip("\n"), "READING_TOOLS": reading_tools(locales["zh"], locale_id="zh"),
+              "BRAND": ZI.brand(places["zh"]["home"], IDENTITY["primary_name"], IDENTITY["chinese_name"]),
+              "PORTFOLIO_NAV": portfolio_nav_html("zh", locales["zh"]), "SHOP_LANGUAGES": languages,
+              "SHOP_LIST": written, "SHOP_LISTS": waiting, "SHOP_FOOT": foot}
+    template = (TEMPLATES / "poetry-voucher-shop.html").read_text(encoding="utf-8")
+    documents = {"site-labels.js": shop_pages.labels(POETRY, works, locales, POETRY_VOUCHER, places), "paper-fonts.css": shop_pages.paper_fonts()}
+    for page, main, heading in (("shop", "shop", "h2"), ("edition", "product-editor", "h1"), ("order", "order-section", "h2")):
+        text = re.sub(r"\{\{#([a-z ]+)\}\}\n(.*?)\{\{/\1\}\}\n", lambda match: match[2] if page in match[1].split() else "", template, flags=re.S)
+        for key, value in {**values, "PAGE": page, "MAIN": main, "HEADING": heading}.items():
+            text = text.replace("{{" + key + "}}", value)
+        if "{{" in text:
+            raise BuildError(f"shop template: {text[text.index('{{'):][:40]} has nothing to stand for it")
+        documents[f"{page}.html"] = text
+    return documents
 
 
 def notfound_locale_template(locale_id: str) -> str:
@@ -1503,68 +1535,13 @@ def build(check: bool = False) -> list[Path]:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8")
 
-    app_sources = [(TEMPLATES / 'poetry-voucher-retired.html', ROOT / 'poetry-voucher' / 'make.html'),
-                   (TEMPLATES / 'poetry-voucher-shop.html', ROOT / 'poetry-voucher' / 'shop.html'),
-                   (TEMPLATES / 'poetry-voucher-shop.html', ROOT / 'poetry-voucher' / 'order.html'),
-                   (TEMPLATES / 'poetry-voucher-shop.html', ROOT / 'poetry-voucher' / 'edition.html')]
     # Explicit public bundle: never sweep private printer files into the output.
+    app_sources = [(TEMPLATES / 'poetry-voucher-retired.html', ROOT / 'poetry-voucher' / 'make.html')]
     app_sources += [(CONTENT / 'poetry-voucher-app' / name, ROOT / 'poetry-voucher' / name)
                     for name in ('gallery.js', 'i18n.js', 'editions.json', 'studio.css', 'shop.js', 'shop-copy.js', 'shop.css', 'accessibility.css', 'order-reading.js', 'order-core.js', 'h10-print.js', 'retired-studio.js')]
-    for source, target in app_sources:
-        data = source.read_bytes()
-        if target.name == 'shop.html':
-            works = json.loads((CONTENT / 'poetry-voucher-app/editions.json').read_text(encoding='utf-8'))['works']
-            empty, spaces = b'aria-labelledby="catalogue-heading"></nav>', b'<span class="collection-space"></span>' * len({work['shelf'] for work in works})
-            if data.count(empty) != 1:
-                raise BuildError('shop template: the collection picker changed')
-            data = data.replace(empty, empty.replace(b'</nav>', spaces + b'</nav>'))
-        if target.name == 'order.html':
-            data = data.replace(b'data-page="shop"', b'data-page="order"').replace(b'<div id="shop-front">', b'<div id="shop-front" hidden>').replace(b'aria-labelledby="order-heading" hidden', b'aria-labelledby="order-heading"').replace(b'/poetry-voucher/shop.html">\n<link rel="stylesheet"', b'/poetry-voucher/order.html">\n<link rel="stylesheet"')
-        if target.name == 'edition.html':
-            # A separate, addressable product document, not a dialog mounted over Shop.
-            # Reuse the author-edition controls and printer renderer without duplicating
-            # 19 KB of translated markup or creating a second checkout implementation.
-            def swap_once(old: bytes, new: bytes):
-                nonlocal data
-                if data.count(old) != 1:
-                    raise ValueError(f'Edition source template changed: {old!r}')
-                data = data.replace(old, new, 1)
-            swap_once(b'class="shop-page" data-page="shop"', b'class="shop-page edition-page" data-page="edition"')
-            swap_once(b'<a class="skip" href="#shop">', b'<a class="skip" href="#product-editor">')
-            swap_once(b'/poetry-voucher/shop.html">\n<link rel="stylesheet"', b'/poetry-voucher/edition.html">\n<link rel="stylesheet"')
-            swap_once(b'<main id="shop" tabindex="-1">', b'<div id="shop" hidden>')
-            swap_once(b'</main>\n<dialog id="product-editor" aria-labelledby="editor-heading"><button class="dialog-close" type="button" data-close="product-editor" data-shop="close">Close</button>',
-                      b'</div>\n<main id="product-editor" aria-labelledby="edition-product-title" tabindex="-1"><nav class="edition-breadcrumb" data-shop-label="productNav" aria-label="Product"><a id="edition-back" href="shop.html">&larr; Poetry Voucher</a></nav><header class="edition-lead"><p class="eyebrow" id="edition-collection">Poetry Voucher</p><h1 id="edition-product-title">Poetry Voucher</h1><p id="edition-preface" class="edition-preface" hidden></p><p id="edition-from" class="edition-from"></p><p id="edition-editing" class="edition-editing" data-shop="editingNotice" hidden>Editing an edition in your bag</p></header>')
-            swap_once(b'</div></dialog>\n<dialog id="bag-dialog"', b'</div></main>\n<dialog id="bag-dialog"')
-            # The first product view is the poem itself, not a squeezed two-column
-            # receipt. Receipt, full strip and text remain selectable on demand.
-            swap_once("<div class=\"view-switch\" role=\"group\" aria-label=\"預覽方式\">".encode("utf-8"),
-                      "<div class=\"view-switch\" role=\"group\" aria-label=\"預覽方式\"><button type=\"button\" data-view=\"voucher\" aria-pressed=\"true\" data-shop=\"viewVoucher\">Poetry voucher</button>".encode("utf-8"))
-            swap_once(b'<button type="button" data-view="pair" aria-pressed="true"',
-                      b'<button type="button" data-view="pair" aria-pressed="false"')
-            # Proofs flow at their natural length, so they are not scroll regions
-            # and need neither tabindex nor a second label beside the image alt.
-            swap_once(b'<div id="pair-view" class="proof-desk">',
-                      b'<div id="voucher-view" class="proof-desk single"><figure><div class="paper"><img id="voucher-hero-image" src="sample-voucher.png" alt="Poetry voucher" hidden></div></figure><button id="voucher-expand" class="voucher-expand" type="button" aria-expanded="false" data-shop="viewWhole">View the whole voucher</button></div><div id="pair-view" class="proof-desk" hidden>')
-            swap_once(b'<strong id="editor-price"></strong>',
-                      b'<strong id="editor-price"></strong><span id="edition-summary" class="edition-summary"></span>')
-            # Sequence numbers belong to the catalogue / bag / till / order flow.
-            # The product page has a single step, so it carries no number at all.
-            swap_once(b'<legend><span aria-hidden="true">02</span> <span data-shop="stageLayout">', b'<legend><span data-shop="stageLayout">')
-            swap_once(b'<h2><span aria-hidden="true">03</span> ', b'<h2>')
-            # Reading and tab order follow the visual order: proof first, then choices.
-            proof_start = data.index(b'<section class="proof-area"')
-            proof_end = data.index(b'\n  </div>\n</div><p id="editor-status"', proof_start)
-            proof = data[proof_start:proof_end]
-            data = data[:data.rindex(b'\n', 0, proof_start)] + data[proof_end:]
-            swap_once(b'<section class="controls"', proof + b'\n    <section class="controls"')
-            # Choices come first on the product page; reading the whole poem follows them.
-            reading_start = data.index(b'<details id="shop-reading"')
-            reading_end = data.index(b'<label for="title">', reading_start)
-            reading = data[reading_start:reading_end]
-            data = data[:reading_start] + data[reading_end:]
-            swap_once(b'<details class="receipt-details">', reading + b'<details class="receipt-details">')
-            # The page has one main landmark and keeps its bag / checkout dialogs.
+    app_files = {target: source.read_bytes() for source, target in app_sources}
+    app_files.update({ROOT / 'poetry-voucher' / name: text.encode('utf-8') for name, text in shop_documents().items()})
+    for target, data in app_files.items():
         if not target.exists() or target.read_bytes() != data:
             changed.append(target)
             if not check:
