@@ -578,7 +578,7 @@
     for(const block of blocks)block.hidden=false;
     laidOutAt=innerWidth;if(scrollY!==top)scrollTo({top,behavior:'instant'});
   };
-  const faceAnew=()=>{uprightFace();layAnew();};
+  const faceAnew=()=>{awaitFace();layAnew();};
   addEventListener('resize',()=>{if(innerWidth!==laidOutAt)layAnew();});
   document.addEventListener('change',event=>{if(event.target.closest?.('[data-reading-pref]'))faceAnew();});
   document.addEventListener('click',event=>{if(event.target.closest?.('[data-reading-reset]'))faceAnew();});
