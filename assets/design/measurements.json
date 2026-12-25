@@ -1818,12 +1818,12 @@
     "assets/fonts/shippori-mincho-subset.woff2": "a968cc14e6b2132f2e1333deafcc5cbefaacec8d9fe5fdf45757666c3166f6dc",
     "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
     "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-    "index.html": "a3a8eeae8eb88bc584dcc714a30a676dc34bf88c31a9eff3c2b350b6eee6d4ca",
-    "zh/index.html": "bdf521b5a8ab3b5d99bc43aaebdcc53296d5f8b8660a91c4b7cccc6a7f7fac4d",
-    "zh-hans/index.html": "845b50bf9533bbc9a6355b126f1aa62232ad6cbc6cecce185bbd5ba3d9f001be",
-    "ja/index.html": "775c69bf38ac403c9d4a3838748c1520110dc67c370ba57f416246dd4f516fe2",
-    "de/index.html": "9472e92d5c88da3ba74b3306315ad414904fe1da8fe26e44f6cc96e5119d989c",
-    "fr/index.html": "5fadbad6a0493dd42155e1bb1f53694a8f9a2124a0093e4bf7065c9e7baba1be",
-    "ru/index.html": "714b3c788fd1472790211259d82040ffe59ac9d54dc1d7be2a5242d1afabd525"
+    "index.html": "e8ef3d46eba8468c01352bc1ec073f1315cdb3ca59e7b36b94b155ed474068c9",
+    "zh/index.html": "bd9219798ec7531fe4579352e4df6f6a51e16b33bfc540379fc01d600f288d6f",
+    "zh-hans/index.html": "7aff5b91fd5c0dfd87afb87cc5546c2decba7e25ba5c92d79a6619a769011bfe",
+    "ja/index.html": "842fce9032aa6ec28e81b4820f7fd5e1a1de5645ce6f136295476aa8a8e7c8b8",
+    "de/index.html": "de3613c03905efd8afd123d4d7623fe3917b4953c64273915a10f883e64d8a73",
+    "fr/index.html": "46e18b78d680a1912a1dab7ddd5e624987c9de20727afb488d5faa0a239a1c61",
+    "ru/index.html": "f9023e863e68edff170a74175632bc9a281c1ac604ed2d95e5d8c2b1afc383a3"
   }
 }
