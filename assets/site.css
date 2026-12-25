@@ -5598,10 +5598,11 @@ figcaption {
   display: inline-block;
   vertical-align: top;
 }
-/* The longer German sentence is a hair wider than its column at the common size. */
+/* The German and French sentences are as long as their column at the common size. Smaller, they fit with room for
+   the systems that round each letter to a whole pixel and so set a line up to a tenth wider. */
 @media (min-width: 900px) {
-  .locale-de .z-lede {
-    font-size: calc(var(--t) * 1.45);
+  :is(.locale-de, .locale-fr) .z-lede {
+    font-size: calc(var(--t) * 1.3);
   }
 }
 /* Just above 900 px the column is narrower than a sentence: smaller type, so that four lines clear what follows. */

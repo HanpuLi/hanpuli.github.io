@@ -215,13 +215,15 @@ try {
           const words = document.createRange();
           words.setStart(texts.currentNode, sentence.index);
           words.setEnd(texts.currentNode, sentence.index + sentence[0].length);
-          sentences.push([sentence[0], [...new Set([...words.getClientRects()].map(box => Math.round(box.top)))]]);
+          sentences.push([sentence[0], [...new Set([...words.getClientRects()].map(box => Math.round(box.top)))], words.getBoundingClientRect().width]);
         }
-        return {sentences, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
+        return {sentences, column: document.querySelector('.z-hero .z-lede').getBoundingClientRect().width, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
       });
       const split = line.sentences.length > 1 ? line.sentences.filter(([, lines]) => lines.length > 1) : [];
       // From 900 to 959 px the column beside the photograph is narrower than any sentence.
       if (width !== 900 && split.length) fail('the opening line breaks between its sentences', `/${locale} @ ${width}: ${split.map(([words]) => words).join(' ')}`);
+      const spare = line.column / Math.max(...line.sentences.map(([, , size]) => size)) - 1;
+      if (width >= 1000 && line.sentences.length > 1 && !split.length && spare < 0.04) fail('the opening line has room to spare', `/${locale} @ ${width}: ${(spare * 100).toFixed(1)}%`);
       const above = line.photograph - line.sentences[0][1][0];
       if (width >= 900 && Math.abs(above) > 24) fail('the opening line stands level with the photograph', `/${locale} @ ${width}: ${Math.round(above)}px above its top`);
     }
