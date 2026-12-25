@@ -20,7 +20,7 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
 const NAME_GAP = 14;
 const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
-const SCROLLBAR = 17; // the widest classic scrollbar; Linux draws one of 15 here, macOS none
+const SCROLLBAR = 17; // the widest classic scrollbar; Linux keeps 15 px for one here, macOS nothing
 const FIRST_LOVE_KB = 200;
 const FOLD = 664; // what Safari shows of an iPhone's 844 before the reader scrolls
 const TARGET = 24; // the least side of something to press
@@ -217,7 +217,8 @@ try {
           words.setEnd(texts.currentNode, sentence.index + sentence[0].length);
           sentences.push([sentence[0], [...new Set([...words.getClientRects()].map(box => Math.round(box.top)))], words.getBoundingClientRect().width]);
         }
-        return {sentences, bar: innerWidth - document.documentElement.clientWidth, column: document.querySelector('.z-hero .z-lede').getBoundingClientRect().width, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
+        // A gutter that is kept without a bar in it does not count in clientWidth.
+        return {sentences, bar: innerWidth - document.documentElement.getBoundingClientRect().width, column: document.querySelector('.z-hero .z-lede').getBoundingClientRect().width, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
       });
       const split = line.sentences.length > 1 ? line.sentences.filter(([, lines]) => lines.length > 1) : [];
       // From 900 to 959 px the column beside the photograph is narrower than any sentence.
