@@ -1087,8 +1087,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-02ddc3901cbc8b2b",
-        "renderer_sha256": "02ddc3901cbc8b2b545ea0c1d8af49927b197e40182a2b0c49e1aadd9fecc381",
+        "renderer": "pv-render-b02a6757ac52d78f",
+        "renderer_sha256": "b02a6757ac52d78f90ccca3ef496611f0e7ef7f1ca2f2f1c549b842d772a137a",
         "catalogue_sha256": "7774666403af5b4fa1f7fdbc5d17bbf909bc6cbfec0e406729c5e88ceae86b66",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1120,16 +1120,16 @@
           "assets/fonts/shippori-mincho-subset.woff2": "5f2baa89b5a05dcf29a75336b9e0c3fbf216bfcdc6ab2e67a336ce13afffec20",
           "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
           "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-          "content/poetry-voucher-app/gallery.js": "fb6ec4840b78ea1f3503399e59ff799fbc6be55a61983ac89cdafd88895f8d06",
+          "content/poetry-voucher-app/gallery.js": "97c369c3c6ed7cfd209675c4cd229962eabf22bc0fc8dce9b52abdd8a6abbc4e",
           "content/poetry-voucher-app/h10-print.js": "0608cb1d261f9444b5e19b4f397477ee4a15c8bdc3644cd249f7d47acde94f79",
           "content/poetry-voucher-app/i18n.js": "4b6d09a07821f2cefe3b3ba0b151802bdc75487d41f0fe7ffb3dafb88ec12c49",
           "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
           "content/poetry-voucher-app/order-reading.js": "bad98af82024d515e66ac811c7a5c1f5c17c0f2c88347e4e076668238fbea186",
-          "content/poetry-voucher-app/shop-copy.js": "aba6120a823d9e8bf7c95cae87ee4a2dad989b74808786262c39e14601434c16",
-          "content/poetry-voucher-app/shop.css": "4f99ae3ede1e3c27f8d9f0247f49cea650ea386c83d2fcf5f147718c75e638cc",
-          "content/poetry-voucher-app/shop.js": "b5e519ab89db1bba7efb4d3564f61c6e4c3de9fde05a329061cb599055cd5a1b",
+          "content/poetry-voucher-app/shop-copy.js": "7a0a81f29bf8e9d3cf6daf8a4b40585de1628568013e519195647acc98774db2",
+          "content/poetry-voucher-app/shop.css": "093ed2c12afa3c7939bde3a726a9e358b7a5d5c8273d4d8a94507f629426a11a",
+          "content/poetry-voucher-app/shop.js": "07531ee59e6ed1b0dc9b7361ab49f6a3e4b873135f7260525db50fc45b4738ed",
           "content/poetry-voucher-app/studio.css": "556475ebcec010b8de8733dc6cfa9c1ea004ead62744ae55522acee7f673b0d2",
-          "templates/poetry-voucher-shop.html": "7caa8d8da697f700b91512482ea6419343c444ce6cc7c9da5f41f2404ebfc69d"
+          "templates/poetry-voucher-shop.html": "81e3728c33f6fb991cf4ffc0a886a3d9c85d3fb089152219eb0d51476d826ce3"
         },
         "textSnapshotSha256": "f6e24f6ce9a034b4c44080f5784966afce008f97fafb74f9fa76617b3ab148b8"
       },
@@ -1778,9 +1778,9 @@
     "totalY": 462
   },
   "inputs": {
-    "assets/site.css": "9eaebf84372e3a22d436e04425ee6b38256e84e6c24d15e813b65f442f48ffb6",
-    "content/poetry-voucher-app/gallery.js": "fb6ec4840b78ea1f3503399e59ff799fbc6be55a61983ac89cdafd88895f8d06",
-    "content/poetry-voucher-app/shop.js": "b5e519ab89db1bba7efb4d3564f61c6e4c3de9fde05a329061cb599055cd5a1b",
+    "assets/site.css": "bd484c2c10f026f0115331350ae4214afdf8e65e0221132997fd6f231d54f311",
+    "content/poetry-voucher-app/gallery.js": "97c369c3c6ed7cfd209675c4cd229962eabf22bc0fc8dce9b52abdd8a6abbc4e",
+    "content/poetry-voucher-app/shop.js": "07531ee59e6ed1b0dc9b7361ab49f6a3e4b873135f7260525db50fc45b4738ed",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
     "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
     "assets/fonts/cousine-cyrillic-400.woff2": "7fab714f77d035b9ce1e78083cda36ca6498569aa7f059bd887edb1c16ae9079",
