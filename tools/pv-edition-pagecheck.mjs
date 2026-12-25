@@ -45,10 +45,10 @@ try{
   assert(firstChoice<=844+200,`${lang}: first choice within ~1 screen on a phone (${Math.round(firstChoice)})`);
   assert(await page.locator('#edition-product-title').innerText());
   assert(await page.locator('#editor-price').innerText());
-  // On a laptop the whole transaction is on the first screen: name, sum, price, the way into the bag, and the paper.
+  // On a laptop the paper is on the first screen too; for the rest of it see the longest names, further down.
   await page.setViewportSize({width:1440,height:900});await page.evaluate(()=>scrollTo(0,0));
-  const first=await page.evaluate(()=>{const at=q=>document.querySelector(q).getBoundingClientRect(),paper=at('#voucher-view');return {below:['#edition-name','#edition-sum','#editor-price','#save-line'].filter(q=>at(q).bottom>innerHeight||at(q).top<0),paper:Math.min(paper.bottom,innerHeight)-Math.max(paper.top,0)};});
-  assert.deepEqual(first.below,[],`${lang}: on the first screen`);assert(first.paper>=500,`${lang}: the paper is on the first screen (${Math.round(first.paper)}px)`);
+  const paper=await page.evaluate(()=>{const {top,bottom}=document.querySelector('#voucher-view').getBoundingClientRect();return Math.min(bottom,innerHeight)-Math.max(top,0);});
+  assert(paper>=500,`${lang}: the paper is on the first screen (${Math.round(paper)}px)`);
   // The proof runs its natural length: the wheel over it scrolls the page, not a box inside it.
   const desk=await page.locator('#voucher-view').boundingBox();
   await page.mouse.move(desk.x+desk.width/2,Math.min(desk.y+desk.height/2,700));await page.mouse.wheel(0,400);
@@ -253,6 +253,34 @@ try{
   assert(shifted<=.02,`${where}: the page shifts by ${shifted.toFixed(3)}`);await page.context().close();
  }
  console.log('A Chinese face without height leaves the columns standing, and the button in them can be pressed');
+ // On a laptop the whole transaction is on the first screen: name, sum, price and the way into the bag, for the longest
+ // names and notes and for poems with several drafts as well. The space of a scrollbar is kept where the system does not
+ // take it, and the letters are set once as they are and once a little wider, as another system may set them.
+ const off=[];
+ await Promise.all(['en','zh-Hant','zh-Hans','ja','de','fr','ru'].map(async lang=>{
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),page=await context.newPage();
+  await page.goto(`${base}/poetry-voucher/shop.html?lang=${lang}`);await page.waitForFunction(()=>document.querySelector('.shop-line'));
+  const longest=await page.evaluate(()=>{
+   const names=Object.entries(SITE_LABELS[document.documentElement.dataset.uiLocale].names),by=part=>[...names].sort((a,b)=>b[1][part].length-a[1][part].length).slice(0,3).map(([id])=>id);
+   return [...new Set([...by(1),...by(2),...SHOP_DRAFTS.flat()])];
+  });
+  for(const work of longest){
+   await page.goto(`${base}/poetry-voucher/edition.html?lang=${lang}&work=${work}`,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('.it:not(.it-wait)')&&document.querySelector('#editor-price').textContent.trim());
+   for(const wider of [0,.3])for(const [width,height] of [[1280,800],[1440,900]]){
+    await page.setViewportSize({width,height});
+    const below=await page.evaluate(async wider=>{
+     const root=document.documentElement,sheet=new CSSStyleSheet();document.adoptedStyleSheets=[];
+     sheet.replaceSync(`html{padding-right:${Math.max(0,15-(innerWidth-root.getBoundingClientRect().width))}px}${wider?`*{letter-spacing:${wider}px!important}`:''}`);document.adoptedStyleSheets=[sheet];
+     await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));scrollTo(0,0);
+     return ['#edition-name','#edition-sum','#editor-price','#save-line'].flatMap(part=>{const {top,bottom}=document.querySelector(part).getBoundingClientRect();return top>=0&&bottom<=innerHeight-8?[]:[`${part} ends at ${Math.round(bottom)}`];});
+    },wider);
+    if(below.length)off.push(`${lang} ${work} ${width}×${height}${wider?` with letters ${wider}px wider`:''}: ${below.join(', ')}`);
+   }
+  }
+  await context.close();
+ }));
+ assert.equal(off.length,0,`not all on the first screen, ${off.length} times\n${off.slice(0,12).join('\n')}`);
+ console.log('Name, sum, price and the way into the bag are on the first screen of a laptop, for the longest names in seven languages');
  // The column of choices may stay beside the paper only while it fits the window. Otherwise its foot, where the way into
  // the bag is, would come into view only after all the paper has gone by.
  const behind=[];
@@ -268,16 +296,18 @@ try{
     await page.setViewportSize({width,height});
     const [need,shown]=await page.evaluate(async()=>{
      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-     const button=document.getElementById('save-line'),to=top=>scrollTo({top,behavior:'instant'});to(0);
-     const need=Math.max(0,Math.ceil(button.getBoundingClientRect().bottom-innerHeight));to(need+60);
-     const {top,bottom}=button.getBoundingClientRect();to(0);return [need,top>=0&&bottom<=innerHeight+1];
+     const root=document.documentElement,sheet=new CSSStyleSheet();document.adoptedStyleSheets=[];sheet.replaceSync(`html{padding-right:${Math.max(0,15-(innerWidth-root.getBoundingClientRect().width))}px}`);document.adoptedStyleSheets=[sheet];
+     await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+     const column=document.querySelector('.it-line'),to=top=>scrollTo({top,behavior:'instant'});to(0);
+     const need=Math.max(0,Math.ceil(column.getBoundingClientRect().bottom-innerHeight));to(need+60);
+     const {bottom}=column.getBoundingClientRect();to(0);return [need,bottom<=innerHeight+1];
     });
     if(!shown)behind.push(`${lang} ${width}×${height}${options.length?' with '+options.join(' '):''}: ${need} px down and still not on show`);
    }
   }
   await context.close();
  }));
- assert.equal(behind.length,0,`the way into the bag waits for the end of the paper in ${behind.length} windows\n${behind.slice(0,10).join('\n')}`);
- console.log('The way into the bag comes into view where it stands, in seven languages, with seven settings, in five windows');
+ assert.equal(behind.length,0,`the foot of the choices waits for the end of the paper in ${behind.length} windows\n${behind.slice(0,10).join('\n')}`);
+ console.log('The foot of the choices comes into view where it stands, in seven languages, with seven settings, in five windows');
  assert.deepEqual(errors,[],'JavaScript errors');
 }finally{await browser.close();server.kill();}
