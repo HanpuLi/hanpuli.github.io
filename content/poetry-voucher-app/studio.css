@@ -26,6 +26,12 @@
   font-style:normal;
   font-display:swap
 }
+/* Times drawn to the width of EB Garamond, so lines break in the same places until EB Garamond arrives. */
+@font-face{
+  font-family:EBWidth;
+  src:local("Times New Roman"),local("TimesNewRomanPSMT");
+  size-adjust:95%
+}
 @font-face{
   font-family:EB;
   src:url('/assets/fonts/eb-garamond-latin-400.woff2');
@@ -166,10 +172,10 @@
 }
 html[data-ui-locale="zh-Hant"],
 html[data-ui-locale="zh-Hans"]{
-  --serif:"Hanpu Chinese Common","Hanpu Chinese",EB,SiteSerifSymbols,serif
+  --serif:"Hanpu Chinese Common","Hanpu Chinese",EB,SiteSerifSymbols,EBWidth,serif
 }
 html[data-ui-locale="ja"]{
-  --serif:EB,SiteSerifSymbols,ShipCommon,Ship,HanpuGap,serif;
+  --serif:EB,SiteSerifSymbols,ShipCommon,Ship,HanpuGap,EBWidth,serif;
   --mono:Courier,CousineRU,SiteMonoSymbols,ShipCommon,Ship,HanpuGap,monospace;
   --ui:system-ui,-apple-system,'Segoe UI',sans-serif
 }
@@ -182,14 +188,19 @@ html[data-ui-locale="ja"]{
   --panel:#ece8df;
   --field:#fcfaf6;
   --accent:#8a2f1d;
-  --serif:EB,SiteSerifSymbols,"Hanpu Chinese Common","Hanpu Chinese",ShipCommon,Ship,HanpuGap,serif;
+  --serif:EB,SiteSerifSymbols,"Hanpu Chinese Common","Hanpu Chinese",ShipCommon,Ship,HanpuGap,EBWidth,serif;
   --ui:"Hanpu Chinese Common","Hanpu Chinese",system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:Courier,CousineRU,SiteMonoSymbols,"Hanpu Chinese Common","Hanpu Chinese",ShipCommon,Ship,HanpuGap,monospace
 }
-/* Until i18n.js has set the reader's language, no Chinese or Japanese face is asked for: an English
-   reader would fetch it for labels that are about to be replaced. */
+/* The markup is written in Chinese and i18n.js puts it into the reader's language a frame later.
+   Until then the shop shows its paper alone, so nobody sees the page change language and move.
+   The words appear by themselves after three seconds should the script never arrive. */
+@media(scripting:enabled){html:not([data-ui-locale]) .shop-page>*{visibility:hidden;animation:shop-text 0s 3s forwards}}
+@keyframes shop-text{to{visibility:visible}}
+/* Nor is a Chinese or Japanese face asked for before then: an English reader would fetch it for
+   labels that are about to be replaced. */
 html:not([data-ui-locale]){
-  --serif:EB,SiteSerifSymbols,serif;
+  --serif:EB,SiteSerifSymbols,EBWidth,serif;
   --ui:system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:Courier,CousineRU,SiteMonoSymbols,monospace
 }

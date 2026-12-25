@@ -558,7 +558,7 @@
     }
   };
   document.addEventListener('catalogueready',initialise);
-  document.addEventListener('catalogueerror',()=>{notify('loadError');el('collection-picker').replaceChildren();el('no-results').hidden=false;el('no-results').textContent=t('loadError');});
+  document.addEventListener('catalogueerror',()=>{notify('loadError');if(editionPage)el('edition-from').textContent=t('loadError');el('collection-picker').replaceChildren();el('no-results').hidden=false;el('no-results').textContent=t('loadError');});
   translateUI();renderBag();if(works.length)initialise();
   function recoverBasket(purchased){
     if(busy||!Array.isArray(purchased)||purchased.length>24)return false;

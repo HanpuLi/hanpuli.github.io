@@ -7,8 +7,10 @@
 #bag-count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-inline-start:6px;background:var(--ink);color:var(--bg);border-radius:50%;font-size:12px}
 .shop-page main#shop{max-width:var(--shop-width);margin:auto;padding:0 24px}
 .shop-masthead{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:end;padding:68px 0 52px}
+/* Chinese in a system font takes a line more than in the site's own: the shelves stay put when that arrives. */
+@media(min-width:561px){.shop-masthead{min-height:calc(328px + 1.9*clamp(26px,3vw,37px))}}
 .shop-masthead .eyebrow{font:11px/1.5 var(--mono);letter-spacing:.11em;margin:0 0 28px}
-.shop-masthead h1{font:clamp(68px,9.5vw,132px)/.79 EB,serif;letter-spacing:-.065em;margin:0;color:var(--ink)}
+.shop-masthead h1{font:clamp(68px,9.5vw,132px)/.79 EB,EBWidth,serif;letter-spacing:-.065em;margin:0;color:var(--ink)}
 .shop-masthead h1 em{font-weight:400;letter-spacing:-.055em}.shop-period{color:var(--accent)}
 .shop-title-italic{display:inline-block;transform:translateX(-.137em)}
 .shop-intro{max-width:390px;padding-bottom:3px;font-size:19px;line-height:1.8}
@@ -273,6 +275,8 @@ html[data-reading-large] .edition-page #product-editor :is(label[for=original-sc
 /* A blank sheet of the size the voucher will take, until it is printed. */
 .edition-page #product-editor #voucher-view .paper:has(>img[hidden]){min-height:80vh}
 .edition-page .edition-from:empty::before{content:"\00a0"}
+/* The title, the price and the choices all come with the catalogue: what stands below them appears when they do. */
+.edition-page:has(#edition-from:empty) :is(#edition,.editor-actions){visibility:hidden}
 /* Bottom-aligned sticky: short columns pin to the top, tall ones ride on the purchase bar; nothing jumps when a fold opens. */
 @media(min-width:781px){.edition-page #product-editor .controls.is-sticky{position:sticky;top:24px;align-self:start}}
 @media(max-width:780px){
@@ -349,6 +353,12 @@ html[data-reading-large] .edition-page #product-editor .shop-reading>summary{fon
 @media(min-width:900px){
  .completed-order>.order-proof-grid{display:block;justify-self:start;width:fit-content;max-width:100%;padding:32px 48px}
  .completed-order .order-strip-proof{margin-inline:0}
+}
+/* Between phone and desktop the languages share the second row with the reading options, however long the navigation above them is. */
+@media(min-width:561px) and (max-width:900px){
+ .shop-page .language-nav{order:3;flex:1 1 60%;justify-content:flex-start}
+ .shop-page .studio-header .reading-tools{flex:0 0 auto;width:auto}
+ .shop-page .studio-header .reading-tools:has(details[open]){flex:0 0 100%;width:100%}
 }
 /* Phone header on shop pages: two rows instead of three. */
 @media(max-width:560px){
