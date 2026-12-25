@@ -1891,7 +1891,7 @@
     "totalY": 462
   },
   "inputs": {
-    "assets/site.css": "f2506c1dae18dcb2124c01e2abd67fb571bfe5644f2f1c44ac7546cace5fb3a8",
+    "assets/site.css": "7907b6ff82a8a0c82b24b44baf669073a0a77132501c9ed8768a8d03a63f36ff",
     "content/poetry-voucher-app/gallery.js": "fb6ec4840b78ea1f3503399e59ff799fbc6be55a61983ac89cdafd88895f8d06",
     "content/poetry-voucher-app/shop.js": "437153428ff1455eb3f25d4da4051d6f6ef0bf7a9db01ce285e864857a38cfed",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
@@ -1935,8 +1935,8 @@
     "zh/index.html": "9da9d924d2cf234b60a17ada7f72762528497cef6a29849051a3098edf2f87ca",
     "zh-hans/index.html": "4a24cdca888ccafd29b820978a2ea431d8078baf33b4dc335a9bfaf91586af3d",
     "ja/index.html": "4a8c06fa8b78ec795c16cf3a0a880abaddfaa1f5285727b59f2ece12b4b94612",
-    "de/index.html": "1d36e45a4e24dec30cdbf9e7917de517c73beb515dc983bd0a8bc7c7085283e8",
-    "fr/index.html": "107f4666ec91edc4e0017d8d8b99d82f2d70ff0d7bc46d4f2a9f8398bd2cdfc0",
+    "de/index.html": "d93084ba6d8040a15a07a0945b316f5025935f4eb4306872cd8230869d5c0c23",
+    "fr/index.html": "a5054c2d58c55819819b7492d9919b46169814a363165b5b371a06c96ea03e62",
     "ru/index.html": "f24250b335d8030b3052c1e54e365f404cd148e9dbeffaac9c5bd24261b515ca"
   }
 }
