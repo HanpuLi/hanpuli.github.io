@@ -334,7 +334,7 @@ function siteSerif(locale){
   return serif;
 }
 const INPUT_LIMITS=Object.freeze({title:160,author:100,poem:1800});
-let works=[],patterns,codes,stopCode,revision=0,objectURLs=[],messageKey='正在載入作品…',proofState=null;
+let works=[],catalogueLost=false,patterns,codes,stopCode,revision=0,objectURLs=[],messageKey='正在載入作品…',proofState=null;
 let paymentRoll=null,cashRoll=0.5;
 function message(key){messageKey=key;$('message').textContent=tr(key);}
 function uiMoney(pence){
@@ -644,4 +644,4 @@ $('work').addEventListener('change',loadWork);$('generate').addEventListener('cl
   const requested=new URL(location.href).searchParams.get('work');
   const requestedWork=works.find(w=>w.id===requested||w.legacy_ids?.includes(requested));
   $('work').value=requestedWork?requestedWork.id:requested==='custom'&&!document.body.classList.contains('shop-page')?'custom':RECEIPT_CONFIG.defaultWork;$('work').disabled=false;loadWork();if(document.body.classList.contains('shop-page'))document.dispatchEvent(new Event('catalogueready'));else if(currentWork())await generate();
-}catch(error){message(error.message);document.dispatchEvent(new CustomEvent('catalogueerror',{detail:error.message}));}})();
+}catch(error){catalogueLost=true;message(error.message);document.dispatchEvent(new CustomEvent('catalogueerror',{detail:error.message}));}})();

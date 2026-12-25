@@ -1,462 +1,498 @@
-/* A literary shop floor, with the practical density of a till behind it. */
-.shop-page{--shop-width:1280px;background:var(--bg);font-family:var(--serif)}
-.shop-page .studio-header{max-width:none;padding:22px max(24px,calc((100vw - var(--shop-width))/2));border-bottom:1px solid var(--ink);gap:24px}
-.shop-page .studio-nav{margin-inline-start:auto;font:13px var(--mono)}
-.shop-page .studio-header .reading-tools{flex:0 0 100%;width:100%;margin:0}
-.shop-page .studio-nav button{border:0;background:transparent;padding:8px 0;font:inherit;color:var(--ink)}
-#bag-count{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-inline-start:6px;background:var(--ink);color:var(--bg);border-radius:50%;font-size:12px}
-.shop-page main#shop{max-width:var(--shop-width);margin:auto;padding:0 24px}
-.shop-masthead{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:end;padding:68px 0 52px}
-/* Chinese in a system font takes a line more than in the site's own: the shelves stay put when that arrives. */
-@media(min-width:561px){.shop-masthead{min-height:calc(328px + 1.9*clamp(26px,3vw,37px))}}
-.shop-masthead .eyebrow{font:11px/1.5 var(--mono);letter-spacing:.11em;margin:0 0 28px}
-.shop-masthead h1{font:clamp(68px,9.5vw,132px)/.79 EB,EBWidth,serif;letter-spacing:-.065em;margin:0;color:var(--ink)}
-.shop-masthead h1 em{font-weight:400;letter-spacing:-.055em}.shop-period{color:var(--accent)}
-.shop-title-italic{display:inline-block;transform:translateX(-.137em)}
-.shop-intro{max-width:390px;padding-bottom:3px;font-size:19px;line-height:1.8}
-.shop-intro .shop-deck{font-size:clamp(26px,3vw,37px);line-height:1.25;margin:0 0 16px}.shop-intro>p:not(.shop-deck){color:var(--muted)}
-.shop-enter{display:inline-block;margin-top:15px;color:var(--accent);text-decoration:none;border-bottom:1px solid;padding-bottom:4px}
-.shop-intro .shop-imprint{font:10px var(--mono);letter-spacing:.08em;margin-top:28px}
-.shop-strip{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-block:1px solid var(--ink);font:11px/1.6 var(--mono);color:var(--muted)}
-#catalogue{padding:42px 0 72px;scroll-margin-top:20px}.catalogue-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}
-.shop-page .eyebrow{font:11px/1.5 var(--mono);letter-spacing:.07em;color:var(--muted)}
-.catalogue-top h2{font:36px/1.15 var(--serif);margin:7px 0 0}.text-button{border:0;background:none;color:var(--ink);padding:10px 0;font:14px/1.6 var(--serif);text-decoration:underline;text-underline-offset:5px;border-radius:0}
-.catalogue-tools{display:flex;gap:18px;align-items:center;border-block:1px solid var(--line);padding:12px 0;margin-bottom:0;font:12px var(--mono)}
-.catalogue-tools label:first-child{flex:1;max-width:340px}.catalogue-tools input,.catalogue-tools select{border:0;background:transparent;padding:10px 0;min-height:44px;color:var(--ink);width:100%;font:inherit;box-shadow:none;border-radius:0}
-.catalogue-tools input::placeholder{color:var(--muted);opacity:1}.catalogue-tools select{padding-inline-end:25px}#catalogue-count{margin-inline-start:auto;color:var(--muted);white-space:nowrap}
-.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.product-card{display:flex;flex-direction:column;min-width:0;padding:27px 28px 24px 0;border-bottom:1px solid var(--line)}
-.product-card:not(:nth-child(3n+1)){padding-inline-start:28px;border-inline-start:1px solid var(--line)}.product-card:nth-child(3n){padding-inline-end:0}
-.product-meta{display:flex;justify-content:space-between;gap:12px;font:10px/1.5 var(--mono);color:var(--muted);margin-bottom:24px}.product-meta span:first-child{color:var(--accent)}
-.product-card h3{font:23px/1.45 var(--serif);font-weight:400;margin:0 0 20px;min-height:66px;overflow-wrap:anywhere;text-wrap:balance}
-.product-excerpt{font:17px/1.85 var(--serif);white-space:pre-line;color:var(--muted);margin:0 0 35px;min-height:104px;overflow-wrap:anywhere}
-.product-foot{margin-top:auto;display:flex;flex-direction:column;gap:7px}.product-price{font:24px/1.2 EB,serif;font-variant-numeric:tabular-nums;white-space:nowrap}.product-spec{font:10px/1.6 var(--mono);color:var(--muted)}
-.product-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}.product-actions button{min-height:44px}.add-button{border:1px solid var(--ink);border-radius:0;padding:9px 13px;background:transparent;color:var(--ink);font:13px/1.5 var(--serif);transition:background .15s,color .15s}.add-button:hover{background:var(--ink);color:var(--bg)}
-.shop-colophon{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:38px;padding:35px 0 55px;border-top:1px solid var(--ink)}.colophon-number{font:110px/.8 EB,serif;color:var(--accent)}.shop-colophon h2{font:30px/1.4 var(--serif);margin:0 0 12px}.shop-colophon p{font:17px/1.9 var(--serif);color:var(--muted);max-width:590px;margin:0}.shop-colophon>a{font:12px/1.6 var(--mono)}
-.shop-page footer{max-width:var(--shop-width);padding:24px;margin:0 auto;font:11px var(--mono)}
-.shop-page dialog{width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 40px);padding:30px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 25px 90px #0003}
-.shop-page dialog::backdrop{background:#15141280;backdrop-filter:blur(3px)}.shop-page:has(dialog[open]){overflow:hidden}
-.dialog-heading{display:flex;align-items:start;justify-content:space-between;gap:22px;border-bottom:1px solid var(--ink);padding-bottom:22px}.dialog-heading h2{font:42px/1.1 var(--serif);margin:0}.dialog-heading .eyebrow{margin-top:0}
-.dialog-close{border:0;background:transparent;color:var(--ink);font:12px/1.5 var(--mono);min-height:44px;padding:10px 0;flex-shrink:0}.shop-page .primary{border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg);font:16px/1.5 var(--serif);padding:13px 24px;min-height:48px;cursor:pointer}.shop-page button:disabled{opacity:.5;cursor:default}
-#product-editor>.dialog-close{float:inline-end}#product-editor #edition{padding:0;max-width:none;margin:0}#product-editor .studio-heading{display:block;padding:0 0 20px;clear:both}#product-editor .studio-heading h2{font:36px/1.3 var(--serif);margin:0}#product-editor .studio-deck{display:none}#product-editor .workspace{display:block}#product-editor .controls{border:0;padding:0;width:auto;background:none}#product-editor .proof-area,#product-editor .make-action,#product-editor .receipt-details{display:none}#product-editor fieldset{padding:18px 0;border:0;border-top:1px solid var(--line)}#product-editor legend{font:12px var(--mono);padding-right:12px}#product-editor label{font:12px var(--mono);margin-top:12px}#product-editor input,#product-editor select,#product-editor textarea{font:16px/1.8 var(--serif);border:1px solid var(--line);border-radius:0;background:var(--field);color:var(--ink);padding:9px 12px;width:100%}#product-editor textarea{min-height:200px}#product-editor .note{font:12px/1.8 var(--serif)}
-#product-editor #language[hidden]{display:none}#product-editor .translation-options{margin-top:20px;padding:16px 0 0;border-top:1px solid var(--line)}#product-editor .translation-options[hidden]{display:none}#product-editor .translation-options legend{font:12px var(--mono)}#product-editor .translation-options .note{margin:0 0 10px}#product-editor .translation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}#product-editor .translation-grid label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font:15px/1.4 var(--serif)}#product-editor .translation-grid input{width:18px;height:18px;min-height:18px;flex:none;margin:0;padding:0;accent-color:var(--ink)}
-.editor-actions{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--ink);padding-top:20px}.editor-actions>div{display:flex;flex-direction:column;font:12px var(--mono)}#editor-price{font:30px/1.4 EB,serif}
-.bag-line{padding:25px 0;border-bottom:1px solid var(--line)}.bag-line h3{font:21px/1.5 var(--serif);margin:0 0 8px}.micro{font:12px/1.8 var(--serif);color:var(--muted)}.bag-charges{display:flex;flex-wrap:wrap;gap:4px 18px;font:11px/1.7 var(--mono);color:var(--muted)}.bag-actions{display:flex;gap:22px;align-items:center;margin-top:17px}.bag-actions label{display:flex;align-items:center;gap:10px;font:12px var(--serif)}.bag-actions input{width:64px;padding:7px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:0;min-height:44px}.bag-actions .line-total{margin-inline-start:auto;font:22px EB,serif;white-space:nowrap}.bag-footer{padding-top:24px}.save-choice{display:flex;gap:12px;align-items:start;font:13px/1.7 var(--serif)}.save-choice input{width:18px;height:18px;flex-shrink:0;margin:2px 0}.total-line{display:flex;justify-content:space-between;gap:20px;padding:22px 0 8px;font:20px/1.5 var(--serif)}.total-line strong{font:32px EB,serif}.bag-footer>.primary{width:100%;margin:10px 0}.empty-bag{padding:40px 0;font:24px/1.6 var(--serif)}
-.checkout-line{display:flex;justify-content:space-between;align-items:start;gap:30px;padding:17px 0;border-bottom:1px solid var(--line);font:16px/1.6 var(--serif)}.checkout-line strong{white-space:nowrap;font-family:EB,serif}.payment-panel{padding:20px;background:var(--panel);margin:24px 0;font:15px/1.8 var(--serif)}.payment-panel .eyebrow{margin-top:0}#place-order{width:100%}#checkout-status{font:14px/1.8 var(--serif)}
-.order-section{max-width:var(--shop-width);padding:48px 24px;margin:0 auto;border-top:1px solid var(--ink);scroll-margin-top:16px}.order-heading h1{font:38px/1.4 var(--serif);max-width:650px}.order-record{margin:24px 0;padding:24px 0;border-block:1px solid var(--line)}.order-record h2{font:18px var(--mono)}.order-record .download-link{margin:12px 20px 12px 0}.download-link{display:inline-block;color:var(--accent);font:13px/1.7 var(--mono);padding:9px 0;text-underline-offset:5px;min-height:44px}.order-proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;background:var(--panel);padding:28px}.order-proof-grid figure{margin:0;min-width:0}.order-proof-grid figcaption{font:16px/1.7 var(--serif);margin-bottom:10px}.order-proof-grid img{display:block;width:100%;max-width:290px;height:auto;box-shadow:0 2px 9px #0002;margin-bottom:14px}.order-proof-grid .download-link{margin-inline-end:20px}.order-reading{margin:20px 0;border-bottom:1px solid var(--line);padding:12px 0}.order-reading summary{cursor:pointer;font:17px/1.7 var(--serif)}.order-reading .verse{white-space:pre-wrap;font:18px/1.9 var(--serif)}.completed-order{margin-bottom:55px}
-.shop-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:13px 24px;background:var(--ink);color:var(--bg);font:14px/1.7 var(--serif);box-shadow:0 4px 24px #0002;opacity:0;pointer-events:none;z-index:100}.shop-toast.visible{opacity:1;pointer-events:auto}.shop-toast .toast-action{border:1px solid currentColor;background:transparent;color:inherit;font:12px/1.5 var(--mono);padding:6px 12px;margin-inline-start:12px;min-height:36px;cursor:pointer}
-@media(min-width:900px){.product-card:hover{background:color-mix(in srgb,var(--field) 55%,transparent)}}
-@media(max-width:900px){.shop-page .studio-header{flex-wrap:wrap;padding:18px 24px}.shop-masthead{gap:40px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-card:nth-child(n){border-inline-start:0;padding:25px 22px 25px 0}.product-card:nth-child(2n){border-inline-start:1px solid var(--line);padding-inline-start:22px;padding-inline-end:0}.shop-colophon{grid-template-columns:100px 1fr;gap:25px}.colophon-number{font-size:90px}.shop-colophon>a{grid-column:2}}
-@media(max-width:560px){.shop-page .studio-header{gap:12px;padding:14px 20px}.shop-page .signature{font-size:17px}.shop-page .studio-nav{gap:16px}.shop-page .language-nav{width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}.shop-page main#shop{padding:0 20px}.shop-masthead{grid-template-columns:1fr;gap:28px;padding:44px 0 30px}.shop-masthead h1{font-size:94px}.shop-masthead .eyebrow{margin-bottom:24px}.shop-intro{max-width:100%;font-size:17px}.shop-intro .shop-deck{font-size:28px}.shop-intro .shop-imprint{margin-bottom:0}.shop-strip{flex-direction:column;gap:5px;font-size:10px}.catalogue-top{align-items:start;gap:20px}.catalogue-top h2{font-size:29px}.catalogue-top>button{max-width:130px;text-align:end}.catalogue-tools{gap:14px;flex-wrap:wrap}.catalogue-tools label:first-child{max-width:none;flex-basis:100%;border-bottom:1px solid var(--line)}.catalogue-tools label:nth-child(2){flex:1}.product-grid{grid-template-columns:1fr}.product-card:nth-child(n){padding:25px 0;border-inline-start:0}.product-card h3{min-height:0;font-size:24px;max-width:95%}.product-excerpt{min-height:0;margin-bottom:26px;font-size:18px}.product-meta{margin-bottom:18px}.product-foot{flex-direction:row;align-items:center;justify-content:flex-start;gap:15px}.product-spec{text-align:end}.product-actions{margin-top:14px}.shop-colophon{grid-template-columns:65px 1fr;gap:20px}.colophon-number{font-size:70px;align-self:start}.shop-colophon h2{font-size:24px}.shop-colophon p{font-size:15px}.shop-page dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:20px}.dialog-heading h2{font-size:34px}.bag-actions{gap:14px;flex-wrap:wrap}.bag-actions label{width:100%}.bag-actions .line-total{margin-inline-start:auto}.order-section{padding:30px 20px}.order-proof-grid{padding:20px;grid-template-columns:1fr}.order-heading h1{font-size:29px}.editor-actions{gap:16px}.editor-actions .primary{padding-inline:18px}.shop-page footer{flex-wrap:wrap;gap:15px}.shop-page .pair{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.shop-page *{scroll-behavior:auto!important;transition:none!important}}
-@media(forced-colors:active){.shop-page .primary,.add-button{border:1px solid ButtonText}.shop-toast{border:1px solid CanvasText}.shop-page dialog{border:2px solid CanvasText}}
+/* The shop: a posted price list, one work to a line, and that line enlarged to choose an edition from.
+   assets/site.css carries the header, the colours, the type and the reading options. */
 
-@media(max-width:560px){.shop-page .studio-header{display:flex;align-items:center;gap:8px 16px}.shop-page .studio-nav{order:0;width:auto;margin-inline-start:auto;justify-content:end;flex-wrap:nowrap}.shop-page .studio-nav [data-project-link]{display:none}.shop-page .language-nav{order:1}.shop-masthead{padding-top:32px;gap:22px}.shop-masthead h1{font-size:86px}.shop-intro .shop-imprint{margin-top:20px}}
-
-.shop-reading{margin:20px 0;padding:16px;border-block:1px solid var(--line);background:var(--panel)}.shop-reading summary{min-height:44px;cursor:pointer;font:17px/1.7 var(--serif)}.shop-reading h3{font:22px/1.6 var(--serif);font-weight:400}.shop-reading .verse{white-space:pre-wrap;font:18px/1.9 var(--serif);overflow-wrap:anywhere}
-
-.paper-width{min-width:0;align-self:start}.colophon-number{display:block;white-space:nowrap;font-size:76px;line-height:1;letter-spacing:-.04em}.colophon-number small{font:18px/1 var(--mono);letter-spacing:0}.paper-width>.micro{display:block;margin-top:10px;font:12px/1.6 var(--mono);color:var(--muted)}
-[data-page="order"] .order-section{border-top:0;padding:48px 0}[data-page="order"] .order-heading{padding-bottom:12px}[data-page="order"] .order-heading h1{font-weight:400;margin:12px 0 20px}[data-page="order"] #open-bag{display:none}
-@media(max-width:560px){.shop-colophon{grid-template-columns:minmax(0,1fr);gap:24px}.shop-colophon>a{grid-column:auto}.paper-width{display:flex;align-items:baseline;gap:18px}.colophon-number{font-size:64px}.paper-width>.micro{margin:0}[data-page="order"] .order-section{padding-top:32px}.order-record h2{overflow-wrap:anywhere}.order-proof-grid{padding:20px 14px}}
-
-/* Complete non-image reading, also available as a standalone download. */
-.order-text-copy{margin-block:2rem;max-inline-size:48rem}.order-text-copy section{margin-block:2rem}.order-text-copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}.order-text-copy a,.order-text-copy .micro{overflow-wrap:anywhere}.order-text-copy .verse{white-space:pre-wrap}.publication-record{margin-block:1rem}.render-notice{margin-block:1.5rem}
-
-.order-strip-proof{max-width:460px;margin-inline:auto}.order-strip-proof>img{display:block;margin:0 auto;border:0}.order-strip-proof>img+img{margin-top:0}
-
-.h10-print-order{border:0;background:none;text-align:start;text-decoration:underline;cursor:pointer}.h10-print-order[hidden]{display:none}.h10-print-status{display:inline-block;margin:0 16px 0 0}
-/* One typographic system for the numbered shop sequence. */
-#product-editor .controls>fieldset>legend,#product-editor .proof-toolbar h2{font:12px/1.5 var(--mono);letter-spacing:.07em;color:var(--muted);font-weight:400;text-transform:uppercase}
-#product-editor .controls>fieldset>legend>span[aria-hidden],#product-editor .proof-toolbar h2>span[aria-hidden]{font:inherit;color:inherit;margin:0 .55em 0 0}
-#product-editor .proof-desk figcaption{font:10px/1.5 var(--mono);letter-spacing:.05em;color:var(--muted)}
-.product-price{flex:none}
-@media(max-width:560px){.product-foot{min-width:0}.product-price{font-size:22px}}
-
-/* Edition-first purchase path. Paper remains the product, not an account form. */
-.shop-how{margin:18px 0 22px!important;border-inline-start:2px solid var(--accent);padding-inline-start:17px;font:15px/1.7 var(--serif);max-width:440px;color:var(--ink)!important}
-.collection-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin:28px 0 0}
-.collection-tile{display:flex;flex-direction:column;align-items:flex-start;gap:24px;min-height:190px;padding:26px;background:var(--bg);color:var(--ink);border:0;text-align:start;cursor:pointer}
-/* One space per shelf stands in the page until the catalogue arrives, so nothing below it moves. */
-.collection-space{min-height:190px;background:var(--bg)}
-#catalogue-count:empty::before{content:"\00a0"}
-@media(scripting:none){.collection-picker,.browse-all{display:none}}
-.collection-tile:hover,.collection-tile:focus-visible{background:var(--panel)}
-.collection-no,.collection-count{font:11px/1.5 var(--mono);letter-spacing:.05em;color:var(--muted)}
-.collection-tile strong{font:clamp(24px,2.8vw,39px)/1.25 var(--serif);font-weight:400;max-width:32ch}
-.collection-count{margin-top:auto}
-.browse-all{display:inline-block;padding:15px 0;margin:4px 0 18px;background:none;border:0;border-bottom:1px solid var(--accent);color:var(--accent);font:14px/1.5 var(--serif);cursor:pointer}
-.collection-navigation{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px 0 0}
-.collection-navigation[hidden],.collection-picker[hidden],#browse-all[hidden],#product-grid[hidden]{display:none}
-.collection-navigation button{border:0;background:none;color:var(--accent);font:13px/1.7 var(--mono);cursor:pointer;text-align:start}
-.collection-navigation h3{font:24px/1.4 var(--serif);font-weight:400;margin:0}
-.choose-button{display:inline-block;width:100%;min-height:46px;padding:11px 16px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:15px/1.4 var(--serif);cursor:pointer;text-align:center}
-a.choose-button{box-sizing:border-box;text-decoration:none}
-.choose-button:hover{background:var(--accent);border-color:var(--accent);color:white}
-#product-editor.shop-configurator,#product-editor{width:min(1160px,calc(100% - 36px));padding:30px 34px;max-height:calc(100dvh - 28px)}
-#product-editor .workspace{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:34px;align-items:start}
-#product-editor .controls{grid-column:2;grid-row:1;min-width:0}
-.shop-page #product-editor .proof-area{display:block;grid-column:1;grid-row:1;position:sticky;top:0;align-self:start;min-width:0}
-#product-editor .proof-area .export-bar{display:none}
-#product-editor .proof-desk{display:block!important;max-height:calc(100dvh - 245px);overflow:auto;background:var(--panel);padding:20px}
-#product-editor .proof-desk[hidden]{display:none!important}
-#product-editor .proof-desk figure{margin:0}
-#product-editor .proof-desk .paper{padding:0;margin:0 auto;width:min(100%,315px);background:#fff;box-shadow:0 2px 12px #0002}
-#product-editor .proof-desk .paper img{display:block;max-width:100%;width:100%;height:auto;image-rendering:pixelated}
-#product-editor .proof-desk .paper img[hidden]{display:none}
-#product-editor .proof-desk figcaption{margin-bottom:12px}
-#product-editor .preview-intro{font:13px/1.7 var(--serif);color:var(--muted);margin:0 0 10px}
-#product-editor #preview-status{font:12px/1.5 var(--mono);color:var(--accent);margin:0 0 15px}
-#product-editor .proof-toolbar{display:block;margin:0 0 15px}
-#product-editor .proof-toolbar h2{margin:0 0 8px}
-#product-editor .view-switch{display:flex;flex-wrap:wrap;gap:10px}
-#product-editor .view-switch button{font:11px/1.4 var(--mono);min-height:38px;padding:6px 4px}
-#product-editor label[for=work],#product-editor #work,
-#product-editor label[for=title],#product-editor #title,
-#product-editor label[for=author],#product-editor #author,
-#product-editor label[for=poem],#product-editor #poem{display:none}
-#product-editor .controls>fieldset:first-of-type{padding:4px 0 16px}
-#product-editor .controls>fieldset:first-of-type>legend{display:none}
-#product-editor .shop-reading{margin:0 0 12px;padding:10px 14px}
-#product-editor .shop-reading h3{font-size:20px}
-#product-editor .shop-reading .verse{font-size:16px;line-height:1.75;max-height:260px;overflow:auto}
-#product-editor .controls>fieldset:nth-of-type(2){border:0;padding:0}
-#product-editor .controls>fieldset:nth-of-type(2)>legend{font-size:13px;color:var(--ink)}
-#product-editor .option-group{margin:15px 0}
-#product-editor .option-group label{font:15px/1.6 var(--serif);display:block;margin-bottom:5px}
-#product-editor .translation-options{padding:12px 0 20px}
-#product-editor .translation-options legend{font:15px/1.6 var(--serif)}
-#product-editor .advanced-type{margin:12px 0 10px;border-top:1px solid var(--line);padding-top:14px}
-#product-editor .advanced-type>summary{cursor:pointer;font:14px/1.6 var(--serif);min-height:44px}
-#product-editor .advanced-type-inner{padding:10px 0 12px}
-#product-editor .editor-actions{position:sticky;bottom:-30px;z-index:2;margin-top:22px;background:var(--bg);padding:16px 0 0}
-#product-editor .editor-actions .primary{min-width:185px}
-#product-editor #privacy-note{margin-top:16px}
-.bag-charges{display:block;font:12px/1.8 var(--mono);color:var(--muted)}
-.bag-charges summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.bag-charges span{display:block}
-.bag-charges:not([open])>span{display:none}
-.order-record>a.download-link:first-of-type{display:inline-block;background:var(--ink);color:var(--bg);padding:12px 18px;margin:15px 18px 12px 0;text-decoration:none;font:15px/1.6 var(--serif)}
-.order-record>a.download-link:first-of-type:hover{background:var(--accent);color:#fff}
-.shop-page [hidden]{display:none!important}
-@media(max-width:780px){
- #product-editor .workspace{grid-template-columns:minmax(0,1fr)}
- #product-editor .controls{grid-column:1;grid-row:2}
- .shop-page #product-editor .proof-area{grid-column:1;grid-row:1;position:relative}
- #product-editor .proof-desk{max-height:400px}
- #product-editor .editor-actions{bottom:-22px}
+/* The page is written in Chinese and i18n.js puts it into the reader's language a frame later. Until then
+   it shows its paper alone; the words appear by themselves after three seconds should the script never arrive.
+   Nothing moves when they do, so this holds for a reader who has asked for no motion. */
+@media (scripting: enabled) {
+  html:is(:not([data-ui-locale]), [data-han-wait]) .shop-page > * { visibility: hidden; animation: shop-text 0s 3s forwards !important; }
 }
-@media(max-width:560px){
- .collection-picker{grid-template-columns:1fr}
- .collection-tile{min-height:145px;gap:14px;padding:20px 15px}
- .collection-space{min-height:145px}
- .collection-tile strong{font-size:29px}
- .collection-navigation{align-items:start;flex-direction:column;gap:4px}
- #product-editor{width:calc(100% - 12px);padding:18px;max-height:calc(100dvh - 12px)}
- #product-editor .studio-heading h2{font-size:30px}
- #product-editor .proof-desk{padding:14px;max-height:355px}
- #product-editor .editor-actions{bottom:-18px}
- #product-editor .editor-actions .primary{min-width:0}
- .product-foot{gap:12px}
+@keyframes shop-text { to { visibility: visible; } }
+/* Nor is a Chinese or Japanese face asked for before then: an English reader would fetch it for words that
+   are about to be replaced. */
+@media (scripting: enabled) {
+  html:not([data-ui-locale]) {
+    --serif: "EB Garamond", "Site Serif Symbols", "EB Width", serif;
+    --mono: "Courier Prime", "Cousine RU", "Site Mono Symbols", monospace;
+    --han: serif;
+  }
 }
-/* The initial proof must show the poem as well as the receipt. */
-.shop-page #product-editor #pair-view:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.shop-page #product-editor #pair-view figure{min-width:0}
-@media(max-width:560px){.shop-page #product-editor #pair-view:not([hidden]){gap:10px}}
+/* A product page has its name at once. What the catalogue fills in arrives together, so nothing moves aside. */
+.shop-page .it-wait :is(.it-b, .it-c, .it-d, .it-proof), .it:not(.it-wait) ~ .it-late { display: none; }
+/* Four seconds without it, for whatever reason, and the page says so. It needs no script to do that. */
+.shop-page .it-late { margin-top: var(--u); visibility: hidden; animation: shop-text 0s 4s forwards !important; }
+@media (scripting: none) { .it-late { display: none; } }
+.shop-page main#product-editor { min-height: 100vh; }
+#voucher-view:not([hidden]):has(img[hidden]) ~ .it-paper { visibility: hidden; }
 
-/* Product route: a complete document, never a dialog layered over Shop.
-   It keeps the catalogue header unchanged; only the product body and the
-   fixed purchase bar are specific to this page. */
-.edition-page{--edition-inset:max(24px,calc((100vw - var(--shop-width))/2));--edition-scale:1;--edition-bar:calc(84px*var(--edition-scale));min-height:100dvh;padding-bottom:calc(var(--edition-bar) + 20px + env(safe-area-inset-bottom,0px))}
-html[data-reading-large] .edition-page{--edition-scale:1.125}
-html:has(body.edition-page){scroll-padding-bottom:calc(var(--edition-bar,84px) + 28px + env(safe-area-inset-bottom,0px))}
-.edition-page #shop[hidden]{display:none!important}
-.edition-page main#product-editor{display:block;position:static;inset:auto;box-sizing:border-box;width:100%;max-width:none;max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent;color:var(--ink);margin:0;padding:28px var(--edition-inset) 64px}
-.edition-page .edition-breadcrumb{margin:0 0 22px;font:calc(12px*var(--edition-scale))/1.6 var(--mono)}
-.edition-page .edition-breadcrumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.edition-page .edition-lead{max-width:900px;margin:0 0 18px}
-.edition-page .edition-lead .eyebrow{margin:0 0 10px;font:calc(12px*var(--edition-scale))/1.5 var(--mono);letter-spacing:.1em;color:var(--accent)}
-.edition-page .edition-lead h1{font:calc(clamp(30px,3.7vw,48px)*var(--edition-scale))/1.25 var(--serif);letter-spacing:-.026em;overflow-wrap:anywhere;margin:0;max-width:28ch}
-.edition-page .edition-editing{display:inline-block;margin:12px 0 0;padding:4px 10px;border:1px solid var(--accent);color:var(--accent);font:calc(12px*var(--edition-scale))/1.6 var(--mono)}
-.edition-page .edition-editing[hidden]{display:none}
-.edition-page #product-editor .studio-heading,.edition-page #product-editor .preview-intro,.edition-page #product-editor #editor-status{display:none}
-.edition-page #product-editor .workspace{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:start;gap:clamp(36px,5vw,90px)}
-.edition-page #product-editor .proof-area{display:block;position:static;grid-column:1;grid-row:1;min-width:0;margin:0}
-.edition-page #product-editor .controls{grid-column:2;grid-row:1;min-width:0;padding:0}
-.edition-page #product-editor .proof-toolbar{margin:0 0 12px}
-.edition-page #product-editor .proof-toolbar h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.edition-page #product-editor #preview-status:not(.is-error){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0}
-.edition-page #product-editor #preview-status.is-error{margin:0 0 12px;font-size:calc(13px*var(--edition-scale))}
-.edition-page #product-editor .view-switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.edition-page #product-editor .view-switch button{min-width:0;min-height:44px;padding:6px 4px;font:calc(12px*var(--edition-scale))/1.35 var(--mono);overflow-wrap:anywhere;text-wrap:balance}
-:lang(zh) .edition-page #product-editor .view-switch button,:lang(ja) .edition-page #product-editor .view-switch button{font-size:calc(13px*var(--edition-scale))}
-/* The paper is the page: natural length, no inner scroll box, no scroll trap. */
-.edition-page #product-editor .proof-desk{display:block!important;min-height:0;max-height:none;overflow:visible;padding:28px;border:1px solid var(--line);background:var(--panel)}
-.edition-page #product-editor .proof-desk[hidden]{display:none!important}
-.edition-page #product-editor .proof-desk .paper{width:min(100%,384px);padding:0;border:0;margin:auto;box-shadow:0 2px 14px #0002}
-.edition-page #product-editor .proof-desk .paper img{display:block;width:100%;height:auto;image-rendering:auto}
-.edition-page #product-editor .proof-desk .paper img[hidden]{display:none}
-.edition-page #product-editor #pair-view:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.edition-page #product-editor #pair-view figure{min-width:0}
-.edition-page #product-editor #pair-view .paper{width:100%}
-.edition-page #product-editor .edition-delivery{margin:14px 0 0;font:calc(15px*var(--edition-scale))/1.75 var(--serif);color:var(--muted);max-width:60ch}
-.edition-page #product-editor .translation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.edition-page #product-editor .translation-grid label{border:1px solid var(--line);padding:12px;min-height:60px;margin:0;cursor:pointer;align-items:center;box-sizing:border-box;background:var(--bg)}
-.edition-page #product-editor .translation-grid label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--panel)}
-.edition-page #product-editor #original-script{min-height:54px;font-size:calc(17px*var(--edition-scale))}
-.edition-page #product-editor #typeface-note,.edition-page #product-editor #source-note{display:none}
-.edition-page #product-editor #privacy-note{font-size:calc(12px*var(--edition-scale));line-height:1.7}
-.edition-page #product-editor .editor-actions{position:fixed;inset:auto 0 0;z-index:30;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:var(--edition-bar);margin:0;padding:12px var(--edition-inset) max(12px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -7px 23px #0000000a}
-.edition-page #product-editor .editor-actions>div{display:flex;flex-direction:column;flex:0 1 auto;min-width:0;font:calc(12px*var(--edition-scale))/1.4 var(--mono);white-space:nowrap}
-.edition-page #product-editor #editor-price{font:calc(clamp(24px,4.5vw,32px)*var(--edition-scale))/1.15 var(--serif)}
-.edition-page #product-editor .editor-actions .primary{flex:0 1 auto;width:clamp(190px,25vw,300px);min-width:0;min-height:52px;white-space:nowrap}
-.edition-page .shop-toast{bottom:calc(var(--edition-bar) + 16px + env(safe-area-inset-bottom,0px))}
-@media(max-width:900px){.edition-page{--edition-inset:24px}}
-@media(min-width:781px){
- /* Integer 1:1 printer dots where there is room; downscaled views stay smooth. */
- .edition-page #product-editor :is(#voucher-view,#full-view) .paper{width:384px;max-width:100%}
- .edition-page #product-editor :is(#voucher-view,#full-view) .paper img{image-rendering:pixelated}
+.shop-page {
+  font-size: var(--z-body);
+  line-height: var(--z-body-lh);
 }
-@media(max-width:780px){
- .edition-page main#product-editor{padding-top:18px;padding-bottom:40px}
- .edition-page .edition-breadcrumb{margin-bottom:10px}
- .edition-page .edition-lead{margin-bottom:14px}
- .edition-page .edition-lead .eyebrow{margin-bottom:6px}
- .edition-page .edition-lead h1{font-size:calc(24px*var(--edition-scale));line-height:1.3;max-width:none}
- .edition-page #product-editor .workspace{display:flex;flex-direction:column;gap:28px}
- .edition-page #product-editor .proof-area,.edition-page #product-editor .controls{width:100%}
- .edition-page #product-editor .proof-desk{padding:16px}
- .edition-page #product-editor .edition-delivery{font-size:calc(14px*var(--edition-scale))}
- .edition-page #product-editor .editor-actions{gap:14px}
- .edition-page #product-editor #editor-price{font-size:calc(26px*var(--edition-scale))}
- .edition-page #product-editor .editor-actions .primary{flex:1 1 auto;width:auto;max-width:280px;padding:12px 16px}
+/* A reader who chooses another typeface has it in the columns too. OpenDyslexic has no Chinese in it.
+   Where the system's own has no height when it is set upright, they keep the face of the site: uprightFace in i18n.js. */
+html:is([data-reading-sans], [data-reading-dyslexia]):not([data-han-own]) .shop-page { --han: var(--readable-sans); }
+.shop-page :is(h1, h2, h3, b, strong) { font-weight: 400; }
+.shop-page :is(h1, h2, h3) { margin: 0; letter-spacing: 0; line-height: 1.2; }
+.shop-page main p, .shop-page dialog p { margin: 0; }
+.shop-page small { font-size: var(--z-small); }
+.shop-page :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.shop-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.shop-page button:disabled { cursor: default; }
+.shop-page [hidden] { display: none !important; }
+.shop-page .micro, .shop-page .it-from { font-size: var(--z-small); line-height: var(--t); color: var(--muted); }
+.shop-page main { min-height: 60vh; }
+.shop-page main:focus { outline: 0; }
+
+.shop-doors { display: flex; gap: calc(var(--u) * 1.2); margin: 0 auto 0 0; }
+.shop-doors button { line-height: inherit; }
+.shop-doors a { color: inherit; text-decoration: none; }
+.shop-doors :is(button, a):hover { text-decoration: underline; text-underline-offset: .25em; }
+
+/* ── the list ── */
+.rl :is(.rl-no, small, .rl-key) { color: var(--muted); }
+.rl .rl-key :is(.rl-no, .rl-t):empty { display: block; }
+.shop-line { color: inherit; text-decoration: none; scroll-margin-block: 30vh; }
+.shop-line b {
+  text-decoration: underline 1px color-mix(in srgb, currentColor 34%, transparent);
+  text-underline-offset: .2em;
 }
-@media(max-width:560px){.edition-page{--edition-inset:20px}}
-@media(max-width:380px){
- .edition-page #product-editor .view-switch{gap:4px}
- .edition-page #product-editor .view-switch button{padding:6px 2px}
- .edition-page #product-editor .translation-grid{grid-template-columns:1fr}
- .edition-page #product-editor .proof-desk{padding:12px}
+.shop-line:hover b { text-decoration-color: var(--accent); }
+.rl i { font-style: normal; }
+.rl i:not(.rl-own) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* Apple Store comparison, 2026-10-14: one price under the title, choices in
-   three numbered questions, the bag shows the actual poem. */
-.product-card{position:relative}
-.product-card .choose-button::after{content:"";position:absolute;inset:0}
-.product-card:has(.choose-button:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
-.dialog-heading h2{font-size:30px}
-.bag-line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;align-items:start}
-.bag-thumb{display:block;grid-column:1;grid-row:1;width:64px;height:auto;background:#fff;box-shadow:0 1px 6px #0002}
-.bag-line-body{grid-column:2;grid-row:1;min-width:0}
-.line-specs{margin:0 0 10px;font:14px/1.6 var(--serif)}
-.line-specs div{display:flex;gap:12px}
-.line-specs dt{flex:0 0 7.5em;font:11px/2 var(--mono);letter-spacing:.04em;color:var(--muted)}
-.line-specs dd{margin:0;min-width:0}
-.bag-actions .remove-line{margin-inline-start:10px}
-#storage-note{margin:6px 0 0}
-.checkout-line small{display:block;font-size:12px;line-height:1.6}
-#product-editor .option-price{margin-inline-start:auto;font:12px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
-.step-no{display:inline-block;min-width:1.9em;margin-inline-end:.5em;font:12px/1 var(--mono);letter-spacing:.04em;color:var(--accent)}
-.edition-page .edition-from{margin:10px 0 0;font:calc(17px*var(--edition-scale))/1.5 var(--serif);color:var(--muted)}
-.edition-page #product-editor :is(#privacy-note,#original-language-note){display:none}
-.edition-page #product-editor .shop-reading{margin:0 0 8px}
-.edition-page #product-editor .controls>fieldset:nth-of-type(2)>legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.edition-page #product-editor :is(label[for=original-script],.translation-options>legend,.advanced-type>summary){display:block;margin:0 0 12px;font:calc(19px*var(--edition-scale))/1.45 var(--serif);color:var(--ink)}
-.edition-page #product-editor .advanced-type>summary{display:flex;align-items:baseline;margin:0;list-style:none;cursor:pointer}
-.edition-page #product-editor .advanced-type>summary::-webkit-details-marker{display:none}
-.edition-page #product-editor .advanced-type>summary::after{content:"+";margin-inline-start:auto;font:16px/1 var(--mono);color:var(--muted)}
-.edition-page #product-editor .advanced-type[open]>summary::after{content:"−"}
-.edition-page #product-editor .translation-options>legend>span:not(.step-no){margin:0;font:inherit;color:inherit}
-html[data-reading-large] .edition-page #product-editor :is(label[for=original-script],.translation-options>legend,.advanced-type>summary){font-size:calc(19px*var(--edition-scale))}
-.edition-page #product-editor .option-group{margin:6px 0 0;padding:0 0 22px}
-.edition-page #product-editor .translation-options,.edition-page #product-editor .advanced-type{margin:0;padding:22px 0;border:0;border-top:1px solid var(--line)}
-.edition-page #product-editor .translation-options legend{float:left;width:100%;padding:0}
-.edition-page #product-editor .translation-options legend+*{clear:both}
-.edition-page #product-editor .edition-summary{display:block;overflow:hidden;text-overflow:ellipsis;font:calc(12px*var(--edition-scale))/1.4 var(--serif);color:var(--muted)}
-.voucher-expand{display:none}
-/* A blank sheet of the size the voucher will take, until it is printed. */
-.edition-page #product-editor #voucher-view .paper:has(>img[hidden]){min-height:80vh}
-.edition-page .edition-from:empty::before{content:"\00a0"}
-/* The title, the price and the choices all come with the catalogue: what stands below them appears when they do. */
-.edition-page:has(#edition-from:empty) :is(#edition,.editor-actions){visibility:hidden}
-/* Bottom-aligned sticky: short columns pin to the top, tall ones ride on the purchase bar; nothing jumps when a fold opens. */
-@media(min-width:781px){.edition-page #product-editor .controls.is-sticky{position:sticky;top:24px;align-self:start}}
-@media(max-width:780px){
- .edition-page #product-editor #voucher-view .paper:has(>img[hidden]){min-height:min(44dvh,380px)}
- .edition-page #product-editor #voucher-view:not(.expanded) .paper{position:relative;max-height:min(44dvh,380px);overflow:hidden}
- .edition-page #product-editor #voucher-view:not(.expanded) .paper::after{content:"";position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(#fff0,#fff)}
- .edition-page #product-editor #voucher-view{position:relative}
- .edition-page #product-editor .workspace{gap:20px}
- .edition-page #product-editor .edition-delivery{margin-top:10px}
- .edition-page #product-editor .voucher-expand{display:block;min-height:44px;margin:14px auto 0;padding:8px 18px;white-space:nowrap;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:calc(13px*var(--edition-scale))/1.4 var(--mono);cursor:pointer}
+/* Chinese: a work is a column, the counts stand in rows across the sheet, the rates at its head. */
+.rl-v {
+  font-family: var(--han);
+  display: grid;
+  gap: calc(var(--u) * 2.5) calc(var(--u) * 2);
+  padding-top: calc(var(--u) * 3);
 }
-@media(max-width:560px){
- .shop-masthead{padding:28px 0 24px;gap:18px}
- .shop-masthead h1{font-size:64px}
- .shop-masthead .eyebrow{margin-bottom:16px}
- .shop-intro .shop-deck{font-size:24px;margin-bottom:10px}
- .shop-how{margin:12px 0 14px!important}
- .shop-intro .shop-imprint{display:none}
- .dialog-heading h2{font-size:28px}
+.rl-v .rl-h {
+  writing-mode: vertical-rl;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * .9);
+  height: calc(var(--u) * 21);
 }
-.edition-page #product-editor .controls>fieldset:first-of-type{padding:0;border:0}
-@media(max-width:780px){.edition-page #product-editor .edition-summary{width:0;min-width:100%}}
-@media(max-width:560px){.edition-page #product-editor .edition-summary{display:none}}
-/* Every product choice is a card with its price difference; the select underneath stays the form value. */
-.edition-page #product-editor select.card-source{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;clip-path:inset(50%);overflow:hidden;opacity:0;pointer-events:none}
-.edition-page #product-editor .option-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.edition-page #product-editor .option-card{display:flex;align-items:center;gap:10px;min-height:60px;margin:0;padding:12px;box-sizing:border-box;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:calc(15px*var(--edition-scale))/1.4 var(--serif)}
-.edition-page #product-editor .option-card:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--panel)}
-.edition-page #product-editor .option-card:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.edition-page #product-editor .option-card input{width:18px;height:18px;min-height:18px;flex:none;margin:0;padding:0;accent-color:var(--ink)}
-.edition-page #product-editor .advanced-type-inner>label{display:block;margin:16px 0 10px;font:calc(15px*var(--edition-scale))/1.5 var(--serif);color:var(--ink)}
-.edition-page #product-editor .advanced-type-inner>label:first-child{margin-top:4px}
-@media(max-width:380px){.edition-page #product-editor .option-cards{grid-template-columns:1fr}}
-/* Order record: the downloads and the summary stay beside the long strip. */
-.order-lines{list-style:none;margin:18px 0;padding:0;border-top:1px solid var(--line)}
-.order-lines li{display:flex;justify-content:space-between;align-items:start;gap:24px;padding:12px 0;border-bottom:1px solid var(--line);font:16px/1.6 var(--serif)}
-.order-lines small{display:block;font-size:12px;line-height:1.6}
-.order-lines strong{white-space:nowrap;font-family:EB,serif;font-weight:400}
-@media(min-width:900px){
- .completed-order{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:0 56px;align-items:start}
- .completed-order>.order-record{grid-column:2;grid-row:1;position:sticky;top:24px;margin-top:0}
- .completed-order>.order-proof-grid{grid-column:1;grid-row:1 / span 2}
- .completed-order>:not(.order-record,.order-proof-grid){grid-column:1 / -1}
- .completed-order .order-record .download-link{display:block;margin:6px 0}
- .completed-order .order-record>a.download-link:first-of-type{display:block;text-align:center;margin:18px 0 10px}
+.rl-v h1 { font-size: calc(var(--u) * 6); line-height: 1; display: flex; gap: calc(var(--u) * .4); }
+.rl-say { font-size: calc(var(--t) * .79); }
+.rl-say span { white-space: nowrap; }
+/* These lines are set apart by their columns; the reader's wider spacing goes between the words. */
+html[data-reading-spacing] body[class] main :is(.rl-v .rl-say, .it-d) p { margin: 0; }
+.rl-v .rl-say { line-height: calc(var(--t) * 1.42); }
+.rl-band {
+  display: grid;
+  direction: rtl;
+  grid-auto-flow: column;
+  grid-template-rows: auto minmax(calc(var(--u) * 13), auto) minmax(calc(var(--u) * 4.1), auto) minmax(calc(var(--u) * 3.3), auto) minmax(calc(var(--u) * 3.5), auto) auto;
+  justify-content: space-between;
 }
-/* Collection tiles carry a crop of their first voucher. */
-.collection-tile{position:relative;padding-inline-end:150px}
-.collection-sample{position:absolute;top:26px;inset-inline-end:26px;width:96px;height:auto;max-height:138px;object-fit:cover;object-position:top;background:#fff;box-shadow:0 1px 8px #0002}
-@media(max-width:560px){
- .collection-tile{padding-inline-end:100px}
- .collection-sample{top:20px;inset-inline-end:15px;width:68px;max-height:104px}
- .shop-page .shop-enter,.shop-strip{display:none}
- .shop-masthead h1{font-size:56px}
- #catalogue{padding-top:20px}
- .catalogue-top{margin-bottom:14px}
- .catalogue-top h2{font-size:26px}
- .collection-picker{margin-top:16px}
-}
-.edition-page #product-editor .option-card .option-name{flex:1 1 auto;min-width:0}
-.edition-page #product-editor .option-card .option-price:empty{display:none}
-/* Polish after the Apple Store pass. */
-/* The full poem is an optional fourth fold, drawn like the type-and-size fold. */
-.edition-page #product-editor .shop-reading{margin:0;padding:22px 0;border:0;border-top:1px solid var(--line);background:none}
-.edition-page #product-editor .shop-reading>summary{display:flex;align-items:baseline;min-height:44px;list-style:none;cursor:pointer;font:calc(19px*var(--edition-scale))/1.45 var(--serif);color:var(--ink)}
-.edition-page #product-editor .shop-reading>summary::-webkit-details-marker{display:none}
-.edition-page #product-editor .shop-reading>summary::after{content:"+";margin-inline-start:auto;font:16px/1 var(--mono);color:var(--muted)}
-.edition-page #product-editor .shop-reading[open]>summary::after{content:"−"}
-.edition-page #product-editor .shop-reading .verse{max-height:none;overflow:visible}
-html[data-reading-large] .edition-page #product-editor .shop-reading>summary{font-size:calc(19px*var(--edition-scale))}
-/* Programmatic focus on arrival is for screen readers, not a visible ring. */
-/* tabindex=-1 targets are never reached by Tab, so they draw no ring. */
-.shop-page :is(#order-heading,#current-collection,main#product-editor)[tabindex="-1"]:focus{outline:none}
-@media(min-width:900px){
- .completed-order>.order-proof-grid{display:block;justify-self:start;width:fit-content;max-width:100%;padding:32px 48px}
- .completed-order .order-strip-proof{margin-inline:0}
-}
-/* Between phone and desktop the languages share the second row with the reading options, however long the navigation above them is. */
-@media(min-width:561px) and (max-width:900px){
- .shop-page .language-nav{order:3;flex:1 1 60%;justify-content:flex-start}
- .shop-page .studio-header .reading-tools{flex:0 0 auto;width:auto}
- .shop-page .studio-header .reading-tools:has(details[open]){flex:0 0 100%;width:100%}
-}
-/* Phone header on shop pages: two rows instead of three. */
-@media(max-width:560px){
- .shop-page .studio-header{flex-wrap:wrap;row-gap:6px}
- .shop-page .language-nav{order:1;flex:1 1 auto;width:auto;min-width:0;padding-top:6px}
- .shop-page .studio-header .reading-tools{order:2;flex:0 0 auto;width:auto;margin:0;align-self:end}
- .shop-page .reading-tools details{width:auto}
- .shop-page .reading-tools summary{padding:6px 10px;min-height:44px}
- .shop-page .reading-tools .reading-tools-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- /* Open: the tools take their own row and the panel stays in the page flow. */
- .shop-page .studio-header .reading-tools:has(details[open]){flex:0 0 100%;width:100%}
- .shop-page .reading-tools details[open]{width:100%}
-}
-.edition-page #product-editor .shop-reading>summary{padding-inline-start:calc(12px*1.9 + 6px)}
-
-/* Aesthetic review 2026-10-14 (second pass). */
-/* One left axis for header, catalogue, product, order and footer. */
-.shop-page{--inset:max(24px,calc((100% - 1232px)/2));font-synthesis:none}
-.edition-page{--edition-inset:var(--inset)}
-.shop-page .studio-header{padding-inline:var(--inset)}
-.shop-page main#shop,.shop-page .order-section,.shop-page footer{max-width:none;padding-inline:var(--inset)}
-[data-page="order"] .order-section{padding-inline:var(--inset)}
-@media(max-width:560px){.shop-page{--inset:20px}}
-/* Cards: name on one line, price difference beneath; words never break mid-word. */
-.edition-page #product-editor :is(.option-card,.translation-grid label){overflow-wrap:normal;word-break:normal;hyphens:auto}
-.edition-page #product-editor .option-card,.edition-page #product-editor .translation-grid label{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center}
-.edition-page #product-editor :is(.option-card,.translation-grid label) input{grid-row:1 / span 2;align-self:center}
-.edition-page #product-editor :is(.option-card,.translation-grid label) .option-price{grid-column:2;margin:0}
-.edition-page #product-editor :is(.option-card,.translation-grid label)>span:not(.option-price){grid-column:2}
-/* Long lyric titles: tune name as heading, preface one step down. */
-.edition-page .edition-preface{margin:8px 0 0;max-width:60ch;font:calc(19px*var(--edition-scale))/1.6 var(--serif);color:var(--muted)}
-/* Paper: 1:1 printer dots when 384 fits, smooth scaling otherwise; never nearest-neighbour at a fraction. */
-.edition-page #product-editor .proof-desk figure{max-width:none}
-.edition-page #product-editor .proof-desk{container-type:inline-size}
-.edition-page #product-editor :is(#voucher-view,#full-view) .paper{width:min(100%,384px)}
-.edition-page #product-editor :is(#voucher-view,#full-view) .paper img{image-rendering:auto}
-@container (min-width:384px){.edition-page #product-editor :is(#voucher-view,#full-view) .paper{width:384px}.edition-page #product-editor :is(#voucher-view,#full-view) .paper img{image-rendering:pixelated}}
-.edition-page #product-editor .voucher-expand{margin:12px auto 0}
-/* Bar summary between phone and desktop widths. */
-@media(min-width:561px) and (max-width:780px){.edition-page #product-editor .editor-actions>div{flex:1 1 auto;min-width:0}.edition-page #product-editor .edition-summary{width:auto;min-width:0;max-width:100%}}
-/* Catalogue tools: the count gets its own line on phones. */
-@media(max-width:560px){#catalogue-count{flex-basis:100%;margin-inline-start:0;white-space:normal}.catalogue-tools label:nth-child(2){flex:1 1 100%}}
-/* Weights: EB Garamond has only 400. */
-.checkout-line strong,.bag-actions .line-total,.total-line strong{font-weight:400}
-.line-qty{white-space:nowrap;font:12px/1.6 var(--mono);color:var(--muted)}
-.payment-receipt{display:block;margin-top:2px;font:11px/1.6 var(--mono)}
-/* Primary buttons are centred, like the catalogue button. */
-.shop-page .primary{text-align:center}
-.order-heading h1,.collection-tile strong{text-wrap:balance}
-/* Focus: the card draws the ring, not card and button together. */
-.product-card .choose-button:focus-visible{outline:none}
-.product-card:has(.choose-button:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
-@media(min-width:900px){.product-card:hover{background:none;box-shadow:inset 0 0 0 1px var(--line)}}
-/* One rule between tools and collections, not two. */
-.collection-picker{border-top:0;margin-top:0}
-@media(max-width:560px){.shop-page .studio-nav{border-top:0;padding-top:0}}
-/* Order strip: 1:1 dots beside the summary when there is room. */
-@media(min-width:900px){.completed-order .order-strip-proof>img{width:384px;max-width:100%;image-rendering:pixelated}.completed-order .order-strip-proof{max-width:384px}}
-/* Bag on phones: total and checkout stay in view; quantity and price share a line. */
-.bag-thumb{width:96px}
-.bag-line{grid-template-columns:96px minmax(0,1fr)}
-.bag-actions{align-items:baseline}
-@media(max-width:560px){
- .bag-line{grid-template-columns:64px minmax(0,1fr);gap:0 14px}
- .bag-thumb{width:64px}
- .bag-actions{flex-wrap:wrap;gap:6px 14px}
- .bag-actions label{width:auto}
- .bag-actions .line-total{margin-inline-start:auto}
- #bag-dialog .bag-footer{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:12px 20px 20px;background:var(--bg);border-top:1px solid var(--ink)}
- #bag-dialog .bag-footer .total-line{padding:4px 0}
- #bag-dialog .bag-footer>.primary{margin:6px 0}
- #bag-dialog #storage-note{display:none}
+.rl-band li, .rl-band .shop-line { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+/* WebKit gives a list item the side its list starts from, which here is the right, and to a column that is its foot. */
+.rl-band :is(.rl-no, .rl-t, .rl-n, .rl-p) { writing-mode: vertical-rl; direction: ltr; text-align: start; justify-self: center; align-self: start; }
+.rl-v .rl-no { font-size: calc(var(--t) * .62); line-height: 1.2; min-height: 2.4em; }
+.rl-v .rl-t { line-height: 1; display: flex; gap: calc(var(--u) * .35); align-items: center; padding-inline-end: calc(var(--u) * .5); }
+.rl-v .rl-t b { font-size: calc(var(--t) * 1.16); white-space: nowrap; }
+.rl-v .rl-t small { font-size: max(14px, calc(var(--t) * .6)); line-height: 1.14; }
+.rl-v .rl-n { font-size: calc(var(--t) * .75); line-height: 1.2; padding-inline-end: .5em; }
+.rl-v .rl-p { font-size: calc(var(--t) * 1.16); line-height: 1; }
+.rl-v .rl-key > span { font-size: max(14px, calc(var(--t) * .6)); line-height: 1.3; padding-inline-end: .6em; }
+.rl-v .rl-sign { writing-mode: vertical-rl; direction: ltr; align-self: end; display: block; font-size: calc(var(--t) * .75); line-height: 1.3; }
+/* 雙行夾註 are set as wide as two or three short lines need (shop_pages.small). Chrome on Linux sets a character to a
+   whole pixel, up to half a pixel more than its size: there is room for that, and it takes none from what follows. */
+.rl-v .rl-t small { inline-size: calc(var(--k) * (var(--zi, 1em) + .5px) + .05em); margin-inline-end: calc(var(--k) * -.5px); }
+html[data-reading-spacing] .rl-v .rl-t small { --zi: 1.045em; letter-spacing: .045em; }
+.rl-k2 { --k: 2; } .rl-k3 { --k: 3; } .rl-k4 { --k: 4; } .rl-k5 { --k: 5; } .rl-k6 { --k: 6; } .rl-k7 { --k: 7; } .rl-k8 { --k: 8; } .rl-k9 { --k: 9; }
+.rl-k10 { --k: 10; } .rl-k11 { --k: 11; } .rl-k12 { --k: 12; } .rl-k13 { --k: 13; } .rl-k14 { --k: 14; } .rl-k15 { --k: 15; } .rl-k16 { --k: 16; }
+@media (min-width: 1100px) {
+  .rl-v { grid-template-columns: minmax(0, 1fr) max-content; }
+  .rl-v .rl-h { grid-column: 2; grid-row: 1; height: calc(var(--u) * 28); }
+  .rl-v .rl-band:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+  .rl-v .rl-band:nth-of-type(2) { grid-column: 1 / -1; }
 }
 
-/* Toast: paper and ink like the rest of the shop, its action a centred button. */
-.shop-toast{display:flex;align-items:center;gap:16px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:0 10px 34px #0000001f;font:14px/1.6 var(--serif);padding:12px 14px 12px 20px}
-.shop-toast .toast-action{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin:0;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:13px/1 var(--serif);text-align:center;white-space:nowrap}
-.shop-toast .toast-action:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-/* Vertical rhythm: one line-height per role; CJK body text gets more air. */
-.shop-page{--lh-display:1.18;--lh-title:1.4;--lh-body:1.7;--lh-small:1.6;--lh-label:1.5}
-html:is([lang^="zh"],[lang="ja"]) .shop-page{--lh-title:1.5;--lh-body:1.85;--lh-small:1.75}
-.shop-page :is(.catalogue-top h2,.dialog-heading h2,.order-heading h1,.edition-lead h1,.total-line strong,#editor-price){line-height:var(--lh-display)}
-.shop-page :is(.product-card h3,.bag-line h3,.collection-navigation h3,.shop-reading h3,.collection-tile strong,.shop-colophon h2,.checkout-line>span,.order-lines li>span){line-height:var(--lh-title)}
-.edition-page #product-editor :is(label[for=original-script],.translation-options>legend,.advanced-type>summary,.shop-reading>summary){line-height:var(--lh-title)}
-.shop-page :is(.shop-intro p,.shop-colophon p,.payment-panel p,.line-specs,.edition-from,.edition-preface,.empty-bag,.order-record>p,#checkout-status){line-height:var(--lh-body)}
-.shop-page :is(.micro,.note,.line-specs dt,.order-lines small,.checkout-line small,.bag-charges,.payment-receipt,#storage-note){line-height:var(--lh-small)}
-.shop-page :is(.eyebrow,.collection-no,.collection-count,.product-meta,#catalogue-count,.line-qty){line-height:var(--lh-label)}
-.edition-page #product-editor :is(.option-card,.translation-grid label){line-height:1.35}
-/* Primary actions: one warm accent fill, centred; ink is for text and rules. */
-.shop-page :is(.primary,.toast-action){background:var(--accent);border-color:var(--accent);color:var(--bg);text-align:center}
-.shop-page :is(.primary,.toast-action):is(:hover,:focus-visible):not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.shop-page .order-record>a.download-link:first-of-type{background:var(--accent);color:var(--bg)}
-.shop-page .order-record>a.download-link:first-of-type:hover{background:var(--ink);color:var(--bg)}
-.shop-page .edition-page .editor-actions .primary,.edition-page #product-editor .editor-actions .primary{display:inline-flex;align-items:center;justify-content:center}
-/* In a list every card is clickable, so its button is a quiet outline. */
-.product-card .choose-button{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.product-card:hover .choose-button,.product-card .choose-button:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bag-preface{margin:-4px 0 10px;font:13px/var(--lh-small) var(--serif);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.product-excerpt{white-space:normal;line-height:var(--lh-body)}
-.product-excerpt .excerpt-line{display:block;padding-inline-start:1em;text-indent:-1em}
-.product-excerpt .excerpt-line+.excerpt-line{margin-top:.15em}
+/* The other languages: a work is a line, the rates stand over the counts they multiply. */
+.rl-r { padding-top: calc(var(--u) * 3); }
+.rl-r .rl-h { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(var(--u) * 1.5) calc(var(--u) * 1.2); margin-bottom: calc(var(--u) * 3); }
+.rl-r h1 { display: flex; align-items: flex-start; gap: calc(var(--u) * 1.2); line-height: 1; }
+.rl-big { font-family: var(--han); font-size: calc(var(--u) * 8); line-height: 1; white-space: nowrap; }
+.rl-name { font-size: calc(var(--t) * 1.5); line-height: calc(var(--t) * 2); }
+.rl-r .rl-say { flex: 1 1 calc(var(--u) * 20); max-width: calc(var(--u) * 26); }
+.rl-r .rl-say p + p { margin-top: calc(var(--u) * .3); }
+.rl-rows {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 2.4) minmax(0, 1fr) repeat(3, calc(var(--u) * 4.8)) calc(var(--u) * 5.6);
+}
+.rl-rows li, .rl-rows .shop-line { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.rl-rows .shop-line { padding-block: calc(var(--u) * .17); }
+.rl-rows .rl-no { font-size: var(--z-small); }
+.rl-rows .rl-t { text-wrap: pretty; }
+.rl-rows .rl-t b { font-size: calc(var(--t) * .96); line-height: calc(var(--t) * 1.3); }
+html:not([data-ui-locale="ja"]) .rl-rows .rl-t b { font-style: italic; }
+.rl-rows .rl-t small { line-height: calc(var(--t) * .95); margin-left: .5em; }
+.rl-rows :is(.rl-n, .rl-p) { text-align: right; font-variant-numeric: oldstyle-nums tabular-nums; }
+.rl-rows .rl-p { font-size: calc(var(--t) * .96); }
+.rl-rows .rl-key {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-block: calc(var(--u) * .5);
+  align-items: end;
+}
+.rl-rows .rl-key :is(.rl-n, .rl-p) { font-size: var(--z-small); line-height: calc(var(--t) * .85); padding-left: calc(var(--u) * .6); }
+.rl-rows .rl-sign { display: block; text-align: right; margin-top: var(--u); }
+
+/* ── one work, its price worked out in the open ── */
+.it-from { padding-top: calc(var(--u) * 2); }
+.it-from > * { margin-right: 1em; }
+.it {
+  display: grid;
+  gap: calc(var(--u) * 3);
+  align-items: start;
+  padding-top: calc(var(--u) * 1.5);
+}
+.it-line { display: grid; gap: calc(var(--u) * 1.6); }
+.it-line small { color: var(--muted); }
+.it h1, .it h2#edition-product-title { font-size: calc(var(--t) * 2.6); line-height: calc(var(--t) * 3); }
+#edition-note { display: block; line-height: var(--t); }
+#edition-note:empty { display: none; }
+
+/* A row to choose from: what is chosen has the vermilion point and the ink. */
+.shop-page .it-pick { display: flex; flex-wrap: wrap; gap: 0 1.6em; padding-inline-start: 12px; }
+.it-pick :is(a, label, button) { position: relative; color: var(--muted); cursor: pointer; text-decoration: none; }
+.it-pick :is(a, label, button):hover { color: var(--ink); }
+.it-pick :is([aria-current], [aria-pressed="true"], label:has(:checked)) { color: var(--ink); }
+.it-pick :is([aria-current], [aria-pressed="true"], label:has(:checked))::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -11px;
+  inset-block-start: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.it-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.it-pick label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+.it-pick label:has(:disabled) { opacity: .5; cursor: default; }
+.pick-source { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); appearance: none; }
+
+.it-sum { display: grid; grid-template-columns: max-content max-content max-content; column-gap: calc(var(--u) * 2); width: max-content; max-width: 100%; font-variant-numeric: oldstyle-nums tabular-nums; }
+.it-sum li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; }
+.it-sum span, .it-sum b { text-align: right; }
+.it-sum li:last-child b { font-size: calc(var(--t) * 1.35); line-height: calc(var(--t) * 2); }
+.it-c { display: grid; gap: calc(var(--u) * .9); }
+.it-d { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--u) * .5) calc(var(--u) * 2); }
+.it-total { font-size: calc(var(--u) * 4); line-height: 1.1; font-variant-numeric: lining-nums; }
+.it-go { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(var(--u) * 1.5); }
+.shop-page .it-buy, .shop-page .primary { font-size: calc(var(--t) * 1.05); line-height: 1.4; border-bottom: 1px solid currentColor; }
+.shop-page :is(.it-buy, .primary):hover { color: var(--accent); }
+
+.it-proof { width: 384px; max-width: 100%; }
+.it-proof:focus, .shop-page dialog :is(h1, h2):focus { outline: 0; }
+.view-switch { margin-bottom: calc(var(--u) * .6); font-size: var(--z-small); line-height: var(--t); }
+/* Four words of Chinese or Japanese make one row; the longer ones two of two. */
+.shop-page .view-switch { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: start; gap: 0 1.8em; }
+html:is([data-ui-locale^="zh"], [data-ui-locale="ja"]) .shop-page .view-switch { grid-template-columns: repeat(4, max-content); gap: 0 1.5em; }
+html[data-ui-locale="ja"]:is([data-reading-large], [data-reading-spacing]) .shop-page .view-switch { grid-template-columns: repeat(2, minmax(0, max-content)); }
+.view-switch button { text-align: start; }
+.paper { background: #fff; color: #000; }
+.paper img { display: block; width: 100%; height: auto; }
+#voucher-view, #full-view { aspect-ratio: auto; min-height: 60vh; }
+#pair-view { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * .6); align-items: start; }
+.reading { min-height: 60vh; }
+.reading h2 { font-size: calc(var(--t) * 1.5); }
+.reading h3 { font-size: calc(var(--t) * 1.1); margin-top: calc(var(--u) * 1.5); }
+.verse { white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--z-body-lh); margin-top: calc(var(--u) * .7); }
+.shop-page main .it-paper { font-size: var(--z-small); color: var(--muted); margin-top: calc(var(--u) * .5); }
+#preview-status:empty, #editor-status:empty { display: none; }
+
+@media (min-width: 900px) {
+  .it { grid-template-columns: minmax(0, 1fr) 384px; }
+}
+/* With room beside the sum the choices stand there, and the price they come to is still on the first screen. */
+@media (min-width: 1100px) {
+  html:not([data-ui-locale^="zh"]) .it-line { grid-template-columns: max-content minmax(0, 1fr); column-gap: calc(var(--u) * 3); }
+  html:not([data-ui-locale^="zh"]) :is(.it-a, .it-d) { grid-column: 1 / -1; }
+}
+/* On a laptop the parts stand closer, so that the longest name can take a line more and the price is still on the screen. */
+@media (min-width: 1280px) and (max-height: 960px) {
+  html:not([data-ui-locale^="zh"]) .it-from { padding-top: calc(var(--u) * .3); }
+  html:not([data-ui-locale^="zh"]) .it { padding-top: calc(var(--u) * .6); }
+  html:not([data-ui-locale^="zh"]) .it-line { row-gap: calc(var(--u) * .8); }
+}
+@media (min-width: 1280px) and (max-height: 820px) {
+  html:not([data-ui-locale^="zh"]) .it-from { padding-top: 0; }
+  html:not([data-ui-locale^="zh"]) .it { padding-top: calc(var(--u) * .3); }
+  html:not([data-ui-locale^="zh"]) .it-line { row-gap: calc(var(--u) * .6); }
+}
+@media (min-width: 900px) and (min-height: 820px) {
+  /* Larger or wider set, the column can be taller than the window, and its foot would come only after all the paper. */
+  html:not([data-reading-simple], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .it-line { position: sticky; top: calc(var(--u) * 1.5); }
+}
+
+/* Chinese: the column of the list, enlarged. Four blocks from right to left; what does not fit goes below. */
+html[data-ui-locale^="zh"] .it { font-family: var(--han); }
+html[data-han-own] .it-proof { font-family: var(--serif); }
+html[data-ui-locale^="zh"] .it-line { display: flex; flex-wrap: wrap; direction: rtl; align-items: flex-start; gap: calc(var(--u) * 2) calc(var(--u) * 1.4); }
+html[data-ui-locale^="zh"] :is(.it-a, .it-b, .it-c, .it-d) { writing-mode: vertical-rl; direction: ltr; max-height: calc(var(--u) * 25); }
+html[data-ui-locale^="zh"] .it-a { display: flex; flex-direction: column; gap: calc(var(--u) * .8); }
+html[data-ui-locale^="zh"] #edition-product-title { font-size: min(calc(var(--u) * 4), calc(var(--u) * 24 / var(--n, 4))); line-height: 1; }
+html[data-ui-locale^="zh"] #edition-note { font-size: calc(var(--t) * .75); line-height: 1.5; margin-block-start: calc(var(--u) * .7); color: inherit; }
+html[data-ui-locale^="zh"] .it .it-pick { padding-inline-start: 14px; gap: 0 1.25em; line-height: 1.3; }
+html[data-ui-locale^="zh"] .it .it-pick :is([aria-current], label:has(:checked))::before { inset-inline-start: -12px; inset-block-start: calc(50% - 3px); }
+html[data-ui-locale^="zh"] #edition-drafts { font-size: calc(var(--t) * 1.16); }
+html[data-ui-locale^="zh"] .it-sum { grid-template-columns: max-content max-content max-content; column-gap: calc(var(--u) * 1.6); row-gap: calc(var(--u) * .55); font-size: calc(var(--t) * .9); line-height: 1.3; font-variant-numeric: normal; }
+html[data-ui-locale^="zh"] .it-sum li { align-items: center; }
+html[data-ui-locale^="zh"] :is(.it-sum span, .it-sum b) { text-align: start; }
+html[data-ui-locale^="zh"] .it-line small { font-size: max(14px, calc(var(--t) * .62)); }
+html[data-ui-locale^="zh"] .it-sum li:last-child b { font-size: calc(var(--t) * 1.7); line-height: 1.1; }
+html[data-ui-locale^="zh"] .it-c { grid-template-columns: max-content max-content; gap: calc(var(--u) * 1) calc(var(--u) * 1.6); }
+html[data-ui-locale^="zh"] .it-add { display: flex; flex-direction: column; gap: calc(var(--u) * .15); font-size: calc(var(--t) * .95); }
+html[data-ui-locale^="zh"] .it-add .it-pick { order: -1; }
+html[data-ui-locale^="zh"] .it-add small { padding-inline-start: 14px; }
+html[data-ui-locale^="zh"] .it-d { display: flex; flex-direction: column; flex-wrap: nowrap; gap: calc(var(--u) * 1); }
+html[data-ui-locale^="zh"] .it-total { font-size: calc(var(--u) * 3); line-height: 1; }
+html[data-ui-locale^="zh"] .it-go { gap: 0 calc(var(--u) * 1.4); line-height: 1.4; }
+html[data-ui-locale^="zh"] .it-buy { border-bottom: 0; border-left: 1px solid currentColor; padding-left: 5px; line-height: 1.2; writing-mode: vertical-rl; }
+html[data-ui-locale^="zh"] .view-switch { font-family: var(--serif); }
+@media (min-width: 900px) {
+  html[data-ui-locale^="zh"] .it { grid-template-columns: 384px minmax(0, 1fr); }
+  html[data-ui-locale^="zh"] .it-line { grid-column: 2; grid-row: 1; }
+  html[data-ui-locale^="zh"] .it-proof { grid-column: 1; grid-row: 1; }
+}
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .it { column-gap: calc(var(--u) * 2); }
+}
+/* Up to here a scrollbar would leave a long name no room for the price beside it. */
+@media (min-width: 900px) and (max-width: 1439px) {
+  html[data-ui-locale^="zh"] .it-line { column-gap: calc(var(--u) * 1.1); }
+  html[data-ui-locale^="zh"] .it-sum { row-gap: calc(var(--u) * .4); }
+}
+/* In two rows the column is taller than a low window, and does not stay beside the paper. */
+@media (min-width: 900px) and (max-width: 1199px) and (max-height: 899px) {
+  html[data-ui-locale^="zh"] .it-line { position: static; }
+}
+
+/* ── the bag, the till, the order ── */
+.shop-page dialog {
+  width: min(calc(var(--u) * 36), calc(100% - var(--u) * 2));
+  max-width: none;
+  max-height: calc(100dvh - var(--u) * 2);
+  margin: auto;
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 1.8);
+  border: 0;
+  outline: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.shop-page dialog::backdrop { background: color-mix(in srgb, var(--paper) 30%, #000a); }
+.shop-page:has(dialog[open]) { overflow: hidden; }
+.shop-page dialog#product-editor { width: calc(100% - var(--u)); }
+dialog .it-from a { display: none; }
+.dialog-heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--u); }
+.dialog-heading h2 { font-size: calc(var(--t) * 2); }
+.shop-page .dialog-close { font-size: var(--z-small); color: var(--muted); min-height: 32px; }
+#product-editor > .dialog-close { float: right; }
+.shop-page :is(.dialog-close, .bag-actions button, .till-go button:not(.primary)) { text-decoration: underline 1px color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: .3em; }
+.shop-page :is(.dialog-close, .bag-actions button, .till-go button:not(.primary)):hover { text-decoration-color: currentColor; }
+.bag-line { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--u); padding-block: var(--u); }
+.bag-thumb { width: 96px; height: 120px; object-fit: cover; object-position: top; background: #fff; }
+.bag-line h3 { font-size: calc(var(--t) * 1.16); }
+.bag-preface { font-size: var(--z-small); line-height: var(--t); }
+.line-specs { margin: calc(var(--u) * .3) 0 0; font-size: var(--z-small); line-height: var(--t); color: var(--muted); }
+.line-specs div { display: flex; flex-wrap: wrap; column-gap: .8em; }
+.line-specs dt { flex: 0 0 5.6em; }
+.line-specs dd { flex: 1 1 8em; margin: 0; }
+.bag-charges { font-size: var(--z-small); line-height: var(--t); color: var(--muted); }
+.bag-charges summary { cursor: pointer; }
+.bag-charges span { display: block; }
+.bag-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px calc(var(--u) * 1); margin-top: calc(var(--u) * .4); font-size: var(--z-small); }
+.bag-actions label { display: flex; align-items: baseline; gap: .5em; }
+.bag-actions input { width: 3.2em; min-height: 32px; font: inherit; font-size: max(16px, 1em); color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: center; }
+.line-total { margin-left: auto; font-size: calc(var(--t) * 1); }
+.shop-page :is(.line-total, .total-line, .checkout-line, .order-lines, .order-record) { font-variant-numeric: lining-nums tabular-nums; }
+.shop-page dialog .total-line { display: flex; align-items: baseline; justify-content: space-between; margin-block: calc(var(--u) * .8); }
+.total-line strong { font-size: calc(var(--t) * 2); line-height: 1.2; }
+.shop-page dialog .till-go { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--u) * .4) calc(var(--u) * 1.5); margin-block: calc(var(--u) * .8); }
+.checkout-line { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1.5); padding-block: calc(var(--u) * .4); }
+#checkout-summary { margin-top: calc(var(--u) * .8); }
+/* A name is not set smaller than the words under it. */
+.checkout-line, .order-lines li { font-size: max(1em, var(--z-small)); }
+.checkout-line small, .order-lines small { display: block; }
+:is(.checkout-line, .order-lines li) > :last-child { flex: none; white-space: nowrap; }
+
+.order-section { padding-top: calc(var(--u) * 3); }
+.order-section > h1 { font-size: calc(var(--t) * 2.2); }
+.order-section > h1:focus { outline: 0; }
+.completed-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 2) calc(var(--u) * 3); padding-block: calc(var(--u) * 2); }
+.order-record { max-width: calc(var(--u) * 30); }
+.order-record h2 { font-size: calc(var(--t) * 1.2); }
+.order-lines { margin-block: var(--u); }
+.order-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1.5); padding-block: calc(var(--u) * .25); }
+.payment-receipt { display: block; }
+.order-record .download-link { display: block; width: fit-content; line-height: calc(var(--t) * 1.5); }
+.order-record > .download-link:first-of-type { font-size: calc(var(--t) * 1.05); }
+.shop-page .h10-print-order { text-decoration: underline; text-underline-offset: .3em; }
+.order-strip-proof { margin: 0; width: 384px; max-width: 100%; }
+.order-strip-proof figcaption, .h10-legacy-proof { font-size: var(--z-small); line-height: var(--t); color: var(--muted); margin-bottom: calc(var(--u) * .5); }
+.order-strip-proof img, .h10-legacy-proof img { display: block; width: 100%; height: auto; background: #fff; }
+.order-text-copy { max-width: calc(var(--u) * 30); }
+.order-text-copy :is(h2, h3) { font-size: calc(var(--t) * 1.2); margin-top: calc(var(--u) * 1.2); }
+.order-text-copy pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8em/1.5 var(--mono); }
+.order-text-copy :is(a, .micro) { overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .completed-order { grid-template: auto 1fr / minmax(0, 1fr) 384px; }
+  .order-record, .order-text-copy { grid-column: 1; }
+  .order-proof-grid { grid-column: 2; grid-row: 1 / span 2; }
+}
+.shop-toast {
+  position: fixed;
+  inset: auto auto var(--u) 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - var(--u) * 2);
+  padding: calc(var(--u) * .5) var(--u);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--z-small);
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.shop-toast.visible { opacity: 1; pointer-events: auto; }
+.shop-toast button { text-decoration: underline; text-underline-offset: .25em; }
+/* In the bag and at the till a notice has a line of its own under the heading and covers nothing. */
+.dialog-heading + .shop-toast {
+  position: static;
+  transform: none;
+  max-width: none;
+  min-height: var(--t);
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  line-height: var(--t);
+}
+
+/* ── where a band of the list is too long for one row ── */
+/* Eight works across, each with its own units: the next eight start a new row of the sheet. A note of three lines is
+   wider than the column of its work, which then has the room for it. The signature stands at the left end, also when
+   the last work has filled its row. */
+@media (max-width: 999px) {
+  .rl-band { grid-auto-flow: row; grid-template: none / repeat(8, minmax(auto, 1fr)); justify-content: stretch; row-gap: 12px; }
+  .rl-band li { grid-row: auto / span 6; min-width: 0; padding-bottom: calc(var(--u) * 1.4); }
+  .rl-band li:has(.rl-3) { min-width: calc(3.42 * max(14px, var(--t) * .6) + 11px); }
+  .rl-band .rl-sign { grid-column: -2; justify-self: center; }
+  .rl-band i:not(.rl-own) { position: static; width: auto; height: auto; clip-path: none; }
+}
+
+/* ── narrow screens ── */
+@media (max-width: 899px) {
+  /* The bag stands at the end of the line that has the name, the orders of this tab above it. */
+  .shop-doors {
+    order: 3;
+    flex: 0 0 100%;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 0;
+    height: 0;
+    margin: 0;
+    position: relative;
+    top: calc(var(--u) * 2.7 + 2px);
+  }
+  .shop-doors :is(a, button) { line-height: 24px; }
+  .rl-v { padding-top: calc(var(--u) * 1.5); row-gap: calc(var(--u) * 2); }
+  .rl-v .rl-h { height: calc(var(--u) * 17); }
+  html[data-reading-spacing] .rl-v .rl-h { gap: calc(var(--u) * .6); }
+  .rl-v h1 { font-size: calc(var(--u) * 5); }
+  .rl-v .rl-say { font-size: 16px; line-height: 29px; }
+  .rl-v :is(.rl-t b, .rl-p) { font-size: 24px; }
+  .rl-v .rl-n { font-size: 16px; }
+  .rl-v .rl-key > span { font-size: 14px; }
+
+  .rl-r { padding-top: calc(var(--u) * 1.5); }
+  .rl-r .rl-h { display: block; margin-bottom: calc(var(--u) * 2); }
+  .rl-r h1 { display: block; margin-bottom: 8px; }
+  .rl-big { display: block; font-size: calc(var(--u) * 6); }
+  .rl-name { display: block; margin-top: var(--u); font-size: 26px; line-height: 32px; }
+  .rl-rows { display: block; }
+  .rl-rows .rl-key { display: block; position: static; padding: 0; margin-bottom: var(--u); }
+  .rl-rows .rl-key :is(.rl-n, .rl-p) { display: inline; padding: 0; }
+  .rl-rows .rl-key :is(.rl-n + .rl-n, .rl-p)::before { content: ", "; }
+  .rl-rows .shop-line { display: flex; flex-wrap: wrap; column-gap: .35em; padding: 9px 74px 9px calc(var(--t) * 1.7); position: relative; }
+  .rl-rows .shop-line .rl-no { position: absolute; left: 0; }
+  .rl-rows .rl-t { flex-basis: 100%; }
+  .rl-rows .rl-t small { display: block; margin: 0; line-height: 19px; }
+  .rl-rows .shop-line .rl-n { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .rl-rows .shop-line .rl-n:not(:nth-last-child(2))::after { content: ","; }
+  html[data-ui-locale="ja"] .rl-rows .rl-key :is(.rl-n + .rl-n, .rl-p)::before { content: "、"; }
+  html[data-ui-locale="ja"] .rl-rows .shop-line .rl-n:not(:nth-last-child(2))::after { content: "、"; margin-right: -.35em; }
+  .rl-rows i:not(.rl-own) { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+  .rl-rows .shop-line .rl-p { position: absolute; right: 0; top: 9px; }
+
+  .it-from { padding-top: var(--u); }
+  .it { padding-top: var(--u); gap: calc(var(--u) * 2); }
+  .it h1 { font-size: 34px; line-height: 38px; }
+  .it-line { gap: calc(var(--u) * 1.3); }
+  .it-sum { width: 100%; grid-template-columns: 1fr max-content max-content; }
+  .it-pick :is(a, label, button) { padding-block: 5px; }
+  .it-total { font-size: 56px; }
+  html[data-ui-locale^="zh"] #edition-product-title { font-size: min(46px, calc(340px / var(--n, 4))); }
+  html[data-ui-locale^="zh"] .it-sum { font-size: 16px; line-height: 1.2; row-gap: 7px; column-gap: 20px; width: max-content; grid-template-columns: repeat(3, max-content); }
+  html[data-ui-locale^="zh"] .it-sum li:last-child b { font-size: 26px; }
+  html[data-ui-locale^="zh"] .it-line .it-add { font-size: 18px; }
+  html[data-ui-locale^="zh"] .it-total { font-size: 44px; }
+  html[data-ui-locale^="zh"] .it-pick :is(a, label) { padding: 0 5px; }
+  .it-proof { width: 100%; }
+  .paper { max-width: 384px; margin-inline: auto; }
+
+  .bag-line { grid-template-columns: 72px minmax(0, 1fr); gap: calc(var(--u) * .7); }
+  .bag-thumb { width: 72px; height: 90px; }
+  .shop-page dialog { padding: var(--u); }
+  .dialog-heading h2 { font-size: calc(var(--t) * 1.5); }
+}
+/* With wider type the bag and the name no longer fit on one line: the bag has a line of its own above it. */
+@media (max-width: 479px) {
+  html:is([data-reading-sans], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .shop-doors { position: static; height: auto; flex-flow: row-reverse wrap; justify-content: flex-start; gap: 0 var(--u); }
+}
+/* A name in wider type needs the whole line: the price comes after the counts. */
+@media (max-width: 899px) {
+  html:is([data-reading-sans], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .rl-rows .shop-line { padding-right: 0; }
+  html:is([data-reading-sans], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .rl-rows .shop-line .rl-p { position: static; flex-basis: 100%; text-align: left; }
+  html[data-reading-dyslexia] .rl-rows .shop-line { padding-left: calc(var(--t) * 2.3); }
+  html:is([data-reading-sans], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .it-sum { column-gap: var(--u); }
+}
+@media (max-width: 379px) {
+  .rl-v .rl-h { height: calc(var(--u) * 24); }
+  .rl-band { grid-template: none / repeat(7, minmax(auto, 1fr)); }
+  html:is([data-ui-locale^="zh"], [data-ui-locale="ja"]) .shop-page .view-switch { grid-template-columns: repeat(2, minmax(0, max-content)); }
+}
+@media (max-width: 339px) {
+  .rl-band { grid-template: none / repeat(6, minmax(auto, 1fr)); }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .rl-band { grid-template: none / repeat(12, minmax(auto, 1fr)); }
+}
+
+/* One column for readers who ask for it: the paper follows the choices. */
+html[data-reading-simple] .it, html[data-reading-simple] .completed-order { display: block; }
+html[data-reading-simple] .it-line { margin-bottom: calc(var(--u) * 2); }
+
+@media (forced-colors: active) {
+  .it-pick :is([aria-current], [aria-pressed="true"], label:has(:checked))::before { background: CanvasText; }
+  .shop-toast { outline: 1px solid CanvasText; }
+}

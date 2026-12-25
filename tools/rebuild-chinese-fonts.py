@@ -28,7 +28,8 @@ SOURCE = Path.home() / 'Library/Fonts/I.MingCP-8.10.ttf'
 SOURCE_URL = 'https://raw.githubusercontent.com/ichitenfont/I.Ming/master/8.10/I.MingCP-8.10.ttf'
 SOURCE_SHA256 = '1c411a2e97b65c26aaa01707bbe06919569fcd7683c8bb5db114a96264710458'
 LICENCE_URL = 'https://raw.githubusercontent.com/ichitenfont/I.Ming/master/8.10/IPA_Font_License_Agreement_v1.0.md'
-COMMON = set('李函璞留證证詞词繁简日' '文編编影雜杂境記记箋笺讀读' '一二三四五六七八九十')
+COMMON = set('李函璞留證证詞词繁简日' '文編编影雜杂境記记箋笺讀读' '潤例'  # the shop's list is headed so in every language
+             '一二三四五六七八九十')
 PUNCTUATION = set('—–…“”‘’·，。、；：？！「」『』（）《》〈〉')
 # Each character lives in one face, and a page fetches only the faces its characters need. The home
 # faces hold what the home pages set, so no home page asks for the full face.

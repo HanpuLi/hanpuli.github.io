@@ -105,14 +105,21 @@ open-text Studio is retired; its old URL redirects to the same-language shop.
 The shop offers registered paper editions with Traditional or Simplified Chinese
 originals, optional published translations, typeface and size choices, quantities,
 a local bag, fictional checkout, image PDFs and a complete offline HTML reading copy.
-Public product selection uses an independent `/poetry-voucher/edition.html?lang=...&work=...`
-document, not a modal over the catalogue. Mobile has normal page scrolling and a
-persistent price/action footer. Legacy `shop.html?work=...` links redirect to the
-edition document; only the paired H10S local wrapper retains its embedded editor.
+It opens on a 潤例, the price list a writer or painter once posted: every edition on
+one page, with the characters, lines and stanzas the till counts in it and the price
+they come to. The two Chinese editions set an entry as a column with Chinese numerals,
+the other five as a line of a table. The list is part of the page and can be read
+before, or without, its scripts.
+A poem has an independent `/poetry-voucher/edition.html?lang=...&work=...` document,
+not a modal over the list. It adds the same sum up in the open; script, translations,
+typeface and size are chosen beside it under what each costs, and drafts of one poem
+stand side by side. Legacy `shop.html?work=...` links redirect to the edition document,
+and `?collection=...` opens the list at that group; only the paired H10S local wrapper
+retains its embedded editor.
 The bag is retained across product pages in local storage, falling back to tab
 storage when persistent storage is unavailable. If the browser blocks both, the
 product page refuses to add to the bag and says why, because the selection could
-not survive the move back to the catalogue. There is no real payment,
+not survive the move back to the list. There is no real payment,
 upload or delivery. The order page can hand its receipt and all poem vouchers to an H10S only when it is open inside that device's paired local wrapper and the user taps the print button; the public site has no remote print endpoint.
 
 The work is intended to be encountered on paper. The project overview now shows

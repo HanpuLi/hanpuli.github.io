@@ -46,7 +46,7 @@ class BodyTextParser(HTMLParser):
         self.languages = []
         self.in_body = False
         self.suppressed_element = 0
-        self.simplified_404_template = 0
+        self.simplified_templates = 0
         self.parts = []
 
     def handle_starttag(self, tag, attrs):
@@ -61,8 +61,8 @@ class BodyTextParser(HTMLParser):
         if tag in {"script", "style"}:
             self.suppressed_element += 1
             return
-        if tag == "template" and dict(attrs).get("id") == "notfound-locale-zh-hans":
-            self.simplified_404_template += 1
+        if tag == "template" and (dict(attrs).get("id") == "notfound-locale-zh-hans" or dict(attrs).get("data-list") == "zh-Hans"):
+            self.simplified_templates += 1
 
     def handle_endtag(self, tag):
         tag = tag.lower()
@@ -71,15 +71,15 @@ class BodyTextParser(HTMLParser):
         if tag in {"script", "style"} and self.suppressed_element:
             self.suppressed_element -= 1
             return
-        if tag == "template" and self.simplified_404_template:
-            self.simplified_404_template -= 1
+        if tag == "template" and self.simplified_templates:
+            self.simplified_templates -= 1
             return
         if tag == "body":
             self.in_body = False
 
     def handle_data(self, data):
         foreign = self.language and self.languages and self.languages[-1][1] != self.language
-        if self.in_body and not self.suppressed_element and not self.simplified_404_template and not foreign:
+        if self.in_body and not self.suppressed_element and not self.simplified_templates and not foreign:
             self.parts.append(data)
 
 chars = set()
