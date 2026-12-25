@@ -225,6 +225,15 @@ html[data-ui-locale="ja"]:is([data-reading-large], [data-reading-spacing]) .shop
   html:not([data-ui-locale^="zh"]) .it-line { grid-template-columns: max-content minmax(0, 1fr); column-gap: calc(var(--u) * 3); }
   html:not([data-ui-locale^="zh"]) :is(.it-a, .it-d) { grid-column: 1 / -1; }
 }
+/* On a laptop the parts stand closer, so that the longest name can take a line more and the price is still on the screen. */
+@media (min-width: 1100px) and (max-height: 960px) {
+  html:not([data-ui-locale^="zh"]) .it-from { padding-top: calc(var(--u) * .3); }
+  html:not([data-ui-locale^="zh"]) .it { padding-top: calc(var(--u) * .6); }
+  html:not([data-ui-locale^="zh"]) .it-line { row-gap: calc(var(--u) * .9); }
+}
+@media (min-width: 1100px) and (max-height: 820px) {
+  html:not([data-ui-locale^="zh"]) #edition-product-title { font-size: calc(var(--t) * 2.1); line-height: calc(var(--t) * 2.4); }
+}
 @media (min-width: 900px) and (min-height: 820px) {
   /* Larger or wider set, the column can be taller than the window, and its foot would come only after all the paper. */
   html:not([data-reading-simple], [data-reading-dyslexia], [data-reading-large], [data-reading-spacing]) .it-line { position: sticky; top: calc(var(--u) * 1.5); }
@@ -263,8 +272,15 @@ html[data-ui-locale^="zh"] .view-switch { font-family: var(--serif); }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   .it { column-gap: calc(var(--u) * 2); }
+}
+/* Up to here a scrollbar would leave a long name no room for the price beside it. */
+@media (min-width: 900px) and (max-width: 1439px) {
   html[data-ui-locale^="zh"] .it-line { column-gap: calc(var(--u) * 1.1); }
   html[data-ui-locale^="zh"] .it-sum { row-gap: calc(var(--u) * .4); }
+}
+/* In two rows the column is taller than a low window, and does not stay beside the paper. */
+@media (min-width: 900px) and (max-width: 1199px) and (max-height: 899px) {
+  html[data-ui-locale^="zh"] .it-line { position: static; }
 }
 
 /* ── the bag, the till, the order ── */
