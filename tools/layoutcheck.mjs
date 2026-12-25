@@ -9,7 +9,7 @@
 import {spawn} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {chromium} from '@playwright/test';
+import {chromium, webkit} from '@playwright/test';
 
 const PORT = Number(process.env.PORT || (28000 + (process.pid % 10000)));
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -20,13 +20,19 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
 const NAME_GAP = 14;
 const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
-const SCROLLBAR = 17; // the widest classic scrollbar; browsers here draw none
+const SCROLLBAR = 17; // the widest classic scrollbar; Linux keeps 15 px for one here, macOS nothing
 const FIRST_LOVE_KB = 200;
+const FOLD = 664; // what Safari shows of an iPhone's 844 before the reader scrolls
+const TARGET = 24; // the least side of something to press
+const READING = [['the dyslexia typeface', ['dyslexia']], ['the sans typeface, larger and looser', ['sans', 'large', 'spacing']],
+  ['every option', ['dyslexia', 'large', 'spacing', 'measure', 'simple', 'motion', 'contrast']]];
+const VOUCHER_SCREENS = locale => (/^(ja|de|fr|ru)/.test(locale) ? 12 : 11); // the same sentences run longer there
 const HOME_FONT_KB = locale => (/^(zh|ja)/.test(locale) ? 130 : 100); // a Chinese or Japanese home page sets some 550 characters of its own
 
 const failures = new Map();
 const fail = (rule, message) => failures.set(rule, [...(failures.get(rule) || []), message]);
 const twoFrames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+const settled = async page => { await twoFrames(page); await page.evaluate(() => document.fonts.ready); await twoFrames(page); };
 
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], {stdio: 'ignore'});
 let browser, measured = 0, tightest = {spare: Infinity};
@@ -75,8 +81,21 @@ try {
             const heading = section.querySelector('h2'), copy = section.querySelector('.z-abody'), h = getComputedStyle(heading), c = getComputedStyle(copy);
             return {id: section.id, look: [Math.round(heading.getBoundingClientRect().left), h.fontSize, h.lineHeight, h.letterSpacing, Math.round(copy.getBoundingClientRect().left), Math.round(copy.getBoundingClientRect().width), c.fontSize, c.lineHeight].join(' / ')};
           }) : [];
-          return {collapsed, nav, about};
+          const languages = [...document.querySelectorAll(':is(.z-langs, .page-languages) a')].map(link => link.getBoundingClientRect());
+          const press = languages.length ? Math.min(...languages.map(box => Math.min(box.width, box.height))) : Infinity;
+          let poem = null;
+          if (document.body.matches('.poetry-reader, .summer-poem-page')) {
+            const here = document.querySelector('.z-nav .is-current')?.getBoundingClientRect();
+            poem = {here: Boolean(here && here.left >= 0 && here.right <= innerWidth), title: Math.round(document.querySelector('main h1').getBoundingClientRect().top)};
+          }
+          return {collapsed, nav, about, press, poem};
         });
+        if (seen.press < TARGET) fail('a language is easy to press', `${path} @ ${width}: ${seen.press.toFixed(1)}px`);
+        if (seen.poem && width < 600) {
+          if (seen.nav.rows > 1) fail('a poem page keeps its navigation to one line on a phone', `${path} @ ${width}: ${seen.nav.rows} rows`);
+          else if (!seen.poem.here) fail('a poem page shows where it is in the navigation', `${path} @ ${width}`);
+          if (seen.poem.title > 300) fail('a poem page reaches its title early on a phone', `${path} @ ${width}: ${seen.poem.title}px down`);
+        }
         for (const item of seen.collapsed) fail('no text column narrower than three characters', `${path} @ ${width}: ${item}`);
         if (seen.nav && width >= 900) {
           if (seen.nav.rows > 1) fail('the navigation keeps one row', `${path} @ ${width}: ${seen.nav.rows} rows`);
@@ -117,6 +136,161 @@ try {
         if (Math.abs(before - after) > 1) fail('a photograph row keeps its height while loading', `${path} @ ${width} row ${i + 1}: ${before.toFixed(1)} → ${after.toFixed(1)}`);
       });
     }
+  }
+
+  // The reading options change the typeface and its size. No page grows wider than the phone it is read on, and
+  // the three texts beside the name on the home page make room for one another.
+  const choose = async (page, options) => {
+    await page.evaluate(([every, chosen]) => { for (const name of every) document.documentElement.toggleAttribute('data-reading-' + name, chosen.includes(name)); },
+      [[...new Set(READING.flatMap(([, names]) => names))], options]);
+    await settled(page);
+  };
+  await Promise.all(LOCALES.map(async locale => {
+    const page = await (await browser.newContext({viewport: {width: 1280, height: 844}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/workers\.dev/, route => route.abort());
+    await page.goto(`${BASE}/${locale}`, {waitUntil: 'load'});
+    for (const [label, options] of [['no option', []], ['larger text', ['large']], ...READING]) {
+      await choose(page, options);
+      for (const width of [900, 1024, 1280, 1440]) {
+        await page.setViewportSize({width, height: 844});
+        await twoFrames(page);
+        const room = await page.evaluate(() => {
+          const texts = ['.z-s1', '.z-s2', '.z-s3'].map(name => {
+            const words = document.createRange();
+            words.selectNodeContents(document.querySelector('.z-hero ' + name));
+            const lines = [...words.getClientRects()].filter(box => box.width && box.height);
+            return [Math.min(...lines.map(box => box.top)), Math.max(...lines.map(box => box.bottom))];
+          });
+          return Math.round(Math.min(texts[1][0] - texts[0][1], texts[2][0] - texts[1][1]));
+        });
+        if (room < 0) fail('the texts beside the name keep apart', `/${locale} @ ${width} with ${label}: ${-room}px over one another`);
+      }
+    }
+    await page.route(/\.(?:webp|jpe?g|png)(?:\?|$)/, route => route.abort());
+    for (const path of PAGES.map(name => `/${locale}${name}`)) {
+      await page.goto(BASE + path, {waitUntil: 'load'});
+      for (const [label, options] of READING) {
+        await choose(page, options);
+        for (const width of [320, 390, 430, 440, 480, 520]) {
+          await page.setViewportSize({width, height: 844});
+          await twoFrames(page);
+          const wide = await page.evaluate(() => {
+            const over = document.documentElement.scrollWidth - innerWidth;
+            if (over <= 0) return null;
+            const out = [...document.querySelectorAll('body *')].find(el => el.getBoundingClientRect().right > innerWidth + 0.5 && !el.closest('.visually-hidden'));
+            return `${over}px, ${out ? `${out.tagName.toLowerCase()}.${out.className} "${out.textContent.trim().slice(0, 24)}"` : ''}`;
+          });
+          if (wide) fail('a reading option keeps the page inside a phone', `${path} @ ${width} with ${label}: ${wide}`);
+        }
+      }
+    }
+    await page.context().close();
+  }));
+
+  // The home page: its first sentence is on a phone's first screen, with four more lines beside the
+  // name as well; what opens something is underlined; the voucher takes one laptop screen, and its
+  // receipt is cut in the blank paper under CUT HERE. The project page keeps each price on one line.
+  await Promise.all(LOCALES.map(async locale => {
+    const page = await (await browser.newContext({viewport: {width: 390, height: FOLD}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/workers\.dev/, route => route.abort());
+    await page.goto(`${BASE}/${locale}`, {waitUntil: 'load'});
+    await page.evaluate(() => document.fonts.ready);
+    for (const more of [0, 4]) {
+      const bottom = await page.evaluate(count => {
+        const place = [...document.querySelectorAll('.z-name .z-g')].at(-1);
+        for (let i = 0; i < count; i += 1) place.prepend(Object.assign(document.createElement('p'), {textContent: 'One more line'}));
+        const words = document.createRange();
+        words.selectNodeContents(document.querySelector('.z-hero .z-lede'));
+        return words.getClientRects()[0].bottom + scrollY;
+      }, more);
+      if (bottom > FOLD) fail('the first sentence is on the first screen of a phone', `/${locale}${more ? ` with ${more} more lines` : ''}: ends ${Math.round(bottom)}px down`);
+    }
+    await page.reload({waitUntil: 'load'});
+    for (const width of [1728, 1440, 1280, 1100, 1000, 900, 600, 430, 390, 360, 320]) {
+      await page.setViewportSize({width, height: FOLD});
+      await settled(page);
+      const line = await page.evaluate(() => {
+        const texts = document.createTreeWalker(document.querySelector('.z-hero .z-lede'), NodeFilter.SHOW_TEXT), sentences = [];
+        while (texts.nextNode()) for (const sentence of texts.currentNode.data.matchAll(/[^\s.。][^.。]*[.。]?/g)) {
+          const words = document.createRange();
+          words.setStart(texts.currentNode, sentence.index);
+          words.setEnd(texts.currentNode, sentence.index + sentence[0].length);
+          sentences.push([sentence[0], [...new Set([...words.getClientRects()].map(box => Math.round(box.top)))], words.getBoundingClientRect().width]);
+        }
+        // A gutter that is kept without a bar in it does not count in clientWidth.
+        return {sentences, bar: innerWidth - document.documentElement.getBoundingClientRect().width, column: document.querySelector('.z-hero .z-lede').getBoundingClientRect().width, photograph: document.querySelector('.z-hero .z-cover img').getBoundingClientRect().top};
+      });
+      const split = line.sentences.length > 1 ? line.sentences.filter(([, lines]) => lines.length > 1) : [];
+      // From 900 to 959 px the column beside the photograph is narrower than any sentence.
+      if (width !== 900 && split.length) fail('the opening line breaks between its sentences', `/${locale} @ ${width}: ${split.map(([words]) => words).join(' ')}`);
+      const fills = Math.max(...line.sentences.map(([, , size]) => size)) / (line.column - Math.max(0, SCROLLBAR - line.bar));
+      if (width >= 1000 && line.sentences.length > 1 && fills > 0.96) fail('the opening line has room to spare beside a scrollbar', `/${locale} @ ${width}: it fills ${(fills * 100).toFixed(1)}% of its line`);
+      const above = line.photograph - line.sentences[0][1][0];
+      if (width >= 900 && Math.abs(above) > 24) fail('the opening line stands level with the photograph', `/${locale} @ ${width}: ${Math.round(above)}px above its top`);
+    }
+    const plain = await page.evaluate(() => [...document.querySelectorAll('main :is(.z-tt, .z8 :is(h1, h2, h3)) a[href]')]
+      .filter(link => !getComputedStyle(link).textDecorationLine.includes('underline')).map(link => link.textContent.trim().slice(0, 28)));
+    if (plain.length) fail('a title that opens something is underlined', `/${locale}: ${plain.join(', ')}`);
+
+    await page.setViewportSize({width: 1440, height: 900});
+    await twoFrames(page);
+    const voucher = await page.evaluate(async () => {
+      const img = document.querySelector('.z-rcpt img');
+      img.loading = 'eager';
+      await img.decode();
+      const box = img.getBoundingClientRect(), sheet = Object.assign(document.createElement('canvas'), {width: img.naturalWidth, height: img.naturalHeight});
+      const pen = sheet.getContext('2d', {willReadFrequently: true}), cut = Math.round(box.height * img.naturalWidth / box.width);
+      pen.drawImage(img, 0, 0);
+      const inked = (from, to) => { for (let y = Math.max(0, from); y < Math.min(sheet.height, to); y += 1) if (pen.getImageData(0, y, sheet.width, 1).data.some((value, i) => i % 4 === 0 && value < 128)) return true; return false; };
+      return {height: Math.round(img.closest('.z-vrow').getBoundingClientRect().height), cut, clean: !inked(cut - 6, cut + 6) && inked(cut - 40, cut - 6) && inked(cut + 6, sheet.height)};
+    });
+    if (voucher.height > 900) fail('the voucher takes one screen of the home page', `/${locale}: ${voucher.height}px`);
+    if (!voucher.clean) fail('the home receipt is cut under CUT HERE', `/${locale}: cut at row ${voucher.cut}`);
+
+    await page.goto(`${BASE}/${locale}poetry-voucher/`, {waitUntil: 'load'});
+    await page.addStyleTag({content: '*{content-visibility:visible!important}'});
+    await page.evaluate(() => document.fonts.ready);
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+    if (screens > VOUCHER_SCREENS(locale)) fail('the voucher project is read in eleven screens', `/${locale}poetry-voucher/: ${screens.toFixed(1)}`);
+    for (const width of [1728, 1280, 1100, 900, 390, 320]) {
+      await page.setViewportSize({width, height: 900});
+      await twoFrames(page);
+      const broken = await page.evaluate(() => [...document.querySelectorAll('.pv-price')].filter(price => {
+        const words = document.createRange();
+        words.selectNode(price.lastChild);
+        return words.getClientRects().length > 1 || words.getBoundingClientRect().right > price.parentElement.getBoundingClientRect().right + 1;
+      }).length);
+      if (broken) fail('a price keeps to one line', `/${locale}poetry-voucher/ @ ${width}`);
+    }
+    await page.context().close();
+  }));
+
+  // The two lines of the opening are as far apart as their line height says. WebKit trims the first line
+  // of a block in its own way, so it is asked as well.
+  for (const engine of [chromium, webkit]) {
+    const other = await engine.launch();
+    await Promise.all(LOCALES.map(async locale => {
+      const page = await (await other.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'})).newPage();
+      await page.route(/workers\.dev/, route => route.abort());
+      await page.goto(`${BASE}/${locale}`, {waitUntil: 'load'});
+      for (const width of [1728, 1440, 1100, 1000, 900, 390, 320]) {
+        await page.setViewportSize({width, height: 900});
+        await settled(page);
+        const [apart, height] = await page.evaluate(() => {
+          const line = document.querySelector('.z-hero .z-lede'), texts = document.createTreeWalker(line, NodeFilter.SHOW_TEXT), tops = [];
+          while (texts.nextNode()) {
+            const words = document.createRange();
+            words.selectNodeContents(texts.currentNode);
+            for (const box of words.getClientRects()) if (box.width > 1 && !tops.some(top => Math.abs(top - box.top) < 2)) tops.push(box.top);
+          }
+          tops.sort((a, b) => a - b);
+          return [tops.slice(1).map((top, i) => top - tops[i]), parseFloat(getComputedStyle(line).lineHeight)];
+        });
+        const wrong = apart.filter(gap => Math.abs(gap - height) > 1);
+        if (wrong.length) fail('the lines of the opening keep their distance', `/${locale} @ ${width} in ${engine.name()}: ${wrong.map(gap => gap.toFixed(1)).join(', ')}px, set at ${height}`);
+      }
+    }));
+    await other.close();
   }
 
   // Tables: whole on wide screens; on phones they scroll and show that they do.
@@ -259,4 +433,4 @@ if (failures.size) {
   console.error(`layoutcheck: ok=0 code=3 reason=rules ${failures.size} fail`);
   process.exit(3);
 }
-console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables, the First Love page weight, the home page fonts, the navigation without them and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);
+console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, the reading options on phones, the home page's opening line, first screen and receipt, essay tables, the First Love page weight, the home page fonts, the navigation without them and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);

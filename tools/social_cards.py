@@ -59,7 +59,7 @@ def first(source: str, pattern: str) -> str:
 def home_card(locale: str) -> str:
     copy = json.loads((CONTENT / f"locales/{locale}.json").read_text(encoding="utf-8"))["home"]
     page = (ROOT / ("" if locale == "en" else locale) / "index.html").read_text(encoding="utf-8")
-    city = re.findall(r"<p>([^<]*)</p></div></div></div></div><figure", page)[0]
+    city = re.findall(r'<p>([^<]*)</p></div></div></div></div><p class="z-lede', page)[0]
     rows = [(char, Z.IPA[char], note) for char, note in zip("李函璞", ("Hanpu Li", "", city))]
     name = "".join(f'<div class="row"><span class="g">{char}{"<i class=dot></i>" if char == "璞" else ""}</span>'
                    f'<div class="n"><span class="ipa">[{ipa}]</span>{f"<span class=sm>{E(note)}</span>" if note else ""}</div></div>' for char, ipa, note in rows)

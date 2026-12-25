@@ -195,7 +195,7 @@ try {
 
   await open(page, '/ja/', 520);
   const jaNameFonts = await platformFonts(page, '.z-brand .z-big');
-  const jaCopyFonts = await platformFonts(page, '.z-say .z-s2 p');
+  const jaCopyFonts = await platformFonts(page, '.z-hero .z-s2 p');
   if (!jaNameFonts.some((font) => font.familyName.startsWith('Hanpu Chinese') && font.glyphCount >= 3)) {
     failures.push(`JA Chinese name: ${jaNameFonts.map((font) => font.familyName).join(', ')}`);
   }
@@ -210,12 +210,12 @@ try {
   const sansPage = await cleanContext.newPage();
   await sansPage.goto(base + '/zh-hans/', { waitUntil: 'load' });
   await sansPage.evaluate(() => document.fonts.ready);
-  const serifFonts = await platformFonts(sansPage, '.z-say .z-s2 p');
+  const serifFonts = await platformFonts(sansPage, '.z-hero .z-s2 p');
   await sansPage.locator('.reading-tools summary').click();
   await sansPage.locator('[data-reading-pref="sans"]').check();
   await sansPage.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const sansFonts = await platformFonts(sansPage, '.z-say .z-s2 p');
-  const sansStack = await sansPage.locator('.z-say .z-s2 p').evaluate((element) => getComputedStyle(element).fontFamily);
+  const sansFonts = await platformFonts(sansPage, '.z-hero .z-s2 p');
+  const sansStack = await sansPage.locator('.z-hero .z-s2 p').evaluate((element) => getComputedStyle(element).fontFamily);
   if (sansStack !== 'var(--readable-sans)' && !sansStack.includes('system-ui')) {
     failures.push(`ZH-Hans sans preference: unexpected computed stack ${sansStack}`);
   }

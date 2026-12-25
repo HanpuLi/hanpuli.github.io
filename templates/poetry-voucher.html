@@ -36,43 +36,30 @@
 </header>
 <main id="main" tabindex="-1">
   <div class="pv-context"><a href="{{HOME_HREF}}#work">{{common.nav.work}}</a><span>2026</span></div>
-  <section class="pv-intro" aria-labelledby="pv-title">
-    <div class="pv-heading"><p class="eyebrow">{{PV_TYPE}}</p><h1 id="pv-title"><span lang="en">Poetry<br><em>Voucher</em><span class="pv-period">.</span></span></h1><p class="pv-subtitle">{{PV_SUBTITLE}}</p></div>
-    <div class="pv-description"><p>{{PV_DESCRIPTION}}</p><div class="pv-entry-links"><a class="pv-cta" href="{{PV_MAKE_URL}}">{{PV_MAKE}}</a><a class="pv-text-link" href="{{CI_HREF}}">{{PV_READ}}</a></div></div>
-  </section>
-  <section id="on-paper" class="pv-physical" aria-labelledby="pv-physical-title">
-    <div class="pv-physical-intro">
-      <p class="eyebrow">{{PV_PHYSICAL_LABEL}}</p>
-      <h2 id="pv-physical-title">{{PV_PHYSICAL_HEADING}}</h2>
-      <p class="pv-physical-body">{{PV_PHYSICAL_BODY}}</p>
-      <p class="pv-physical-material">{{PV_PHYSICAL_MATERIAL}}<br>{{PV_PHYSICAL_CONFIGURATION}}</p>
+  <section class="pv-opening" aria-labelledby="pv-title">
+    <div class="pv-lead">
+      <div class="pv-heading"><p class="eyebrow">{{PV_TYPE}}</p><h1 id="pv-title"><span lang="en">Poetry<br><em>Voucher</em><span class="pv-period">.</span></span></h1><p class="pv-subtitle">{{PV_SUBTITLE}}</p></div>
+      <div class="pv-description"><p>{{PV_DESCRIPTION}}</p><div class="pv-entry-links"><a class="pv-cta" href="{{PV_MAKE_URL}}">{{PV_MAKE}}</a><a class="pv-text-link" href="{{CI_HREF}}">{{PV_READ}}</a></div></div>
+      {{PV_TOC}}
     </div>
-    <div class="pv-physical-prints">
+    <div class="pv-prints" id="on-paper">
       <figure>
-        <a class="pv-physical-image" href="/assets/projects/poetry-voucher/physical-b3.png" aria-label="{{PV_PHYSICAL_B3_LABEL}} · {{PV_PHYSICAL_OPEN}}"><img src="/assets/projects/poetry-voucher/physical-b3.webp" width="{{PV_PHYSICAL_B3_WIDTH}}" height="{{PV_PHYSICAL_B3_HEIGHT}}" alt="{{PV_PHYSICAL_B3_ALT}}" decoding="async"></a>
-        <figcaption><span class="pv-physical-number">{{PV_PHYSICAL_B3_LABEL}}</span><a href="/assets/projects/poetry-voucher/physical-b3.png">{{PV_PHYSICAL_OPEN}}</a><a href="{{B3_HREF}}">{{PV_PHYSICAL_READ}}</a></figcaption>
+        <a class="pv-print" href="/assets/projects/poetry-voucher/physical-b3.png" aria-label="{{PV_PHYSICAL_B3_LABEL}} · {{PV_PHYSICAL_OPEN}}"><img src="/assets/projects/poetry-voucher/physical-b3.webp" width="{{PV_PHYSICAL_B3_WIDTH}}" height="{{PV_PHYSICAL_B3_HEIGHT}}" alt="{{PV_PHYSICAL_B3_ALT}}" decoding="async"></a>
+        <figcaption><span>{{PV_PHYSICAL_B3_LABEL}}</span><a href="/assets/projects/poetry-voucher/physical-b3.png">{{PV_PHYSICAL_OPEN}}</a><a href="{{B3_HREF}}">{{PV_PHYSICAL_READ}}</a></figcaption>
       </figure>
       <figure>
-        <a class="pv-physical-image" href="/assets/projects/poetry-voucher/physical-b4.png" aria-label="{{PV_PHYSICAL_B4_LABEL}} · {{PV_PHYSICAL_OPEN}}"><img src="/assets/projects/poetry-voucher/physical-b4.webp" width="{{PV_PHYSICAL_B4_WIDTH}}" height="{{PV_PHYSICAL_B4_HEIGHT}}" alt="{{PV_PHYSICAL_B4_ALT}}" loading="lazy" decoding="async"></a>
-        <figcaption><span class="pv-physical-number">{{PV_PHYSICAL_B4_LABEL}}</span><a href="/assets/projects/poetry-voucher/physical-b4.png">{{PV_PHYSICAL_OPEN}}</a><a href="{{B4_HREF}}">{{PV_PHYSICAL_READ}}</a></figcaption>
+        <a class="pv-print" href="/assets/projects/poetry-voucher/physical-b4.png" aria-label="{{PV_PHYSICAL_B4_LABEL}} · {{PV_PHYSICAL_OPEN}}"><img src="/assets/projects/poetry-voucher/physical-b4.webp" width="{{PV_PHYSICAL_B4_WIDTH}}" height="{{PV_PHYSICAL_B4_HEIGHT}}" alt="{{PV_PHYSICAL_B4_ALT}}" loading="lazy" decoding="async"></a>
+        <figcaption><span>{{PV_PHYSICAL_B4_LABEL}}</span><a href="/assets/projects/poetry-voucher/physical-b4.png">{{PV_PHYSICAL_OPEN}}</a><a href="{{B4_HREF}}">{{PV_PHYSICAL_READ}}</a></figcaption>
       </figure>
+      <p class="pv-prints-note">{{PV_PRINTS_NOTE}}</p>
     </div>
-    <p class="pv-physical-provenance">{{PV_PHYSICAL_PROVENANCE}}</p>
   </section>
-  <div class="pv-entry">
-    {{PV_TOC}}
-    <figure class="pv-specimen">
-      <a class="pv-specimen-image" href="/poetry-voucher/sample-full.png" aria-label="{{PV_SPECIMEN_OPEN}}"><img src="/poetry-voucher/sample-full.png" width="{{PV_FULL_WIDTH}}" height="{{PV_FULL_HEIGHT}}" alt="{{PV_PREVIEW_ALT}}" decoding="async"></a>
-      <figcaption><h2>{{PV_SPECIMEN_LABEL}}</h2><p>{{PV_SPECIMEN_BODY}}</p><p class="specimen-date">{{PV_SAMPLE}}</p><a href="/poetry-voucher/sample-full.png">{{PV_SPECIMEN_OPEN}}</a></figcaption>
-    </figure>
-  </div>
-  {{DESIGN_VOUCHER}}
   <div class="pv-notes pv-essay">
     {{PV_NOTES}}
   </div>
-  <nav class="pv-source-reading" aria-label="{{PV_READ}}"><a href="{{CI_HREF}}">{{PV_READ}}</a></nav>
+  {{DESIGN_VOUCHER}}
   {{PV_REFERENCES}}
-  <div class="pv-end"><a class="pv-cta" href="{{PV_MAKE_URL}}">{{PV_EDIT}}</a><p>58 mm / 384 dots / 1 bit</p></div>
+  <div class="pv-end"><a class="pv-cta" href="{{PV_MAKE_URL}}">{{PV_EDIT}}</a><a class="pv-text-link" href="{{CI_HREF}}">{{PV_READ}}</a><p>58 mm / 384 dots / 1 bit</p></div>
 </main>
 <footer class="page-footer"><p><a href="{{HOME_HREF}}#work">{{common.nav.work}}</a></p><p class="page-footer-context"><a href="{{CI_HREF}}">{{PV_READ}}</a><span aria-hidden="true"> · </span><a href="{{CONTEXTS_HREF}}">{{CONTEXTS_LINK_LABEL}}</a><span aria-hidden="true"> · </span><a href="{{ABOUT_HREF}}">{{ABOUT_LINK_LABEL}}</a></p></footer>
 </div>

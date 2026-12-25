@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from poetry_library import Library
-from zi_layout import decimals
+from zi_layout import decimals, numbered_head, plates_glyph
 ROOT=Path(__file__).resolve().parent.parent
 ASSET='/assets/design/'
 def e(x):return html.escape(str(x),quote=True)
@@ -50,7 +50,8 @@ def sample_leading(t):return max(t["leading"] / t["size"], 1.3)
 
 def site_html(locale):
  c=load(locale);s=measurement()['site'][locale];d=s['views']['1440'];m=s['views']['390'];out=[]
- out.append(f'<figure class="site-visual-grammar design-atlas" aria-labelledby="site-design-title"><figcaption id="site-design-title"><h2>{e(c["site_title"])}</h2></figcaption>{para(c["site_intro"])}')
+ out.append('<section class="about-section editorial-section z-asec" id="plates" aria-labelledby="site-design-title">'+numbered_head(plates_glyph(locale),'site-design-title',e(c['site_title']),e(c['site_dek']),locale)
+  +f'<div class="about-section-copy z-abody"><p>{e(c["site_intro"])}</p></div><figure class="site-visual-grammar design-atlas" aria-labelledby="site-design-title">')
  out.append('<section class="design-plate">'+heading(c['layout_title'])+para(c['layout_note']))
  out.append(site_view(d,c))
  out.append('<dl class="plate-metrics">'+metric(c['grid_label'],str(len(d['columns']))+' / '+decimals(n(min(d['columns'])),locale)+'–'+px(max(d['columns']),locale))+metric(c['gap_label'],px(d['gap'],locale))+''.join(metric(c[k],d[f]) for k,f in (('rule_label','rule'),('padding_label','paddingTop')) if nonzero_px(d[f]))+'</dl>')
@@ -59,7 +60,7 @@ def site_html(locale):
  for i,t in enumerate(s['type']):
 
   out.append(f'<div class="plate-type-row"><div class="plate-type-reading"><h4>{e(c["roles"][i])}</h4><p class="measured-type measured-{locale}-{i}">{e(t["text"])}</p></div><dl class="plate-type-metrics">'+metric(c['size'],px(t['size'],locale))+metric(c['leading'],px(t['leading'],locale))+(metric(c['sample_leading'],px(t['size']*sample_leading(t),locale)) if sample_leading(t)>t['leading']/t['size'] else '')+metric(c['tracking'],t['tracking'])+metric(c['face'],' / '.join(f['family'] for f in t['fonts']))+'</dl></div>')
- out.append('</div></section></figure>');return ''.join(out)
+ out.append('</div></section></figure></section>');return ''.join(out)
 def anatomy(v,c):
  h=v['height'];rh=v['receiptHeight'];ch=v['cutHeight'];ys=[150,v['headerY']+12,v['totalY']+24,rh-36,rh+ch/2,rh+ch+v['body']['y']+20]
  # All leaders remain outside the raster, so no glyph is covered.
@@ -90,7 +91,7 @@ def voucher_html(locale,poem_href):
  second+='<section class="design-plate">'+heading(c['font_title'])+para(c['font_intro'])+'<div class="plate-font-pair">'
  for title,file in [(c['base'],'poem-bitmap.png'),(c['upgrade'],'poem-site.png')]:second+='<div><h4>'+e(title)+'</h4>'+image(file,title+' · '+v['order']['lines'][0]['poem'].split('\n')[0],384,96,'pixel-proof')+'</div>'
  second+='</div>'+para(c['font_note'])+para(c['detail_note'],'plate-footnote')+source(c,poem_href)+'</section></figure>'
- return first+second
+ return '<div class="pv-plates" id="plates">'+first+second+'</div>'
 
 def specimen_css():
  out=['/* Generated from measured browser styles by tools/build_site.py. */']
