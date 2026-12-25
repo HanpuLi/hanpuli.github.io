@@ -109,7 +109,7 @@
     headProduct(id,site);
     el('edition-note').textContent=listName(id,!drafts(id))[1];
     el('edition-back').href=backToList(!!editingId);el('edition-back').textContent=editingId?t('backToBag'):site.list;
-    el('edition-editing').hidden=!editingId;
+    el('edition-editing').hidden=!editingId;layAnew();
     const work=currentWork();if(!work)return;
     el('edition-read').href=el('source-note').querySelector('a')?.getAttribute('href')||'/poetry/';
     if(!editionPage)return;
@@ -566,19 +566,21 @@
       show('bag-dialog');
     }
   };
-  // When its type changes size, with a reading option or the width of the window, an upright block keeps in WebKit
-  // the width it had, and its last column leaves the page. Laid out anew, it has the width it needs.
+  // When its words change, or its type changes size with a reading option or the width of the window, an upright block
+  // keeps in WebKit the width it had, and its last column runs into the next block or off the page. Laid out anew, it
+  // has the width it needs.
   let laidOutAt=innerWidth;
   const layAnew=()=>{
-    uprightFace();const top=scrollY,blocks=document.querySelectorAll('.rl,.it-line');
+    const top=scrollY,blocks=document.querySelectorAll('.rl,.it-line');
     for(const block of blocks)block.hidden=true;
     void document.body.offsetHeight;
     for(const block of blocks)block.hidden=false;
     laidOutAt=innerWidth;if(scrollY!==top)scrollTo({top,behavior:'instant'});
   };
+  const faceAnew=()=>{uprightFace();layAnew();};
   addEventListener('resize',()=>{if(innerWidth!==laidOutAt)layAnew();});
-  document.addEventListener('change',event=>{if(event.target.closest?.('[data-reading-pref]'))layAnew();});
-  document.addEventListener('click',event=>{if(event.target.closest?.('[data-reading-reset]'))layAnew();});
+  document.addEventListener('change',event=>{if(event.target.closest?.('[data-reading-pref]'))faceAnew();});
+  document.addEventListener('click',event=>{if(event.target.closest?.('[data-reading-reset]'))faceAnew();});
   document.addEventListener('catalogueready',initialise);
   const lost=()=>{
     notify('loadError');document.querySelector('.it-late')?.remove();

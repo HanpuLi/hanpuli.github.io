@@ -1087,8 +1087,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-c5f5d742f7f982c2",
-        "renderer_sha256": "c5f5d742f7f982c2ea06f83963afecb6f7ce16e592b331243d46957afae113ab",
+        "renderer": "pv-render-e7b8d353a5ff1163",
+        "renderer_sha256": "e7b8d353a5ff1163ac5225da4307f0fb054f647c77169dfa4d9d67e1952947ed",
         "catalogue_sha256": "7774666403af5b4fa1f7fdbc5d17bbf909bc6cbfec0e406729c5e88ceae86b66",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1126,8 +1126,8 @@
           "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
           "content/poetry-voucher-app/order-reading.js": "bad98af82024d515e66ac811c7a5c1f5c17c0f2c88347e4e076668238fbea186",
           "content/poetry-voucher-app/shop-copy.js": "7a0a81f29bf8e9d3cf6daf8a4b40585de1628568013e519195647acc98774db2",
-          "content/poetry-voucher-app/shop.css": "0521085144a8f7aa414a5099112c8bfc93b0ac4af4b55f5391487601f9eaca20",
-          "content/poetry-voucher-app/shop.js": "a0d835d36f4082feda0398d26b842a2a754f6663718931312b5cc7ddf6dbf1d8",
+          "content/poetry-voucher-app/shop.css": "903d2e0f687f83dce3786e4c7911e881fc6565d367bf2731cbb8ce0588ce2c5a",
+          "content/poetry-voucher-app/shop.js": "4f8f9fd6d56df5b2a42d29d2a43822efed909a2d84dad402abd14ab33fb00476",
           "content/poetry-voucher-app/studio.css": "556475ebcec010b8de8733dc6cfa9c1ea004ead62744ae55522acee7f673b0d2",
           "templates/poetry-voucher-shop.html": "81e3728c33f6fb991cf4ffc0a886a3d9c85d3fb089152219eb0d51476d826ce3"
         },
@@ -1780,7 +1780,7 @@
   "inputs": {
     "assets/site.css": "bd484c2c10f026f0115331350ae4214afdf8e65e0221132997fd6f231d54f311",
     "content/poetry-voucher-app/gallery.js": "97c369c3c6ed7cfd209675c4cd229962eabf22bc0fc8dce9b52abdd8a6abbc4e",
-    "content/poetry-voucher-app/shop.js": "a0d835d36f4082feda0398d26b842a2a754f6663718931312b5cc7ddf6dbf1d8",
+    "content/poetry-voucher-app/shop.js": "4f8f9fd6d56df5b2a42d29d2a43822efed909a2d84dad402abd14ab33fb00476",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
     "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
     "assets/fonts/cousine-cyrillic-400.woff2": "7fab714f77d035b9ce1e78083cda36ca6498569aa7f059bd887edb1c16ae9079",
