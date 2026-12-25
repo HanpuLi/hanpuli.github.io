@@ -195,3 +195,19 @@ Six separate works, each with one text: 《我聽風就是雨》, 《為什麼�
 - 《抱歉》: three stanzas of 10, 6 and 8 lines. The poem uses three different third-person pronouns, 她, 他 and 祂. Keep the three mutually distinguishable in every language, and do not replace any of them with a name. 一枝雨 counts rain with the measure word for a branch; keep the count.
 - 《我們又走遠了一些》: seven stanzas of 4, 9, 4, 5, 4, 3 and 2 lines. The title repeats the first line, which returns as the first line of the sixth stanza; translate all three the same way.
 - 《回潮》: seven stanzas of 3, 1, 1, 2, 4, 1 and 1 lines. The second and sixth stanzas are each a single unbroken line, paced by spaces; keep each as one line. The only personal pronoun is 她 at the start of the sixth stanza; no other subject is added. 驗一遍算 splits the word 驗算 on purpose, and 驗算 and 餘數 (the remainder of a division) are schoolbook arithmetic words. 冬至之後 is literal: after the solstice, while the line says the nights grow longer. 停過 is said of the lamps as of something that alights. Keep the pause in 沉醉、沉醉. The last line, 有一盞回潮, stands alone after a blank line.
+
+## Two ci of 25 December 2026
+
+A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every foreign edition sets each stanza in five lines.
+
+- 《夜遊宮》 title: a vehicle passes a certain place. Neither the vehicle nor the place is specified; 滿車人 is everyone in the vehicle.
+- 潺湲心曲: 潺湲 is water flowing slowly; 心曲 is the inmost heart (《詩經·小戎》 亂我心曲) and also carries 曲, a tune. 是誰送 is a question.
+- 浴, 掬: the bathing and the cupping in two hands continue the water of 潺湲. Keep both physical.
+- 重裘 and 重瞑目 both read chóng: a thick fur garment; closing the eyes again.
+- 一句也、不曾留宿: not one line stayed the night. 留宿 is to stay overnight; translate it literally.
+- 卿讀平生儂睡熟: 讀 is reading aloud. 卿 and 君 are you, 儂 is I; 平生 is a whole life. No gender is stated for either person.
+- 如聽哭: as if listening to weeping. The one who weeps is not named.
+- 枕中祕: 《漢書》 枕中鴻寶苑秘書, a secret book kept in the pillow.
+- 人先睡: someone falls asleep first; who it is stays open.
+- 忘儂誓: a vow to forget me.
+- 讀，讀，讀 closes both stanzas. All six use one identical form in each language.

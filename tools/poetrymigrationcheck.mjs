@@ -104,7 +104,7 @@ try{
   assert.equal(await page.locator('#work').inputValue(),target);
   assert.equal(new URL(await page.locator('#source-note a').getAttribute('href'),base).pathname,'/poetry/queqiaoxian-20181222/');
   await page.locator('#edition-back').click();
-  for(const shelf of ['jia-yi','september-2026','roof-splits','individual']){
+  for(const shelf of ['jia-yi','september-2026','december-2026','roof-splits','individual']){
     await page.locator('#shop-filter').selectOption(shelf);
     assert.equal(await page.locator('.product-card').count(),catalogue.works.filter(w=>w.shelf===shelf).length);
   }
