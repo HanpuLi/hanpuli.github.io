@@ -73,6 +73,10 @@
 .shop-how{margin:18px 0 22px!important;border-inline-start:2px solid var(--accent);padding-inline-start:17px;font:15px/1.7 var(--serif);max-width:440px;color:var(--ink)!important}
 .collection-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin:28px 0 0}
 .collection-tile{display:flex;flex-direction:column;align-items:flex-start;gap:24px;min-height:190px;padding:26px;background:var(--bg);color:var(--ink);border:0;text-align:start;cursor:pointer}
+/* One space per shelf stands in the page until the catalogue arrives, so nothing below it moves. */
+.collection-space{min-height:190px;background:var(--bg)}
+#catalogue-count:empty::before{content:"\00a0"}
+@media(scripting:none){.collection-picker,.browse-all{display:none}}
 .collection-tile:hover,.collection-tile:focus-visible{background:var(--panel)}
 .collection-no,.collection-count{font:11px/1.5 var(--mono);letter-spacing:.05em;color:var(--muted)}
 .collection-tile strong{font:clamp(24px,2.8vw,39px)/1.25 var(--serif);font-weight:400;max-width:32ch}
@@ -141,6 +145,7 @@ a.choose-button{box-sizing:border-box;text-decoration:none}
 @media(max-width:560px){
  .collection-picker{grid-template-columns:1fr}
  .collection-tile{min-height:145px;gap:14px;padding:20px 15px}
+ .collection-space{min-height:145px}
  .collection-tile strong{font-size:29px}
  .collection-navigation{align-items:start;flex-direction:column;gap:4px}
  #product-editor{width:calc(100% - 12px);padding:18px;max-height:calc(100dvh - 12px)}
@@ -265,9 +270,13 @@ html[data-reading-large] .edition-page #product-editor :is(label[for=original-sc
 .edition-page #product-editor .translation-options legend+*{clear:both}
 .edition-page #product-editor .edition-summary{display:block;overflow:hidden;text-overflow:ellipsis;font:calc(12px*var(--edition-scale))/1.4 var(--serif);color:var(--muted)}
 .voucher-expand{display:none}
+/* A blank sheet of the size the voucher will take, until it is printed. */
+.edition-page #product-editor #voucher-view .paper:has(>img[hidden]){min-height:80vh}
+.edition-page .edition-from:empty::before{content:"\00a0"}
 /* Bottom-aligned sticky: short columns pin to the top, tall ones ride on the purchase bar; nothing jumps when a fold opens. */
 @media(min-width:781px){.edition-page #product-editor .controls.is-sticky{position:sticky;top:24px;align-self:start}}
 @media(max-width:780px){
+ .edition-page #product-editor #voucher-view .paper:has(>img[hidden]){min-height:min(44dvh,380px)}
  .edition-page #product-editor #voucher-view:not(.expanded) .paper{position:relative;max-height:min(44dvh,380px);overflow:hidden}
  .edition-page #product-editor #voucher-view:not(.expanded) .paper::after{content:"";position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(#fff0,#fff)}
  .edition-page #product-editor #voucher-view{position:relative}

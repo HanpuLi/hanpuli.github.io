@@ -30,8 +30,14 @@ SOURCE_SHA256 = '1c411a2e97b65c26aaa01707bbe06919569fcd7683c8bb5db114a9626471045
 LICENCE_URL = 'https://raw.githubusercontent.com/ichitenfont/I.Ming/master/8.10/IPA_Font_License_Agreement_v1.0.md'
 COMMON = set('李函璞留證证詞词繁简日' '文編编影雜杂境記记箋笺讀读' '一二三四五六七八九十')
 PUNCTUATION = set('—–…“”‘’·，。、；：？！「」『』（）《》〈〉')
+# Each character lives in one face, and a page fetches only the faces its characters need. The home
+# faces hold what the home pages set, so no home page asks for the full face.
 FACES = [('Hanpu Chinese Common', 'hanpu-chinese-common'),
-         ('Hanpu Chinese', 'hanpu-chinese')]
+         ('Hanpu Chinese', 'hanpu-chinese-home'),         # en, de, fr, ru: section glyphs and the opening ci
+         ('Hanpu Chinese', 'hanpu-chinese-home-shared'),  # what the Chinese editions add and both use
+         ('Hanpu Chinese', 'hanpu-chinese-home-hant'),    # what only the Traditional edition adds
+         ('Hanpu Chinese', 'hanpu-chinese-home-hans'),    # what only the Simplified edition adds
+         ('Hanpu Chinese', 'hanpu-chinese')]              # every other character
 # Characters the site needs that I.MingCP 8.10 does not contain (first case:
 # U+9E53 鹓, 2026-10-21) come from a second, pinned Ming/Song source. The
 # derived face shares the CSS family "Hanpu Chinese" through its own
@@ -92,17 +98,58 @@ def strings(value):
             yield from strings(child)
 
 
+def page_characters(name):
+    parser = BodyText()
+    parser.feed((ROOT / name).read_text())
+    return {c for c in ''.join(parser.parts) if wanted(c)}
+
+
+def profile_characters():
+    """The glyph probe of the regional profile, whose endpoint returns copy at run time."""
+    profile = (ROOT / 'assets/profile-credit.js').read_text()
+    return {c for c in (chr(int(code, 16)) for code in re.findall(r'\\u([0-9a-fA-F]{4})', profile)) if wanted(c)}
+
+
+def stylesheet_characters():
+    """Characters the stylesheet itself writes, such as the label after an external link."""
+    css = (ROOT / 'assets/site.css').read_text()
+    return {c for value in re.findall(r'content:\s*([^;}]*)', css) for c in value if wanted(c)}
+
+
+def public_pages():
+    # Only tracked public HTML: private worktrees and authoring templates must
+    # not become accidental font inputs.
+    tracked = subprocess.check_output(['git', 'ls-files', '-z', '*.html'], cwd=ROOT).decode().split('\0')
+    return [name for name in tracked if name and not name.startswith(('templates/', 'mail-assistant/'))]
+
+
+def edition_characters(locale):
+    return set().union(*(page_characters(name) for name in public_pages() if name.startswith(locale + '/')))
+
+
+def partition(text):
+    """One string of characters per face in FACES, read from the built home pages: a new opening poem
+    moves its characters here at the next rebuild."""
+    homes = {locale: page_characters(f'{locale}/index.html'.lstrip('/')) for locale in ('', 'zh', 'zh-hans', 'de', 'fr', 'ru')}
+    hant, hans = homes['zh'] | profile_characters(), homes['zh-hans']
+    # A character on one Chinese home page that the other edition uses elsewhere is shared too, so
+    # that edition's pages do not fetch a face for it.
+    shared = (hant & (hans | edition_characters('zh-hans'))) | (hans & edition_characters('zh'))
+    left, parts = set(text), []
+    # Punctuation stays together, so spacing between two marks never crosses a face.
+    for chars in (COMMON, PUNCTUATION | stylesheet_characters() | homes[''] | homes['de'] | homes['fr'] | homes['ru'],
+                  shared, hant, hans, left):
+        part = left & chars
+        parts.append(''.join(sorted(part)))
+        left = left - part
+    return parts
+
+
 def collect():
     chars = set(COMMON | PUNCTUATION)
-    # Only tracked public HTML: private worktrees and authoring templates must
-    # not become accidental font inputs. JSON includes runtime/conditional copy.
-    tracked = subprocess.check_output(['git', 'ls-files', '-z', '*.html'], cwd=ROOT).decode().split('\0')
-    for name in tracked:
-        if not name or name.startswith(('templates/', 'mail-assistant/')):
-            continue
-        parser = BodyText()
-        parser.feed((ROOT / name).read_text())
-        chars.update(c for c in ''.join(parser.parts) if wanted(c))
+    for name in public_pages():
+        chars |= page_characters(name)
+    # JSON includes runtime/conditional copy.
     for path in (ROOT / 'content').rglob('*.json'):
         # Rhyme marks repeat characters of the originals; their review notes are not published.
         if path.name == 'rhymes.json':
@@ -127,19 +174,29 @@ def collect():
         chars.update(c for c in text if wanted(c))
     # The regional profile's existing glyph probe covers copy returned by its
     # endpoint. Keep that coverage without copying conditional text into JSON.
-    profile = (ROOT / 'assets/profile-credit.js').read_text()
-    for code in re.findall(r'\\u([0-9a-fA-F]{4})', profile):
-        char = chr(int(code, 16))
-        if wanted(char):
-            chars.add(char)
+    chars |= profile_characters()
     # Preserve separately maintained runtime profile glyphs already present in
     # the old CJK assets, without admitting Japanese kana into the Chinese face.
-    for name in ('shippori-mincho-subset.woff2', 'iming-gap.woff2', 'hanpu-cjk-gap.woff2'):
+    for name in ('shippori-mincho-subset.woff2', 'shippori-mincho-home.woff2', 'iming-gap.woff2', 'hanpu-cjk-gap.woff2'):
         path = FONTS / name
         if path.exists():
             with TTFont(path) as font:
                 chars.update(chr(c) for c in font.getBestCmap() if wanted(chr(c)))
     return ''.join(sorted(chars))
+
+
+def stylesheets(stem):
+    """The stylesheets that declare a face; the kanbun frames name the full face without a range."""
+    names = ['assets/site.css', 'content/poetry-voucher-app/studio.css']
+    return [ROOT / name for name in names + ['assets/kanbun-viewer/viewer.css'] * stem.startswith('hanpu-chinese-home')]
+
+
+def settled(target, text, name):
+    """The file on disk already carries exactly these characters, so a rebuild leaves it alone."""
+    if not target.exists():
+        return False
+    with TTFont(target) as font:
+        return {chr(code) for code in font.getBestCmap()} == set(text) and font['name'].getDebugName(1) == name
 
 
 def digest(data):
@@ -157,7 +214,7 @@ def ranges(text):
 
 
 def css_range(css, family, stem):
-    # Two @font-face rules share the family "Hanpu Chinese"; the font file
+    # Several @font-face rules share the family "Hanpu Chinese"; the font file
     # identifies which rule's range is meant.
     pattern = (r'(@font-face\s*\{(?=[^}]*font-family:\s*["\']'
                + re.escape(family) + r'["\'])(?=[^}]*fonts/' + re.escape(stem)
@@ -179,6 +236,7 @@ def gap_source(directory):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--all', action='store_true', help='rebuild every face, also those whose characters have not changed')
     args = parser.parse_args()
     text = collect()
     if digest(SOURCE.read_bytes()) != SOURCE_SHA256:
@@ -188,10 +246,9 @@ def main():
     report = {'schema': 1, 'upstream_font': 'I.MingCP 8.10', 'source_url': SOURCE_URL,
               'source_sha256': SOURCE_SHA256, 'license': 'IPA Font License Agreement v1.0',
               'character_count': len(text), 'character_set_sha256': digest(text.encode()), 'faces': []}
-    for index, (family, stem) in enumerate(FACES):
-        face_text = ''.join(c for c in text if (c in COMMON) == (index == 0) and c not in missing)
+    for (family, stem), face_text in zip(FACES, partition(''.join(c for c in text if c not in missing))):
         target = FONTS / (stem + '.woff2')
-        if not args.check:
+        if not args.check and (args.all or not settled(target, face_text, family)):
             font = TTFont(SOURCE)
             options = subset.Options()
             options.hinting = False
@@ -208,10 +265,10 @@ def main():
             assert font['name'].getDebugName(1) == family
             assert font['name'].getDebugName(13) and font['name'].getDebugName(14)
             assert all(t in font for t in ('vhea', 'vmtx'))
-            if index == 1:
+            if PUNCTUATION & set(face_text):
                 assert 'vert' in {f.FeatureTag for f in font['GSUB'].table.FeatureList.FeatureRecord}
         range_text = ranges(face_text)
-        for css_path in (ROOT / 'assets/site.css', ROOT / 'content/poetry-voucher-app/studio.css'):
+        for css_path in stylesheets(stem):
             css = css_path.read_text()
             pattern, actual = css_range(css, family, stem)
             if args.check:
@@ -224,7 +281,7 @@ def main():
                                 'sha256': digest(target.read_bytes()), 'unicode_range': range_text})
     if missing:
         target = FONTS / (GAP['stem'] + '.woff2')
-        if not args.check:
+        if not args.check and (args.all or not settled(target, missing, GAP['name'])):
             with tempfile.TemporaryDirectory(prefix='hanpuli-chinese-gap-') as tmp:
                 source = gap_source(tmp)
                 original = TTFont(source)

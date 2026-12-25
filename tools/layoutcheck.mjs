@@ -19,8 +19,10 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
   'writing/first-love/', 'writing/final-e-history/', 'writing/hogg-auteur/', 'writing/trainspotting/', '404.html'];
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
 const NAME_GAP = 14;
+const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
 const SCROLLBAR = 17; // the widest classic scrollbar; browsers here draw none
 const FIRST_LOVE_KB = 200;
+const HOME_FONT_KB = locale => (/^(zh|ja)/.test(locale) ? 130 : 100); // a Chinese or Japanese home page sets some 550 characters of its own
 
 const failures = new Map();
 const fail = (rule, message) => failures.set(rule, [...(failures.get(rule) || []), message]);
@@ -152,6 +154,48 @@ try {
     if (kb > FIRST_LOVE_KB) fail('the First Love abstract stays light', `${path}: ${Math.round(kb)} KB, largest ${sizes.sort((a, b) => b[1] - a[1]).slice(0, 2).map(([name, bytes]) => `${name} ${Math.round(bytes / 1024)} KB`).join(', ')}`);
     await page.context().close();
   }
+  // A home page sets one poem and its own copy; the small home faces carry both. After a new opening
+  // poem or new copy, tools/rebuild-fonts.py and tools/rebuild-chinese-fonts.py recount them.
+  for (const locale of LOCALES) {
+    const page = await (await browser.newContext({viewport: {width: 1280, height: 900}, reducedMotion: 'reduce'})).newPage();
+    const fonts = new Map();
+    await page.route(/workers\.dev/, route => route.abort());
+    page.on('response', response => { const name = response.url().split('/').pop(); if (/^(hanpu|shippori|noto).*woff2$/.test(name)) fonts.set(name, response.body().then(body => body.length / 1024)); });
+    await page.goto(BASE + '/' + locale, {waitUntil: 'load'});
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(done => requestAnimationFrame(done)); }
+      await document.fonts.ready;
+    });
+    let kb = 0;
+    for (const size of fonts.values()) kb += await size;
+    const whole = ['hanpu-chinese.woff2', 'shippori-mincho-subset.woff2', 'noto-serif-sc-subset.woff2'].filter(name => fonts.has(name));
+    if (whole.length || kb > HOME_FONT_KB(locale)) fail('the home page needs only the small Chinese faces', `/${locale}: ${Math.round(kb)} KB${whole.length ? `, with ${whole.join(' and ')}` : ''}; rebuild the font subsets`);
+    await page.context().close();
+  }
+  // The shop draws its samples in the small pixel faces, and the shelves keep their place while the
+  // catalogue and the fonts are still on the way.
+  for (const [name, path] of [['shop', 'shop.html?lang=en'], ['product', 'edition.html?lang=en&work=jia-yi-b3-text']]) for (const width of [1440, 390]) {
+    const page = await (await browser.newContext({viewport: {width, height: 844}, reducedMotion: 'reduce'})).newPage();
+    const fonts = new Map();
+    page.on('response', response => { const file = response.url().split('/').pop(); if (/^(hanpu|shippori|noto|fusion).*woff2$/.test(file)) fonts.set(file, response.body().then(body => body.length / 1024)); });
+    await page.route(/editions\.json|woff2/, async route => { await sleep(/json/.test(route.request().url()) ? 900 : 400); await route.continue(); });
+    await page.addInitScript(() => {
+      window.shifted = 0;
+      new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifted += entry.value; }).observe({type: 'layout-shift', buffered: true});
+    });
+    await page.goto(BASE + '/poetry-voucher/' + path, {waitUntil: 'load'});
+    await page.waitForFunction(product => {
+      const drawn = [...document.querySelectorAll(product ? '#voucher-hero-image' : '.collection-sample')];
+      return drawn.length && drawn.every(img => !img.hidden && img.src.startsWith('data:'));
+    }, name === 'product');
+    await twoFrames(page);
+    const shift = await page.evaluate(() => window.shifted);
+    let kb = 0;
+    for (const size of fonts.values()) kb += await size;
+    if (kb > SHOP_FONT_KB) fail('the shop loads only the faces it prints with', `${path} @ ${width}: ${Math.round(kb)} KB (${[...fonts.keys()].join(', ')})`);
+    if (shift > SHOP_SHIFT) fail('the shop holds still while it loads', `${path} @ ${width}: layout shift ${shift.toFixed(3)}`);
+    await page.context().close();
+  }
 } finally {
   await browser?.close();
   server.kill('SIGTERM');
@@ -166,4 +210,4 @@ if (failures.size) {
   console.error(`layoutcheck: ok=0 code=3 reason=rules ${failures.size} fail`);
   process.exit(3);
 }
-console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables and the First Love page weight passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);
+console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables, the First Love page weight, the home page fonts and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);

@@ -407,6 +407,7 @@ def social_meta_html(
         f'<meta name="twitter:description" content="{description_attr}">',
         f'<meta name="twitter:image" content="{image_attr}">',
         f'<meta name="twitter:image:alt" content="{alt_attr}">',
+        f'<link rel="alternate" type="application/atom+xml" title="{html.escape(IDENTITY["primary_name"], quote=True)}" href="/feed.xml">',
     ])
     return "\n".join(lines)
 
@@ -780,10 +781,14 @@ def font_preloads(locale_id: str, page: str) -> str:
         ])
     else:
         fonts.append("courier-prime-latin-400.woff2")
+        # The home pages are set in the small home faces alone; every other page also needs the full one.
         if locale_id in {"zh", "zh-hans"}:
-            fonts.append("hanpu-chinese.woff2")
+            own = "hant" if locale_id == "zh" else "hans"
+            fonts.extend(f"hanpu-chinese-home{part}.woff2" for part in ("", "-shared", f"-{own}"))
+            fonts.extend(["hanpu-chinese.woff2"] * (page != "index"))
         elif locale_id == "ja":
-            fonts.extend(["shippori-mincho-common.woff2", "shippori-mincho-subset.woff2"])
+            fonts.extend(["shippori-mincho-common.woff2", "shippori-mincho-home.woff2"])
+            fonts.extend(["shippori-mincho-subset.woff2"] * (page != "index"))
     return "\n".join(
         f'<link rel="preload" as="font" type="font/woff2" href="{prefix}assets/fonts/{name}" crossorigin>'
         for name in fonts
@@ -1254,9 +1259,10 @@ def photograph_ratios(css: str) -> str:
     return before + start + ratio_css() + "\n" + end + after
 
 
-def build_sitemaps(check: bool) -> list[Path]:
+def build_sitemaps(check: bool) -> tuple[list[Path], dict[str, str]]:
     """sitemap.xml with every indexable address, the same entries by language, and their index.
-    An entry is dated by the last change to the page's text, so this runs once all pages are written."""
+    An entry is dated by the last change to the page's text, so this runs once all pages are written.
+    Returns the files that changed, and the day each address last changed."""
     def variants(path_for: Any) -> dict[str, str]:
         return {lid: BASE_URL + path_for(lid) for lid in LANG_BY_ID}
 
@@ -1298,7 +1304,48 @@ def build_sitemaps(check: bool) -> list[Path]:
             changed.append(target)
             if not check:
                 target.write_text(content, encoding="utf-8")
-    return changed
+    return changed, modified
+
+
+def build_feed(check: bool, modified: dict[str, str]) -> list[Path]:
+    """feed.xml: each essay and each page of poems once, with the title, description and dates the page itself carries."""
+    opened = {POETRY.path(group["route"]): group["dates"]["start"] for group in POETRY.collections.values()}
+    listings = {POETRY.path(""), POETRY.path("chronology")}
+    entries = []
+    for url, changed_on in modified.items():
+        path = url.removeprefix(BASE_URL)
+        if path in listings or not re.fullmatch(r"/(poetry|writing)/[^/]+/", path):
+            continue
+        source = (ROOT / page_dates.page_file(url)).read_text(encoding="utf-8")
+        title = html.unescape(re.search(r"<title>(.*?)</title>", source, re.S)[1]).removesuffix(f" · {IDENTITY['primary_name']}")
+        summary = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', source)[1])
+        dated = {key: value for node in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)[1])["@graph"]
+                 for key, value in node.items() if key.startswith("date")}
+        written = dated.get("datePublished") or dated.get("dateCreated") or opened[path]
+        entries.append((written, url, title, max(written, dated.get("dateModified", changed_on)), summary, "essay" if path.startswith("/writing/") else "poem"))
+    entries.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
+
+    def text(value: str) -> str:
+        return html.escape(value, quote=False)
+
+    home = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', (ROOT / "index.html").read_text(encoding="utf-8"))[1])
+    name, midnight = text(IDENTITY["primary_name"]), "T00:00:00Z"
+    rows = ['<?xml version="1.0" encoding="UTF-8"?>', f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{LANG_BY_ID[ROOT_LOCALE]["html_lang"]}">',
+            f"  <title>{name}</title>", f"  <subtitle>{text(home)}</subtitle>", f"  <id>{BASE_URL}/</id>",
+            f'  <link rel="alternate" type="text/html" href="{BASE_URL}/"/>', f'  <link rel="self" type="application/atom+xml" href="{BASE_URL}/feed.xml"/>',
+            f"  <updated>{max(entry[3] for entry in entries)}{midnight}</updated>", f"  <author><name>{name}</name><uri>{BASE_URL}/</uri></author>"]
+    for written, url, title, updated, summary, kind in entries:
+        # A poem dated only to its year or month keeps its place in the order and states no day.
+        published = [f"    <published>{written}{midnight}</published>"] * (len(written) == 10)
+        rows += ["  <entry>", f"    <title>{text(title)}</title>", f"    <id>{url}</id>", f'    <link rel="alternate" type="text/html" href="{url}"/>',
+                 *published, f"    <updated>{updated}{midnight}</updated>",
+                 f'    <category term="{kind}"/>', f"    <summary>{text(summary)}</summary>", "  </entry>"]
+    target, content = ROOT / "feed.xml", "\n".join([*rows, "</feed>", ""])
+    if target.exists() and target.read_text(encoding="utf-8") == content:
+        return []
+    if not check:
+        target.write_text(content, encoding="utf-8")
+    return [target]
 
 
 def build(check: bool = False) -> list[Path]:
@@ -1527,6 +1574,12 @@ def build(check: bool = False) -> list[Path]:
                     for name in ('gallery.js', 'i18n.js', 'editions.json', 'studio.css', 'shop.js', 'shop-copy.js', 'shop.css', 'accessibility.css', 'order-reading.js', 'order-core.js', 'h10-print.js', 'retired-studio.js')]
     for source, target in app_sources:
         data = source.read_bytes()
+        if target.name == 'shop.html':
+            works = json.loads((CONTENT / 'poetry-voucher-app/editions.json').read_text(encoding='utf-8'))['works']
+            empty, spaces = b'aria-labelledby="catalogue-heading"></nav>', b'<span class="collection-space"></span>' * len({work['shelf'] for work in works})
+            if data.count(empty) != 1:
+                raise BuildError('shop template: the collection picker changed')
+            data = data.replace(empty, empty.replace(b'</nav>', spaces + b'</nav>'))
         if target.name == 'order.html':
             data = data.replace(b'data-page="shop"', b'data-page="order"').replace(b'<div id="shop-front">', b'<div id="shop-front" hidden>').replace(b'aria-labelledby="order-heading" hidden', b'aria-labelledby="order-heading"').replace(b'/poetry-voucher/shop.html">\n<link rel="stylesheet"', b'/poetry-voucher/order.html">\n<link rel="stylesheet"')
         if target.name == 'edition.html':
@@ -1594,8 +1647,8 @@ def build(check: bool = False) -> list[Path]:
     from voucher_publication import build_publication
     changed.extend(build_publication(ROOT, check=check))
     changed.extend(build_first_love_pages(ROOT, check=check))
-    changed.extend(build_sitemaps(check))
-    return changed
+    sitemaps, modified = build_sitemaps(check)
+    return changed + sitemaps + build_feed(check, modified)
 
 
 def main() -> int:

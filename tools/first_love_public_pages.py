@@ -86,7 +86,8 @@ def _social_meta(
         f'<meta name="twitter:title" content="{html.escape(full_title, quote=True)}">\n'
         f'<meta name="twitter:description" content="{html.escape(description, quote=True)}">\n'
         f'<meta name="twitter:image" content="{html.escape(image, quote=True)}">\n'
-        f'<meta name="twitter:image:alt" content="{html.escape(full_title, quote=True)}">'
+        f'<meta name="twitter:image:alt" content="{html.escape(full_title, quote=True)}">\n'
+        '<link rel="alternate" type="application/atom+xml" title="Hanpu Li" href="/feed.xml">'
     )
 
 

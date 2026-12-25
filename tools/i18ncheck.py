@@ -453,7 +453,8 @@ def main() -> int:
         faces = {face["file"]: face for face in font_meta.get("faces", [])}
         # The optional gap face holds characters missing from I.MingCP 8.10
         # (built by rebuild-chinese-fonts.py from a pinned second source).
-        partitions = ("hanpu-chinese-common.woff2", "hanpu-chinese.woff2")
+        partitions = ("hanpu-chinese-common.woff2", "hanpu-chinese-home.woff2", "hanpu-chinese-home-shared.woff2",
+                      "hanpu-chinese-home-hant.woff2", "hanpu-chinese-home-hans.woff2", "hanpu-chinese.woff2")
         if "hanpu-chinese-gap.woff2" in faces:
             partitions += ("hanpu-chinese-gap.woff2",)
         for filename in partitions:
@@ -619,8 +620,11 @@ def main() -> int:
             if not re.search(rf'<html\b[^>]*\blang="{re.escape(expected)}"', text):
                 errors.append(f"{path.relative_to(ROOT)}: wrong html lang")
             has_chinese_font = "hanpu-chinese.woff2" in text
-            if locale in {"zh", "zh-hans"} and not has_chinese_font:
+            chinese = locale in {"zh", "zh-hans"}
+            if chinese and "hanpu-chinese-home-shared.woff2" not in text:
                 errors.append(f"{path.relative_to(ROOT)}: Chinese page is missing the shared font subset")
+            if chinese and has_chinese_font == (name == "index.html"):
+                errors.append(f"{path.relative_to(ROOT)}: the full Chinese subset is preloaded on every Chinese page except the home page")
             if locale not in {"zh", "zh-hans"} and has_chinese_font:
                 errors.append(f"{path.relative_to(ROOT)}: non-Chinese page must not preload the full Chinese subset")
             if name != "404.html":

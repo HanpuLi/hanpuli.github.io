@@ -14,9 +14,12 @@ and preserve copyright/licence metadata. See
 `assets/fonts/CHINESE_FONT_LICENSES.txt` for the IPA licence, materials and
 original-font replacement instructions. Characters that I.MingCP 8.10 lacks
 (at present U+9E53) come from a one-character Noto Serif SC face that shares
-the "Hanpu Chinese" family through its own unicode-range. Rebuild with
+the "Hanpu Chinese" family through its own unicode-range. The family is split
+by where characters are used: the `-home` faces hold what the home pages set,
+so a home page loads 30 to 125 KB of Chinese or Japanese type and never the full
+face, which every other Chinese page adds. Rebuild with
 `uv run --with fonttools --with brotli python tools/rebuild-chinese-fonts.py`;
-`--check` verifies coverage, hashes and both CSS unicode ranges.
+`--check` verifies coverage, hashes and the CSS unicode ranges.
 
 
 ## Poetry catalogue
@@ -187,7 +190,7 @@ uv run --with fonttools --with brotli --with pillow python tools/build_social_ca
 
 A separate scheduled workflow runs `tools/linkcheck_external.py` weekly against external links in the generated personal-site pages. It is intentionally independent of deployment: genuine 404/410 responses fail that audit, while rate limits, bot blocks, timeouts and 5xx responses are reported as indeterminate instead of breaking ordinary site publication.
 
-`tools/build_site.py` also generates `sitemap.xml` for every indexable canonical portfolio route, the same entries in one file per language, and `sitemap-index.xml` over those seven. Each `lastmod` is the day the page's own text last changed, kept in `content/page-dates.json` by `tools/page_dates.py`; layout, navigation and reading controls do not count as a change. Each localized URL carries the complete reciprocal `hreflang` family plus `x-default`; `robots.txt` advertises the sitemap. `tools/sitecheck.py` verifies sitemap membership, reciprocal locale mappings, canonical URLs, the absence of `noindex` on sitemap entries, descriptions, social metadata, JSON-LD, manifest fields and install-icon dimensions so discovery and app identity cannot silently drift from generated pages. GitHub Pages is configured through `_config.yml` to exclude the source-only `content/`, `docs/`, `templates/`, `tools/`, package metadata and repository documentation from the deployed site; those files remain available in the repository but are not part of the public web tree.
+`tools/build_site.py` also generates `feed.xml`, an Atom feed with one entry for each essay and each page of poems in the title, description and dates of the page itself; every portfolio page points to it. It generates `sitemap.xml` for every indexable canonical portfolio route, the same entries in one file per language, and `sitemap-index.xml` over those seven. Each `lastmod` is the day the page's own text last changed, kept in `content/page-dates.json` by `tools/page_dates.py`; layout, navigation and reading controls do not count as a change. Each localized URL carries the complete reciprocal `hreflang` family plus `x-default`; `robots.txt` advertises the sitemap. `tools/sitecheck.py` verifies sitemap membership, reciprocal locale mappings, canonical URLs, the absence of `noindex` on sitemap entries, descriptions, social metadata, JSON-LD, manifest fields and install-icon dimensions so discovery and app identity cannot silently drift from generated pages. GitHub Pages is configured through `_config.yml` to exclude the source-only `content/`, `docs/`, `templates/`, `tools/`, package metadata and repository documentation from the deployed site; those files remain available in the repository but are not part of the public web tree.
 
 ## Content and rights
 

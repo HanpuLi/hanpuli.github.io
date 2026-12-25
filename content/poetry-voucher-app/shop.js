@@ -287,7 +287,7 @@
     if(!thumbs.has(key))thumbs.set(key,(async()=>{
       const work=workFor(line),translations=line.translations.map(locale=>({locale,...work.translations[locale]}));
       const sample=line.poem+line.title+translations.map(item=>item.title+item.body).join('')+'李函璞';
-      await Promise.all(['EB','Courier','ShipCommon','Ship','HanpuGap','Hanpu Chinese Common','Hanpu Chinese',...new Set([line.locale,'en',...line.translations].map(bitmapFace))].map(font=>document.fonts.load(`${TYPE_CONFIG.defaultSize}px "${font}"`,sample)));
+      await loadPaperFonts(line.font,[line.locale,...line.translations],sample);
       const paper=new PagedPaper({kind:'VOUCHER',ref:'PREVIEW'}),text=paper.text.bind(paper);let top=null;paper.threshold=TYPE_CONFIG.threshold[line.font];
       paper.text=(value,...rest)=>{if(top===null&&value===line.title)top=paper.y;return text(value,...rest);};
       renderVoucherBody(paper,{...line,work,original:true,translations},paperVoucherId(work,'PREVIEW'),line.font==='site'?siteSerif(line.locale):bitmapFamily(line.locale),locale=>line.font==='site'?siteSerif(locale):bitmapFamily(locale));
@@ -405,8 +405,7 @@
     PoetryOrder.validate(order);
     if(order.publication?.textSnapshotSha256&&await OrderReading.textHash(order.lines)!==order.publication.textSnapshotSha256)throw Error('Saved text fingerprint does not match.');
     const sample=order.lines.map(line=>line.poem+line.title+line.author+line.translations.map(locale=>line.work?.translations?.[locale]?.body||'').join('')).join('')+'李函璞';
-    await Promise.all(['EB','Courier','ShipCommon','Ship','HanpuGap','Hanpu Chinese Common','Hanpu Chinese',...new Set(SHOP_LANGS.map(bitmapFace))].map(font=>document.fonts.load(`${TYPE_CONFIG.defaultSize}px "${font}"`,sample)));
-    await document.fonts.load(`italic ${TYPE_CONFIG.translation}px EB`);
+    for(const font of new Set(order.lines.map(line=>line.font)))await loadPaperFonts(font,order.lines.flatMap(line=>[line.locale,...line.translations]),sample);
     const receipt=receiptPages(order),vouchers=[];let index=0,rows=receipt.reduce((n,page)=>n+page.height,0),count=receipt.length;
     const cutHeight=cutHerePage().height;
     for(const line of order.lines){const translations=line.translations.map(locale=>({locale,...line.work.translations[locale]}));
@@ -559,7 +558,7 @@
     }
   };
   document.addEventListener('catalogueready',initialise);
-  document.addEventListener('catalogueerror',()=>{notify('loadError');el('no-results').hidden=false;el('no-results').textContent=t('loadError');});
+  document.addEventListener('catalogueerror',()=>{notify('loadError');el('collection-picker').replaceChildren();el('no-results').hidden=false;el('no-results').textContent=t('loadError');});
   translateUI();renderBag();if(works.length)initialise();
   function recoverBasket(purchased){
     if(busy||!Array.isArray(purchased)||purchased.length>24)return false;

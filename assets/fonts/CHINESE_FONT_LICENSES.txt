@@ -1,10 +1,11 @@
 Chinese website font subsets
 ===========================
 
-hanpu-chinese-common.woff2 (Hanpu Chinese Common), hanpu-chinese.woff2
-(Hanpu Chinese), and hanpu-cjk-gap.woff2 (Hanpu CJK Gap) are derived font
-programs made from I.MingCP 8.10. All three are licensed under the IPA Font
-License Agreement v1.0, supplied in IPA_Font_License_Agreement_v1.0.txt.
+hanpu-chinese-common.woff2 (Hanpu Chinese Common), hanpu-chinese.woff2 and
+the four hanpu-chinese-home*.woff2 files (Hanpu Chinese), and
+hanpu-cjk-gap.woff2 (Hanpu CJK Gap) are derived font programs made from
+I.MingCP 8.10. All of them are licensed under the IPA Font License
+Agreement v1.0, supplied in IPA_Font_License_Agreement_v1.0.txt.
 
 Copyright attribution retained in the font files:
 Copyright © 2003-2024 I.Font Project;
@@ -23,10 +24,11 @@ Original SHA-256 (verified against the upstream download on 2026-10-10):
 
 Modifications and materials for further modification
 ----------------------------------------------------
-The two Chinese faces cover the site's actual Traditional and Simplified
-Chinese characters. The common face contains identity/navigation characters
-so other language editions need not load the complete Chinese subset. The
-small CJK gap face retains the previous seven-character fallback for Japanese.
+Together the Chinese faces cover the site's actual Traditional and Simplified
+Chinese characters, each character in one face. The common face contains
+identity/navigation characters and the four home faces what the home pages
+set, so those pages need not load the largest subset. The small CJK gap face
+supplies the characters the Japanese font lacks.
 Unused glyphs and hinting are removed, relevant OpenType layout and vertical
 metrics are retained, and the fonts are compressed to WOFF2. Internal family,
 full, unique and PostScript names are changed; copyright/licence metadata is

@@ -117,7 +117,9 @@ never overwrites it.
 After changing CJK copy, first run `python3 tools/build_site.py`: the
 Chinese subset helper reads public HTML and structured/runtime copy. Traditional
 and Simplified Chinese share I.MingCP-derived faces; Japanese keeps Shippori.
-Rebuild the Chinese faces, and the Japanese assets when their copy changes, with:
+The home pages draw on small faces of their own, whose characters are read from
+the built home pages: after a new opening poem or new home copy, rebuild both
+sets, or `qa:layout` reports a home page that fetches a full face. Rebuild with:
 
 ```sh
 uv run --with fonttools --with brotli python tools/rebuild-fonts.py
@@ -163,7 +165,8 @@ CUSTOM prefix remains only for frozen historical reader editions and internal te
 the public shop cannot issue new custom or edited-author texts.
 
 The shop reuses `/assets/fonts/`; run both font-subsetting helpers after CJK
-copy changes. `node tools/poetrycheck.mjs` checks pricing, payment denominations,
+copy changes, and after a change to the catalogue also
+`uv run --with fonttools --with brotli python tools/rebuild-pixel-fonts.py`. `node tools/poetrycheck.mjs` checks pricing, payment denominations,
 line breaking, translation completeness and the public-data boundary. The
 same check compares the voucher catalogue's original text and paired
 language editions with those literary sources so the copies cannot silently drift. The ordinary
@@ -175,7 +178,9 @@ specimen changes, refresh the public documentation assets explicitly with
 
 The default voucher typefaces are language-specific Fusion Pixel 12px Mono
 builds fetched from the upstream live preview on 2026-09-22 and pinned locally
-by SHA-256 (see `assets/fonts/LICENSES.md`):
+by SHA-256 (see `assets/fonts/LICENSES.md`). The shop loads a small subset of each,
+cut to what the catalogue prints; the whole files join only for an order saved in
+the tab before the catalogue changed:
 `zh_hk` for Traditional Chinese (Hong Kong), `zh_hans` for Simplified Chinese,
 `ja` for Japanese, and `latin` for English, German, French and Russian.
 Catalogue works keep their source language (Hong Kong Traditional Chinese)
