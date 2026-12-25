@@ -73,7 +73,7 @@ class Pages:
             if lid == locale:
                 result.append(f'<span class="current" lang="{esc(tag)}" aria-current="page" title="{esc(full)}">{inside}<span class="visually-hidden">{esc(full)}</span></span>')
             else:
-                result.append(f'<a data-poetry-language href="{self.lib.path(route,lid)}" hreflang="{tag}" lang="{tag}" aria-label="{esc(full)}" title="{esc(full)}">{inside}</a>')
+                result.append(f'<a data-poetry-language href="{self.lib.path(route,lid)}" hreflang="{tag}" lang="{tag}" aria-label="{self.base.ZI.language_name(language)}" title="{esc(full)}">{inside}</a>')
         return '\n'.join(result)
 
     def alternates(self, route: str) -> str:

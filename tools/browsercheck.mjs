@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import {installStudioFixture} from './studio-test-fixture.mjs';
-import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
+import {ownServer} from "./own-server.mjs";
 
 const PORT = Number(process.env.PORT || (18000 + (process.pid % 10000)));
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -39,33 +39,17 @@ function pagePath(locale, suffix) {
   return prefix + suffix;
 }
 
-async function waitForServer() {
-  for (let attempt = 0; attempt < 50; attempt += 1) {
-    try {
-      const response = await fetch(BASE);
-      if (response.ok) return;
-    } catch {
-      // Server is not ready yet.
-    }
-    await sleep(100);
-  }
-  throw new Error("local QA server did not start");
-}
-
 function overlap(a, b) {
   const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
   const y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
   return x * y;
 }
 
-const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], {
-  stdio: "ignore",
-});
+const server = await ownServer(PORT);
 let browser;
 const failures = [];
 
 try {
-  await waitForServer();
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();

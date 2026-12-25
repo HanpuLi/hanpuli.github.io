@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {chromium} from '@playwright/test';
 import {withFlat} from './flat-face.mjs';
+import {ownServer} from './own-server.mjs';
 import AxeBuilder from '@axe-core/playwright';
 const copy=vm.runInNewContext(await readFile(new URL('../content/poetry-voucher-app/shop-copy.js',import.meta.url),'utf8')+';({SHOP_LANGS,SHOP_COPY})');
 for(const [key,row] of Object.entries(copy.SHOP_COPY)){assert.equal(row.length,7,key);assert(row.every(value=>typeof value==='string'&&value.trim()),key);}
@@ -12,8 +12,7 @@ const html=await readFile(new URL('../templates/poetry-voucher-shop.html',import
 for(const match of html.matchAll(/data-shop(?:-placeholder)?="([^"]+)"/g))assert(copy.SHOP_COPY[match[1]],match[1]);
 const catalogueSize=JSON.parse(await readFile(new URL('../content/poetry-voucher-app/editions.json',import.meta.url),'utf8')).works.length;
 const base=process.env.SHOP_BASE||'http://127.0.0.1:19852';
-const server=process.env.SHOP_BASE?null:spawn('python3',['-m','http.server','19852','--bind','127.0.0.1'],{stdio:'ignore'});
-for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+const server=process.env.SHOP_BASE?null:await ownServer(19852);
 const READS={en:'/','zh-Hant':'/zh/','zh-Hans':'/zh-hans/',ja:'/ja/',de:'/de/',fr:'/fr/',ru:'/ru/'};
 const browser=await chromium.launch(),errors=[];
 try{

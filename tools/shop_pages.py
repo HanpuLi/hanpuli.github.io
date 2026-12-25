@@ -76,9 +76,9 @@ TUNE = {"en": r"To the tune of (.+)", "ja": r"(.+)の調べ", "de": r"Nach der M
 NUMBERED = re.compile(r"^[甲乙][一二三四五六七八九十]+(?:，([憶忆][甲乙][一二三四五六七八九十]+))?")
 
 
-def entry(library: Any, work: dict[str, Any], again: str, locale_id: str) -> dict[str, str]:
+def entry(library: Any, work: dict[str, Any], locale_id: str) -> dict[str, str]:
     """A work's number, its name (the tune, or the poem's own title) and the note beside it (the occasion, or which
-    draft). A further draft, 又稿, goes by one word in each language, the one the title of 滿江紅 has: `again`."""
+    draft)."""
     title = work["title"] if locale_id == "zh" else work["translations"][SHOP_LANGS[locale_id]]["title"]
     chinese = locale_id in VERTICAL
     notes: list[str] = []
@@ -102,8 +102,7 @@ def entry(library: Any, work: dict[str, Any], again: str, locale_id: str) -> dic
     # Drafts sold under titles of their own say which work they are; drafts under one title, which draft.
     versions = library.works[work["work_id"]]["versions"]
     if len(versions) > 1:
-        whole, labels = library.title(work["work_id"], locale_id), library.versions[work["version_id"]]["label"]
-        label = again + re.search(r"\s?[\d一二三四五]*$", labels[locale_id])[0] if labels["zh"].startswith("又稿") else labels[locale_id]
+        whole, label = library.title(work["work_id"], locale_id), library.versions[work["version_id"]]["label"][locale_id]
         if name == whole:
             note = label
         elif name not in whole:
@@ -113,9 +112,9 @@ def entry(library: Any, work: dict[str, Any], again: str, locale_id: str) -> dic
     return {"number": library.label(code, locale_id) if code else "", "name": name, "note": note}
 
 
-def entries(library: Any, works: list[dict[str, Any]], again: str, locale_id: str) -> list[dict[str, str]]:
+def entries(library: Any, works: list[dict[str, Any]], locale_id: str) -> list[dict[str, str]]:
     """Every entry of the list. Two that would read the same take the year they were written."""
-    rows = [entry(library, work, again, locale_id) for work in works]
+    rows = [entry(library, work, locale_id) for work in works]
     names = [(row["name"], row["note"]) for row in rows]
     for row, work in zip(rows, works):
         if not row["number"] and names.count((row["name"], row["note"])) > 1:
@@ -177,7 +176,7 @@ def price_list(library: Any, works: list[dict[str, Any]], copy: dict[str, Any], 
     head = (f'<div class="rl-h">{heading}<div class="rl-say">{say}'
             f'<p><a href="{E(about_href, quote=True)}">{E(about(copy))}</a></p></div></div>')
     rows = []
-    for work, row in zip(works, entries(library, works, text["another"], locale_id)):
+    for work, row in zip(works, entries(library, works, locale_id)):
         cells, price = count_cells(text, work, locale_id)
         note = small(row["note"]) if vertical else f' <small>{E(row["note"])}</small>' if row["note"] else ""
         rows.append((work["shelf"], f'<li><a class="shop-line" href="edition.html?lang={lang}&amp;work={work["id"]}" data-work="{work["id"]}">'
@@ -216,7 +215,7 @@ def labels(library: Any, works: list[dict[str, Any]], locales: dict[str, Any], c
             "extra": money(int(tariff["addOn"]), locale_id),
             "rates": [text["rate_" + part].replace("{rate}", rate(int(tariff[unit]), locale_id))
                       for part, unit in (("characters", "character"), ("lines", "line"), ("stanzas", "stanza"))],
-            "names": {work["id"]: [row["number"], row["name"], row["note"]] for work, row in zip(works, entries(library, works, text["another"], locale_id))},
+            "names": {work["id"]: [row["number"], row["name"], row["note"]] for work, row in zip(works, entries(library, works, locale_id))},
         }
     drafts: dict[str, list[str]] = {}
     for work in works:

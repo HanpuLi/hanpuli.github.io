@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 import AxeBuilder from '@axe-core/playwright';
 const catalogue=JSON.parse(await readFile(new URL('../content/poetry-voucher-app/editions.json',import.meta.url),'utf8')).works;
 const port=19851,base=process.env.SHOP_BASE||`http://127.0.0.1:${port}`;
-const server=process.env.SHOP_BASE?null:spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
-for(let i=0;i<55;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,120));}
+const server=process.env.SHOP_BASE?null:await ownServer(port);
 const browser=await chromium.launch(),errors=[];
 const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
 page.on('pageerror',e=>errors.push(e.message));

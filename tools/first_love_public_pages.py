@@ -40,7 +40,7 @@ def _language_nav(languages: list[dict], locale_id: str, page: str) -> str:
         if lid == locale_id:
             rows.append(f'<span class="current" lang="{lang}" aria-current="page" title="{label}">{visible}<span class="visually-hidden">{label}</span></span>')
         else:
-            rows.append(f'<a href="{html.escape(path_for(lid, page), quote=True)}" hreflang="{lang}" lang="{lang}" aria-label="{label}" title="{label}">{visible}</a>')
+            rows.append(f'<a href="{html.escape(path_for(lid, page), quote=True)}" hreflang="{lang}" lang="{lang}" aria-label="{ZI.language_name(language)}" title="{label}">{visible}</a>')
     return "\n        ".join(rows)
 
 

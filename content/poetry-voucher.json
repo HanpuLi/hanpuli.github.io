@@ -148,8 +148,7 @@
       "unit_stanzas": "{n} stanza|{n} stanzas",
       "unit_verses": "{n} stanza|{n} stanzas",
       "signed": "Prices set by Hanpu Li",
-      "about": "About {title}",
-      "another": "another version"
+      "about": "About {title}"
     },
     "physical_material": "Thermal paper · 26 September 2026",
     "physical_configuration": "Original Chinese · website typefaces",
@@ -326,8 +325,7 @@
       "unit_stanzas": "{n}闋",
       "unit_verses": "{n}節",
       "signed": "李函璞自訂",
-      "about": "關於{title}",
-      "another": "又稿"
+      "about": "關於{title}"
     },
     "physical_material": "熱敏紙 · 2026年9月26日",
     "physical_configuration": "中文原文 · 網站字體",
@@ -504,8 +502,7 @@
       "unit_stanzas": "{n}阕",
       "unit_verses": "{n}节",
       "signed": "李函璞自订",
-      "about": "关于{title}",
-      "another": "又稿"
+      "about": "关于{title}"
     },
     "physical_material": "热敏纸 · 2026年9月26日",
     "physical_configuration": "中文原文 · 网站字体",
@@ -682,8 +679,7 @@
       "unit_stanzas": "{n}連",
       "unit_verses": "{n}連",
       "signed": "値付け　李函璞",
-      "about": "{title}について",
-      "another": "別稿"
+      "about": "{title}について"
     },
     "physical_material": "感熱紙 · 2026年9月26日",
     "physical_configuration": "中国語原文 · サイト書体",
@@ -860,8 +856,7 @@
       "unit_stanzas": "{n} Strophe|{n} Strophen",
       "unit_verses": "{n} Strophe|{n} Strophen",
       "signed": "Preise von Hanpu Li",
-      "about": "Über {title}",
-      "another": "andere Fassung"
+      "about": "Über {title}"
     },
     "physical_material": "Thermopapier · 26. September 2026",
     "physical_configuration": "Chinesisches Original · Website-Schriften",
@@ -1038,8 +1033,7 @@
       "unit_stanzas": "{n} strophe|{n} strophes",
       "unit_verses": "{n} strophe|{n} strophes",
       "signed": "Prix fixés par Hanpu Li",
-      "about": "À propos de {title}",
-      "another": "autre version"
+      "about": "À propos de {title}"
     },
     "physical_material": "Papier thermique · 26 septembre 2026",
     "physical_configuration": "Original chinois · polices du site",
@@ -1216,8 +1210,7 @@
       "unit_stanzas": "{n} строфа|{n} строфы|{n} строф",
       "unit_verses": "{n} строфа|{n} строфы|{n} строф",
       "signed": "Цены: Hanpu Li",
-      "about": "О {title}",
-      "another": "другой вариант"
+      "about": "О {title}"
     },
     "physical_material": "Термобумага · 26 сентября 2026",
     "physical_configuration": "Китайский оригинал · шрифты сайта",

@@ -3,14 +3,12 @@
 // that comes to; its own page adds the same sum up in the open; an option changes the price by what it says.
 import assert from 'node:assert/strict';
 import {chromium,webkit} from '@playwright/test';
-import {spawn} from 'node:child_process';
+import {ownServer} from './own-server.mjs';
 import {readFile} from 'node:fs/promises';
 const base='http://127.0.0.1:19864';
 const works=JSON.parse(await readFile(new URL('../poetry-voucher/editions.json',import.meta.url),'utf8')).works;
 const LANGS=['en','zh-Hant','zh-Hans','ja','de','fr','ru'];
-const server=spawn('python3',['-u','-m','http.server','19864','--bind','127.0.0.1'],{stdio:['ignore','pipe','ignore']});
-// Only this server's own word that it is up will do: one left on the port by an earlier run would answer for another folder.
-await new Promise((up,down)=>{server.stdout.once('data',up);server.once('exit',()=>down(new Error('port 19864 is held by another server')));});
+const server=await ownServer(19864);
 const browser=await chromium.launch();
 
 // How each edition writes a number and a sum of money, worked out here and not taken from the page.
@@ -221,7 +219,7 @@ try{
     // Chinese has no height when it is set upright do the columns keep the face of the site.
     const word=document.createElement('span');word.textContent='文';word.style.cssText='position:absolute;writing-mode:vertical-rl;font-family:system-ui,sans-serif';body.append(word);
     const flat=word.getBoundingClientRect().height<1,asked=root.matches('[data-reading-sans],[data-reading-dyslexia]');word.remove();
-    if(root.hasAttribute('data-han-own')!==(asked&&flat&&root.dataset.uiLocale.startsWith('zh')))out.push('the columns '+(flat?'fall in on themselves':'keep the face of the site for no reason'));
+    if(root.hasAttribute('data-han-own')!==(asked&&flat))out.push('the columns '+(flat?'fall in on themselves':'keep the face of the site for no reason'));
     if(asked){
      const own=[...new Set(boxes.filter(box=>!(flat&&box.upright)&&!/^("?OpenDyslexic|system-ui)/.test(box.face)).map(box=>box.text))];
      if(own.length)out.push('not in the typeface the reader asked for: '+own.slice(0,5).join(', '));

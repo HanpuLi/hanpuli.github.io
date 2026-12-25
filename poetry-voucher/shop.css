@@ -30,8 +30,8 @@
   line-height: var(--z-body-lh);
 }
 /* A reader who chooses another typeface has it in the columns too. OpenDyslexic has no Chinese in it.
-   Where the system's own has no height when it is set upright, they keep the face of the site: uprightFace in i18n.js. */
-html:is([data-reading-sans], [data-reading-dyslexia]):not([data-han-own]) .shop-page { --han: var(--readable-sans); }
+   Where the system's own has no height when it is set upright, the columns keep the face of the site: accessibility.js. */
+html:is([data-reading-sans], [data-reading-dyslexia]):not([data-han-own][data-ui-locale^="zh"]) .shop-page { --han: var(--readable-sans); }
 .shop-page :is(h1, h2, h3, b, strong) { font-weight: 400; }
 .shop-page :is(h1, h2, h3) { margin: 0; letter-spacing: 0; line-height: 1.2; }
 .shop-page main p, .shop-page dialog p { margin: 0; }

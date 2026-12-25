@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 // Public product routes must be full documents, not dialogs over the catalogue.
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 import AxeBuilder from '@axe-core/playwright';
 import {withFlat} from './flat-face.mjs';
 
 const port=19893,base=`http://127.0.0.1:${port}`;
-const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
+const server=await ownServer(port);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-for(let i=0;i<70;i++){try{if((await fetch(base)).ok)break;}catch{}await sleep(120);}
 const browser=await chromium.launch();
 const errors=[];
 try{
@@ -239,12 +238,21 @@ try{
   assert.deepEqual(fallen,[],where+': words of the list without height');
   await page.locator('.shop-line').nth(3).click({timeout:10000});await page.waitForURL(/edition\.html\?/);await page.context().close();
  })));
- for(const [what,face,from] of [['a second late',async route=>{await sleep(1000);await route.continue();},900],['that never comes',()=>{},2500]]){
+ // The list waits for its face, shows itself as soon as that is there, and after three seconds without it.
+ for(const [what,face] of [['a second late',async route=>{await sleep(1000);await route.continue();}],['that never comes',()=>{}]]){
   const page=await inFlat(':root{--han:"Hanpu Chinese Common","Hanpu Chinese","Hanpu CJK Gap",Flat!important}',face),where=`the list with a face ${what}`;
+  await page.addInitScript(()=>{
+   const look=()=>{if(document.querySelector('.rl-t b')?.checkVisibility({visibilityProperty:true}))window.shownAt=performance.now();else requestAnimationFrame(look);};
+   addEventListener('DOMContentLoaded',()=>{window.readAt=performance.now();look();});
+  });
   await page.goto(`${base}/poetry-voucher/shop.html?lang=zh-Hant`,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelector('.rl-t b')?.checkVisibility({visibilityProperty:true}),null,{timeout:20000}).catch(()=>assert.fail(where+': the words never come'));
-  const [after,shifted]=await page.evaluate(()=>[performance.now(),window.shifted]);
-  assert(after>from,`${where}: columns without height are on show after ${Math.round(after)} ms`);
+  await page.waitForFunction(()=>window.shownAt,null,{timeout:20000}).catch(()=>assert.fail(where+': the words never come'));
+  const [after,held,shifted]=await page.evaluate(()=>{
+   const faces=performance.getEntriesByType('resource').filter(file=>/hanpu-c|noto-serif/.test(file.name)&&file.responseEnd&&file.responseEnd<=shownAt).map(file=>file.responseEnd);
+   return [shownAt-readAt,faces.length?shownAt-Math.max(...faces):null,window.shifted];
+  });
+  if(what==='a second late'){assert(held!==null,`${where}: columns without height are on show after ${Math.round(after)} ms`);assert(held<=600,`${where}: the words are held back for ${Math.round(held)} ms after it`);}
+  else assert(after>=2500&&after<=3600,`${where}: the words come after ${Math.round(after)} ms, not after three seconds`);
   assert(shifted<=.02,`${where}: the page shifts by ${shifted.toFixed(3)}`);await page.context().close();
  }
  console.log('A Chinese face without height leaves the columns standing, and the button in them can be pressed');

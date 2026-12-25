@@ -189,7 +189,7 @@ def essay_language_switcher(locale_id: str, slug: str) -> str:
             href = html.escape(essay_page_path(lid, slug), quote=True)
             bits.append(
                 f'<a href="{href}" hreflang="{lang_attr}" lang="{lang_attr}" '
-                f'aria-label="{title}" title="{title}">'
+                f'aria-label="{ZI.language_name(language)}" title="{title}">'
                 f'<span class="language-short" aria-hidden="true">{label}</span></a>'
             )
     return "\n      ".join(bits)
@@ -293,7 +293,7 @@ def language_switcher(locale_id: str, page: str) -> str:
             href = html.escape(page_path(lid, page), quote=True)
             bits.append(
                 f'<a href="{href}" hreflang="{lang_attr}" lang="{lang_attr}" '
-                f'aria-label="{title}" title="{title}">'
+                f'aria-label="{ZI.language_name(language)}" title="{title}">'
                 f'<span class="language-short" aria-hidden="true">{label}</span></a>'
             )
     return "\n      ".join(bits)
@@ -581,7 +581,7 @@ def summer_language_switcher(locale_id: str) -> str:
             )
         else:
             href = html.escape(summer_page_path(lid), quote=True)
-            bits.append(f'<a href="{href}" hreflang="{target_lang}" lang="{target_lang}" aria-label="{title}" title="{title}">'
+            bits.append(f'<a href="{href}" hreflang="{target_lang}" lang="{target_lang}" aria-label="{ZI.language_name(language)}" title="{title}">'
                         f'<span class="language-short" aria-hidden="true">{label}</span></a>')
     return "\n      ".join(bits)
 
@@ -830,7 +830,7 @@ def shop_documents() -> dict[str, str]:
     written, waiting = shop_pages.front(POETRY, works, POETRY_VOUCHER, {lid: place["project"] for lid, place in places.items()})
     languages = "\n      ".join(
         f'<a href="?lang={shop_pages.SHOP_LANGS[language["id"]]}" data-locale="{shop_pages.SHOP_LANGS[language["id"]]}" lang="{language["html_lang"]}" '
-        f'aria-label="{html.escape(language["label"], quote=True)}" title="{html.escape(language["label"], quote=True)}">'
+        f'aria-label="{ZI.language_name(language)}" title="{html.escape(language["label"], quote=True)}">'
         f'<span class="language-short" aria-hidden="true">{html.escape(language["short"])}</span></a>' for language in LANGUAGES)
     foot = '<span aria-hidden="true"> · </span>'.join(f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' for label, href in places["zh"]["foot"])
     values = {"ICON_LINKS": icon_links().rstrip("\n"), "READING_TOOLS": reading_tools(locales["zh"], locale_id="zh"),

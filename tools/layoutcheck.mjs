@@ -6,10 +6,10 @@
 //
 // 退出码(两字段约定):0 = 全部规则成立;1 = 意外错误(浏览器或本地服务起不来);3 = 有规则不成立(逐条列在 stderr);4 = 五分钟内没跑完。
 // 失败时 stderr 打一行 layoutcheck: ok=0 code=<n> reason=<标识>。
-import {spawn} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {chromium, webkit} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 
 const PORT = Number(process.env.PORT || (28000 + (process.pid % 10000)));
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -18,7 +18,7 @@ const PAGES = ['', 'about.html', 'contexts.html', 'photographs.html', 'poetry/',
   'poetry/feiwu-20261206/', 'poetry/zhegutian-20261017/', 'poetry/roof-splits/', 'poetry/summer-2017/', 'poetry-voucher/',
   'writing/first-love/', 'writing/final-e-history/', 'writing/hogg-auteur/', 'writing/trainspotting/', '404.html'];
 const WIDTHS = [1728, 1440, 1280, 1100, 1024, 960, 900, 820, 390];
-const NAME_GAP = 14;
+const NAME_GAP = 14, BESIDE_NAME = 9; // the second with a reading option
 const SHOP_FONT_KB = 110, SHOP_SHIFT = 0.02;
 const SCROLLBAR = 17; // the widest classic scrollbar; Linux keeps 15 px for one here, macOS nothing
 const FIRST_LOVE_KB = 200;
@@ -34,12 +34,11 @@ const fail = (rule, message) => failures.set(rule, [...(failures.get(rule) || []
 const twoFrames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 const settled = async page => { await twoFrames(page); await page.evaluate(() => document.fonts.ready); await twoFrames(page); };
 
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], {stdio: 'ignore'});
+const server = await ownServer(PORT);
 let browser, measured = 0, tightest = {spare: Infinity};
 setTimeout(() => { console.error('layoutcheck: ok=0 code=4 reason=timeout'); server.kill('SIGTERM'); process.exit(4); }, 300_000).unref();
 process.on('uncaughtExceptionMonitor', () => console.error('layoutcheck: ok=0 code=1 reason=unexpected'));
 try {
-  for (let i = 0; i < 50; i += 1) { try { if ((await fetch(BASE)).ok) break; } catch { /* starting */ } await sleep(100); }
   browser = await chromium.launch();
 
   // One text column, one navigation row, one heading style.
@@ -182,6 +181,28 @@ try {
           });
           if (wide) fail('a reading option keeps the page inside a phone', `${path} @ ${width} with ${label}: ${wide}`);
         }
+      }
+    }
+    await page.context().close();
+  }));
+
+  // With a reading option the name and the first place in the navigation are both wider, and still stand apart.
+  await Promise.all(LOCALES.map(async locale => {
+    const page = await (await browser.newContext({viewport: {width: 900, height: 700}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/\.(?:webp|jpe?g|png)(?:\?|$)|workers\.dev/, route => route.abort());
+    await page.goto(`${BASE}/${locale}about.html`, {waitUntil: 'load'});
+    for (const [label, options] of [...READING, ['larger and looser text', ['large', 'spacing']]]) {
+      await choose(page, options);
+      for (let width = 900; width <= 1300; width += 50) {
+        await page.setViewportSize({width, height: 700});
+        await twoFrames(page);
+        const gap = await page.evaluate(() => {
+          const lines = el => { const words = document.createRange(); words.selectNodeContents(el); return [...words.getClientRects()].filter(box => box.width > 1); };
+          const place = lines(document.querySelector('.z-bar .z-nav .z-big'))[0];
+          const beside = lines(document.querySelector('.z-bar .z-brand')).filter(box => Math.min(box.bottom, place.bottom) - Math.max(box.top, place.top) > 2);
+          return beside.length ? place.left - Math.max(...beside.map(box => box.right)) : Infinity;
+        });
+        if (gap < BESIDE_NAME) fail('the name stands clear of the navigation', `/${locale}about.html @ ${width} with ${label}: ${gap.toFixed(1)}px`);
       }
     }
     await page.context().close();
