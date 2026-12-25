@@ -152,6 +152,19 @@ document.querySelectorAll('[aria-label],[alt]').forEach(node=>{
   if(node.closest('#ui-locale'))return;
   for(const attr of ['aria-label','alt']){const key=node.getAttribute(attr);if(localeMap.has(key))attributeBindings.push({node,attr,key});}
 });
+// Some Chinese faces on Linux have no height when they are set upright, and a column in one of them falls in on
+// itself. Where one would stand in for the face of the site, the page waits for that face, as shop.css says; where a
+// reading option brings one in, the columns keep the face of the site.
+function uprightFace(){
+  const root=document.documentElement,flat=()=>{
+    const word=document.createElement('span');word.textContent='文';word.style.cssText='position:absolute;writing-mode:vertical-rl;font-family:var(--han)';
+    document.body.append(word);const {height}=word.getBoundingClientRect();word.remove();return height<1;
+  };
+  delete root.dataset.hanOwn;delete root.dataset.hanWait;
+  if(!document.body.classList.contains('shop-page')||!uiLocale.startsWith('zh')||!flat())return;
+  if(root.matches('[data-reading-sans],[data-reading-dyslexia]')){root.dataset.hanOwn='';if(!flat())return;}
+  root.dataset.hanWait='';document.fonts.ready.then(()=>{delete root.dataset.hanWait;});
+}
 function tr(key){return uiLocale==='zh-Hant'&&traditionalOverrides[key]||localeMap.get(key)?.[localeNames.indexOf(uiLocale)]||key;}
 const localeNav=document.getElementById('ui-locale');
 // The header and the foot of the site, in the reader's language and on the reader's edition of the site.
@@ -211,7 +224,7 @@ function applyLocale(){
   portfolioWorkLinks.forEach(link=>link.href='https://hanpuli.github.io/'+route+'#work');
   document.querySelectorAll('[data-shop-link]').forEach(link=>link.href='/poetry-voucher/shop.html?lang='+uiLocale);
   document.querySelectorAll('[data-project-link]').forEach(link=>link.href='/'+route+'poetry-voucher/');
-  document.documentElement.dataset.uiLocale=uiLocale;
+  document.documentElement.dataset.uiLocale=uiLocale;uprightFace();
 }
 localeNav.addEventListener('click',event=>{
   const link=event.target.closest('[data-locale]');
