@@ -4,7 +4,7 @@
     <h1>From Gears to Gasp</h1>
     <p class="essay-deck"><em>Trainspotting</em> and the body’s investment in its own subjection</p>
     <p class="essay-byline">Hanpu Li</p>
-    <p class="essay-note" data-regional-trainspotting-note>This public version has been revised for the web.</p>
+    <p class="essay-note" data-regional-trainspotting-note></p>
   </header>
 
   <div class="essay-body">

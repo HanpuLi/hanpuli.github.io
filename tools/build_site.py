@@ -53,9 +53,20 @@ ESSAY_METADATA = {
     item["slug"]: load_json(CONTENT / item["metadata"])
     for item in ESSAY_REGISTRY
 }
-ABOUT_SITE = load_json(CONTENT / "about-site.json")
-CONTEXTS = load_json(CONTENT / "contexts.json")
-POETRY_VOUCHER = load_json(CONTENT / "poetry-voucher.json")
+
+
+def load_copy(name: str) -> dict[str, Any]:
+    """Copy kept by language in one file, with the works named by the poetry library."""
+    return {locale_id: POETRY.named(copy, locale_id) for locale_id, copy in load_json(CONTENT / name).items()}
+
+
+def load_locale(locale_id: str) -> dict[str, Any]:
+    return POETRY.named(load_json(CONTENT / "locales" / f"{locale_id}.json"), locale_id)
+
+
+ABOUT_SITE = load_copy("about-site.json")
+CONTEXTS = load_copy("contexts.json")
+POETRY_VOUCHER = load_copy("poetry-voucher.json")
 CHINESE_LOCALES = {"zh", "zh-hans"}
 BASE_URL = IDENTITY["site_url"].rstrip("/")
 PERSON_ID = f"{BASE_URL}/#person"
@@ -208,7 +219,7 @@ PROJECT_ORDINALS = {
 PHOTO_NOTE_KEEP_TOGETHER = {
     "en": ("35 mm", "instant film"),
     "zh": ("35 mm", "即影即有"),
-    "zh-hans": ("35 mm", "即时成像胶片"),
+    "zh-hans": ("35 mm", "拍立得"),
     "ja": ("35 mmフィルム", "インスタントフィルム"),
     "de": ("35-mm-Film", "Sofortbildfilm"),
     "fr": ("35 mm", "film instantané"),
@@ -310,34 +321,6 @@ def essay_hreflang_links(slug: str) -> str:
         f'href="{html.escape(essay_absolute_url(ROOT_LOCALE, slug), quote=True)}">'
     )
     return "\n".join(bits)
-
-
-def essay_cards_html(locale_id: str, locale: dict[str, Any]) -> str:
-    cards = []
-    for index, essay in enumerate(ESSAY_REGISTRY, start=2):
-        slug = essay["slug"]
-        href = html.escape(essay_page_path(locale_id, slug), quote=True)
-        essay_copy = ESSAY_METADATA[slug][locale_id]
-        title = essay_display_title_html(
-            essay_copy["display_title"], slug=slug, locale_id=locale_id
-        )
-        description = html.escape(essay_copy["meta_description"])
-        link_label = html.escape(locale["home"]["writing"]["film_essays_meta"])
-        cards.append(
-            "\n".join(
-                [
-                    "<article>",
-                    f'  <p class="writing-no">01.{index}</p>',
-                    f'  <h3><a href="{href}">{title}</a></h3>',
-                    f"  <p>{description}</p>",
-                    '  <div class="writing-footer">',
-                    f'    <p class="writing-meta"><a href="{href}">{link_label}</a></p>',
-                    "  </div>",
-                    "</article>",
-                ]
-            )
-        )
-    return "\n".join(cards)
 
 
 def icon_links() -> str:
@@ -833,7 +816,7 @@ def reading_tools(locale: dict[str, Any], *, inert: bool = False, locale_id: str
 
 def notfound_locale_template(locale_id: str) -> str:
     """Return inert, fully escaped 404 markup for one authored locale."""
-    locale = load_json(CONTENT / "locales" / f"{locale_id}.json")
+    locale = load_locale(locale_id)
     language = LANG_BY_ID[locale_id]
     home_href = html.escape(page_path(locale_id, "index"), quote=True)
     ci_href = html.escape(POETRY.work_url("jia-yi-b2",locale_id),quote=True)
@@ -1029,7 +1012,8 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
     physical_dimensions = {}
     for edition in ("b3", "b4"):
         width, height = png_dimensions(ROOT / "assets/projects/poetry-voucher" / f"physical-{edition}.png")
-        physical_dimensions.update({f"PV_PHYSICAL_{edition.upper()}_WIDTH": str(width), f"PV_PHYSICAL_{edition.upper()}_HEIGHT": str(height)})
+        physical_dimensions.update({f"PV_PHYSICAL_{edition.upper()}_WIDTH": str(width), f"PV_PHYSICAL_{edition.upper()}_HEIGHT": str(height),
+                                    f"PV_PHYSICAL_{edition.upper()}_LABEL": POETRY.name(f"jia-yi-{edition}", locale_id)})
     pv_editorial_width, pv_editorial_height = png_dimensions(ROOT / "assets" / "projects" / "poetry-voucher" / "poetry-voucher-paper-960.png")
     return {
         **{"PV_" + key.upper(): html.escape(value, quote=True) for key, value in POETRY_VOUCHER[locale_id].items() if isinstance(value, str)},
@@ -1106,17 +1090,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "ABOUT_TITLE": html.escape(about["title"]),
         "ABOUT_LEDE": html.escape(about["lede"]),
         "ABOUT_PRINCIPLE": html.escape(about["principle"]),
-        "ABOUT_DESIGN_TITLE": html.escape(about["design_title"]),
-        "ABOUT_DESIGN_READING_LABEL": html.escape(about["design_reading_label"]),
-        "ABOUT_DESIGN_READING_SAMPLE": html.escape(about["design_reading_sample"]),
-        "ABOUT_DESIGN_READING_NOTE": html.escape(about["design_reading_note"]),
-        "ABOUT_DESIGN_META_LABEL": html.escape(about["design_meta_label"]),
-        "ABOUT_DESIGN_META_SAMPLE": html.escape(about["design_meta_sample"]),
-        "ABOUT_DESIGN_META_NOTE": html.escape(about["design_meta_note"]),
-        "ABOUT_DESIGN_GRID_LABEL": html.escape(about["design_grid_label"]),
-        "ABOUT_DESIGN_GRID_NOTE": html.escape(about["design_grid_note"]),
-        "ABOUT_DESIGN_RULE_LABEL": html.escape(about["design_rule_label"]),
-        "ABOUT_DESIGN_RULE_NOTE": html.escape(about["design_rule_note"]),
         "ABOUT_TOC": about_toc_html(locale_id),
         "ABOUT_SECTIONS": about_sections_html(locale_id),
         "ABOUT_REFERENCES": editorial_references(about["sections"], about, locale_id),
@@ -1166,7 +1139,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         "POETRY_COLLECTION_HREF": POETRY.path("jia-yi",locale_id),
         "SHI_HREF": POETRY.path("",locale_id),
         "TRAINSPOTTING_HREF": essay_page_path(locale_id, "trainspotting"),
-        "ESSAY_CARDS": essay_cards_html(locale_id, locale),
         "LANG_SWITCHER": language_switcher(locale_id, page),
         "PORTFOLIO_NAV": portfolio_nav_html(
             locale_id,
@@ -1176,7 +1148,6 @@ def specials_for(locale_id: str, page: str, locale: dict[str, Any]) -> dict[str,
         ),
         "SCOPERAIL_FLOW": flow_html(locale["home"]["projects"]["scoperail"]["flow"]),
         "CHRONOLOGY": chronology_html(locale["home"]["chronology"]),
-        "POETRY_PREVIEW_TITLE": locale["home"]["poetry"]["preview_title"],
         "POETRY_PREVIEW_BODY": preview_body,
         "POETRY_PREVIEW_DATE": locale["home"]["poetry"]["preview_date"],
 
@@ -1337,14 +1308,14 @@ def build(check: bool = False) -> list[Path]:
         raise BuildError("Poetry Voucher locale mismatch")
     for lid, copy in POETRY_VOUCHER.items():
         validate_locale_schema(lid, copy, POETRY_VOUCHER["en"])
-    en_locale = load_json(CONTENT / "locales" / "en.json")
+    en_locale = load_locale(ROOT_LOCALE)
     locales: dict[str, dict[str, Any]] = {}
     for language in LANGUAGES:
         lid = language["id"]
         path = CONTENT / "locales" / f"{lid}.json"
         if not path.exists():
             raise BuildError(f"missing locale file: {path}")
-        locale = load_json(path)
+        locale = load_locale(lid)
         validate_locale_schema(lid, locale, en_locale)
         locales[lid] = locale
 

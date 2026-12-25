@@ -26,7 +26,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const engineName=process.env.WRAP_ENGINE==='webkit'?'webkit':'chromium';
 const engine=engineName==='webkit'?webkit:chromium;
 let browser;
-const failures=[],counts={wrap:0,balance:0,preLine:0,other:0};
+const failures=[],counts={wrap:0,balance:0,preLine:0,other:0,phrases:0};
 try{
  browser=await engine.launch();
  // Generated pages are complete without scripts. Disable redirects so the
@@ -42,7 +42,8 @@ try{
    return samples.map(el=>({
     tag:el.tagName,className:typeof el.className==='string'?el.className:'',
     text:el.textContent.trim().slice(0,60),wrap:getComputedStyle(el).textWrap,
-    whiteSpace:getComputedStyle(el).whiteSpace,
+    whiteSpace:getComputedStyle(el).whiteSpace,wordBreak:getComputedStyle(el).wordBreak,
+    japaneseProse:el.matches('p,li,dt,dd,figcaption,blockquote')&&!el.matches('.z-l')&&!el.closest('[lang^="zh"],[lang$="-fonipa"]')&&/[ぁ-ゖ]/.test(el.textContent),
    }));
   });
   for(const item of result){
@@ -52,9 +53,13 @@ try{
    else if(item.wrap==='balance')counts.balance++;
    else counts.other++;
    if(item.whiteSpace==='pre-line')counts.preLine++;
+   if(engineName==='chromium'&&file.startsWith('ja/')&&item.japaneseProse&&item.whiteSpace!=='pre-line'){
+    counts.phrases++;
+    if(item.wordBreak!=='auto-phrase')failures.push({file,...item,reason:'Japanese prose breaks inside words'});
+   }
   }
  }
  if(failures.length)console.error(JSON.stringify(failures.slice(0,8),null,2));
  assert.equal(failures.length,0,`${engineName}: published-text wrapping regression`);
- console.log(`wrapcheck: ${engineName}, ${files.length} public pages, ${counts.wrap} naturally wrapped text nodes, ${counts.balance} balanced display text, ${counts.preLine} explicit-line text nodes; no pretty wrapping in published text`);
+ console.log(`wrapcheck: ${engineName}, ${files.length} public pages, ${counts.wrap} naturally wrapped text nodes, ${counts.balance} balanced display text, ${counts.preLine} explicit-line text nodes, ${counts.phrases} Japanese paragraphs broken between phrases; no pretty wrapping in published text`);
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

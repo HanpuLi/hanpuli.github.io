@@ -286,7 +286,7 @@ class Layers:
         body = self.library.edition(tid, 'zh')['body']
         # Each block is a landmark; the poem's title keeps the names unique on the page.
         code = self.library.work_for_text(tid)['authorial_label']
-        label = f"{self.notes['layers'][lid]['label']}: " + (f'{code} · ' if code else '') + self.library.edition(tid, lang)['title']
+        label = f"{self.notes['layers'][lid]['label']}: " + (f'{self.library.label(code, lang)} · ' if code else '') + self.library.edition(tid, lang)['title']
         # Drafts of one work share their titles; the draft's own label tells them apart.
         version = self.library.versions[self.library.texts[tid]['version']]
         if len(self.library.work_for_text(tid)['versions']) > 1 and version['label'].get(lang):

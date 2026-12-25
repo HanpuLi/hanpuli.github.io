@@ -25,7 +25,7 @@
         "dek": "Design lends a page authority.",
         "body": [
           "The page is set like an annotated Chinese book: the text is large and the notes beside it are small. Each section opens with one large character, with its pronunciation, a title and a line of description as its notes. The ground is pale, the ink dark, and red is used only for marks. Prose and verse have room to develop; dates and identifiers are set in monospaced type. Repeated alignments let different kinds of material share a page while each keeps its own form.",
-          "That restraint lends the same authority to finished and unfinished work. Status notes, sources and version dates say where each thing actually stands and keep visual coherence from standing in for proof. Poetry Voucher makes this its subject, selling typography as an upgrade in an elegant storefront.",
+          "That restraint lends the same authority to finished and unfinished work. Status notes, sources and version dates say where each thing actually stands and keep visual coherence from standing in for proof. {poetry-voucher} makes this its subject, selling typography as an upgrade in an elegant storefront.",
           "Typefaces are assigned by writing system and by their role in reading. The Chinese and Japanese faces share line metrics but keep their own glyph forms."
         ],
         "facts": []
@@ -47,7 +47,7 @@
         "title": "Sequence and revision",
         "dek": "A date or an adjacency can change a reading.",
         "body": [
-          "The A and B sequence, the other poems and the two dated drafts of The Roof Splits Open keep their distinctions. A later draft stands beside the earlier one, so that the revision itself can be read.",
+          "The {jia-yi} sequence, the other poems and the two dated drafts of {roof-splits} keep their distinctions. A later draft stands beside the earlier one, so that the revision itself can be read.",
           "Captions say what kind of image each one is: a selected photograph, a research diagram or a digital receipt specimen."
         ],
         "facts": []
@@ -76,27 +76,16 @@
     ],
     "scope_title": "Making and maintaining",
     "scope_body": [
-      "A small Python builder turns structured content and templates into static HTML. Fonts and images are served with the site; the type system includes EB Garamond, Courier Prime, Cousine, Shippori Mincho for Japanese and I.MingCP for Traditional and Simplified Chinese. Core reading content remains available without JavaScript; a small number of progressive enhancements and the Poetry Voucher shop use it in the browser.",
-      "The source repository is public, with build, language, link, font and browser checks. The creative work in it remains under copyright; Poetry Voucher editions may be saved, printed and given away as prints."
+      "A small Python builder turns structured content and templates into static HTML. Fonts and images are served with the site; the type system includes EB Garamond, Courier Prime, Cousine, Shippori Mincho for Japanese and I.MingCP for Traditional and Simplified Chinese. Core reading content remains available without JavaScript; a small number of progressive enhancements and the {poetry-voucher} shop use it in the browser.",
+      "The source repository is public, with build, language, link, font and browser checks. The creative work in it remains under copyright; {poetry-voucher} editions may be saved, printed and given away as prints."
     ],
     "privacy_title": "Local state and hosting",
-    "privacy_body": "The site adds no analytics, advertising scripts or tracking cookies. Reading preferences stay in your browser; Poetry Voucher keeps your bag on this device and finished orders in the current tab. GitHub Pages, which hosts the site, may keep its own access logs.",
+    "privacy_body": "The site adds no analytics, advertising scripts or tracking cookies. Reading preferences stay in your browser; {poetry-voucher} keeps your bag on this device and finished orders in the current tab. GitHub Pages, which hosts the site, may keep its own access logs.",
     "footer_link": "about this site",
     "source_link": "site source",
     "toc_label": "On this page",
     "references_title": "Reading behind these notes",
-    "references_intro": "Cited in section {sections}.",
-    "design_title": "Visual grammar",
-    "design_reading_label": "Reading layer",
-    "design_reading_sample": "A page carries a voice.",
-    "design_reading_note": "Serif text carries poems, essays and descriptive prose.",
-    "design_meta_label": "Metadata layer",
-    "design_meta_sample": "03.1 / 2026 · SOURCE · VERSION",
-    "design_meta_note": "Monospaced text carries dates, sequence, source and status.",
-    "design_grid_label": "Alignment",
-    "design_grid_note": "A twelve-column grid gives different works shared anchors.",
-    "design_rule_label": "Separation",
-    "design_rule_note": "Hairlines divide states and sections and leave the work itself unboxed."
+    "references_intro": "Cited in section {sections}."
   },
   "zh": {
     "meta_title": "關於本站 · Hanpu Li",
@@ -113,7 +102,7 @@
         "dek": "選編本身就是一種工作。",
         "body": [
           "一篇文章需要持續閲讀，一張照片需要觀看，一個研究項目需要一條返回方法與證據的路徑。三者各按自己的標準完成。它們刻意並列在同一個網站裏，這個網站既是一份出版物，也是一份作品選集。",
-          "作品在前。署名、早期職務與公開記錄另放在書末的一頁。"
+          "作品在前。署名、早期職務與公開紀錄另放在書末的一頁。"
         ],
         "facts": []
       },
@@ -124,7 +113,7 @@
         "dek": "設計會賦予頁面權威。",
         "body": [
           "版面照有註的古書來排：正文字大，旁邊的註字小。每一區以一個大字起頭，讀音、標題和一行説明是它的註。紙色淺，墨色深，朱色只用來打點。散文與詩行有各自展開的空間，日期和編號用等寬字。重複的對齊關係讓不同材料共處一頁，又各自保有自己的形式。",
-          "這種克制給已完成與未完成的作品同樣的權威。狀態説明、來源與版本日期交代每樣東西實際走到哪一步，以免視覺上的整齊被當成證明。詩券把這一點當作題材，在一間精緻的商店裏把排印當成升級項出售。",
+          "這種克制讓已完成與未完成的作品看上去同樣有分量。狀態説明、來源與版本日期交代每樣東西實際走到哪一步，以免視覺上的整齊被當成證明。{poetry-voucher}拿這一點做題材：在一間精緻的商店裏，排印成了加價的選項。",
           "字體按書寫系統與閲讀用途分工。中文與日文字體共用行高度量，但各自保留自己的字形。"
         ],
         "facts": []
@@ -146,7 +135,7 @@
         "title": "編排與修訂",
         "dek": "日期與相鄰關係會改變讀法。",
         "body": [
-          "甲乙序列、其他詩作，以及《屋頂裂開》的兩份有日期的稿本，各自保留區別。較晚的一稿與較早的一稿並列，讓修改本身可以閲讀。",
+          "{jia-yi}組詩、其他詩作，以及《{roof-splits}》的兩份有日期的稿本，各自保留區別。較晚的一稿與較早的一稿並列，讓修改本身可以閲讀。",
           "圖注標明每幅圖像的性質：選出的照片、研究圖版，或數碼小票樣本。"
         ],
         "facts": []
@@ -157,8 +146,8 @@
         "title": "讀者可以改變頁面",
         "dek": "讀者改動頁面之後，還把握得住文本嗎？",
         "body": [
-          "Drucker 所説的述行性物質性，把注意力引向使用中的系統，也兼顧其結構。[[drucker]] 在這裏，這個問題很具體：能否返回一闋詞、比較版本、追索來源，或者改變閲讀條件之後，仍然把握得住文本？裝飾性地像一本書，並不能回答它。",
-          "閲讀設定可選用預設字體、無襯線字體或 OpenDyslexic，亦可調整字級、間距、行寬、版式、動態與對比度。鍵盤焦點、標題層級與文字替代也屬於出版工作，一併維護。"
+          "Drucker 提出的述行性物質性，關注系統在使用中怎樣運作，也顧及它的結構。[[drucker]] 在這裏，這個問題很具體：能否返回一闋詞、比較版本、追索來源，或者改變閲讀條件之後，仍然把握得住文本？裝飾性地像一本書，並不能回答它。",
+          "閲讀設定可選用預設字體、無襯線字體或 OpenDyslexic，亦可調整字號、間距、行寬、版式、動態與對比度。鍵盤焦點、標題層級與文字替代也屬於出版工作，一併維護。"
         ],
         "facts": []
       },
@@ -166,7 +155,7 @@
         "id": "quality",
         "number": "06",
         "title": "創作歸屬",
-        "dek": "誰做了什麼。",
+        "dek": "誰做了甚麼。",
         "body": [
           "詩與文章由我撰寫，照片由我拍攝。其餘大部分工作都有 AI 工具協助：為本站挑選、排序照片並作後期處理；頁面版式、圖標與示意圖；轉換中文文本的繁簡字形，並對照我的標註加以核對；起草札記及其他文案、譯文，以及箋注、白話譯文與日文訓讀；修訂文章的網頁版；編寫並測試程式碼。我審閲了這些結果，並作出最終決定。"
         ],
@@ -184,18 +173,7 @@
     "source_link": "網站原始碼",
     "toc_label": "本頁內容",
     "references_title": "札記的閲讀參照",
-    "references_intro": "引於第{sections}節。",
-    "design_title": "視覺語法",
-    "design_reading_label": "閱讀層",
-    "design_reading_sample": "一頁有自己的聲音。",
-    "design_reading_note": "襯線字承載詩、文章與敘述性文字。",
-    "design_meta_label": "資料層",
-    "design_meta_sample": "03.1 / 2026 · 來源 · 版本",
-    "design_meta_note": "等寬字承載日期、序次、來源與狀態。",
-    "design_grid_label": "對齊",
-    "design_grid_note": "十二欄網格為不同作品提供共同錨點。",
-    "design_rule_label": "分隔",
-    "design_rule_note": "細線區分狀態與章節，作品本身則不加框。"
+    "references_intro": "引於第{sections}節。"
   },
   "zh-hans": {
     "meta_title": "关于本站 · Hanpu Li",
@@ -223,7 +201,7 @@
         "dek": "设计会赋予页面权威。",
         "body": [
           "版面照有注的古书来排：正文字大，旁边的注字小。每一区以一个大字起头，读音、标题和一行说明是它的注。纸色浅，墨色深，朱色只用来打点。散文与诗行有各自展开的空间，日期和编号用等宽字。重复的对齐关系让不同材料共处一页，又各自保有自己的形式。",
-          "这种克制给已完成与未完成的作品同样的权威。状态说明、来源与版本日期交代每样东西实际走到哪一步，以免视觉上的整齐被当成证明。诗券把这一点当作题材，在一间精致的商店里把排印当成升级项出售。",
+          "这种克制让已完成与未完成的作品看上去同样有分量。状态说明、来源与版本日期交代每样东西实际走到哪一步，以免视觉上的整齐被当成证明。{poetry-voucher}拿这一点做题材：在一间精致的商店里，排印成了加价的选项。",
           "字体按书写系统与阅读用途分工。中文与日文字体共用行高度量，但各自保留自己的字形。"
         ],
         "facts": []
@@ -245,7 +223,7 @@
         "title": "编排与修订",
         "dek": "日期与相邻关系会改变读法。",
         "body": [
-          "甲乙序列、其他诗作，以及《屋顶裂开》的两份有日期的稿本，各自保留区别。较晚的一稿与较早的一稿并列，让修改本身可以阅读。",
+          "{jia-yi}组诗、其他诗作，以及《{roof-splits}》的两份有日期的稿本，各自保留区别。较晚的一稿与较早的一稿并列，让修改本身可以阅读。",
           "图注标明每幅图像的性质：选出的照片、研究图版，或数字小票样本。"
         ],
         "facts": []
@@ -256,7 +234,7 @@
         "title": "读者可以改变页面",
         "dek": "读者改动页面之后，还把握得住文本吗？",
         "body": [
-          "Drucker 所说的述行性物质性，把注意力引向使用中的系统，也兼顾其结构。[[drucker]] 在这里，这个问题很具体：能否返回一阕词、比较版本、追索来源，或者改变阅读条件之后，仍然把握得住文本？装饰性地像一本书，并不能回答它。",
+          "Drucker 提出的述行性物质性，关注系统在使用中怎样运作，也顾及它的结构。[[drucker]] 在这里，这个问题很具体：能否返回一阕词、比较版本、追索来源，或者改变阅读条件之后，仍然把握得住文本？装饰性地像一本书，并不能回答它。",
           "阅读设置可选用默认字体、无衬线字体或 OpenDyslexic，也可调整字号、间距、行宽、版式、动态与对比度。键盘焦点、标题层级与文字替代也属于出版工作，一并维护。"
         ],
         "facts": []
@@ -283,22 +261,11 @@
     "source_link": "网站源代码",
     "toc_label": "本页内容",
     "references_title": "札记的阅读参照",
-    "references_intro": "引于第{sections}节。",
-    "design_title": "视觉语法",
-    "design_reading_label": "阅读层",
-    "design_reading_sample": "一页有自己的声音。",
-    "design_reading_note": "衬线字承载诗、文章与叙述性文字。",
-    "design_meta_label": "资料层",
-    "design_meta_sample": "03.1 / 2026 · 来源 · 版本",
-    "design_meta_note": "等宽字承载日期、序次、来源与状态。",
-    "design_grid_label": "对齐",
-    "design_grid_note": "十二栏网格为不同作品提供共同锚点。",
-    "design_rule_label": "分隔",
-    "design_rule_note": "细线区分状态与章节，作品本身则不加框。"
+    "references_intro": "引于第{sections}节。"
   },
   "ja": {
     "meta_title": "このサイトについて · Hanpu Li",
-    "meta_description": "Hanpu Liの多言語サイトについての編集ノート。選択、デザイン、翻訳、版、読書設定、作者、維持。",
+    "meta_description": "Hanpu Liの多言語サイトについての編集ノート。選択、デザイン、翻訳、版、読みやすさ、作者、維持。",
     "eyebrow": "編集ノート · 2026",
     "title": "このサイトについて",
     "lede": "このサイトには文章、詞、写真、研究、そして出版をめぐるいくつかの実験を集めています。その整ったレイアウトは、未完成のプロジェクトを実際以上に定まったものに見せかねません。",
@@ -310,7 +277,7 @@
         "title": "選んで編んだ出版物",
         "dek": "選ぶことも仕事の一部です。",
         "body": [
-          "論考には読み続ける時間が、写真には見ることが、研究には方法と根拠へ戻る道が必要です。どれも、それぞれの基準で完成します。それらを意図して並べているのが、出版物であり、作品を選んだポートフォリオでもあるこのサイトです。",
+          "論考には読み続ける時間が、写真には見ることが、研究には方法と根拠へ戻る道が必要です。どれも、それぞれの基準で完成します。それらを意図して並べたこのサイトは、出版物であると同時に、選んだ作品のポートフォリオでもあります。",
           "作品を先に置いています。クレジット、以前の役割、公的な記録は巻末の別ページにまとめています。"
         ],
         "facts": []
@@ -322,7 +289,7 @@
         "dek": "デザインはページに権威を与えます。",
         "body": [
           "版面は注のついた漢籍のように組んでいます。本文の字は大きく、脇の注は小さく組みます。各区画は大きな一字で始まり、その読み、見出し、一行の説明が注として添えられます。地は淡く、墨は濃く、朱は印にだけ使います。散文と詩行には展開する場所を与え、日付と番号は等幅の文字で組みます。反復する配置によって、異なる種類の素材がそれぞれの形を保ったまま一つのページに並びます。",
-          "この抑制は、完成した作品にも未完成の作品にも同じ権威を与えます。状態の注記、出典、版の日付は、各項目が実際にどの段階にあるかを示し、視覚的な整いが証明の代わりにならないようにします。Poetry Voucherはこれを主題にし、洗練されたショップで組版を追加仕様として売っています。",
+          "この抑制は、完成した作品にも未完成の作品にも同じ権威を与えます。状態の注記、出典、版の日付は、各項目が実際にどの段階にあるかを示し、視覚的な整いが証明の代わりにならないようにします。{poetry-voucher}はこれを主題にし、洗練されたショップで組版を追加仕様として売っています。",
           "書体は文字体系と、読む上での役割によって使い分けています。中国語と日本語の書体は行のメトリクスを共有しながら、それぞれの字形を保っています。"
         ],
         "facts": []
@@ -344,7 +311,7 @@
         "title": "配列と改稿",
         "dek": "日付と隣接関係は読みを変えます。",
         "body": [
-          "甲乙の連作、それ以外の詩、そしてThe Roof Splits Openの二つの日付付き稿本は、それぞれの区別を保っています。後の稿は前の稿と並べて置き、改稿そのものを読めるようにしています。",
+          "{jia-yi}の連作、それ以外の詩、そして「{roof-splits}」の二つの日付付き稿本は、それぞれの区別を保っています。後の稿は前の稿と並べて置き、改稿そのものを読めるようにしています。",
           "キャプションには、各画像が選ばれた写真、研究図版、レシートのデジタル見本のどれにあたるかを記しています。"
         ],
         "facts": []
@@ -353,10 +320,10 @@
         "id": "accessibility",
         "number": "05",
         "title": "読者が変えられるページ",
-        "dek": "読み手がページを変えても、文章を手放さずにいられるか。",
+        "dek": "読者がページを変えても、文章を手放さずにいられるか。",
         "body": [
           "Druckerの遂行的な物質性は、構造だけでなく使用中のシステムに目を向けます。[[drucker]] ここでは具体的な問いになります。ある連に戻る、版を比べる、出典をたどる、読み方の条件を変える。そうしても文章を手放さずにいられるか。本のように見える装飾だけでは答えられません。",
-          "読書設定では既定の書体、ゴシック体（サンセリフ）、OpenDyslexic から選べ、文字の大きさ、間隔、行幅、配置、動き、コントラストも変えられます。キーボードのフォーカス、見出し、代替テキストも出版の一部として維持しています。"
+          "「読みやすさの設定」では既定の書体、ゴシック体（サンセリフ）、OpenDyslexic から選べ、文字の大きさ、間隔、行幅、配置、動き、コントラストも変えられます。キーボードのフォーカス、見出し、代替テキストも出版の一部として維持しています。"
         ],
         "facts": []
       },
@@ -373,27 +340,16 @@
     ],
     "scope_title": "制作と維持",
     "scope_body": [
-      "小さなPythonビルダーが構造化された内容とテンプレートから静的HTMLを作ります。画像とフォントはサイト側で配信し、書体にはEB Garamond、Courier Prime、Cousine、日本語にShippori Mincho、繁体字・簡体字中国語にI.MingCPを使います。中核となる読書内容はJavaScriptなしでも利用でき、少数の段階的拡張機能とPoetry Voucherではブラウザー内でJavaScriptを使います。",
-      "ソースのリポジトリは公開しており、ビルド、言語、リンク、字体、ブラウザーの検査を含みます。そこに含まれる創作物の著作権は保持しています。Poetry Voucherの版は、保存、印刷し、印刷物として人に贈ることができます。"
+      "小さなPythonビルダーが構造化された内容とテンプレートから静的HTMLを作ります。画像とフォントはサイト側で配信し、書体にはEB Garamond、Courier Prime、Cousine、日本語にShippori Mincho、繁体字・簡体字中国語にI.MingCPを使います。中核となる読書内容はJavaScriptなしでも利用でき、少数の段階的拡張機能と{poetry-voucher}ではブラウザー内でJavaScriptを使います。",
+      "ソースのリポジトリは公開しており、ビルド、言語、リンク、字体、ブラウザーの検査を含みます。そこに含まれる創作物の著作権は保持しています。{poetry-voucher}の版は、保存、印刷し、印刷物として人に贈ることができます。"
     ],
     "privacy_title": "ローカルな状態とホスティング",
-    "privacy_body": "サイトは解析ツール、広告スクリプト、追跡cookieを追加しません。読書設定はブラウザーに残ります。Poetry Voucherは買い物かごをこの端末に、完了注文を現在のタブに保持します。サイトをホスティングしているGitHub Pagesは、独自にアクセスログを保存している場合があります。",
+    "privacy_body": "サイトは解析ツール、広告スクリプト、追跡cookieを追加しません。読みやすさの設定はブラウザーに残ります。{poetry-voucher}は買い物かごをこの端末に、完了注文を現在のタブに保持します。サイトをホスティングしているGitHub Pagesは、独自にアクセスログを保存している場合があります。",
     "footer_link": "このサイトについて",
     "source_link": "サイトのソース",
     "toc_label": "このページ",
     "references_title": "このノートの参照文献",
-    "references_intro": "第{sections}節で引用しています。",
-    "design_title": "視覚の文法",
-    "design_reading_label": "読解の層",
-    "design_reading_sample": "ページには声がある。",
-    "design_reading_note": "セリフ書体が詩、論考、説明文を担います。",
-    "design_meta_label": "メタデータの層",
-    "design_meta_sample": "03.1 / 2026 · 出典 · 版",
-    "design_meta_note": "等幅書体が日付、順序、出典、状態を担います。",
-    "design_grid_label": "配置",
-    "design_grid_note": "12列のグリッドが、異なる作品に共通の基準線を与えます。",
-    "design_rule_label": "分離",
-    "design_rule_note": "細い罫線は状態や節を分け、作品そのものは囲まずにおきます。"
+    "references_intro": "第{sections}節で引用しています。"
   },
   "de": {
     "meta_title": "Über diese Website · Hanpu Li",
@@ -420,8 +376,8 @@
         "title": "Die Autorität einer Seite",
         "dek": "Gestaltung verleiht einer Seite Autorität.",
         "body": [
-          "Die Seite ist wie ein kommentiertes chinesisches Buch gesetzt: Der Text ist groß, die Anmerkungen daneben sind klein. Jeder Abschnitt beginnt mit einem großen Schriftzeichen; Aussprache, Titel und eine Zeile Beschreibung sind seine Anmerkungen. Der Grund ist hell, die Schrift dunkel, und Rot dient nur als Markierung. Prosa und Verse erhalten Raum; Daten und Kennungen stehen in nichtproportionaler Schrift. Durch wiederkehrende Ausrichtungen können verschiedene Arten von Material auf einer Seite stehen, und jede behält ihre eigene Form.",
-          "Diese Zurückhaltung verleiht fertigen und unfertigen Arbeiten dieselbe Autorität. Angaben zu Stand, Quellen und Fassungen zeigen, wo jede Arbeit tatsächlich steht, und verhindern, dass visuelle Geschlossenheit als Beweis gilt. Poetry Voucher macht genau das zum Thema und verkauft in einem eleganten Shop Typografie als Zusatzoption.",
+          "Die Seite ist wie ein kommentiertes chinesisches Buch gesetzt: Der Text ist groß, die Anmerkungen daneben sind klein. Jeder Abschnitt beginnt mit einem großen Schriftzeichen; Aussprache, Titel und eine Zeile Beschreibung sind seine Anmerkungen. Der Grund ist hell, die Schrift dunkel, und Rot dient nur als Markierung. Prosa und Verse erhalten Raum; Daten und Kennungen stehen in dicktengleicher Schrift. Durch wiederkehrende Ausrichtungen können verschiedene Arten von Material auf einer Seite stehen, und jede behält ihre eigene Form.",
+          "Diese Zurückhaltung verleiht fertigen und unfertigen Arbeiten dieselbe Autorität. Angaben zu Stand, Quellen und Fassungen zeigen, wo jede Arbeit tatsächlich steht, und verhindern, dass visuelle Geschlossenheit als Beweis gilt. {poetry-voucher} macht genau das zum Thema und verkauft in einem eleganten Shop Typografie als Upgrade.",
           "Schriftfamilien werden nach Schriftsystem und Lesefunktion eingesetzt. Die chinesischen und japanischen Schriften nutzen gemeinsame Zeilenmetriken, behalten aber eigene Zeichenformen."
         ],
         "facts": []
@@ -443,7 +399,7 @@
         "title": "Reihenfolge und Revision",
         "dek": "Datum und Nachbarschaft können eine Lesart verändern.",
         "body": [
-          "Die Folge „A und B“, die übrigen Gedichte und die beiden datierten Fassungen von The Roof Splits Open bleiben unterscheidbar. Die spätere Fassung steht neben der früheren, sodass sich die Überarbeitung selbst lesen lässt.",
+          "Die Folge „{jia-yi}“, die übrigen Gedichte und die beiden datierten Fassungen von „{roof-splits}“ bleiben unterscheidbar. Die spätere Fassung steht neben der früheren, sodass sich die Überarbeitung selbst lesen lässt.",
           "Die Beschriftungen geben an, um welche Bildart es sich jeweils handelt: eine ausgewählte Fotografie, eine Forschungsgrafik oder ein digitales Bonmuster."
         ],
         "facts": []
@@ -454,7 +410,7 @@
         "title": "Eine veränderbare Seite",
         "dek": "Kann man die Seite verändern und den Text im Blick behalten?",
         "body": [
-          "Druckers performative Materialität lenkt den Blick auf ein System im Gebrauch ebenso wie auf seine Struktur. [[drucker]] Hier wird daraus eine praktische Frage: Kann jemand zu einer Strophe zurückkehren, Fassungen vergleichen, einer Quelle folgen oder die Lesebedingungen ändern und dabei den Text weiter im Blick behalten? Die dekorative Ähnlichkeit mit einem Buch beantwortet das nicht.",
+          "Johanna Druckers performative Materialität lenkt den Blick auf ein System im Gebrauch ebenso wie auf seine Struktur. [[drucker]] Hier wird daraus eine praktische Frage: Kann jemand zu einer Strophe zurückkehren, Fassungen vergleichen, einer Quelle folgen oder die Lesebedingungen ändern und dabei den Text weiter im Blick behalten? Die dekorative Ähnlichkeit mit einem Buch beantwortet das nicht.",
           "Die Leseoptionen bieten die Standardschrift, eine serifenlose Schrift oder OpenDyslexic zur Auswahl und ändern Schriftgröße, Abstände, Zeilenlänge, Layout, Bewegung und Kontrast. Tastaturfokus, Überschriften und Textalternativen werden als Teil der Publikation gepflegt."
         ],
         "facts": []
@@ -465,7 +421,7 @@
         "title": "Autorschaft",
         "dek": "Wer was gemacht hat.",
         "body": [
-          "Ich habe die Gedichte und Essays geschrieben und die Fotografien aufgenommen. KI-Werkzeuge halfen bei den meisten übrigen Arbeiten: beim Auswählen, Ordnen und Entwickeln der Fotografien für die Website; bei Seitenlayout, Icons und Diagrammen; beim Umwandeln der chinesischen Texte zwischen den Schriftfassungen und beim Abgleichen mit meinen Anmerkungen; beim Entwerfen der Notizen und weiterer Texte, der Übersetzungen sowie der Anmerkungen, Paraphrasen und japanischen Kundoku-Lesungen; beim Überarbeiten der Webfassungen der Essays; schließlich beim Schreiben und Testen des Codes. Ich habe die Ergebnisse geprüft und die endgültigen Entscheidungen getroffen."
+          "Ich habe die Gedichte und Essays geschrieben und die Fotografien aufgenommen. KI-Werkzeuge halfen bei den meisten übrigen Arbeiten: beim Auswählen, Ordnen und Bearbeiten der Fotografien für die Website; bei Seitenlayout, Icons und Diagrammen; beim Umwandeln der chinesischen Texte zwischen den Schriftfassungen und beim Abgleichen mit meinen Anmerkungen; beim Entwerfen der Notizen und weiterer Texte, der Übersetzungen sowie der Anmerkungen, Paraphrasen und japanischen Kundoku-Lesungen; beim Überarbeiten der Webfassungen der Essays; schließlich beim Schreiben und Testen des Codes. Ich habe die Ergebnisse geprüft und die endgültigen Entscheidungen getroffen."
         ],
         "facts": []
       }
@@ -473,33 +429,22 @@
     "scope_title": "Herstellung und Pflege",
     "scope_body": [
       "Ein kleiner Python-Generator erzeugt aus strukturierten Inhalten und Vorlagen statisches HTML. Schriften und Bilder werden mit der Website ausgeliefert; das Schriftsystem umfasst EB Garamond, Courier Prime, Cousine, Shippori Mincho für Japanisch und I.MingCP für traditionelles und vereinfachtes Chinesisch. Die zentralen Leseinhalte bleiben ohne JavaScript verfügbar; einige wenige progressive Erweiterungen und der Poetry-Voucher-Shop verwenden es im Browser.",
-      "Das Repository mit dem Quellcode ist öffentlich und enthält Build-, Sprach-, Link-, Schrift- und Browserprüfungen. Die kreativen Arbeiten darin bleiben urheberrechtlich geschützt; Ausgaben von Poetry Voucher dürfen gespeichert, gedruckt und als Drucke verschenkt werden."
+      "Das Repository mit dem Quellcode ist öffentlich und enthält Build-, Sprach-, Link-, Schrift- und Browserprüfungen. Die kreativen Arbeiten darin bleiben urheberrechtlich geschützt; Ausgaben von {poetry-voucher} dürfen gespeichert, gedruckt und als Drucke verschenkt werden."
     ],
     "privacy_title": "Lokaler Zustand und Hosting",
-    "privacy_body": "Die Website fügt keine Analysewerkzeuge, Werbeskripte oder Tracking-Cookies hinzu. Lesepräferenzen bleiben in Ihrem Browser; Poetry Voucher speichert Ihren Warenkorb auf diesem Gerät und abgeschlossene Bestellungen im aktuellen Tab. GitHub Pages, der Hostingdienst der Website, führt möglicherweise eigene Zugriffsprotokolle.",
+    "privacy_body": "Die Website fügt keine Analysewerkzeuge, Werbeskripte oder Tracking-Cookies hinzu. Leseeinstellungen bleiben in Ihrem Browser; {poetry-voucher} speichert Ihren Warenkorb auf diesem Gerät und abgeschlossene Bestellungen im aktuellen Tab. GitHub Pages, der Hostingdienst der Website, führt möglicherweise eigene Zugriffsprotokolle.",
     "footer_link": "über diese Website",
     "source_link": "Quellcode der Website",
     "toc_label": "Auf dieser Seite",
     "references_title": "Lektüre zu diesen Notizen",
-    "references_intro": "Zitiert in Abschnitt {sections}.",
-    "design_title": "Visuelle Grammatik",
-    "design_reading_label": "Leseschicht",
-    "design_reading_sample": "Eine Seite trägt eine Stimme.",
-    "design_reading_note": "Serifentext trägt Gedichte, Essays und beschreibende Prosa.",
-    "design_meta_label": "Metadatenschicht",
-    "design_meta_sample": "03.1 / 2026 · QUELLE · VERSION",
-    "design_meta_note": "Monospace trägt Datum, Reihenfolge, Quelle und Status.",
-    "design_grid_label": "Ausrichtung",
-    "design_grid_note": "Ein Zwölfspaltenraster gibt verschiedenen Arbeiten gemeinsame Anker.",
-    "design_rule_label": "Trennung",
-    "design_rule_note": "Feine Linien trennen Zustände und Abschnitte; die Arbeit selbst bleibt ohne Rahmen."
+    "references_intro": "Zitiert in Abschnitt {sections}."
   },
   "fr": {
     "meta_title": "À propos du site · Hanpu Li",
-    "meta_description": "Notes éditoriales sur le site multilingue de Hanpu Li : sélection, design, traduction, versions, options de lecture, attribution et maintenance.",
+    "meta_description": "Notes éditoriales sur le site multilingue de Hanpu Li : sélection, design, traduction, versions, options de lecture, attribution et maintenance.",
     "eyebrow": "Notes éditoriales · 2026",
     "title": "À propos du site",
-    "lede": "Ce site réunit des textes, des ci, des photographies, des recherches et quelques expériences de publication. Sa mise en page soignée peut faire paraître achevé un projet qui ne l’est pas.",
+    "lede": "Ce site réunit des textes, des ci, des photographies, des recherches et quelques expériences de publication. Sa mise en page soignée peut donner à un projet un air plus abouti qu’il ne l’est.",
     "principle": "Ces notes consignent donc la manière dont s’y font la sélection, la conception, la traduction et l’entretien.",
     "sections": [
       {
@@ -508,8 +453,8 @@
         "title": "Une publication sélective",
         "dek": "La sélection fait partie du travail.",
         "body": [
-          "Un essai demande une lecture suivie ; une photographie, un regard ; un projet de recherche, un chemin vers ses méthodes et ses preuves. Chacun est achevé selon son propre critère. Ils voisinent ici à dessein, sur un site qui est à la fois une publication et un portfolio sélectif.",
-          "Les travaux viennent en premier. Crédits, activités antérieures et documents publics se trouvent sur une page à part, à la fin."
+          "Un essai demande une lecture suivie ; une photographie, un regard ; un projet de recherche, un chemin vers ses méthodes et ses preuves. Chacun est achevé selon son propre critère. Ils voisinent ici à dessein, sur un site qui est à la fois une publication et un portfolio sélectif.",
+          "Les travaux viennent en premier. Crédits, activités antérieures et traces publiques se trouvent sur une page à part, à la fin."
         ],
         "facts": []
       },
@@ -519,8 +464,8 @@
         "title": "L’autorité d’une page",
         "dek": "Le design prête de l’autorité à une page.",
         "body": [
-          "La page est composée comme un livre chinois annoté : le texte est grand, les notes à côté sont petites. Chaque section s’ouvre sur un grand caractère, dont la prononciation, un titre et une ligne de description forment les notes. Le fond est pâle, l’encre sombre, et le rouge ne sert qu’aux marques. Prose et vers disposent de leur espace ; les dates et les identifiants sont composés à chasse fixe. Des alignements récurrents permettent à des matériaux différents de partager une page tout en gardant chacun sa forme.",
-          "Cette retenue confère la même autorité aux travaux achevés et inachevés. Indications d’état, sources et dates de version disent où en est réellement chaque chose et empêchent la cohérence visuelle de tenir lieu de preuve. Poetry Voucher en fait son sujet, en vendant la typographie comme une option supérieure dans une boutique élégante.",
+          "La page est composée comme un livre chinois annoté : le texte est grand, les notes à côté sont petites. Chaque section s’ouvre sur un grand caractère, dont la prononciation, un titre et une ligne de description forment les notes. Le fond est pâle, l’encre sombre, et le rouge ne sert qu’aux marques. Prose et vers disposent de leur espace ; les dates et les identifiants sont composés à chasse fixe. Des alignements récurrents permettent à des matériaux différents de partager une page tout en gardant chacun sa forme.",
+          "Cette retenue confère la même autorité aux travaux achevés et inachevés. Indications d’état, sources et dates de version disent où en est réellement chaque chose et empêchent la cohérence visuelle de tenir lieu de preuve. {poetry-voucher} en fait son sujet, en vendant la typographie comme une option supérieure dans une boutique élégante.",
           "Les familles de caractères sont réparties selon les systèmes d’écriture et leur fonction dans la lecture. Les polices chinoises et japonaises partagent les mêmes métriques de ligne mais gardent leurs propres formes de glyphes."
         ],
         "facts": []
@@ -532,7 +477,7 @@
         "dek": "Chaque traduction est une lecture.",
         "body": [
           "L’anglais, le chinois traditionnel de Hong Kong, le chinois simplifié, le japonais, l’allemand, le français et le russe sont des éditions entretenues séparément. L’anglais est l’entrée par défaut, mais beaucoup d’œuvres ont été écrites en chinois, et le texte chinois reste l’original quelle que soit la langue de l’interface choisie. Certains textes longs ne sont publiés qu’en une seule langue, comme l’indique chaque page.",
-          "Pour les œuvres chinoises, le texte en chinois traditionnel de Hong Kong est la source de référence ; le texte simplifié en est issu par conversion et ne change que la graphie. Une traduction doit parfois expliciter un sujet, un temps ou une relation que le chinois laisse en suspens, et cela peut refermer une lecture que le poème laissait ouverte."
+          "Pour les œuvres chinoises, le texte en chinois traditionnel de Hong Kong est la source de référence ; le texte simplifié en est issu par conversion et ne change que la graphie. Une traduction doit parfois expliciter un sujet, un temps ou une relation que le chinois laisse en suspens, et cela peut refermer une lecture que le poème laissait ouverte."
         ],
         "facts": []
       },
@@ -542,8 +487,8 @@
         "title": "Séquence et révision",
         "dek": "Une date ou un voisinage change une lecture.",
         "body": [
-          "La séquence « A et B », les autres poèmes et les deux états datés de The Roof Splits Open restent distincts. L’état le plus récent figure à côté du précédent, pour que la révision elle-même puisse se lire.",
-          "Chaque légende indique de quel type d’image il s’agit : une photographie choisie, une figure de recherche ou un spécimen numérique de ticket."
+          "La séquence « {jia-yi} », les autres poèmes et les deux versions datées de « {roof-splits} » restent distincts. La version la plus récente figure à côté de la précédente, pour que la révision elle-même puisse se lire.",
+          "Chaque légende indique de quel type d’image il s’agit : une photographie choisie, une figure de recherche ou un spécimen numérique de ticket."
         ],
         "facts": []
       },
@@ -551,9 +496,9 @@
         "id": "accessibility",
         "number": "05",
         "title": "Une page modifiable",
-        "dek": "Peut-on modifier la page et garder prise sur le texte ?",
+        "dek": "Peut-on modifier la page et garder prise sur le texte ?",
         "body": [
-          "La matérialité performative de Drucker porte l’attention sur le système en usage autant que sur sa structure. [[drucker]] Ici, la question est pratique : peut-on revenir à une strophe, comparer des versions, suivre une source ou modifier les conditions de lecture tout en gardant prise sur le texte ? Une ressemblance décorative avec le livre ne suffit pas à y répondre.",
+          "La matérialité performative de Drucker porte l’attention sur le système en usage autant que sur sa structure. [[drucker]] Ici, la question est pratique : peut-on revenir à une strophe, comparer des versions, suivre une source ou modifier les conditions de lecture tout en gardant prise sur le texte ? Une ressemblance décorative avec le livre ne suffit pas à y répondre.",
           "Les commandes de lecture proposent la police par défaut, une police sans empattement ou OpenDyslexic, et modifient la taille, l’espacement, la longueur des lignes, la disposition, le mouvement et le contraste. Le focus clavier, les titres et les équivalents textuels sont entretenus comme partie intégrante de la publication."
         ],
         "facts": []
@@ -564,34 +509,23 @@
         "title": "Attribution",
         "dek": "Qui a fait quoi.",
         "body": [
-          "J’ai écrit les poèmes et les essais et pris les photographies. Des outils d’IA ont aidé pour la majeure partie du reste : la sélection, la mise en ordre et le développement des photographies pour le site ; la mise en page, les icônes et les schémas ; la conversion des textes chinois d’une graphie à l’autre et leur vérification au regard de mes annotations ; l’ébauche des notes et des autres textes, des traductions, ainsi que des annotations, des paraphrases et des lectures kundoku japonaises ; la révision des versions web des essais ; enfin, l’écriture et le test du code. J’ai examiné les résultats et pris les décisions finales."
+          "J’ai écrit les poèmes et les essais et pris les photographies. Des outils d’IA ont aidé pour la majeure partie du reste : la sélection, la mise en ordre et le développement des photographies pour le site ; la mise en page, les icônes et les schémas ; la conversion des textes chinois d’une graphie à l’autre et leur vérification au regard de mes annotations ; l’ébauche des notes et des autres textes, des traductions, ainsi que des annotations, des paraphrases et des lectures kundoku japonaises ; la révision des versions web des essais ; enfin, l’écriture et le test du code. J’ai examiné les résultats et pris les décisions finales."
         ],
         "facts": []
       }
     ],
     "scope_title": "Fabriquer et entretenir",
     "scope_body": [
-      "Un petit générateur Python transforme contenus structurés et modèles en HTML statique. Images et polices sont hébergées avec le site ; le système typographique comprend EB Garamond, Courier Prime, Cousine, Shippori Mincho pour le japonais et I.MingCP pour le chinois traditionnel et simplifié. Le contenu principal reste accessible sans JavaScript ; quelques améliorations progressives et la boutique Poetry Voucher l’utilisent dans le navigateur.",
-      "Le dépôt source est public et comprend des vérifications de génération, de langues, de liens, de caractères et de navigateur. Les œuvres qu’il contient restent protégées par le droit d’auteur ; les éditions de Poetry Voucher peuvent être sauvegardées, imprimées et données sous forme de tirages."
+      "Un petit générateur Python transforme contenus structurés et modèles en HTML statique. Images et polices sont hébergées avec le site ; le système typographique comprend EB Garamond, Courier Prime, Cousine, Shippori Mincho pour le japonais et I.MingCP pour le chinois traditionnel et simplifié. Le contenu principal reste accessible sans JavaScript ; quelques améliorations progressives et la boutique {poetry-voucher} l’utilisent dans le navigateur.",
+      "Le dépôt source est public et comprend des vérifications de génération, de langues, de liens, de caractères et de navigateur. Les œuvres qu’il contient restent protégées par le droit d’auteur ; les éditions de {poetry-voucher} peuvent être sauvegardées, imprimées et données sous forme de tirages."
     ],
     "privacy_title": "État local et hébergement",
-    "privacy_body": "Le site n’ajoute ni outils d’analyse, ni scripts publicitaires, ni cookies de suivi. Les préférences de lecture restent dans votre navigateur ; Poetry Voucher conserve votre panier sur cet appareil et les commandes achevées dans l’onglet courant. GitHub Pages, qui héberge le site, peut conserver ses propres journaux d’accès.",
+    "privacy_body": "Le site n’ajoute ni outils d’analyse, ni scripts publicitaires, ni cookies de suivi. Les préférences de lecture restent dans votre navigateur ; {poetry-voucher} conserve votre panier sur cet appareil et les commandes achevées dans l’onglet courant. GitHub Pages, qui héberge le site, peut conserver ses propres journaux d’accès.",
     "footer_link": "à propos du site",
     "source_link": "source du site",
     "toc_label": "Sur cette page",
     "references_title": "Lecture à l’appui de ces notes",
-    "references_intro": "Source citée dans la section {sections}.",
-    "design_title": "Grammaire visuelle",
-    "design_reading_label": "Couche de lecture",
-    "design_reading_sample": "Une page porte une voix.",
-    "design_reading_note": "Le texte à empattements porte poèmes, essais et prose descriptive.",
-    "design_meta_label": "Couche de métadonnées",
-    "design_meta_sample": "03.1 / 2026 · SOURCE · VERSION",
-    "design_meta_note": "Le monospace porte dates, ordre, source et état.",
-    "design_grid_label": "Alignement",
-    "design_grid_note": "Une grille de douze colonnes donne des repères communs à des œuvres différentes.",
-    "design_rule_label": "Séparation",
-    "design_rule_note": "Des filets fins séparent états et sections ; l’œuvre elle-même reste sans cadre."
+    "references_intro": "Source citée dans la section {sections}."
   },
   "ru": {
     "meta_title": "О сайте · Hanpu Li",
@@ -619,7 +553,7 @@
         "dek": "Дизайн придаёт странице авторитет.",
         "body": [
           "Страница набрана как китайская книга с комментарием: текст крупный, примечания рядом мелкие. Каждый раздел начинается с одного крупного иероглифа; произношение, заголовок и строка описания служат ему примечаниями. Фон светлый, набор тёмный, красный используется только для отметок. Проза и стих получают пространство для развёртывания; даты и идентификаторы набраны моноширинным шрифтом. Благодаря повторяющимся выравниваниям разные материалы уживаются на одной странице, и каждый сохраняет собственную форму.",
-          "Эта сдержанность придаёт одинаковый авторитет завершённым и незавершённым работам. Отметки о состоянии, источники и даты версий показывают, на каком этапе на самом деле находится каждая работа, и не дают визуальной цельности подменить доказательство. Poetry Voucher делает это своим предметом: элегантная витрина продаёт типографику как улучшенную комплектацию.",
+          "Эта сдержанность придаёт одинаковый авторитет завершённым и незавершённым работам. Отметки о состоянии, источники и даты версий показывают, на каком этапе на самом деле находится каждая работа, и не дают визуальной цельности подменить доказательство. {poetry-voucher} делает это своим предметом: элегантная витрина продаёт типографику как улучшенную комплектацию.",
           "Шрифты распределяются по системам письма и по их роли в чтении. У китайских и японских шрифтов общие метрики строки, но собственные формы глифов."
         ],
         "facts": []
@@ -641,7 +575,7 @@
         "title": "Порядок и переработка",
         "dek": "Дата и соседство могут изменить чтение.",
         "body": [
-          "Цикл «А и Б», остальные стихи и два датированных варианта The Roof Splits Open сохраняют свои различия. Поздний вариант стоит рядом с ранним, чтобы можно было прочитать саму переработку.",
+          "Цикл «{jia-yi}», остальные стихи и две датированные редакции стихотворения «{roof-splits}» сохраняют свои различия. Поздняя редакция стоит рядом с ранней, чтобы можно было прочитать саму переработку.",
           "Подписи указывают, к какому виду относится каждое изображение: отобранная фотография, исследовательская схема или цифровой образец чека."
         ],
         "facts": []
@@ -663,33 +597,22 @@
         "title": "Авторство",
         "dek": "Кто что сделал.",
         "body": [
-          "Я написала стихи и эссе и сделала фотографии. Инструменты ИИ помогали с большей частью остальной работы: с отбором, упорядочиванием и проявкой фотографий для сайта; с вёрсткой страниц, иконками и схемами; с конвертацией китайских текстов из одной системы записи в другую и их сверкой с моими примечаниями; с черновиками заметок и других текстов, переводов, а также примечаний, пересказов и японских чтений кундоку; с редактированием веб-версий эссе; с написанием и тестированием кода. Я проверила результаты и приняла окончательные решения."
+          "Я написала стихи и эссе и сделала фотографии. Инструменты ИИ помогали с большей частью остальной работы: с отбором, упорядочиванием и обработкой фотографий для сайта; с вёрсткой страниц, иконками и схемами; с конвертацией китайских текстов из одной системы записи в другую и их сверкой с моими примечаниями; с черновиками заметок и других текстов, переводов, а также примечаний, пересказов и японских чтений кундоку; с редактированием веб-версий эссе; с написанием и тестированием кода. Я проверила результаты и приняла окончательные решения."
         ],
         "facts": []
       }
     ],
     "scope_title": "Создание и сопровождение",
     "scope_body": [
-      "Небольшой сборщик Python превращает структурированные материалы и шаблоны в статический HTML. Изображения и шрифты размещены вместе с сайтом; набор включает EB Garamond, Courier Prime, Cousine, Shippori Mincho для японского и I.MingCP для традиционного и упрощённого китайского. Основное содержание доступно без JavaScript; несколько прогрессивных улучшений и магазин Poetry Voucher используют его в браузере.",
-      "Репозиторий с исходным кодом открыт и включает проверки сборки, языков, ссылок, шрифтов и браузера. Творческие работы в нём остаются под защитой авторского права; издания Poetry Voucher можно сохранять, печатать и дарить в виде отпечатков."
+      "Небольшой сборщик на Python превращает структурированные материалы и шаблоны в статический HTML. Изображения и шрифты размещены вместе с сайтом; набор включает EB Garamond, Courier Prime, Cousine, Shippori Mincho для японского и I.MingCP для традиционного и упрощённого китайского. Основное содержание доступно без JavaScript; несколько прогрессивных улучшений и магазин {poetry-voucher} используют его в браузере.",
+      "Репозиторий с исходным кодом открыт и включает проверки сборки, языков, ссылок, шрифтов и браузера. Творческие работы в нём остаются под защитой авторского права; издания {poetry-voucher} можно сохранять, печатать и дарить в виде отпечатков."
     ],
     "privacy_title": "Локальные данные и хостинг",
-    "privacy_body": "Сайт не добавляет аналитику, рекламные скрипты или отслеживающие cookie. Настройки чтения остаются в вашем браузере; Poetry Voucher хранит вашу корзину на этом устройстве, а завершённые заказы держит в текущей вкладке. GitHub Pages, где размещён сайт, может вести собственные журналы доступа.",
+    "privacy_body": "Сайт не добавляет аналитику, рекламные скрипты или отслеживающие cookie. Настройки чтения остаются в вашем браузере; {poetry-voucher} хранит вашу корзину на этом устройстве, а завершённые заказы держит в текущей вкладке. GitHub Pages, где размещён сайт, может вести собственные журналы доступа.",
     "footer_link": "о сайте",
     "source_link": "исходный код сайта",
     "toc_label": "На этой странице",
     "references_title": "Чтение к этим заметкам",
-    "references_intro": "Цитируются в разделе {sections}.",
-    "design_title": "Визуальная грамматика",
-    "design_reading_label": "Слой чтения",
-    "design_reading_sample": "У страницы есть голос.",
-    "design_reading_note": "Шрифт с засечками несёт стихи, эссе и описательную прозу.",
-    "design_meta_label": "Слой метаданных",
-    "design_meta_sample": "03.1 / 2026 · ИСТОЧНИК · ВЕРСИЯ",
-    "design_meta_note": "Моноширинный текст несёт даты, порядок, источник и статус.",
-    "design_grid_label": "Выравнивание",
-    "design_grid_note": "Двенадцатиколоночная сетка даёт разным работам общие опорные линии.",
-    "design_rule_label": "Разделение",
-    "design_rule_note": "Тонкие линии разделяют состояния и разделы и оставляют саму работу без рамки."
+    "references_intro": "Цитируются в разделе {sections}."
   }
 }

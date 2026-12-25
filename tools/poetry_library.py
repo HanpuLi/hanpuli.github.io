@@ -12,6 +12,9 @@ import re
 from pathlib import Path
 from typing import Any
 
+# A work named in the copy: {jia-yi}, {jia-yi-b3}, {roof-splits}, {roof-splits-draft-1}, {poetry-voucher}.
+NAMED = re.compile(r'\{([a-z]+(?:-[a-z0-9]+)+)\}')
+
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content'
 LANGS = ('en', 'zh', 'zh-hans', 'ja', 'de', 'fr', 'ru')
@@ -189,6 +192,36 @@ class Library:
         if locale == 'zh-hans':
             return self.simplified['texts'][tid]
         return self.texts[tid]['editions'].get(locale)
+
+    @staticmethod
+    def label(code: str, locale: str) -> str:
+        """The number of a poem in its sequence, A1 or B3, as the reader's language writes it."""
+        if locale in ('zh', 'zh-hans', 'ja'):
+            return ('甲' if code[0] == 'A' else '乙') + dict(zip(range(1, 11), '一二三四五六七八九十'))[int(code[1:])]
+        if locale == 'ru':
+            return ('А' if code[0] == 'A' else 'Б') + code[1:]
+        return code
+
+    def name(self, ident: str, locale: str) -> str:
+        """What the copy calls a work: a sequence or a poem by its title, a numbered poem by its number, a draft by its label."""
+        if ident == 'poetry-voucher':
+            return json.loads((self.content / 'poetry-voucher.json').read_text(encoding='utf-8'))[locale]['title']
+        if ident in self.collections:
+            return self.collections[ident]['title'][locale]
+        if ident in self.works:
+            code = self.works[ident]['authorial_label']
+            return self.label(code, locale) if code else self.title(ident, locale)
+        if ident in self.versions and self.versions[ident]['label'][locale]:
+            return self.versions[ident]['label'][locale]
+        raise ValueError(f'{{{ident}}} is not a sequence, a poem or a labelled draft')
+
+    def named(self, value: Any, locale: str) -> Any:
+        """The copy with every {id} replaced by the name of that work in the reader's language."""
+        if isinstance(value, dict):
+            return {key: self.named(item, locale) for key, item in value.items()}
+        if isinstance(value, list):
+            return [self.named(item, locale) for item in value]
+        return NAMED.sub(lambda match: self.name(match[1], locale), value) if isinstance(value, str) else value
 
     def work_for_text(self, tid: str) -> dict[str, Any]:
         return self.works[self.versions[self.texts[tid]['version']]['work']]

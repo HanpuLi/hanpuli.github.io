@@ -14,8 +14,7 @@
       "other": "Weiteres"
     },
     "email": "E-Mail",
-    "evidence": "Forschungsblätter",
-    "evidence_summary": "3 Tafeln · Raum / Vegetation / Wärme",
+    "evidence": "Forschungstafeln",
     "reading": {
       "label": "Lesen",
       "title": "Leseeinstellungen",
@@ -33,8 +32,7 @@
   },
   "home": {
     "meta_title": "Hanpu Li · Schreiben, Filmkritik, Fotografie und Systeme",
-    "meta_description": "Hanpu Li schreibt und forscht in London zu Filmkritik, Lyrik, Fotografie, räumlicher Evidenz und kleinen Softwaresystemen.",
-    "eyebrow": "Schreiben / Filmkritik / Fotos / Code · London",
+    "meta_description": "Hanpu Li ist Autorin und Forscherin in London. Ihre Arbeit umfasst Filmkritik, Lyrik, Fotografie, räumliche Evidenz und kleine Softwaresysteme.",
     "alias": "",
     "education": "",
     "lede": "Ich schaue Filme. Ich schreibe auch Ci.",
@@ -43,12 +41,10 @@
     "method": "Mich interessiert, was aufgezeichnet wird, was herausfällt und ob die Belege die Behauptung tragen, die man auf sie stützt.",
     "sections": {
       "work": {
-        "title": "Forschung / Editionen / Systeme",
-        "kicker": "Editionen / Forschung / Werkzeuge"
+        "title": "Forschung / Editionen / Systeme"
       },
       "photo": {
-        "title": "Fotografien",
-        "kicker": "Produktion / Straßen / 35 mm / Sofortbild"
+        "title": "Fotografien"
       },
       "writing": {
         "title": "Texte",
@@ -74,9 +70,9 @@
         "evidence_spatial": "räumlicher Fußabdruck",
         "evidence_spatial_note": "OSM-Topologie + Kartierung versiegelter Flächen",
         "evidence_vegetation": "Vegetation",
-        "evidence_vegetation_note": "ΔNDVI-Regimewechsel −0.365",
+        "evidence_vegetation_note": "ΔNDVI-Regimewechsel −0,365",
         "evidence_thermal": "unabhängiger Sensor",
-        "evidence_thermal_note": "Tag ΔT +0.72 °C · HAC p=0.0062",
+        "evidence_thermal_note": "ΔT am Tag +0,72 °C · HAC p = 0,0062",
         "evidence_spatial_alt": "Räumliche Heatmap der Erweiterungsfläche der Shepperton Studios",
         "evidence_vegetation_alt": "NDVI-Diagramm zum Vergleich der Vegetation vor und nach der Shepperton-Erweiterung",
         "evidence_thermal_alt": "ECOSTRESS-Diagramm zum unabhängigen Vergleich der Tagestemperaturen"
@@ -94,11 +90,6 @@
       }
     },
     "photos": {
-      "medium": {
-        "still": "Digitalfoto",
-        "film": "35-mm-Film",
-        "instant": "Sofortbildfilm"
-      },
       "note": "Digitalfotografie, 35-mm-Film und Sofortbildfilm · Produktion, Straßen, Innenräume.",
       "positions": {
         "left": "links",
@@ -131,7 +122,7 @@
         "09": "09 / 35-mm-Film · freie Arbeit · unterwegs auf der North Coast 500, Schottland",
         "10": "10 / digital · Produktionskontext",
         "11": "11 / 35-mm-Film · freie Arbeit",
-        "12": "12 / Sofortbild · persönliche Arbeit"
+        "12": "12 / Sofortbild · freie Arbeit"
       },
       "all_link": "Alle Fotografien"
     },
@@ -139,16 +130,11 @@
       "first_love_title": "Zu Takashi Miikes <em>First Love</em>",
       "first_love_description": "Eine ausführliche Studie mit der These, dass der Konflikt zwischen giri und ninjō in Takashi Miikes <em>First Love</em> auf einem Ausschluss beruht, den keiner der beiden Begriffe benennt: Frauen stehen außerhalb der moralischen Ökonomie, die männliche Pflicht bestimmt.",
       "first_love_meta": "Forschungsmanuskript · Zusammenfassung",
-      "film_essays_title": "Zu <em>Trainspotting</em>",
-      "film_essays_description": "Ein Essay über das Versagen der Fürsorge, verfolgt über Voice-over, Raum und Subjektivierung.",
-      "film_essays_meta": "Essay lesen",
       "first_love_verify": "Methoden- und Prüfmaterial",
       "first_love_data": "Prüfdaten"
     },
     "poetry": {
       "recent": "zwei neuere Gedichte",
-      "preview_title": "Nach der Melodie <em>Zhegutian</em> · Mehrere Abende an der Lampe, Schreibversuche; unvollendet",
-      "cycle": "A und B",
       "full_cycle": "Alle Gedichte",
       "poem_link": "Nach Datum",
       "preview_date": "9. September 2026"
@@ -172,8 +158,6 @@
       "alt": "Laptop mit Wellenform und Spektrogramm einer Aufnahme in Adobe Audition, daneben ein Richtmikrofon"
     },
     "york": {
-      "title": "York / Straßen",
-      "note": "Eine kurze Folge von Architektur- und Straßenfotografien, aufgenommen mit einer Canon EOS 5D Mark IV und einem adaptierten älteren Sigma 80–200mm f/3.5–4 Zoom mit manueller Fokussierung.",
       "alt": {
         "high": "York Minster zwischen den Gebäuden der High Petergate",
         "clock": "große Straßenuhr über einer Straße in York im späten Licht",
@@ -186,7 +170,6 @@
       }
     },
     "other": {
-      "eyebrow": "nebenbei",
       "title": "Andere Arbeiten",
       "intro": "Ein paar kleinere Dinge.",
       "ink": {
@@ -194,10 +177,6 @@
         "note": "Eine Tuschelandschaft.",
         "caption": "Tusche auf Papier",
         "alt": "Tuschelandschaft mit Bäumen, Wasser, Felsen und einem kleinen Pavillon"
-      },
-      "hardware": {
-        "title": "Hardware",
-        "note": "Praktische Wartung älterer Serverhardware: Laufwerke, Staub und ein Schraubendreher."
       }
     }
   },
@@ -205,7 +184,7 @@
     "meta_title": "Seite nicht gefunden · Hanpu Li",
     "line": "Eine Wasserfläche, klar vor Augen. Kein Boot.",
     "description": "Diese Seite existiert nicht oder wurde verschoben.",
-    "source": "Hanpu Li, A und B, B2, Tasuoxing",
+    "source": "Hanpu Li, {jia-yi}, {jia-yi-b2}, Tasuoxing",
     "home": "Zur Startseite"
   }
 }

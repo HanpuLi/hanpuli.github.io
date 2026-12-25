@@ -313,6 +313,10 @@ def essays_are_dated_and_citable() -> list[str]:
             cite = re.search(r'<p class="(?:[^"]* )?essay-cite(?: [^"]*)?"[^>]*>(.*?)</p>', source, re.S)
             if not cite or f"{BASE}/writing/{slug}/" not in html.unescape(cite[1]):
                 errors.append(f"{name}: no citation line")
+    for locale in LANGS:
+        name, source = page(locale, "writing/trainspotting/")
+        if '<p class="essay-note" data-regional-trainspotting-note></p>' not in source:
+            errors.append(f"{name}: the note under the byline is not an empty element; a space in it would keep its line")
     return errors
 
 
@@ -506,6 +510,139 @@ def small_pixel_faces_carry_the_catalogue() -> list[str]:
     return errors
 
 
+def handwritten(locale: str) -> list[tuple[str, str, str]]:
+    """(file, key, text) of the copy written by hand in one language, before the library names the works."""
+    files = [f"locales/{locale}.json", f"design/{locale}.json"] + ["about-site.json", "contexts.json", "poetry-voucher.json", "first-love-public.json"]
+    lines: list[tuple[str, str, str]] = []
+
+    def walk(name: str, value: object, key: str) -> None:
+        if isinstance(value, dict):
+            for part, item in value.items():
+                walk(name, item, f"{key}.{part}" if key else part)
+        elif isinstance(value, list):
+            for index, item in enumerate(value):
+                walk(name, item, f"{key}.{index}")
+        elif isinstance(value, str) and value:
+            lines.append((name, key, value))
+
+    for name in files:
+        data = json.loads((CONTENT / name).read_text(encoding="utf-8"))
+        walk(name, data if "/" in name else data[locale], "")
+    return lines
+
+
+# A number such as B3 or A10. Kana and Chinese characters are word characters too, so a word boundary misses B3 beside them.
+POEM_NUMBER = r"(?<![A-Za-zА-Яа-яЁё0-9%/#=_.-])[{letters}]\d{{1,2}}(?![0-9A-Za-z%-])"
+
+
+def works_are_named_by_the_library() -> list[str]:
+    """Copy writes {jia-yi-b3}; the library says B3, 乙三 or Б3, and the title of a poem as its own page has it."""
+    errors = []
+    for path, source in PAGES.items():
+        locale = path.relative_to(ROOT).parts[0]
+        if locale not in {"zh", "zh-hans", "ja", "ru"}:
+            continue
+        body = re.sub(r"<(script|style)\b.*?</\1>", "", source, flags=re.S)
+        words = html.unescape(" | ".join([re.sub(r"<[^>]+>", "|", body)] + re.findall(r'\b(?:aria-label|title|alt)="([^"]*)"', body)))
+        # A translated title may quote a number as its poem does.
+        for quoted in {found for tid in LIB.texts for found in re.findall(r"\w+ [AB]\d{1,2}", (LIB.edition(tid, locale) or {"title": ""})["title"])}:
+            words = words.replace(quoted, "")
+        for found in re.finditer(POEM_NUMBER.format(letters="AB"), words):
+            errors.append(f"{rel(path)}: “{words[max(0, found.start() - 14):found.end() + 14].strip()}” has a number in Latin letters")
+    for locale in HTML_LANG:
+        written = [re.escape(LIB.collections["jia-yi"]["title"][locale]), re.escape(LIB.data["roof_title"][locale]),
+                   "The Roof Splits Open", "Poetry Voucher", POEM_NUMBER.format(letters="ABАБ"), "[甲乙][一二三四五六七八九十]"]
+        if locale == "ja":
+            written += ["甲と乙", "詩の券", "First Love(?! \\(Miike)"]
+        for name, key, text in handwritten(locale):
+            found = re.search("|".join(written), text)
+            if found and not key.endswith(("href", "id")) and (name, key) != ("poetry-voucher.json", "title"):
+                errors.append(f"{name} {locale} {key}: writes “{found[0]}” by hand")
+    for name in ("i18n.js", "shop-copy.js"):
+        if "詩の券" in (CONTENT / "poetry-voucher-app" / name).read_text(encoding="utf-8"):
+            errors.append(f"{name}: the voucher is called 詩の券, 詩券 everywhere else")
+    return errors
+
+
+# Shown only when a measured page has a rule, padding or lines set too tight for a sample, or a record another credit.
+SHOWN_ON_CONDITION = {"rule_label", "padding_label", "sample_leading", "credit_label"}
+
+
+def every_line_of_copy_is_shown() -> list[str]:
+    letters = lambda text: re.sub(r"[\W_]+", "", text)
+    errors = []
+    for locale in HTML_LANG:
+        sources = [source for path, source in PAGES.items() if (path.relative_to(ROOT).parts[0] == locale if locale != "en" else path.relative_to(ROOT).parts[0] not in HTML_LANG)]
+        shown = letters(html.unescape(" ".join(re.sub(r"<[^>]+>", "", source) + " ".join(re.findall(r'="([^"]*)"', source)) for source in sources)))
+        for name, key, text in handwritten(locale):
+            last = key.rsplit(".", 1)[-1]
+            if last in {"id", "href", "number", "feature"} | SHOWN_ON_CONDITION:
+                continue
+            for part in re.split(r"\[\[[a-z-]+\]\]|\{[a-z]+\}", re.sub(r"</?em>|^\d\d / ", "", str(LIB.named(text, locale)))):
+                if letters(html.unescape(part)) not in shown:
+                    errors.append(f"{name} {locale} {key}: no page shows “{part.strip()[:50]}”")
+    return errors
+
+
+FULL_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def numbers_and_dates_follow_the_language() -> list[str]:
+    """A decimal comma in German, French and Russian; one way of writing a day in the prose of each language."""
+    odd = {"en": rf"\b\d{{1,2}} (?!{FULL_MONTHS})[A-Z][a-z]+ \d{{4}}\b", "de": r"\b\d{1,2}\.\d{1,2}\.\d{4}\b", "ru": r"\b\d{1,2}\.\d{1,2}\.\d{4}\b",
+           "fr": r"\b\d{1,2}/\d{1,2}/\d{4}\b", "zh": r"\d{4} 年|年 \d", "zh-hans": r"\d{4} 年|年 \d", "ja": r"\d{4} 年|年 \d"}
+    errors = []
+    for path, source in PAGES.items():
+        parts = path.relative_to(ROOT).parts
+        locale = parts[0] if parts[0] in HTML_LANG else "en"
+        if "writing" in parts and "first-love" not in parts or parts[0] in {"docs", "mail-assistant"}:
+            continue
+        text = html.unescape(re.sub(r"<[^>]+>", "|", re.sub(r"<svg.*?</svg>", "", main_html(source), flags=re.S)))
+        pattern = odd[locale] + (r"|(?<![\w£.])[+−-]?\d{1,3}\.\d+(?![\w./])" if locale in {"de", "fr", "ru"} else "")
+        for found in re.finditer(pattern, text):
+            if text[max(0, found.start() - 6):found.start()] != "OAuth ":
+                errors.append(f"{rel(path)}: “{text[max(0, found.start() - 12):found.end() + 8].strip()}”")
+    return errors
+
+
+def traditional_copy_writes_a_word_one_way() -> list[str]:
+    """Hong Kong forms in the Traditional Chinese copy; poems, their notes and the essays are left alone."""
+    other = {"閱": "閲", "什麼": "甚麼", "結帳": "結賬", "數位": "數碼", "字級": "字號", "說": "説", "公開記錄": "公開紀錄", "Cinemetrics 記錄": "Cinemetrics 紀錄"}
+    lines = handwritten("zh") + [("poetry/ui.json", key, text) for key, text in json.loads((CONTENT / "poetry/ui.json").read_text(encoding="utf-8"))["zh"].items()]
+    lines += [(path.name, key, str(text)) for path in sorted(CONTENT.glob("essay-*.json"))
+              for key, text in json.loads(path.read_text(encoding="utf-8"))["zh"].items()]
+    lines += [(name, "", (ROOT / name).read_text(encoding="utf-8")) for name in (
+        "content/poetry-voucher-app/i18n.js", "content/poetry-voucher-app/shop-copy.js", "templates/poetry-voucher-shop.html", "templates/poetry-voucher-studio.html")]
+    return [f"{name} {key}: {word}, elsewhere {settled}" for name, key, text in lines for word, settled in other.items() if word in text]
+
+
+def a_thing_has_one_name_on_every_page() -> list[str]:
+    """The shop's reading options are the site's, First Love is introduced by one line, and Chinese and Japanese
+    headings repeat the word in the navigation."""
+    order = ("zh", "en", "zh-hans", "ja", "de", "fr", "ru")
+    copy = {locale: json.loads((CONTENT / "locales" / f"{locale}.json").read_text(encoding="utf-8")) for locale in order}
+    shop = (CONTENT / "poetry-voucher-app/i18n.js").read_text(encoding="utf-8")
+    errors = []
+    for key in copy["en"]["common"]["reading"]:
+        row = [copy[locale]["common"]["reading"][key] for locale in order]
+        if json.dumps(row, ensure_ascii=False, separators=(",", ":")) not in shop:
+            errors.append(f"i18n.js: the shop does not translate the reading option “{row[1]}” as the site does")
+        for name in ("poetry-voucher-shop.html", "poetry-voucher-studio.html"):
+            if f">{row[0]}<" not in (ROOT / "templates" / name).read_text(encoding="utf-8"):
+                errors.append(f"templates/{name}: the reading option “{row[0]}” is worded differently")
+    study = json.loads((CONTENT / "first-love-public.json").read_text(encoding="utf-8"))
+    for locale in order:
+        if copy[locale]["home"]["writing"]["first_love_meta"] != study[locale]["eyebrow"]:
+            errors.append(f"{locale}: First Love is “{copy[locale]['home']['writing']['first_love_meta']}” on the home page, “{study[locale]['eyebrow']}” on its own")
+    for locale in ("zh", "zh-hans", "ja"):
+        home, nav = copy[locale]["home"], copy[locale]["common"]["nav"]
+        for key in ("photo", "writing", "ci", "other"):
+            title = home["other"]["title"] if key == "other" else home["sections"][key]["title"]
+            if nav[key] != title:
+                errors.append(f"{locale}: “{nav[key]}” in the navigation, “{title}” over the section")
+    return errors
+
+
 RULES = (
     excerpts_end_between_words,
     titles_and_descriptions_are_distinct,
@@ -528,6 +665,11 @@ RULES = (
     feed_carries_every_essay_and_poem,
     every_page_has_its_own_card,
     small_pixel_faces_carry_the_catalogue,
+    works_are_named_by_the_library,
+    every_line_of_copy_is_shown,
+    numbers_and_dates_follow_the_language,
+    traditional_copy_writes_a_word_one_way,
+    a_thing_has_one_name_on_every_page,
 )
 
 
