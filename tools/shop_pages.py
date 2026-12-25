@@ -136,7 +136,7 @@ def small(note: str) -> str:
         return ""
     rows = 2 if len(note) <= 30 else 3
     length = max(2, -(-len(note) // rows) + (len(note) > 8))
-    return f'<small class="rl-k{length}">{E(note)}</small>'
+    return f'<small class="rl-k{length}{" rl-3" if rows == 3 else ""}">{E(note)}</small>'
 
 
 def count_cells(copy: dict[str, str], work: dict[str, Any], locale_id: str) -> tuple[str, int]:

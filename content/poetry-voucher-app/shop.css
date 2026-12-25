@@ -408,9 +408,11 @@ dialog .it-from a { display: none; }
   html[data-reading-spacing] .rl-v .rl-h { gap: calc(var(--u) * .6); }
   .rl-v h1 { font-size: calc(var(--u) * 5); }
   .rl-v .rl-say { font-size: 16px; line-height: 29px; }
-  /* Eight works across, each with its own units: the next eight start a new row of the sheet. */
-  .rl-band { grid-auto-flow: row; grid-template: none / repeat(8, minmax(0, 1fr)); justify-content: stretch; row-gap: 12px; }
-  .rl-band li { grid-row: auto / span 6; padding-bottom: calc(var(--u) * 1.4); }
+  /* Eight works across, each with its own units: the next eight start a new row of the sheet. A note of three lines is
+     wider than the column of its work, which then has the room for it. */
+  .rl-band { grid-auto-flow: row; grid-template: none / repeat(8, minmax(auto, 1fr)); justify-content: stretch; row-gap: 12px; }
+  .rl-band li { grid-row: auto / span 6; min-width: 0; padding-bottom: calc(var(--u) * 1.4); }
+  .rl-band li:has(.rl-3) { min-width: calc(3.42 * max(14px, var(--t) * .6) + 11px); }
   .rl-v :is(.rl-t b, .rl-p) { font-size: 24px; }
   .rl-v .rl-n { font-size: 16px; }
   .rl-v .rl-key > span { font-size: 14px; }
@@ -471,14 +473,14 @@ dialog .it-from a { display: none; }
 }
 @media (max-width: 379px) {
   .rl-v .rl-h { height: calc(var(--u) * 24); }
-  .rl-band { grid-template: none / repeat(7, minmax(0, 1fr)); }
+  .rl-band { grid-template: none / repeat(7, minmax(auto, 1fr)); }
   html:is([data-ui-locale^="zh"], [data-ui-locale="ja"]) .shop-page .view-switch { grid-template-columns: repeat(2, minmax(0, max-content)); }
 }
 @media (max-width: 339px) {
-  .rl-band { grid-template: none / repeat(6, minmax(0, 1fr)); }
+  .rl-band { grid-template: none / repeat(6, minmax(auto, 1fr)); }
 }
 @media (min-width: 600px) and (max-width: 899px) {
-  .rl-band { grid-template: none / repeat(12, minmax(0, 1fr)); }
+  .rl-band { grid-template: none / repeat(12, minmax(auto, 1fr)); }
 }
 
 /* One column for readers who ask for it: the paper follows the choices. */
