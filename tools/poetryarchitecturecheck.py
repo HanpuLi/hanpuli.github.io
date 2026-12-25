@@ -56,6 +56,8 @@ ISSUED_RECEIPT_CODES = (
     ('FEIWU 2026.12.06 1', 'feiwu-20261206-duoli', 'dated'),
     ('FEIWU 2026.12.06 2', 'feiwu-20261206-fenghuangtai', 'dated'),
     ('FEIWU 2026.12.06 3', 'feiwu-20261206-qishi', 'dated'),
+    ('YEYOUGONG 2026.12.25', 'yeyougong-20261225-text', 'dated'),
+    ('CHAITOUFENG 2026.12.25', 'chaitoufeng-20261225-text', 'dated'),
 )
 
 def main() -> None:

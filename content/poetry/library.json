@@ -3699,6 +3699,18 @@
       "text": "feiwu-20261206-qishi",
       "receipt_code": "FEIWU 2026.12.06 3",
       "legacy_ids": []
+    },
+    {
+      "id": "yeyougong-20261225-text",
+      "text": "yeyougong-20261225-text",
+      "receipt_code": "YEYOUGONG 2026.12.25",
+      "legacy_ids": []
+    },
+    {
+      "id": "chaitoufeng-20261225-text",
+      "text": "chaitoufeng-20261225-text",
+      "receipt_code": "CHAITOUFENG 2026.12.25",
+      "legacy_ids": []
     }
   ],
   "legacy": {

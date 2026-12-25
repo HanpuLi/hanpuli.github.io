@@ -34,7 +34,7 @@ const issue=async(p=page)=>{
 try{
  await page.goto(base+'/poetry-voucher/shop.html?lang=en');
  await page.waitForFunction(n=>document.querySelectorAll('.product-card').length===n,catalogue.length);
- assert.equal(await page.locator('.collection-tile').count(),4);
+ assert.equal(await page.locator('.collection-tile').count(),5);
  await add(catalogue[0].id);await add(catalogue[0].id);await add(catalogue[1].id);
  let bag=(await state()).bag;assert.equal(bag.length,2);assert.equal(bag[0].quantity,2);
  await page.locator('#open-bag').click();await page.locator('.bag-line').first().getByRole('button',{name:'Edit'}).click();

@@ -29,7 +29,7 @@ try{
    }
   }
   assert(loaded,'all shop scripts loaded');
-  assert.equal(await page.locator('.collection-tile').count(),4,'collection-first choice');
+  assert.equal(await page.locator('.collection-tile').count(),5,'collection-first choice');
   assert(await page.locator('#product-grid').isHidden(),catalogueSize+' works should not overwhelm the first visit');
   assert(await page.locator('.shop-how').isVisible(),'payment/delivery explained before catalogue');
   assert(await page.locator('.studio-nav [data-order-link]').isHidden(),'no dead-end orders link before issuing a voucher');
