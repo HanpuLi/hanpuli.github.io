@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {chromium} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {withFlat} from './flat-face.mjs';
 
 const port=19893,base=`http://127.0.0.1:${port}`;
 const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
@@ -215,22 +216,16 @@ try{
  assert.deepEqual(await quiet.evaluate(()=>[...document.querySelectorAll('*')].filter(n=>{const style=getComputedStyle(n);return style.transitionProperty!=='none'&&style.transitionDuration.split(',').some(time=>parseFloat(time)>0);}).slice(0,3).map(n=>n.localName+'#'+n.id)),[],'a reader who asked for less motion gets no transitions');
  await calm.close();
  console.log('Slow, failed and missing files are told to the reader; less motion means no transitions');
- // Some Chinese faces have no height when they are set upright, WenQuanYi Zen Hei on Linux among them. In one of them
- // a column falls in on itself, and a button in it cannot be pressed. Flat is a face of that kind: a box for every
- // Chinese character, as wide as it is high in a line, and nothing at all in a column.
- const FLAT='d09GMgABAAAAAAE4AAwAAAAAAtAAAADtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAWAocNwE2AiQDBgsGAAQgBVcHIBckGAYbDwIAHge5OelaLumPZmLxUL/f7+zbi5iUwJCsMTQ8i1kohEqjBGrgT4dmCVmiWYiwT4/j5gm3IPPEM4lDzShOMIxPdxvDo06x2Y9+lVkL6hSmRmB+gSnv/3n1j7zyBACYBInEqBQdmvmMYhIlB/uv//989RcB2sAoIJjC+z8CVKAgUFAPKIAoGw1d9UtLV4tXQCD4mG1gs2PmuzGzBp/ra+2YLf/Pt5xEqkCwqK5Ztpxv4ioQWcOyQKUIUAEAoJgWIBQEqDQoUpQmoVHLHJV2Pad2/lSqteDMtjur9h26V+FGChHE118r80dewQAA';
- const withFlat=async(rule,face)=>{
+ // In a Chinese face without height a column falls in on itself, and a button in it cannot be pressed.
+ const inFlat=async(rule,face)=>{
   const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage();
-  await page.addInitScript(([flat,rule])=>{
-   document.fonts.add(new FontFace('Flat',Uint8Array.from(atob(flat),char=>char.charCodeAt(0))));
-   const sheet=new CSSStyleSheet();sheet.replaceSync(rule);document.adoptedStyleSheets=[sheet];
-   window.shifted=0;new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)shifted+=entry.value;}).observe({type:'layout-shift',buffered:true});
-  },[FLAT,rule]);
+  await page.addInitScript(...withFlat(rule));
+  await page.addInitScript(()=>{window.shifted=0;new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)shifted+=entry.value;}).observe({type:'layout-shift',buffered:true});});
   if(face)await page.route(/\/(hanpu-c|noto-serif)[^/]*woff2/,face);
   return page;
  };
  await Promise.all(['zh-Hant','zh-Hans'].flatMap(lang=>['sans','dyslexia'].map(async pref=>{
-  const page=await withFlat(':root{--readable-sans:Flat!important}'),where=`${lang}, ${pref}, in a face without height`;
+  const page=await inFlat(':root{--readable-sans:Flat!important}'),where=`${lang}, ${pref}, in a face without height`;
   await page.goto(`${base}/poetry-voucher/edition.html?lang=${lang}&work=jia-yi-b3-text`);await page.locator('#voucher-hero-image').waitFor({state:'visible',timeout:30000});
   await page.locator('.reading-tools summary').click();await page.locator(`[data-reading-pref="${pref}"]`).check();await page.keyboard.press('Escape');
   const sizes=await page.evaluate(()=>['#save-line','#edition-name'].map(name=>{const n=document.querySelector(name);return [name,Math.round(n.getBoundingClientRect().height),Math.round(parseFloat(getComputedStyle(n).fontSize)*n.textContent.trim().length*.9)];}));
@@ -245,7 +240,7 @@ try{
   await page.locator('.shop-line').nth(3).click({timeout:10000});await page.waitForURL(/edition\.html\?/);await page.context().close();
  })));
  for(const [what,face,from] of [['a second late',async route=>{await sleep(1000);await route.continue();},900],['that never comes',()=>{},2500]]){
-  const page=await withFlat(':root{--han:"Hanpu Chinese Common","Hanpu Chinese","Hanpu CJK Gap",Flat!important}',face),where=`the list with a face ${what}`;
+  const page=await inFlat(':root{--han:"Hanpu Chinese Common","Hanpu Chinese","Hanpu CJK Gap",Flat!important}',face),where=`the list with a face ${what}`;
   await page.goto(`${base}/poetry-voucher/shop.html?lang=zh-Hant`,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('.rl-t b')?.checkVisibility({visibilityProperty:true}),null,{timeout:20000}).catch(()=>assert.fail(where+': the words never come'));
   const [after,shifted]=await page.evaluate(()=>[performance.now(),window.shifted]);
@@ -254,26 +249,28 @@ try{
  }
  console.log('A Chinese face without height leaves the columns standing, and the button in them can be pressed');
  // On a laptop the whole transaction is on the first screen: name, sum, price and the way into the bag, for the longest
- // names and notes and for poems with several drafts as well. The space of a scrollbar is kept where the system does not
- // take it, and the letters are set once as they are and once a little wider, as another system may set them.
+ // names and notes and for poems with several drafts as well. There is some to spare, for the line more that a name can
+ // take on another system: the space of a scrollbar is kept where this one does not take it, and the letters are set once
+ // as they are and once a little wider.
  const off=[];
  await Promise.all(['en','zh-Hant','zh-Hans','ja','de','fr','ru'].map(async lang=>{
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),page=await context.newPage();
   await page.goto(`${base}/poetry-voucher/shop.html?lang=${lang}`);await page.waitForFunction(()=>document.querySelector('.shop-line'));
-  const longest=await page.evaluate(()=>{
+  const [longest,drafts]=await page.evaluate(()=>{
    const names=Object.entries(SITE_LABELS[document.documentElement.dataset.uiLocale].names),by=part=>[...names].sort((a,b)=>b[1][part].length-a[1][part].length).slice(0,3).map(([id])=>id);
-   return [...new Set([...by(1),...by(2),...SHOP_DRAFTS.flat()])];
+   return [[...by(1),...by(2)],SHOP_DRAFTS.flat()];
   });
-  for(const work of longest){
+  for(const work of new Set([...longest,...drafts])){
    await page.goto(`${base}/poetry-voucher/edition.html?lang=${lang}&work=${work}`,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('.it:not(.it-wait)')&&document.querySelector('#editor-price').textContent.trim());
    for(const wider of [0,.3])for(const [width,height] of [[1280,800],[1440,900]]){
+    const spare=height===900&&drafts.includes(work)?40:8;
     await page.setViewportSize({width,height});
-    const below=await page.evaluate(async wider=>{
+    const below=await page.evaluate(async([wider,spare])=>{
      const root=document.documentElement,sheet=new CSSStyleSheet();document.adoptedStyleSheets=[];
      sheet.replaceSync(`html{padding-right:${Math.max(0,15-(innerWidth-root.getBoundingClientRect().width))}px}${wider?`*{letter-spacing:${wider}px!important}`:''}`);document.adoptedStyleSheets=[sheet];
      await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));scrollTo(0,0);
-     return ['#edition-name','#edition-sum','#editor-price','#save-line'].flatMap(part=>{const {top,bottom}=document.querySelector(part).getBoundingClientRect();return top>=0&&bottom<=innerHeight-8?[]:[`${part} ends at ${Math.round(bottom)}`];});
-    },wider);
+     return [['#edition-name',8],['#edition-sum',8],['#editor-price',spare],['#save-line',spare]].flatMap(([part,room])=>{const {top,bottom}=document.querySelector(part).getBoundingClientRect();return top>=0&&bottom<=innerHeight-room?[]:[`${part} ends at ${Math.round(bottom)}, ${room} px to spare asked for`];});
+    },[wider,spare]);
     if(below.length)off.push(`${lang} ${work} ${width}×${height}${wider?` with letters ${wider}px wider`:''}: ${below.join(', ')}`);
    }
   }

@@ -4,6 +4,7 @@ import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {chromium} from '@playwright/test';
+import {withFlat} from './flat-face.mjs';
 import AxeBuilder from '@axe-core/playwright';
 const copy=vm.runInNewContext(await readFile(new URL('../content/poetry-voucher-app/shop-copy.js',import.meta.url),'utf8')+';({SHOP_LANGS,SHOP_COPY})');
 for(const [key,row] of Object.entries(copy.SHOP_COPY)){assert.equal(row.length,7,key);assert(row.every(value=>typeof value==='string'&&value.trim()),key);}
@@ -66,24 +67,26 @@ try{
   console.log(lang+': full reading, original script and translation selection, bag, checkout, real PDF download, order language switch and validation passed');await context.close();
  }
  // What a reader sees first is what stays: once a page shows itself, no word on it turns into another.
- for(const lang of copy.SHOP_LANGS)for(const path of ['shop.html?','edition.html?work=jia-yi-b3-text&','order.html?']){
-  const page=await browser.newPage({viewport:{width:1440,height:900}});
+ // A Chinese page waits for its typeface where the system's own has no height when it is set upright.
+ for(const lang of copy.SHOP_LANGS)for(const flat of lang.startsWith('zh')?[false,true]:[false])for(const path of ['shop.html?','edition.html?work=jia-yi-b3-text&','order.html?']){
+  const page=await browser.newPage({viewport:{width:1440,height:900}}),where=`${lang} ${path}${flat?' in a face without height':''}`;
+  if(flat)await page.addInitScript(...withFlat(':root{--han:"Hanpu Chinese Common","Hanpu Chinese","Hanpu CJK Gap",Flat!important}'));
   await page.addInitScript(()=>{
    window.wordsShown=()=>{
     const texts=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),shown=new Map();
     while(texts.nextNode()){const host=texts.currentNode.parentElement;if(texts.currentNode.data.trim()&&host.checkVisibility({visibilityProperty:true}))shown.set(host,host.textContent.replace(/\s+/g,' ').trim());}
     return shown;
    };
-   new MutationObserver((_,observer)=>{if(!document.documentElement.dataset.uiLocale)return;observer.disconnect();window.shownFirst=wordsShown();}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-ui-locale']});
+   new MutationObserver((_,observer)=>{const {uiLocale,hanWait}=document.documentElement.dataset;if(!uiLocale||hanWait!==undefined)return;observer.disconnect();window.shownFirst=wordsShown();}).observe(document,{subtree:true,attributes:true,attributeFilter:['data-ui-locale','data-han-wait']});
   });
   await page.route(/(gallery|shop)\.js/,async route=>{await new Promise(done=>setTimeout(done,150));await route.continue();});
   await page.goto(base+'/poetry-voucher/'+path+'lang='+lang);
   await page.waitForFunction(product=>window.poetryShop&&works.length&&!(product&&document.querySelector('.it-wait')),path.startsWith('edition'),{timeout:20000});
   const [first,changed]=await page.evaluate(()=>{const now=wordsShown();return [shownFirst.size,[...shownFirst].filter(([host,words])=>now.get(host)!==words).map(([host,words])=>words+' -> '+(now.get(host)??'nothing'))];});
-  assert(first>20,`${lang} ${path}: the page shows itself before the catalogue is there (${first})`);
-  assert.deepEqual(changed,[],`${lang} ${path}: words that changed under the reader`);
+  assert(first>20,`${where}: the page shows itself before the catalogue is there (${first})`);
+  assert.deepEqual(changed,[],`${where}: words that changed under the reader`);
   await page.close();
  }
  const context=await browser.newContext({locale:'fr-FR'});const page=await context.newPage();await page.goto(base+'/poetry-voucher/shop.html');await page.waitForFunction(count=>window.poetryShop&&document.querySelectorAll('.shop-line').length===count,catalogueSize);assert.equal(await page.locator('html').getAttribute('data-ui-locale'),'fr');await context.close();
- assert.deepEqual(errors,[]);console.log('shoplocalecheck: all 7 complete purchase/download journeys, 14 checkout/order axe scans, 28 completed-order layouts, no word changing under the reader on 21 pages, dictionary completeness and browser-language detection OK');
+ assert.deepEqual(errors,[]);console.log('shoplocalecheck: all 7 complete purchase/download journeys, 14 checkout/order axe scans, 28 completed-order layouts, no word changing under the reader on 21 pages, and on six in a face without height, dictionary completeness and browser-language detection OK');
 }finally{await browser.close();server?.kill('SIGTERM');}
