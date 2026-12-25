@@ -304,6 +304,12 @@ try{
   assert(await page.locator('.shop-doors [data-order-link]').isVisible(),'the orders link appears once this tab has an order');
   const payment=await page.locator('.order-record [data-order-field="payment"]').textContent();
   assert(payment.includes({en:'Simulated payment','zh-Hant':'模擬付款','zh-Hans':'模拟付款',ja:'模擬決済',de:'Simulierte Zahlung',fr:'Paiement simulé',ru:'Имитация оплаты'}[lang]),payment);
+  const when=await page.locator('.order-record [data-order-field="meta"]').textContent();assert.match(when,/(^|\D)[012]\d:[0-5]\d\u2003/,lang+': the hour of an order is one of twenty-four: '+when);
+  if(lang.startsWith('zh')){
+   const cdp=await context.newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');
+   const {root}=await cdp.send('DOM.getDocument'),{nodeIds}=await cdp.send('DOM.querySelectorAll',{nodeId:root.nodeId,selector:'.order-record [data-order-field]'});assert(nodeIds.length>2);
+   for(const nodeId of nodeIds)for(const face of (await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts)assert(face.isCustomFont,`${lang}: ${face.familyName} lends an order what the page's own face lacks, ${face.glyphCount} in all`);
+  }
   const pending=page.waitForEvent('download');await page.locator('.order-record a').first().click();
   assert((await readFile(await (await pending).path())).toString('latin1').startsWith('%PDF-1.4'));
   await page.locator('#keep-shopping').click();await page.waitForFunction(LIST);assert.equal(await page.locator('.shop-line:visible').count(),works.length);
