@@ -1048,6 +1048,44 @@
    ],
    "note": "前段第三句「偶影欄前欲並」譜不韻（並為仄聲）。"
   },
+  "chaozhongcuo-20181023-another-202611": {
+   "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+   "form": "朝中措 · 正體（雙調四十八字，前段四句三平韻，後段五句二平韻）",
+   "rhyme_group": "詞林正韻第十一部（庚清青）",
+   "rhymes": [
+    {
+     "stanza": 0,
+     "line": 0,
+     "index": 6,
+     "char": "英"
+    },
+    {
+     "stanza": 0,
+     "line": 0,
+     "index": 12,
+     "char": "聲"
+    },
+    {
+     "stanza": 0,
+     "line": 1,
+     "index": 12,
+     "char": "旌"
+    },
+    {
+     "stanza": 1,
+     "line": 0,
+     "index": 13,
+     "char": "青"
+    },
+    {
+     "stanza": 1,
+     "line": 1,
+     "index": 12,
+     "char": "鈴"
+    }
+   ],
+   "note": "前段第三句「偶影欄前晝暮」譜不韻（暮爲去聲）。"
+  },
   "fengrusong-20181102-revised-202610": {
    "source_body_sha256": "daf4a83ba03b4edee117b0316474d33f157c41c0b2373ef4973e150e459be81b",
    "form": "風入松 · 晏幾道體（雙調七十四字，前後段各六句四平韻）",

@@ -6956,6 +6956,326 @@
    ],
    "unread": []
   },
+  "chaozhongcuo-20181023-another-202611": {
+   "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+   "tune": "朝中措",
+   "author": "歐陽修",
+   "ti_label": "（調名首體）正體",
+   "wikisource_url": "https://zh.wikisource.org/wiki/%E5%BE%A1%E5%AE%9A%E8%A9%9E%E8%AD%9C_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B707",
+   "first_line": "平山䦨檻倚晴空",
+   "juan": "卷七",
+   "ti_desc": "〈雙調四十八字前段四句三平韻後段五句兩平韻〉",
+   "djvu_file": "文淵閣四庫全書_1495冊.djvu",
+   "djvu_pages": [
+    121,
+    122
+   ],
+   "printed_pages": [
+    "1495-116",
+    "1495-117"
+   ],
+   "qusheng": [],
+   "marks": [
+    {
+     "i": 0,
+     "char": "鷦",
+     "pu": "平",
+     "mark": "PZ"
+    },
+    {
+     "i": 1,
+     "char": "金",
+     "pu": "山",
+     "mark": "P"
+    },
+    {
+     "i": 2,
+     "char": "梳",
+     "pu": "䦨",
+     "mark": "PZ"
+    },
+    {
+     "i": 3,
+     "char": "作",
+     "pu": "檻",
+     "mark": "Z"
+    },
+    {
+     "i": 4,
+     "char": "暗",
+     "pu": "倚",
+     "mark": "Z"
+    },
+    {
+     "i": 5,
+     "char": "香",
+     "pu": "晴",
+     "mark": "P"
+    },
+    {
+     "i": 6,
+     "char": "英",
+     "pu": "空",
+     "mark": "P",
+     "after": "韻"
+    },
+    {
+     "i": 8,
+     "char": "來",
+     "pu": "山",
+     "mark": "PZ"
+    },
+    {
+     "i": 9,
+     "char": "去",
+     "pu": "色",
+     "mark": "Z"
+    },
+    {
+     "i": 10,
+     "char": "亦",
+     "pu": "有",
+     "mark": "Z"
+    },
+    {
+     "i": 11,
+     "char": "無",
+     "pu": "無",
+     "mark": "P"
+    },
+    {
+     "i": 12,
+     "char": "聲",
+     "pu": "中",
+     "mark": "P",
+     "after": "韻"
+    },
+    {
+     "i": 15,
+     "char": "偶",
+     "pu": "手",
+     "mark": "ZP"
+    },
+    {
+     "i": 16,
+     "char": "影",
+     "pu": "種",
+     "mark": "Z"
+    },
+    {
+     "i": 17,
+     "char": "欄",
+     "pu": "堂",
+     "mark": "PZ"
+    },
+    {
+     "i": 18,
+     "char": "前",
+     "pu": "前",
+     "mark": "P"
+    },
+    {
+     "i": 19,
+     "char": "晝",
+     "pu": "垂",
+     "mark": "PZ"
+    },
+    {
+     "i": 20,
+     "char": "暮",
+     "pu": "栁",
+     "mark": "Z",
+     "after": "句"
+    },
+    {
+     "i": 22,
+     "char": "風",
+     "pu": "别",
+     "mark": "ZP"
+    },
+    {
+     "i": 23,
+     "char": "梳",
+     "pu": "來",
+     "mark": "P"
+    },
+    {
+     "i": 24,
+     "char": "朱",
+     "pu": "幾",
+     "mark": "ZP"
+    },
+    {
+     "i": 25,
+     "char": "髮",
+     "pu": "度",
+     "mark": "Z"
+    },
+    {
+     "i": 26,
+     "char": "成",
+     "pu": "春",
+     "mark": "P"
+    },
+    {
+     "i": 27,
+     "char": "旌",
+     "pu": "風",
+     "mark": "P",
+     "after": "韻"
+    },
+    {
+     "i": 31,
+     "char": "簪",
+     "pu": "文",
+     "mark": "PZ"
+    },
+    {
+     "i": 32,
+     "char": "纓",
+     "pu": "章",
+     "mark": "P"
+    },
+    {
+     "i": 33,
+     "char": "十",
+     "pu": "太",
+     "mark": "ZP"
+    },
+    {
+     "i": 34,
+     "char": "尺",
+     "pu": "守",
+     "mark": "Z",
+     "after": "句"
+    },
+    {
+     "i": 36,
+     "char": "鳳",
+     "pu": "揮",
+     "mark": "PZ"
+    },
+    {
+     "i": 37,
+     "char": "鳴",
+     "pu": "毫",
+     "mark": "P"
+    },
+    {
+     "i": 38,
+     "char": "尚",
+     "pu": "萬",
+     "mark": "ZP"
+    },
+    {
+     "i": 39,
+     "char": "可",
+     "pu": "字",
+     "mark": "Z",
+     "after": "句"
+    },
+    {
+     "i": 41,
+     "char": "眸",
+     "pu": "一",
+     "mark": "ZP"
+    },
+    {
+     "i": 42,
+     "char": "未",
+     "pu": "飲",
+     "mark": "Z"
+    },
+    {
+     "i": 43,
+     "char": "曾",
+     "pu": "千",
+     "mark": "P"
+    },
+    {
+     "i": 44,
+     "char": "青",
+     "pu": "鍾",
+     "mark": "P",
+     "after": "韻"
+    },
+    {
+     "i": 47,
+     "char": "脣",
+     "pu": "行",
+     "mark": "PZ"
+    },
+    {
+     "i": 48,
+     "char": "呡",
+     "pu": "樂",
+     "mark": "Z"
+    },
+    {
+     "i": 49,
+     "char": "自",
+     "pu": "直",
+     "mark": "ZP"
+    },
+    {
+     "i": 50,
+     "char": "懸",
+     "pu": "須",
+     "mark": "P"
+    },
+    {
+     "i": 51,
+     "char": "銀",
+     "pu": "年",
+     "mark": "PZ"
+    },
+    {
+     "i": 52,
+     "char": "磬",
+     "pu": "少",
+     "mark": "Z",
+     "after": "句"
+    },
+    {
+     "i": 54,
+     "char": "所",
+     "pu": "尊",
+     "mark": "PZ"
+    },
+    {
+     "i": 55,
+     "char": "鍾",
+     "pu": "前",
+     "mark": "P"
+    },
+    {
+     "i": 56,
+     "char": "正",
+     "pu": "看",
+     "mark": "ZP"
+    },
+    {
+     "i": 57,
+     "char": "在",
+     "pu": "取",
+     "mark": "Z"
+    },
+    {
+     "i": 58,
+     "char": "鐘",
+     "pu": "衰",
+     "mark": "P"
+    },
+    {
+     "i": 59,
+     "char": "鈴",
+     "pu": "翁",
+     "mark": "P",
+     "after": "韻"
+    }
+   ],
+   "unread": []
+  },
   "fengrusong-20181102-revised-202610": {
    "source_body_sha256": "daf4a83ba03b4edee117b0316474d33f157c41c0b2373ef4973e150e459be81b",
    "tune": "風入松",

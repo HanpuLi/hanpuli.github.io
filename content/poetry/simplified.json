@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "4a1e6d58cf91e8ea69a584abe841d67e9412356f1c74ba9f335aaebdc781aa78",
+  "source_sha256": "bfc53805bd892f88013412cde09ad9fb1e26f1a1e374171621a6734357e95b5b",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -24,6 +24,7 @@
     "linjiangxian-20180108-revised-202610": "d9eca77e1da343baec251cc396ed85c05774a715148c49c1b3cc2d6fff6a7a3b",
     "linjiangxianyin-20191028-revised-202610": "92b2d4e63131c15c951312cbb6791a255050e2be9aea962360161f318d4ee0df",
     "chaozhongcuo-20181023-revised-202610": "57767d942760bc2fd66eccf1e41c87c300ca5214a410f8b0cca25bcde72f90f1",
+    "chaozhongcuo-20181023-another-202611": "00f8b7cf4060d0f973ed76307636c9177f1518a9b2fb53b892f8446fb1dcfd4f",
     "fengrusong-20181102-revised-202610": "2262d82023599675fcf9019f6af4a1e09657da4abae9d7efaf0af1a4b2852d11",
     "mantingfang-20191219-revised-202610": "a112e47fdc072e7975ee882cabcb4bddf77b5f47a831fecb6348473e2a2dd9e6",
     "manjianghong-2022-sewn-202610": "80d002bdf51d15c1413a27bbe96d2957faf8f344778ca0a60e4fbbf9acd19f9b",
@@ -141,6 +142,10 @@
     "chaozhongcuo-20181023-revised-202610": {
       "title": "《朝中措》",
       "body": "鹪金梳作暗香英，香到镜中停。\n偶影栏前欲并，一丝朱发先萦。\n\n唇边凤语，挹来便作，银磬微鸣。\n字底分明芒刺，唇间犹护余声。"
+    },
+    "chaozhongcuo-20181023-another-202611": {
+      "title": "《朝中措 · 又稿》",
+      "body": "鹪金梳作暗香英，来去亦无声。\n偶影栏前昼暮，风梳朱发成旌。\n\n簪缨十尺，凤鸣尚可，眸未曾青。\n唇呡自悬银磬，所钟正在钟铃。"
     },
     "fengrusong-20181102-revised-202610": {
       "title": "《风入松》",

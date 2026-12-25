@@ -2092,6 +2092,96 @@
    ],
    "liangdu": []
   },
+  "chaozhongcuo-20181023-another-202611": {
+   "source_body_sha256": "5f923f8ce929e01e68f3cd3a3e2f140ad54b36b77bb8071a739db624123eefca",
+   "rusheng": [
+    {
+     "i": 3,
+     "char": "作",
+     "trad": "作",
+     "guangyun": "則落切（鐸韻·入聲）",
+     "basis": "《廣韻》則落切「爲也起也行也役也始也生也」；臧𧙓〈祚〉切（暮韻去）、則箇切（箇韻去）皆訓「造也」。詩中「鷦金梳作暗香英」之「作」是「成爲、化作」，即「爲也」，取入聲。"
+    },
+    {
+     "i": 10,
+     "char": "亦",
+     "trad": "亦",
+     "guangyun": "羊益切（昔韻·入聲）",
+     "sbgy": [
+      "w536a0201"
+     ]
+    },
+    {
+     "i": 25,
+     "char": "发",
+     "trad": "髮",
+     "guangyun": "方伐切（月韻·入聲）",
+     "sbgy": [
+      "w517a0102"
+     ]
+    },
+    {
+     "i": 33,
+     "char": "十",
+     "trad": "十",
+     "guangyun": "是執切（緝韻·入聲）"
+    },
+    {
+     "i": 34,
+     "char": "尺",
+     "trad": "尺",
+     "guangyun": "昌石切（昔韻·入聲）",
+     "sbgy": [
+      "w536b0102"
+     ]
+    }
+   ],
+   "pinyin": [
+    {
+     "i": 0,
+     "char": "鹪",
+     "pinyin": "jiāo",
+     "source": "kTGHZ2013 169.090:jiāo"
+    },
+    {
+     "i": 27,
+     "char": "旌",
+     "pinyin": "jīng",
+     "source": "kTGHZ2013 178.150:jīng"
+    },
+    {
+     "i": 31,
+     "char": "簪",
+     "pinyin": "zān",
+     "source": "kTGHZ2013 457.070:zān"
+    },
+    {
+     "i": 32,
+     "char": "缨",
+     "pinyin": "yīng",
+     "source": "kMandarin:yīng"
+    },
+    {
+     "i": 41,
+     "char": "眸",
+     "pinyin": "móu",
+     "source": "kTGHZ2013 257.190:móu"
+    },
+    {
+     "i": 48,
+     "char": "呡",
+     "pinyin": "wěn",
+     "source": "同「吻」（《康熙字典》：呡音義俱同吻）"
+    },
+    {
+     "i": 52,
+     "char": "磬",
+     "pinyin": "qìng",
+     "source": "kTGHZ2013 304.180:qìng"
+    }
+   ],
+   "liangdu": []
+  },
   "fengrusong-20181102-revised-202610": {
    "source_body_sha256": "daf4a83ba03b4edee117b0316474d33f157c41c0b2373ef4973e150e459be81b",
    "rusheng": [
