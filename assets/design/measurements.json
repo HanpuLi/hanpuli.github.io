@@ -6,7 +6,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1245.78125,
+          "height": 1134.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -28,23 +28,15 @@
               "x": 0,
               "y": 30,
               "w": 350,
-              "h": 219,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 289,
-              "w": 350,
-              "h": 160,
+              "h": 288,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 549,
+              "y": 418,
               "w": 350,
-              "h": 696.78125,
+              "h": 716.78125,
               "column": "1"
             }
           ],
@@ -52,7 +44,7 @@
         },
         "1440": {
           "width": 1344,
-          "height": 558.46875,
+          "height": 510.46875,
           "viewport": 1440,
           "gap": 0,
           "columns": [
@@ -75,21 +67,13 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 165,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 213,
-              "w": 1104,
-              "h": 48,
+              "h": 213,
               "column": "2"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 240,
-              "y": 309,
+              "y": 261,
               "w": 1104,
               "h": 249.46875,
               "column": "2"
@@ -132,7 +116,7 @@
           ]
         },
         {
-          "text": "The completed spatial phase of an ongoing study of the Shepperton Studios expansion, testing low-carbon discourse against land-cover change, thermal evidence and the planning record.",
+          "text": "The Shepperton Studios expansion took about 39 hectares of green belt. Vegetation collapsed, the ground warmed by day, and the planning agreement asked for no ecological contribution. None of this is specific to virtual production; any green-belt site paved to that density would look much the same. What the study pursues is the low-carbon story told about it.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -154,7 +138,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1192.78125,
+          "height": 1058.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -176,23 +160,15 @@
               "x": 0,
               "y": 30,
               "w": 350,
-              "h": 166,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 236,
-              "w": 350,
-              "h": 160,
+              "h": 212,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 496,
+              "y": 342,
               "w": 350,
-              "h": 696.78125,
+              "h": 716.78125,
               "column": "1"
             }
           ],
@@ -200,7 +176,7 @@
         },
         "1440": {
           "width": 1344,
-          "height": 558.46875,
+          "height": 486.46875,
           "viewport": 1440,
           "gap": 0,
           "columns": [
@@ -223,21 +199,13 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 165,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 213,
-              "w": 1104,
-              "h": 48,
+              "h": 189,
               "column": "2"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 240,
-              "y": 309,
+              "y": 237,
               "w": 1104,
               "h": 249.46875,
               "column": "2"
@@ -284,7 +252,7 @@
           ]
         },
         {
-          "text": "一項仍在進行的研究，空間部分已完成：以 Shepperton Studios 擴建為對象，把低碳敘事與地表覆蓋變化、熱環境證據及規劃紀錄逐一對照。",
+          "text": "Shepperton Studios 的擴建佔去約 39 公頃綠帶。植被銳減，白天地表升溫，規劃協議沒有要求任何生態貢獻。這些都不是虛擬製作獨有的：任何一塊綠帶鋪到這個密度，結果都差不多。研究追問的，是圍繞它講的那套低碳敘事。",
           "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", Georgia, \"Songti TC\", \"Songti SC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -314,7 +282,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1192.78125,
+          "height": 1058.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -336,23 +304,15 @@
               "x": 0,
               "y": 30,
               "w": 350,
-              "h": 166,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 236,
-              "w": 350,
-              "h": 160,
+              "h": 212,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 496,
+              "y": 342,
               "w": 350,
-              "h": 696.78125,
+              "h": 716.78125,
               "column": "1"
             }
           ],
@@ -360,7 +320,7 @@
         },
         "1440": {
           "width": 1344,
-          "height": 558.46875,
+          "height": 486.46875,
           "viewport": 1440,
           "gap": 0,
           "columns": [
@@ -383,21 +343,13 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 165,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 213,
-              "w": 1104,
-              "h": 48,
+              "h": 189,
               "column": "2"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 240,
-              "y": 309,
+              "y": 237,
               "w": 1104,
               "h": 249.46875,
               "column": "2"
@@ -444,7 +396,7 @@
           ]
         },
         {
-          "text": "一项仍在进行的研究，空间部分已完成：以 Shepperton Studios 扩建为对象，把低碳叙事与地表覆盖变化、热环境证据及规划记录逐一对照。",
+          "text": "Shepperton Studios 的扩建占去约 39 公顷绿带。植被锐减，白天地表升温，规划协议没有要求任何生态贡献。这些都不是虚拟制作独有的：任何一块绿带铺到这个密度，结果都差不多。研究追问的，是围绕它讲的那套低碳叙事。",
           "family": "\"Hanpu Chinese Common\", \"Hanpu Chinese\", \"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", Georgia, \"Songti TC\", \"Songti SC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -474,7 +426,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1265.78125,
+          "height": 1180.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -496,21 +448,13 @@
               "x": 0,
               "y": 30,
               "w": 350,
-              "h": 219,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 289,
-              "w": 350,
-              "h": 160,
+              "h": 334,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 549,
+              "y": 464,
               "w": 350,
               "h": 716.78125,
               "column": "1"
@@ -520,7 +464,7 @@
         },
         "1440": {
           "width": 1344,
-          "height": 606.46875,
+          "height": 630.46875,
           "viewport": 1440,
           "gap": 0,
           "columns": [
@@ -543,15 +487,7 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 213,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 261,
-              "w": 1104,
-              "h": 48,
+              "h": 309,
               "column": "2"
             },
             {
@@ -559,7 +495,7 @@
               "x": 240,
               "y": 357,
               "w": 1104,
-              "h": 249.46875,
+              "h": 273.46875,
               "column": "2"
             }
           ],
@@ -608,7 +544,7 @@
           ]
         },
         {
-          "text": "Shepperton Studios 拡張をめぐる継続研究のうち、完了した空間分析フェーズ。低炭素をめぐる言説を、土地被覆の変化、熱データ、計画記録と照合する。",
+          "text": "Shepperton Studios の拡張は、グリーンベルト約39ヘクタールを占めた。植生は激減し、日中の地表温度は上がり、計画協定は生態系への拠出をまったく求めなかった。どれもバーチャルプロダクションに固有のことではない。同じ密度で舗装されたグリーンベルトなら、どこでもほぼ同じ結果になる。この研究が追うのは、それをめぐって語られる低炭素の物語である。",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -634,7 +570,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1288.78125,
+          "height": 1180.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -656,21 +592,13 @@
               "x": 0,
               "y": 30,
               "w": 350,
-              "h": 242,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 312,
-              "w": 350,
-              "h": 160,
+              "h": 334,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 572,
+              "y": 464,
               "w": 350,
               "h": 716.78125,
               "column": "1"
@@ -680,7 +608,7 @@
         },
         "1440": {
           "width": 1344,
-          "height": 606.46875,
+          "height": 582.46875,
           "viewport": 1440,
           "gap": 0,
           "columns": [
@@ -703,21 +631,13 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 213,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 261,
-              "w": 1104,
-              "h": 48,
+              "h": 285,
               "column": "2"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 240,
-              "y": 357,
+              "y": 333,
               "w": 1104,
               "h": 249.46875,
               "column": "2"
@@ -760,7 +680,7 @@
           ]
         },
         {
-          "text": "Die abgeschlossene räumliche Phase einer laufenden Studie zur Erweiterung der Shepperton Studios; sie prüft den Low-Carbon-Diskurs an Landbedeckungsänderungen, thermischen Daten und Planungsakten.",
+          "text": "Die Erweiterung der Shepperton Studios nahm rund 39 Hektar Green Belt ein. Die Vegetation brach ein, der Boden wurde tagsüber wärmer, und die Planungsvereinbarung verlangte keinen ökologischen Beitrag. Nichts davon ist der virtuellen Produktion eigen; jede ebenso dicht versiegelte Fläche im Green Belt sähe fast genauso aus. Was die Studie verfolgt, ist die Low-Carbon-Erzählung, die sich um die Erweiterung rankt.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -782,7 +702,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1288.78125,
+          "height": 1157.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -804,21 +724,13 @@
               "x": 0,
               "y": 30,
               "w": 350,
-              "h": 242,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 312,
-              "w": 350,
-              "h": 160,
+              "h": 311,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 572,
+              "y": 441,
               "w": 350,
               "h": 716.78125,
               "column": "1"
@@ -851,23 +763,15 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 213,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 261,
-              "w": 1104,
-              "h": 48,
+              "h": 285,
               "column": "2"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 240,
-              "y": 357,
+              "y": 333,
               "w": 1104,
-              "h": 249.46875,
+              "h": 273.46875,
               "column": "2"
             }
           ],
@@ -908,7 +812,7 @@
           ]
         },
         {
-          "text": "La phase spatiale achevée d’une étude en cours sur l’agrandissement des Shepperton Studios, confrontant le discours bas carbone aux changements d’occupation des sols, aux données thermiques et au dossier d’urbanisme.",
+          "text": "L’agrandissement des Shepperton Studios a pris environ 39 hectares de ceinture verte. La végétation s’est effondrée, le sol s’est réchauffé le jour, et l’accord d’urbanisme n’a exigé aucune contribution écologique. Rien de tout cela n’est propre à la production virtuelle ; tout terrain de ceinture verte imperméabilisé à cette densité donnerait à peu près le même résultat. Ce que l’étude poursuit, c’est le récit bas carbone qu’on en fait.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -930,7 +834,7 @@
       "views": {
         "390": {
           "width": 350,
-          "height": 1308.78125,
+          "height": 1243.78125,
           "viewport": 390,
           "gap": 0,
           "columns": [
@@ -952,23 +856,15 @@
               "x": 0,
               "y": 50,
               "w": 350,
-              "h": 242,
-              "column": "1"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 0,
-              "y": 332,
-              "w": 350,
-              "h": 160,
+              "h": 357,
               "column": "1"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 0,
-              "y": 592,
+              "y": 507,
               "w": 350,
-              "h": 716.78125,
+              "h": 736.78125,
               "column": "1"
             }
           ],
@@ -999,23 +895,15 @@
               "x": 240,
               "y": 0,
               "w": 720,
-              "h": 237,
-              "column": "2"
-            },
-            {
-              "selector": ":scope > .z-tk + .z-wide",
-              "x": 240,
-              "y": 285,
-              "w": 1104,
-              "h": 48,
+              "h": 309,
               "column": "2"
             },
             {
               "selector": ":scope > .z-mg-plates + .z-wide",
               "x": 240,
-              "y": 381,
+              "y": 357,
               "w": 1104,
-              "h": 249.46875,
+              "h": 273.46875,
               "column": "2"
             }
           ],
@@ -1056,7 +944,7 @@
           ]
         },
         {
-          "text": "Завершённый пространственный этап продолжающегося исследования расширения Shepperton Studios: низкоуглеродная риторика сопоставляется с изменениями земного покрова, тепловыми данными и материалами планирования.",
+          "text": "Расширение Shepperton Studios заняло около 39 гектаров зелёного пояса. Растительность резко сократилась, днём поверхность стала теплее, а соглашение о планировании не потребовало никакого экологического взноса. Ничто из этого не свойственно только виртуальному производству: любой участок зелёного пояса с такой же плотностью покрытия выглядел бы почти так же. Исследование прослеживает низкоуглеродную риторику, которой сопровождалось расширение.",
           "family": "\"EB Garamond\", \"Site Serif Symbols\", \"EB Width\", \"Hanpu Chinese Common\", \"Hanpu Chinese\", Georgia, \"Shippori Common\", \"Shippori Mincho\", \"Hanpu CJK Gap\", \"Songti TC\", \"Songti SC\", serif",
           "size": 16.9992,
           "leading": 24,
@@ -1199,8 +1087,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-7fe91c2c0a2de3a7",
-        "renderer_sha256": "7fe91c2c0a2de3a7d6b3e17ab30be08140aa0f61c0e6a8e0283ccf815f5c4c0b",
+        "renderer": "pv-render-c44197535bf2aa69",
+        "renderer_sha256": "c44197535bf2aa69b2005ad7e6ad32986a6309a3fc61b26c04c1c426cb323fb2",
         "catalogue_sha256": "7774666403af5b4fa1f7fdbc5d17bbf909bc6cbfec0e406729c5e88ceae86b66",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1219,17 +1107,17 @@
           "assets/fonts/fusion-pixel-12px-zh-hk.woff2": "573425df4584b6b6d03be5177273d8d5eeb3261aaf7b1aca9a41576b6299344c",
           "assets/fonts/hanpu-chinese-common.woff2": "f3691cf8183094ba87e3d9c9cdfae04acdb87f96c7c2c92b291d12542addaaee",
           "assets/fonts/hanpu-chinese-gap.woff2": "213433bb30f2291d93170290e0e288f89e46ce97dbe7cfd0d9136e2a1119b117",
-          "assets/fonts/hanpu-chinese-home-hans.woff2": "e93f37340fcfa0767ab8d49602a7a61f64031be0b4f70393f741aec895a41406",
-          "assets/fonts/hanpu-chinese-home-hant.woff2": "d4b04af2aa91da91d55c9e623d0744f85a338cd5292a460a59dd754d6f08d52e",
-          "assets/fonts/hanpu-chinese-home-shared.woff2": "71b2b4fcc6461f53b4e6096774911cfa11f3239767184f8c1558882945edebd2",
+          "assets/fonts/hanpu-chinese-home-hans.woff2": "0c4ae881529eca2c4890ac6f15eb06f18366ca0e7d8cd2f0c58ccc867c7385af",
+          "assets/fonts/hanpu-chinese-home-hant.woff2": "f6458b852a09aeedc5bd3cd3c31d05aaf7574543d8c957a1a9de687f634a0feb",
+          "assets/fonts/hanpu-chinese-home-shared.woff2": "4fc5d9853795f4444d277a23c2384018e53ef4d2dfb0e4af04411995f72ec26b",
           "assets/fonts/hanpu-chinese-home.woff2": "7715e1eed8cd50ce916354423eafaae4e987db7f7e0db0398f8b08d49334e4e7",
-          "assets/fonts/hanpu-chinese.woff2": "c97959cdf96bc0afa8976fbe7835b4268de9185eec1af309413194d9f30d6a0a",
+          "assets/fonts/hanpu-chinese.woff2": "6cf687e2fea1465e51e62847ddd24f5dc9ce7d391361760385be4dfe2cf7cc41",
           "assets/fonts/hanpu-cjk-gap.woff2": "9600a33e619e6fb3b08c8e4616420f1aac8f4902bed68a563e11a925c73eb652",
           "assets/fonts/noto-serif-sc-locale.woff2": "4ff651e1566c6abe69e5f7501a8c55c596b1fef8483f047ab3b6404d86c26c70",
-          "assets/fonts/noto-serif-sc-subset.woff2": "04e691bfada22debe51e273459480a809219419b8e6fafd70f4481a8da599247",
+          "assets/fonts/noto-serif-sc-subset.woff2": "7b860a1fc97e0665db8568eba4fb153c87c20e58e6fef32f18230572ec3d5d74",
           "assets/fonts/shippori-mincho-common.woff2": "1be8cd0f6dda01a6117f3bcc3b6db5890256b739f81e551938664ef6839edecf",
-          "assets/fonts/shippori-mincho-home.woff2": "e3accdb57d14ed7e44612e8e3ab804debcba3993fa6d32479c958d52162dddec",
-          "assets/fonts/shippori-mincho-subset.woff2": "1eb73942747fd69b6e53fbe34814e0642058fdeb7535be151eba5bad2643350f",
+          "assets/fonts/shippori-mincho-home.woff2": "9da748d14a6726dc482b2b25bf74b4af2039d3662d9508621bbe2260c1ac5e66",
+          "assets/fonts/shippori-mincho-subset.woff2": "bafe45820245fca8b7ad1923e42dc7b24236413be0179c76417e52bb22f2b52c",
           "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
           "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
           "content/poetry-voucher-app/accessibility.css": "bae3f01375e791c836f606f1e32d16085413962177500c4e5ab3fe07d6ca1a14",
@@ -1241,7 +1129,7 @@
           "content/poetry-voucher-app/shop-copy.js": "c11152305ed5cc20873dd59a5c926c4bf920100850821786f94faac79b711a73",
           "content/poetry-voucher-app/shop.css": "5924365a440714a940e59d283c3a5e4cfbfc9ba30bf1d79f2e5802d0c466503c",
           "content/poetry-voucher-app/shop.js": "437153428ff1455eb3f25d4da4051d6f6ef0bf7a9db01ce285e864857a38cfed",
-          "content/poetry-voucher-app/studio.css": "253b8e0f500cfa8ca98c10468cca4c5ee5f5201c4926440bca47360fe3713a95",
+          "content/poetry-voucher-app/studio.css": "1e17ebee72b322a79265386b7b83f23c0249322c537cf80573b964a9ce27e200",
           "templates/poetry-voucher-shop.html": "8a2822ab6bb25100cf6cb5c563f1cfaa6460b2baaf519cc42bbcd5fa0ba5dda7"
         },
         "textSnapshotSha256": "f6e24f6ce9a034b4c44080f5784966afce008f97fafb74f9fa76617b3ab148b8"
@@ -1891,7 +1779,7 @@
     "totalY": 462
   },
   "inputs": {
-    "assets/site.css": "7907b6ff82a8a0c82b24b44baf669073a0a77132501c9ed8768a8d03a63f36ff",
+    "assets/site.css": "8d16707781e5953a725f360c4dd8f4baad0bed4bc205ac18f116191c6587afaf",
     "content/poetry-voucher-app/gallery.js": "fb6ec4840b78ea1f3503399e59ff799fbc6be55a61983ac89cdafd88895f8d06",
     "content/poetry-voucher-app/shop.js": "437153428ff1455eb3f25d4da4051d6f6ef0bf7a9db01ce285e864857a38cfed",
     "content/poetry-voucher-app/order-core.js": "f9a8fb466e9464b76789fe64faff4b1899627b2eb3f0348829c918dedacbfa50",
@@ -1912,31 +1800,31 @@
     "assets/fonts/fusion-pixel-12px-zh-hk.woff2": "573425df4584b6b6d03be5177273d8d5eeb3261aaf7b1aca9a41576b6299344c",
     "assets/fonts/hanpu-chinese-common.woff2": "f3691cf8183094ba87e3d9c9cdfae04acdb87f96c7c2c92b291d12542addaaee",
     "assets/fonts/hanpu-chinese-gap.woff2": "213433bb30f2291d93170290e0e288f89e46ce97dbe7cfd0d9136e2a1119b117",
-    "assets/fonts/hanpu-chinese-home-hans.woff2": "e93f37340fcfa0767ab8d49602a7a61f64031be0b4f70393f741aec895a41406",
-    "assets/fonts/hanpu-chinese-home-hant.woff2": "d4b04af2aa91da91d55c9e623d0744f85a338cd5292a460a59dd754d6f08d52e",
-    "assets/fonts/hanpu-chinese-home-shared.woff2": "71b2b4fcc6461f53b4e6096774911cfa11f3239767184f8c1558882945edebd2",
+    "assets/fonts/hanpu-chinese-home-hans.woff2": "0c4ae881529eca2c4890ac6f15eb06f18366ca0e7d8cd2f0c58ccc867c7385af",
+    "assets/fonts/hanpu-chinese-home-hant.woff2": "f6458b852a09aeedc5bd3cd3c31d05aaf7574543d8c957a1a9de687f634a0feb",
+    "assets/fonts/hanpu-chinese-home-shared.woff2": "4fc5d9853795f4444d277a23c2384018e53ef4d2dfb0e4af04411995f72ec26b",
     "assets/fonts/hanpu-chinese-home.woff2": "7715e1eed8cd50ce916354423eafaae4e987db7f7e0db0398f8b08d49334e4e7",
-    "assets/fonts/hanpu-chinese.woff2": "c97959cdf96bc0afa8976fbe7835b4268de9185eec1af309413194d9f30d6a0a",
+    "assets/fonts/hanpu-chinese.woff2": "6cf687e2fea1465e51e62847ddd24f5dc9ce7d391361760385be4dfe2cf7cc41",
     "assets/fonts/hanpu-cjk-gap.woff2": "9600a33e619e6fb3b08c8e4616420f1aac8f4902bed68a563e11a925c73eb652",
     "assets/fonts/hanpu-ipa-tone.woff2": "5800fe91f9cdab91e8518157cf156596fe83fd38ed7499ba76d0971c188fd92c",
     "assets/fonts/hanpu-ipa.woff2": "7ebc337798aa5388b8a7ee89a23ff85e234a0a20ec65b596afbf0f5c576bcca3",
     "assets/fonts/noto-serif-sc-locale.woff2": "4ff651e1566c6abe69e5f7501a8c55c596b1fef8483f047ab3b6404d86c26c70",
-    "assets/fonts/noto-serif-sc-subset.woff2": "04e691bfada22debe51e273459480a809219419b8e6fafd70f4481a8da599247",
+    "assets/fonts/noto-serif-sc-subset.woff2": "7b860a1fc97e0665db8568eba4fb153c87c20e58e6fef32f18230572ec3d5d74",
     "assets/fonts/opendyslexic-bold-italic.woff2": "1aadc8fa9656c92c09c8194790d0671bcd2b4bd961ba41fb8f7e605e5c493be0",
     "assets/fonts/opendyslexic-bold.woff2": "b534a0b84ef3cca941ebdb506ce3f4e0010aa4ef881271bac8b6959dbf694fbf",
     "assets/fonts/opendyslexic-italic.woff2": "b18685dcb99b4ba903549d215c0ae2ab39a5087097614fd4100ae6d387332b47",
     "assets/fonts/opendyslexic-regular.woff2": "0441bc21071e42db57c217f93fbc48d3b55a2987c02814c94dc93621c42e8695",
     "assets/fonts/shippori-mincho-common.woff2": "1be8cd0f6dda01a6117f3bcc3b6db5890256b739f81e551938664ef6839edecf",
-    "assets/fonts/shippori-mincho-home.woff2": "e3accdb57d14ed7e44612e8e3ab804debcba3993fa6d32479c958d52162dddec",
-    "assets/fonts/shippori-mincho-subset.woff2": "1eb73942747fd69b6e53fbe34814e0642058fdeb7535be151eba5bad2643350f",
+    "assets/fonts/shippori-mincho-home.woff2": "9da748d14a6726dc482b2b25bf74b4af2039d3662d9508621bbe2260c1ac5e66",
+    "assets/fonts/shippori-mincho-subset.woff2": "bafe45820245fca8b7ad1923e42dc7b24236413be0179c76417e52bb22f2b52c",
     "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
     "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-    "index.html": "5538a872b205aeabb08d75eb797f5a0cebbab935ac107c05d9b1f43c00e1bf81",
-    "zh/index.html": "9da9d924d2cf234b60a17ada7f72762528497cef6a29849051a3098edf2f87ca",
-    "zh-hans/index.html": "4a24cdca888ccafd29b820978a2ea431d8078baf33b4dc335a9bfaf91586af3d",
-    "ja/index.html": "4a8c06fa8b78ec795c16cf3a0a880abaddfaa1f5285727b59f2ece12b4b94612",
-    "de/index.html": "d93084ba6d8040a15a07a0945b316f5025935f4eb4306872cd8230869d5c0c23",
-    "fr/index.html": "a5054c2d58c55819819b7492d9919b46169814a363165b5b371a06c96ea03e62",
-    "ru/index.html": "f24250b335d8030b3052c1e54e365f404cd148e9dbeffaac9c5bd24261b515ca"
+    "index.html": "cd2d8c85cb3d028dfede82e91a0945e5fd2097fba90827f16f2924e99099fcb3",
+    "zh/index.html": "40e2de56e5efa9e8d85f930f96c4695743276822103f3516bf155877cea77bb9",
+    "zh-hans/index.html": "3881921fd88aee5f6ab64db525b288efcb9bdde751a70d4ff876cf289c5b1fd3",
+    "ja/index.html": "1a45035b97084eb86699f0b3533e38e33b4c4ce959190d57e1c03eea4216aad9",
+    "de/index.html": "bb41e991dc5e009e30c4a25482a9e33adfb496affb357b5c95da0d998b6c0ca3",
+    "fr/index.html": "045da58b28533c26f2f3190ce2120cf870fa4743eab1d7b67c7a2f400f806d77",
+    "ru/index.html": "e5faed7f6013db9c4ffd2fd17f5f1569be63f57f1a3d669ef64664f356db54ff"
   }
 }
