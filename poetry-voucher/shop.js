@@ -483,7 +483,8 @@
     section.querySelectorAll('[data-shop]').forEach(n=>n.textContent=t(n.dataset.shop));
     section.querySelector('[data-order-field="title"]').textContent=t('order')+' '+order.ref;
     section.querySelector('[data-order-field="lines"]').replaceChildren(...order.lines.map(line=>{const item=node('li');item.append(lineLabel(line),node('strong',uiMoney(line.unitPrice*line.quantity)));return item;}));
-    section.querySelector('[data-order-field="meta"]').textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(order.created)+'\u2003'+uiMoney(order.total);
+    // The hour is one of twenty-four in every language. The form of zh-Hant-HK puts 上午 or 下午 before it, and the page's face has no 午.
+    section.querySelector('[data-order-field="meta"]').textContent=new Intl.DateTimeFormat(inChinese()?'zh-Hans':document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(order.created)+'\u2003'+uiMoney(order.total);
     const payment=order.payment,paid=section.querySelector('[data-order-field="payment"]'),slip=(order.receiptMetadata||receiptMeta(order.ref));
     const detail=payment.method==='card'?`${t('card')} ****${slip.cardEnding}`:[t('cash'),t('received')+' '+uiMoney(payment.tender),t('change')+' '+uiMoney(payment.change)].join('\u2003');
     paid.replaceChildren(document.createTextNode(t('simulatedPayment')),node('span',t('receiptShows').replace('{detail}',detail),'payment-receipt'));
