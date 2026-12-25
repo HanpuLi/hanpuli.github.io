@@ -388,8 +388,9 @@ try {
     }
     await page.context().close();
   }));
-  // The shop draws its samples in the small pixel faces, and nothing the reader sees moves while the
-  // catalogue and the type are on their way: in German, whose labels are the longest, as in Chinese.
+  // The list is type and needs none of the paper's faces; a product draws its paper in the small ones; and
+  // nothing the reader sees moves while the catalogue and the type are on their way: in German, whose labels
+  // are the longest, as in Chinese.
   const visits = [];
   for (const locale of ['en', 'de', 'ja', 'zh-Hant']) for (const width of [1440, 820, 390]) visits.push(['shop.html?', locale, width], ['edition.html?work=jia-yi-b3-text&', locale, width]);
   await Promise.all(Array.from({length: 4}, async () => {
@@ -405,14 +406,18 @@ try {
         new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifted += entry.value; }).observe({type: 'layout-shift', buffered: true});
       });
       await page.goto(`${BASE}/poetry-voucher/${path}lang=${locale}`, {waitUntil: 'load'});
-      await page.waitForFunction(selector => {
-        const drawn = [...document.querySelectorAll(selector)];
-        return drawn.length && drawn.every(img => !img.hidden && img.src.startsWith('data:'));
-      }, path.startsWith('shop') ? '.collection-sample' : '#voucher-hero-image');
+      const listed = path.startsWith('shop');
+      await page.waitForFunction(([listed, locale]) => {
+        if (listed) return window.poetryShop && document.querySelector('[data-price-list]')?.dataset.priceList === locale;
+        const img = document.querySelector('#voucher-hero-image');
+        return !img.hidden && img.src.startsWith('data:');
+      }, [listed, locale]);
+      await page.evaluate(() => document.fonts.ready);
+      await sleep(listed ? 700 : 0);
       await twoFrames(page);
       const shift = await page.evaluate(() => window.shifted);
       let kb = 0;
-      const whole = [...fonts.keys()].filter(name => /^fusion-pixel-12px-(latin|ja|zh-hans|zh-hk)\.woff2$/.test(name));
+      const whole = [...fonts.keys()].filter(name => listed ? /^fusion/.test(name) : /^fusion-pixel-12px-(latin|ja|zh-hans|zh-hk)\.woff2$/.test(name));
       for (const size of fonts.values()) kb += await size;
       if (whole.length || (locale === 'en' && kb > SHOP_FONT_KB)) fail('the shop loads only the faces it prints with', `${where}: ${Math.round(kb)} KB (${[...fonts.keys()].join(', ')})`);
       if (shift > SHOP_SHIFT) fail('the shop holds still while it loads', `${where}: layout shift ${shift.toFixed(3)}`);

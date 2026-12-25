@@ -253,6 +253,36 @@ print calibration is separate from digital proofing.
 Edit the shop shell in `templates/poetry-voucher-shop.html`, authored interface
 translations in `poetry-voucher-app/shop-copy.js`, and behaviour/styles in
 `shop.js` / `shop.css`. The build copies an explicit allowlist of app files.
+One template makes the three pages: a block between `{{#shop order}}` and
+`{{/shop order}}` is kept on the pages it names. The pages use `assets/site.css`, so
+`shop.css` holds only what is particular to the shop.
+
+`tools/shop_pages.py` writes the price list in seven languages from the catalogue, the
+library and `price_list` in `poetry-voucher.json`. An entry is called by its tune (a *qu*
+by its mode and tune) or its own title; the occasion, or which draft it is, stands beside
+the name in small type; two entries that would read alike take their year, and drafts sold
+under names of their own say which poem they are drafts of. Counts and prices are worked out from `TARIFF` in
+`gallery.js`, never typed. The same module writes `site-labels.js` (header, footer, rates
+and names for the script that changes the language) and `paper-fonts.css` (the faces of
+`studio.css` that the paper is drawn with). `npm run qa:pv-configurator` compares every
+line with the till in the browser and measures the list and the product page from 320 to
+1728 px with the reading options on; `tools/publishedcheck.py` reads the built page.
+
+The list is a 潤例, the price list a writer or painter posted. What it takes from old ones:
+
+- 《申報》, 26 August 1886, 江村社詩詞書畵助賑: poems priced by kind and length, the name
+  before the price, the numbers in Chinese; the fee is sent with the order and a receipt
+  given for it.
+- 《申報》, 3 May 1931, 程愷周書文潤例: extras stated after the prices, the fee before the
+  work, and the names of those who set the prices.
+- 吳昌碩's lists at 71, 73 and 77, in 雷皓天's article in 《故宮文物月刊》 453 (December 2020),
+  table 2, p. 106: seals priced by the character, the extras listed last.
+
+These were read as transcriptions. No picture of an original list was seen, so nothing here
+copies the layout of one. Setting the counts level with each other and the rates in a column
+of their own is this shop's; the occasion in two small lines beside the name comes from
+printed collections of *ci*.
+
 The shop reuses the studio's catalogue, tariff, receipt math, type policy and
 `renderVoucherBody()`; it does not maintain a second literary corpus.
 

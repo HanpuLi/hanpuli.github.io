@@ -37,7 +37,7 @@ try{
   if(capture)await mkdir(capture,{recursive:true});
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext();
-  const shop=await browser.newPage();await shop.goto(base+'/poetry-voucher/shop.html?lang=en');await shop.waitForSelector('.product-card',{state:'attached'});
+  const shop=await browser.newPage();await shop.goto(base+'/poetry-voucher/shop.html?lang=en');await shop.waitForFunction(()=>!!window.poetryShop&&works.length>0);
   const quotes=await shop.evaluate(()=>({drafts:['roof-splits-draft-1','roof-splits-draft-2'].map(id=>{const w=works.find(w=>w.id===id);const q=quotePoem(w.poem,'','bitmap');return [q.characters,q.lines,q.stanzas,q.price];}),threshold:[quotePoem('x'.repeat(40),'','bitmap').price,quotePoem('x'.repeat(20)+'\n'+'x'.repeat(20),'','bitmap').price],unchanged:[quotePoem(works.find(w=>w.id==='jia-yi-b3-text').poem,'','bitmap').price,quotePoem(works.find(w=>w.id==='jia-yi-b3-text').poem.replace(/\n/g,''),'','bitmap').price],tariff:TARIFF}));
   for(const locale of ['en','zh','zh-hans','ja','de','fr','ru']){
     for(const kind of ['site','project']){

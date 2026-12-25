@@ -154,10 +154,46 @@ document.querySelectorAll('[aria-label],[alt]').forEach(node=>{
 });
 function tr(key){return uiLocale==='zh-Hant'&&traditionalOverrides[key]||localeMap.get(key)?.[localeNames.indexOf(uiLocale)]||key;}
 const localeNav=document.getElementById('ui-locale');
+// The header and the foot of the site, in the reader's language and on the reader's edition of the site.
+function siteLabels(site){
+  const han=uiLocale==='zh-Hans'?'zh-Hans':'zh-Hant-HK',nav=document.querySelector('.z-nav'),foot=document.querySelector('[data-site="foot"]');
+  document.querySelector('.skip-link').textContent=site.skip;localeNav.setAttribute('aria-label',site.languages);
+  document.querySelector('.z-brand').href=site.home;nav.setAttribute('aria-label',site.sections);
+  for(const link of nav.querySelectorAll('[data-nav]')){
+    const [glyph,label,href]=site.nav[link.dataset.nav],big=link.querySelector('.z-big');
+    big.textContent=glyph;big.lang=han;link.querySelector('.z-label').textContent=label;link.href=href;
+  }
+  const mark=document.querySelector('.reading-tools-mark');mark.textContent=uiLocale==='zh-Hans'?'读':'讀';mark.lang=han;
+  for(const [name,words] of [['project',site.title],['about',site.about]]){const link=document.querySelector(`[data-site="${name}"]`);link.textContent=words;link.href=site.project;}
+  [...foot.querySelectorAll('a')].forEach((link,i)=>{[link.textContent,link.href]=site.foot[i];});
+}
+// The shop is written in Traditional Chinese, with its list ready in the other six languages beside it.
+// Its words and its list change before the page is shown, so nobody sees one language give way to another.
+const shopLists=new Map();
+// A product page is headed by the poem it was asked for, before the catalogue has come.
+function headProduct(id,site){
+  const name=document.getElementById('edition-name'),entry=site.names[id];if(!name||!entry)return;
+  name.textContent=entry[1];
+  // A long name is set smaller, so that it stays in one column. A space takes a quarter of a character.
+  name.parentElement.style.setProperty('--n',[...entry[1]].reduce((n,char)=>n+(char===' '?.25:1),0));
+}
+function shopWords(site){
+  const word=key=>SHOP_COPY[key][SHOP_LANGS.indexOf(uiLocale)];
+  document.querySelectorAll('[data-shop]').forEach(node=>node.textContent=word(node.dataset.shop).replace('{price}',site.extra));
+  document.querySelectorAll('[data-shop-label]').forEach(node=>node.setAttribute('aria-label',word(node.dataset.shopLabel)));
+  const asked=new URL(location.href).searchParams,back=document.getElementById('edition-back');
+  headProduct(asked.get('work'),site);if(back)back.textContent=asked.has('edit')?word('backToBag'):site.list;
+  const shown=document.querySelector('[data-price-list]');if(!shown)return;
+  shopLists.set(shown.dataset.priceList,shown);
+  if(!shopLists.has(uiLocale))shopLists.set(uiLocale,document.importNode(document.querySelector(`template[data-list="${uiLocale}"]`).content,true).firstElementChild);
+  const wanted=shopLists.get(uiLocale);
+  for(const link of wanted.querySelectorAll('[data-work]'))link.id='work-choose-'+link.dataset.work;
+  if(wanted!==shown)shown.replaceWith(wanted);
+}
 function applyLocale(){
   const htmlLang={'en':'en-GB','zh-Hant':'zh-Hant-HK','zh-Hans':'zh-Hans','ja':'ja','de':'de','fr':'fr','ru':'ru'}[uiLocale];
+  if(typeof SITE_LABELS==='object'){siteLabels(SITE_LABELS[uiLocale]);shopWords(SITE_LABELS[uiLocale]);}
   document.documentElement.lang=htmlLang;
-  document.documentElement.dataset.uiLocale=uiLocale;
   localeNav.querySelectorAll('[data-locale]').forEach(link=>{
     // Keep the work / collection in the link so a new tab opens the same page.
     const target=new URL(location.href);target.searchParams.set('lang',link.dataset.locale);target.hash='';
@@ -175,6 +211,7 @@ function applyLocale(){
   portfolioWorkLinks.forEach(link=>link.href='https://hanpuli.github.io/'+route+'#work');
   document.querySelectorAll('[data-shop-link]').forEach(link=>link.href='/poetry-voucher/shop.html?lang='+uiLocale);
   document.querySelectorAll('[data-project-link]').forEach(link=>link.href='/'+route+'poetry-voucher/');
+  document.documentElement.dataset.uiLocale=uiLocale;
 }
 localeNav.addEventListener('click',event=>{
   const link=event.target.closest('[data-locale]');

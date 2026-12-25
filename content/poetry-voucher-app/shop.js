@@ -6,11 +6,23 @@
   let orderPageStatus=null;
   const el=id=>document.getElementById(id);
   const t=key=>SHOP_COPY[key]?.[SHOP_LANGS.indexOf(uiLocale)]||SHOP_COPY[key]?.[0]||key;
-  const counted=(key,count)=>{const forms=t(key).split('|'),rule=new Intl.PluralRules(uiLocale).select(count);return (forms.length>1?forms[{one:0,few:1}[rule]??2]:forms[0]).replace('{count}',count);};
   const node=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
   const button=(text,action,className='text-button')=>{const n=node('button',text,className);n.type='button';n.addEventListener('click',action);return n;};
-  let retainedCustom=[],bag=[],editingId=null,editingLocale='en',busy=false,ready=false,storageOK=true,canNavigate=true,toastTimer,toastKey=null,editorStatusKey=null,checkoutStatusKey=null,orders=[],pendingOrder=null,pendingPlan=null,catalogueExpanded=false,previewTimer=null;
+  let retainedCustom=[],bag=[],editingId=null,editingLocale='en',busy=false,ready=false,storageOK=true,canNavigate=true,toastTimer,toastKey=null,editorStatusKey=null,checkoutStatusKey=null,orders=[],pendingOrder=null,pendingPlan=null,previewTimer=null;
   const clone=value=>JSON.parse(JSON.stringify(value));
+  // The list and the product page write numbers in Chinese in the two Chinese editions; the bag and the till keep figures, as the receipt does.
+  const inChinese=()=>uiLocale.startsWith('zh'),DIGITS='〇一二三四五六七八九';
+  function han(n){
+    if(n<10)return DIGITS[n];
+    if(n<100)return (n<20?'':DIGITS[Math.floor(n/10)])+'十'+(n%10?DIGITS[n%10]:'');
+    const rest=n%100;return DIGITS[Math.floor(n/100)]+'百'+(!rest?'':rest<10?'零'+DIGITS[rest]:(rest<20?'一':'')+han(rest));
+  }
+  const listNumber=n=>inChinese()?han(n):new Intl.NumberFormat(document.documentElement.lang).format(n);
+  function listMoney(pence){
+    if(!inChinese())return uiMoney(pence);
+    if(pence<100)return han(pence)+'便士';
+    return han(Math.floor(pence/100))+(uiLocale==='zh-Hans'?'镑':'鎊')+DIGITS[Math.floor(pence%100/10)]+DIGITS[pence%10];
+  }
   const units=()=>bag.reduce((sum,line)=>sum+line.quantity,0);
   const keyOf=line=>JSON.stringify([line.workId,line.title,line.author,line.poem,line.locale,line.translations,line.font,line.size]);
   const findWork=id=>works.find(work=>work.id===id||work.legacy_ids?.includes(id));
@@ -66,108 +78,82 @@
     // to leave (saveEditor), because the selection could not survive the navigation.
     persist();
   }
-  function show(id){el(id).showModal();}
+  // A notice stands under the heading of the dialog that is open: outside it the page is dimmed and cannot be reached.
+  function placeNotice(){
+    const open=document.querySelector('dialog[open]'),heading=open?.querySelector('.dialog-heading'),notice=el('shop-status');
+    if(heading)heading.after(notice);else (open||document.body).append(notice);
+  }
+  function show(id){el(id).showModal();placeNotice();}
   function close(id){el(id).close();}
   const isEditorActive=()=>editionPage||el('product-editor').open;
-  // Leaving a product returns to the shelf it came from, with focus on its card;
-  // leaving after an edit returns to the bag that was being edited.
-  function backToCatalogue(toBag=false){
-    const params=new URLSearchParams({lang:uiLocale});
-    const work=currentWork(),shelf=new URL(location.href).searchParams.get('collection')||work?.shelf||el('shop-filter').value;
-    if(shelf&&shelf!=='all')params.set('collection',shelf);
+  // Leaving a product returns to its line in the list; leaving after an edit returns to the bag that was being edited.
+  function backToList(toBag=false){
+    const params=new URLSearchParams({lang:uiLocale}),work=shownWork();
     if(toBag)params.set('bag','1');
-    return 'shop.html?'+params.toString()+(!toBag&&work?'#work-choose-'+work.id:'');
+    return 'shop.html?'+params.toString()+(!toBag&&work?'#work-choose-'+work:'');
   }
-  function syncCollectionURL(){
-    if(editionPage||orderPage)return;
-    const url=new URL(location.href),filter=el('shop-filter').value;
-    if(filter&&filter!=='all'&&!el('shop-search').value.trim())url.searchParams.set('collection',filter);else url.searchParams.delete('collection');
-    url.hash='';history.replaceState(null,'',url);
-  }
+  // The name of the poem the address asks for is on the page before the catalogue has arrived.
+  const asked=new URL(location.href).searchParams.get('work');
+  const shownWork=()=>currentWork()?.id||(editionPage&&SITE_LABELS[uiLocale].names[asked]?asked:null);
   // A long lyric title is a tune name plus a preface; only the tune name takes heading size.
   function splitTitle(title){const cut=title.indexOf('\u00a0· ');return title.length>44&&cut>0&&!/[《「『]/.test(title.slice(0,cut))?[title.slice(0,cut),title.slice(cut+3)]:[title,''];}
   function productHeading(){
-    if(!editionPage)return;
-    const work=currentWork();if(!work)return;
-    const title=localeTitle(work),shelf=work.shelf_labels?.[uiLocale]||work.collection;
-    const [head,preface]=splitTitle(title);
-    el('edition-product-title').textContent=head;el('edition-preface').textContent=preface;el('edition-preface').hidden=!preface;
-    el('edition-collection').textContent=shelf;
-    el('edition-back').href=backToCatalogue(!!editingId);
-    el('edition-back').textContent=editingId?t('backToBag'):t('backToShelf').replace('{collection}',shelf);
+    const id=shownWork();if(!id)return;
+    const site=SITE_LABELS[uiLocale],[number,,note]=site.names[id];
+    headProduct(id,site);
+    const chosenBelow=drafts(id);
+    el('edition-note').textContent=[number,chosenBelow?'':note].filter(Boolean).join('\u2003');
+    el('edition-back').href=backToList(!!editingId);el('edition-back').textContent=editingId?t('backToBag'):site.list;
     el('edition-editing').hidden=!editingId;
-    el('edition-from').textContent=t('editionFrom').replace('{base}',uiMoney(quotePoem(work.poem,[],'bitmap',false).price)).replace('{price}',uiMoney(TARIFF.addOn));
+    const work=currentWork();if(!work)return;
+    el('edition-read').href=el('source-note').querySelector('a')?.getAttribute('href')||'/poetry/';
+    if(!editionPage)return;
+    const title=localeTitle(work);
     document.title=title+' · Poetry Voucher · Hanpu Li';
     document.querySelector('meta[name="description"]').content=title+' · '+t('editionDelivery');
   }
+  // Drafts of one poem stand side by side: choosing another keeps the translations, the type and the size.
+  // Says whether the row already names the draft on the page.
+  function drafts(id){
+    const row=el('edition-drafts'),same=SHOP_DRAFTS.find(group=>group.includes(id))||[],names=SITE_LABELS[uiLocale].names;
+    row.hidden=!same.length||!!editingId;row.replaceChildren();
+    if(row.hidden)return false;
+    const oneName=new Set(same.map(other=>names[other][1])).size===1;
+    for(const other of same){
+      const link=node('a',names[other][oneName?2:1]);link.href='edition.html?'+new URLSearchParams({lang:uiLocale,work:other});link.dataset.work=other;
+      if(other===id)link.setAttribute('aria-current','true');
+      link.addEventListener('click',event=>{
+        if(!currentWork()||event.metaKey||event.ctrlKey||event.shiftKey||event.button)return;
+        event.preventDefault();if(other!==currentWork().id){changeDraft(other);el('edition-drafts').querySelector('[aria-current]')?.focus({preventScroll:true});}
+      });
+      row.append(link,' ');
+    }
+    return oneName;
+  }
+  function changeDraft(workId){
+    const state=editorState();
+    openEditor(workId,null,{keepView:true});
+    applyState(findWork(workId),state);
+  }
   function editionLink(workId,edit=false){
-    const work=findWork(workId),params=new URLSearchParams({lang:uiLocale,work:work.id,collection:work.shelf});
+    const work=findWork(workId),params=new URLSearchParams({lang:uiLocale,work:work.id});
     if(edit)params.set('edit','1');
     return 'edition.html?'+params.toString();
   }
   function localeTitle(work){const title=work.translations?.[uiLocale]?.title||work.title,full=work.part_id?`${title} · ${(work.edition_labels?.[uiLocale]||work.edition).split(' · ')[0]}`:title;return full.replaceAll(' · ','\u00a0· ');}
-  function catalogueFilters(){
-    const select=el('shop-filter'),selected=select.value;
-    const options=[['all',t('all')]],seen=new Set();
-    for(const work of works)if(!seen.has(work.shelf)){seen.add(work.shelf);options.push([work.shelf,work.shelf_labels?.[uiLocale]||work.collection]);}
-    select.replaceChildren(...options.map(([value,label])=>{const option=node('option',label);option.value=value;return option;}));
-    select.value=options.some(([value])=>value===selected)?selected:'all';
-  }
   const contentLang=locale=>locale==='zh-Hant'?'zh-Hant-HK':locale;
   const lineTitle=line=>line.work?localeTitle(line.work):workFor(line)?localeTitle(workFor(line)):line.title;
   const displayLang=line=>(line.work||workFor(line))?.translations?.[uiLocale]?contentLang(uiLocale):contentLang(line.locale);
   const languageName=locale=>new Intl.DisplayNames([document.documentElement.lang],{type:'language'}).of(locale);
-  function editorReading(){
-    const work=currentWork(),original=unchanged(work),reading=work?.translations?.[uiLocale]||work;
-    el('shop-reading').hidden=!original;el('original-language-note').hidden=!original;
-    if(original){el('shop-reading-title').textContent=reading.title;el('shop-reading-text').textContent=reading.body||reading.poem;el('shop-reading-title').lang=el('shop-reading-text').lang=work.translations?.[uiLocale]?contentLang(uiLocale):'zh-Hant-HK';}
+  function editorLanguage(){
+    const original=unchanged(currentWork());
     for(const id of ['title','author','poem'])el(id).lang=original?contentLang(el('original-script').value):contentLang(editingLocale);
-    el('original-language-note').textContent=el('original-script').value==='zh-Hans'?t('originalSimplified'):t('originalLanguage');
   }
+  // The original opens in the script of the page.
+  const usualScript=()=>uiLocale==='zh-Hans'?'zh-Hans':'zh-Hant';
   function defaultEdition(work){
-    return {workId:work.id,locale:uiLocale==='zh-Hans'?'zh-Hans':'zh-Hant',translations:[],font:'bitmap',size:TYPE_CONFIG.defaultSize,quantity:1};
+    return {workId:work.id,locale:usualScript(),translations:[],font:'bitmap',size:TYPE_CONFIG.defaultSize,quantity:1};
   }
-  function catalogue(){
-    const grid=el('product-grid'),picker=el('collection-picker'),search=el('shop-search').value.trim().toLocaleLowerCase(),filter=el('shop-filter').value;
-    const groups=[],byShelf=new Map();
-    for(const work of works){
-      if(!byShelf.has(work.shelf)){const group={shelf:work.shelf,title:work.shelf_labels?.[uiLocale]||work.collection,count:0};byShelf.set(work.shelf,group);groups.push(group);}
-      byShelf.get(work.shelf).count++;
-    }
-    picker.replaceChildren();
-    for(const [index,group] of groups.entries()){
-      const tile=node('button',undefined,'collection-tile');tile.type='button';
-      tile.append(node('span',String(index+1).padStart(2,'0'),'collection-no'),node('strong',group.title),node('span',counted('poemCount',group.count),'collection-count'));
-      tile.addEventListener('click',()=>{el('shop-search').value='';el('shop-filter').value=group.shelf;catalogueExpanded=false;catalogue();syncCollectionURL();el('current-collection').focus({preventScroll:true});el('catalogue-heading').scrollIntoView({block:'start'});});
-      const first=works.find(work=>work.shelf===group.shelf),sample=node('img',undefined,'collection-sample');sample.alt='';sample.width=96;sample.height=120;sample.hidden=true;tile.append(sample);
-      try{thumbnail(validateLine(defaultEdition(first)),sample);}catch{}
-      picker.append(tile);
-    }
-    const showWorks=!!search||filter!=='all'||catalogueExpanded;
-    picker.hidden=showWorks;el('browse-all').hidden=showWorks;el('collection-navigation').hidden=!showWorks;grid.hidden=!showWorks;
-    el('current-collection').textContent=search?t('search'):filter!=='all'?(byShelf.get(filter)?.title||t('collection')):t('all');
-    grid.replaceChildren();let count=0;
-    for(const work of works){
-      if(filter!=='all'&&work.shelf!==filter)continue;
-      const title=localeTitle(work),edition=work.translations?.[uiLocale];
-      const haystack=[title,work.title,work.source_id,work.poem,edition?.body||''].join(' ').toLocaleLowerCase();
-      if(search&&!haystack.includes(search))continue;
-      count++;
-      const card=node('article',undefined,'product-card'),head=node('div',undefined,'product-meta');
-      head.append(node('span',work.authorial_label||work.edition_labels?.[uiLocale]||work.edition),node('span',work.shelf_labels?.[uiLocale]||work.collection));
-      const heading=node('h3',title),excerpt=node('p',undefined,'product-excerpt');for(const verse of (edition?.body||work.poem).split('\n').filter(Boolean).slice(0,3))excerpt.append(node('span',verse,'excerpt-line'));
-      if(!edition){heading.lang='zh-Hant-HK';excerpt.lang='zh-Hant-HK';}
-      const amount=quotePoem(work.poem,[],'bitmap',false).price;
-      const foot=node('div',undefined,'product-foot'),price=node('strong',t('priceFrom').replace('{price}',uiMoney(amount)),'product-price');
-      foot.append(price);
-      const actions=node('div',undefined,'product-actions'),choose=window.parent===window?Object.assign(node('a',t('choose'),'choose-button'),{href:editionLink(work.id)}):button(t('choose'),()=>openEditor(work.id),'choose-button');
-      heading.id='work-title-'+work.id;choose.id='work-choose-'+work.id;choose.setAttribute('aria-labelledby',choose.id+' '+heading.id);actions.append(choose);
-      card.append(head,heading,excerpt,foot,actions);grid.append(card);
-    }
-    el('catalogue-count').textContent=showWorks?String(count).padStart(2,'0')+' / '+String(works.length).padStart(2,'0'):counted('collectionWorks',works.length);
-    el('no-results').hidden=!showWorks||count>0;
-  }
-  function addDefault(work){editingId=null;insert(validateLine(defaultEdition(work)));}
   function insert(line){
     const previous=bag.find(x=>x.id===editingId),quantity=previous?.quantity||line.quantity;
     if(units()-(previous?.quantity||0)+quantity>MAX_UNITS){notify('limit');return false;}
@@ -178,14 +164,14 @@
   function schedulePreview(){
     clearTimeout(previewTimer);
     if(!isEditorActive())return;
-    el('preview-status').textContent=t('previewWorking');el('preview-status').classList.remove('is-error');el('full-image').hidden=true;
+    el('preview-status').textContent='';el('full-image').hidden=true;
     previewTimer=setTimeout(async()=>{
       if(!isEditorActive())return;
       await generate();
-      if(isEditorActive()){const failed=el('full-image').hidden;el('preview-status').textContent=t(failed?'previewError':'previewReady');el('preview-status').classList.toggle('is-error',failed);}
+      if(isEditorActive()){el('preview-status').textContent=el('full-image').hidden?t('previewError'):'';}
     },220);
   }
-  function openEditor(workId,line=null){
+  function openEditor(workId,line=null,{keepView=false}={}){
     const selected=findWork(workId);
     if(!selected){notify('authorOnly');return;}
     // Public purchasing has a real product URL and a normal document scroll.
@@ -194,16 +180,16 @@
       if(line){try{sessionStorage.setItem(EDIT_KEY,JSON.stringify({workId,line}));}catch{notify('storageBlocked');return;}}
       location.assign(editionLink(workId,!!line));return;
     }
+    document.querySelector('.it').classList.remove('it-wait');
     editorStatusKey=null;el('editor-status').textContent='';editingId=line?.id||null;editingLocale=line?.locale||uiLocale;
     el('work').value=workId;loadWork();
     if(line){for(const k of ['title','author','poem'])el(k).value=line[k];el('font').value=line.font;el('original-script').value=line.locale;document.querySelectorAll('#translation-options input').forEach(input=>input.checked=line.translations.includes(input.value));syncTypeSize();el('size').value=String(line.size);dirty();}
     else {const preset=defaultEdition(selected);el('font').value=preset.font;syncTypeSize();el('size').value=String(preset.size);el('original-script').value=preset.locale;if(preset.locale==='zh-Hans'){const simplified=selected.translations?.['zh-Hans'];if(simplified){el('title').value=simplified.title;el('poem').value=simplified.body;}}document.querySelectorAll('#translation-options input').forEach(input=>input.checked=preset.translations.includes(input.value));dirty();}
-    document.querySelector('#product-editor .advanced-type').open=false;
     el('save-line').textContent=t(line?'save':'add');editorPrice();
     if(editionPage){
       const url=new URL(location.href);if(url.searchParams.get('work')!==workId){url.searchParams.set('work',workId);history.replaceState(null,'',url);}
-      productHeading();document.querySelector('[data-view="voucher"]')?.click();
-    }else show('product-editor');
+    }else if(!el('product-editor').open)show('product-editor');
+    productHeading();if(!keepView)document.querySelector('[data-view="voucher"]')?.click();
     schedulePreview();
   }
   // Editing from a bag always opens that work's own product URL in edit mode, so a reload keeps it.
@@ -212,61 +198,73 @@
     try{sessionStorage.setItem(EDIT_KEY,JSON.stringify({workId:line.workId,line}));}catch{notify('storageBlocked');return;}
     location.assign(editionLink(line.workId,true));
   }
-  // Product page: every choice is a card with its price difference, as for
-  // translations. The native select stays the single source of truth.
-  const CARD_SELECTS=['original-script','font','size'];
-  function optionCardLabel(id,value){
-    if(id==='original-script')return [t(value==='zh-Hans'?'simplified':'traditional'),''];
-    if(id==='font')return [value==='site'?tr('網站字體'):t('typePixel'),value==='site'?'+'+uiMoney(TARIFF.addOn):''];
-    return [sizeName(Number(value)),''];
+  // Script, type and size are chosen in the open; the native select under each row stays the single source of truth.
+  const PICKS=[['original-script','cap-script'],['font','cap-font'],['size','cap-size']];
+  function pickLabel(id,value){
+    if(id==='original-script')return t(value==='zh-Hans'?'simplified':'traditional');
+    if(id==='font')return value==='site'?tr('網站字體'):t('typePixel');
+    return sizeName(Number(value));
   }
-  function syncOptionCards(){
-    if(!editionPage)return;
-    for(const id of CARD_SELECTS){
-      const select=el(id),label=document.querySelector(`label[for="${id}"]`);let group=el(id+'-cards');
-      if(!group){
-        group=node('div',undefined,'option-cards');group.id=id+'-cards';group.setAttribute('role','radiogroup');
-        label.id ||= id+'-label';group.setAttribute('aria-labelledby',label.id);
-        select.after(group);select.tabIndex=-1;select.setAttribute('aria-hidden','true');select.classList.add('card-source');
-      }
+  function syncPicks(){
+    for(const [id,caption] of PICKS){
+      const select=el(id);let group=el(id+'-pick');
+      if(!group){group=node('p',undefined,'it-pick');group.id=id+'-pick';group.setAttribute('role','radiogroup');group.setAttribute('aria-labelledby',caption);select.after(group);}
       const values=[...select.options].map(option=>option.value);
       if(group.dataset.values!==values.join()){
         group.dataset.values=values.join();group.replaceChildren();
         for(const value of values){
-          const card=node('label',undefined,'option-card'),input=node('input'),name=node('span',undefined,'option-name'),price=node('span',undefined,'option-price');
-          input.type='radio';input.name=id+'-choice';input.value=value;
+          const label=node('label'),input=node('input');input.type='radio';input.name=id+'-choice';input.value=value;
           input.addEventListener('input',event=>{event.stopPropagation();if(!input.checked)return;select.value=value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));});
-          card.append(input,name,price);group.append(card);
+          label.append(input,node('span'));group.append(label,' ');
         }
       }
-      for(const card of group.children){const input=card.querySelector('input'),[name,price]=optionCardLabel(id,input.value);card.querySelector('.option-name').textContent=name;card.querySelector('.option-price').textContent=price;input.checked=input.value===select.value;}
+      for(const input of group.querySelectorAll('input')){input.checked=input.value===select.value;input.disabled=select.disabled;input.nextElementSibling.textContent=pickLabel(id,input.value);}
     }
   }
+  const chosenTranslations=()=>[...document.querySelectorAll('#translation-options input:checked')].map(input=>input.value);
+  const editorState=()=>({script:el('original-script').value,translations:chosenTranslations(),font:el('font').value,size:Number(el('size').value)});
   // The configured edition lives in the product URL, so it can be shared, reloaded and revisited.
   function syncEditionURL(){
     if(!editionPage||editingId||!urlStateReady)return;
     const url=new URL(location.href),w=currentWork();if(!w)return;
-    const translations=[...document.querySelectorAll('#translation-options input:checked')].map(input=>input.value);
-    const state={script:el('original-script').value==='zh-Hans'?'hans':null,tr:translations.join(',')||null,type:el('font').value==='site'?'site':null,size:Number(el('size').value)!==TYPE_CONFIG.defaultSize?el('size').value:null};
+    const chosen=editorState();
+    const state={script:chosen.script===usualScript()?null:chosen.script==='zh-Hans'?'hans':'hant',tr:chosen.translations.join(',')||null,type:chosen.font==='site'?'site':null,size:chosen.size!==TYPE_CONFIG.defaultSize?String(chosen.size):null};
     for(const [key,value] of Object.entries(state)){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
   let urlStateReady=false;
-  function applyEditionURL(work,params){
-    if(params.get('script')==='hans'&&work.translations?.['zh-Hans']){el('original-script').value='zh-Hans';el('original-script').dispatchEvent(new Event('change',{bubbles:true}));}
-    const wanted=new Set((params.get('tr')||'').split(','));
-    document.querySelectorAll('#translation-options input').forEach(input=>{if(wanted.has(input.value)&&!input.disabled&&work.translations?.[input.value])input.checked=true;});
-    if(params.get('type')==='site'){el('font').value='site';syncTypeSize();}
-    const size=Number(params.get('size'));if(typeSizes(el('font').value).includes(size))el('size').value=String(size);
+  function applyState(work,{script,translations,font,size}){
+    if(script&&script!==el('original-script').value&&work.translations?.['zh-Hans']){el('original-script').value=script;el('original-script').dispatchEvent(new Event('change',{bubbles:true}));}
+    document.querySelectorAll('#translation-options input').forEach(input=>{if(translations.includes(input.value)&&!input.disabled&&work.translations?.[input.value])input.checked=true;});
+    if(font==='site'){el('font').value='site';syncTypeSize();}
+    if(typeSizes(el('font').value).includes(size))el('size').value=String(size);
     urlStateReady=true;dirty();editorPrice();schedulePreview();
   }
-  function editorPrice(){editorReading();syncOptionCards();syncEditionURL();for(const option of el('size').options)option.textContent=sizeName(Number(option.value));if(editionPage){const w=currentWork();if(w)el('edition-summary').textContent=lineSummary({workId:w.id,locale:el('original-script').value,translations:[...document.querySelectorAll('#translation-options input:checked')].map(input=>input.value),font:el('font').value,size:Number(el('size').value)});}el('typeface-note').dataset.owner='shop';el('typeface-note').textContent=t('typefaceShopNote').replace('{price}',uiMoney(TARIFF.addOn));try{el('editor-price').textContent=uiMoney(updatePrice().price);}catch{el('editor-price').textContent='—';}}
+  function applyEditionURL(work,params){applyState(work,{script:{hans:'zh-Hans',hant:'zh-Hant'}[params.get('script')],translations:(params.get('tr')||'').split(','),font:params.get('type'),size:Number(params.get('size'))});}
+  // The price in the open: what the till counts in this poem, what each count costs, and what the sum comes to.
+  function working(quote){
+    const rates=SITE_LABELS[uiLocale].rates,zh=inChinese(),verse=['shi','modern-poem'].includes(currentWork().form);
+    const units=zh?['字','行',verse?(uiLocale==='zh-Hans'?'节':'節'):(uiLocale==='zh-Hans'?'阕':'闋')]:['','',''];
+    const counts=[quote.characters,quote.lines,quote.stanzas],prices=[TARIFF.character,TARIFF.line,TARIFF.stanza];
+    // Chinese says the number first, 三百八十字 at 每字二便士; the other languages name what is counted, then the number.
+    const rate=i=>zh&&verse&&i===2?rates[i].replace(/[闋阕]/,units[2]):rates[i],small=text=>node('small',text),plain=text=>node('span',text);
+    const rows=counts.map((count,i)=>zh?[plain(listNumber(count)+units[i]),small(rate(i))]:[small(rate(i)),plain(listNumber(count))]);
+    for(const key of ['sumBase','sumTotal'])rows.push(zh?[plain(t(key)),small('')]:[small(t(key)),plain('')]);
+    rows.push(zh?[plain(''),small(t('sumRound'))]:[small(t('sumRound')),plain('')]);
+    const amounts=[...counts.map((count,i)=>count*prices[i]),quote.base,quote.weighted,quote.edition];
+    el('edition-sum').replaceChildren(...rows.map(([first,second],i)=>{const row=node('li');row.append(first,' ',second,' ',node('b',listMoney(amounts[i])));return row;}));
+  }
+  function editorPrice(){
+    editorLanguage();syncPicks();syncEditionURL();
+    for(const option of el('size').options)option.textContent=sizeName(Number(option.value));
+    try{const quote=updatePrice();working(quote);el('editor-price').textContent=listMoney(quote.price);}catch{el('edition-sum').replaceChildren();el('editor-price').textContent='—';}
+  }
   function saveEditor(){
     if(editionPage&&!canNavigate){notify('storageBlocked');return;}
     const w=currentWork(),original=unchanged(w);
     if(!original){notify('authorOnly');return;}
     if(!el('title').value.trim()||!el('poem').value.trim()){notify('required');return;}
-    try{const line=validateLine({workId:original?w.id:null,title:el('title').value.trim(),author:el('author').value,poem:el('poem').value.replace(/\r\n?/g,'\n'),locale:original?el('original-script').value:editingLocale,translations:original?[...document.querySelectorAll('#translation-options input:checked')].map(input=>input.value):[],font:el('font').value,size:Number(el('size').value),quantity:1});if(insert(line)){if(editionPage){try{sessionStorage.removeItem(EDIT_KEY);}catch{}const url=new URL(location.href);if(url.searchParams.has('edit')){url.searchParams.delete('edit');history.replaceState(null,'',url);}el('save-line').textContent=t('add');urlStateReady=true;productHeading();editorPrice();show('bag-dialog');}else close('product-editor');}}
+    try{const line=validateLine({workId:original?w.id:null,title:el('title').value.trim(),author:el('author').value,poem:el('poem').value.replace(/\r\n?/g,'\n'),locale:original?el('original-script').value:editingLocale,translations:original?[...document.querySelectorAll('#translation-options input:checked')].map(input=>input.value):[],font:el('font').value,size:Number(el('size').value),quantity:1});if(insert(line)){if(!editionPage){close('product-editor');return;}try{sessionStorage.removeItem(EDIT_KEY);}catch{}const url=new URL(location.href);if(url.searchParams.has('edit')){url.searchParams.delete('edit');history.replaceState(null,'',url);}el('save-line').textContent=t('add');urlStateReady=true;productHeading();editorPrice();show('bag-dialog');}}
     catch{notify('invalid');}
   }
   // Dot counts are printer settings; readers choose a named size.
@@ -275,10 +273,10 @@
     const script=line.workId?t(line.locale==='zh-Hans'?'simplified':'traditional'):languageName(line.locale);
     const specs=[[t('lineOriginal'),script]];
     if(line.translations.length)specs.push([t('lineTranslations'),line.translations.map(code=>t('translation'+code[0].toUpperCase()+code.slice(1))).join(/^(zh|ja)/.test(uiLocale)?'、':', ')]);
-    specs.push([t('lineType'),(line.font==='site'?tr('網站字體'):t('typePixel'))+' · '+sizeName(line.size)]);
+    specs.push([t('lineType'),(line.font==='site'?tr('網站字體'):t('typePixel'))+'\u2003'+sizeName(line.size)]);
     return specs;
   }
-  const lineSummary=line=>lineSpecs(line).map(([,value])=>value).join(' · ');
+  const lineSummary=line=>lineSpecs(line).map(([,value])=>value).join('\u2003');
   function specList(line){const list=node('dl',undefined,'line-specs');for(const [term,value] of lineSpecs(line)){const row=node('div');row.append(node('dt',term),node('dd',value));list.append(row);}return list;}
   // The bag shows the actual poem being bought: a crop of its rendered voucher from the title down.
   const thumbs=new Map();
@@ -461,7 +459,7 @@
         legacy.append(download(t('h10LegacyCopy'),multipagePDF(result.legacyH10Pages),`poetry-order-${order.ref}-h10.pdf`,urls));
         for(const page of result.legacyH10Pages){const img=node('img');img.src=page.toDataURL('image/png');img.alt=t('h10LegacyCopy');img.width=page.width;img.height=page.height;img.loading='lazy';legacy.append(img);}proofs.append(legacy);
       }
-      const strip=node('figure',undefined,'order-strip-proof');strip.append(node('figcaption',t('continuousEdition')+' / '+order.ref));
+      const strip=node('figure',undefined,'order-strip-proof');strip.append(node('figcaption',t('continuousEdition')+'\u2003'+order.ref));
       for(const [i,page] of orderPages(result).entries()){const img=node('img');img.src=page.toDataURL('image/png');img.alt=i?'':t('continuousEdition')+' '+order.ref;img.width=page.width;img.height=page.height;img.loading='lazy';strip.append(img);}proofs.append(strip);
       // Complete receipt and poems remain readable without interpreting the proof images.
       section.prepend(heading,proofs);updateOrderUI(order,section);return {section,urls};
@@ -472,11 +470,11 @@
     section.querySelectorAll('[data-shop]').forEach(n=>n.textContent=t(n.dataset.shop));
     section.querySelector('[data-order-field="title"]').textContent=t('order')+' '+order.ref;
     section.querySelector('[data-order-field="lines"]').replaceChildren(...order.lines.map(line=>{const item=node('li'),name=node('span',lineTitle(line));if(line.quantity>1)name.append(' ',node('span','× '+line.quantity,'line-qty'));name.lang=displayLang(line);name.append(node('small',lineSummary(line),'micro'));item.append(name,node('strong',uiMoney(line.unitPrice*line.quantity)));return item;}));
-    section.querySelector('[data-order-field="meta"]').textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(order.created)+' · '+uiMoney(order.total);
+    section.querySelector('[data-order-field="meta"]').textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/London'}).format(order.created)+'\u2003'+uiMoney(order.total);
     const payment=order.payment,paid=section.querySelector('[data-order-field="payment"]'),slip=(order.receiptMetadata||receiptMeta(order.ref));
-    const detail=payment.method==='card'?`${t('card')} ****${slip.cardEnding}`:`${t('cash')} · ${t('received')} ${uiMoney(payment.tender)} · ${t('change')} ${uiMoney(payment.change)}`;
+    const detail=payment.method==='card'?`${t('card')} ****${slip.cardEnding}`:[t('cash'),t('received')+' '+uiMoney(payment.tender),t('change')+' '+uiMoney(payment.change)].join('\u2003');
     paid.replaceChildren(document.createTextNode(t('simulatedPayment')),node('span',t('receiptShows').replace('{detail}',detail),'payment-receipt'));
-    section.querySelector('.order-strip-proof figcaption').textContent=t('continuousEdition')+' / '+order.ref;
+    section.querySelector('.order-strip-proof figcaption').textContent=t('continuousEdition')+'\u2003'+order.ref;
     section.querySelectorAll('.order-strip-proof img').forEach((img,i)=>img.alt=i?'':t('continuousEdition')+' '+order.ref);
   }
   function rememberOrder(order){const key=PoetryOrder.identity(order);sessionStorage.setItem(ORDER_KEY+key,JSON.stringify(order));sessionStorage.setItem(ORDER_KEY+'latest',key);}
@@ -485,12 +483,14 @@
     orderPageStatus='orderLoading';el('order-page-status').textContent=t(orderPageStatus);
     let saved;
     try{saved=ref&&(/^\d{12,14}$/.test(ref)||PoetryOrder.isUUID(ref))?sessionStorage.getItem(ORDER_KEY+ref):null;}catch{}
-    if(!saved){orderPageStatus='orderMissing';el('order-heading').textContent=t('order');el('order-page-status').textContent=t(orderPageStatus);return;}
+    if(!saved){orderPageStatus='orderMissing';el('order-page-status').textContent=t(orderPageStatus);return;}
     try{
       const order=PoetryOrder.restore(saved);if(PoetryOrder.identity(order)!==ref)throw Error('saved order identity');
       const result=await prepare(order),output=await outputOrder(order,result);
-      orders.push({order,...output});el('order-proofs').replaceChildren(output.section);orderPageStatus=null;el('order-page-status').textContent='';el('order-heading').focus({preventScroll:true});
-    }catch(error){console.error('Saved order could not be opened',error);orderPageStatus='orderUnavailable';el('order-heading').textContent=t('order');el('order-page-status').textContent=t(orderPageStatus);}
+      orders.push({order,...output});el('order-proofs').replaceChildren(output.section);orderPageStatus=null;el('order-page-status').textContent='';
+      // The page says thank you once there is an order on it.
+      const heading=el('order-heading');heading.dataset.shop='thankYou';heading.textContent=t('thankYou');heading.focus({preventScroll:true});
+    }catch(error){console.error('Saved order could not be opened',error);orderPageStatus='orderUnavailable';el('order-page-status').textContent=t(orderPageStatus);}
   }
   async function placeOrder(){
     if(busy||!bag.length)return;busy=true;el('place-order').disabled=true;el('back-to-bag').disabled=true;checkoutStatusKey='preparing';el('checkout-status').textContent=t(checkoutStatusKey);
@@ -502,29 +502,25 @@
     finally{busy=false;el('place-order').disabled=false;el('back-to-bag').disabled=false;renderBag();}
   }
   function translateUI(){
-    document.querySelectorAll('[data-shop]').forEach(n=>n.textContent=t(n.dataset.shop).replace('{price}',uiMoney(TARIFF.addOn)));document.querySelectorAll('[data-shop-placeholder]').forEach(n=>n.placeholder=t(n.dataset.shopPlaceholder));document.querySelectorAll('[data-shop-label]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.shopLabel)));let hasSavedOrder=false;try{const id=sessionStorage.getItem(ORDER_KEY+'latest');hasSavedOrder=!!id&&!!sessionStorage.getItem(ORDER_KEY+id);}catch{}document.querySelectorAll('[data-order-link]').forEach(n=>{n.href='order.html?lang='+encodeURIComponent(uiLocale);n.hidden=!hasSavedOrder;});if(!editionPage)document.title=t(orderPage?'order':'shop')+' · Poetry Voucher · Hanpu Li';if(orderPageStatus){el('order-page-status').textContent=t(orderPageStatus);if(orderPageStatus!=='orderLoading')el('order-heading').textContent=t('order');}
-    if(ready){catalogueFilters();catalogue();renderBag();renderCheckout();editorPrice();productHeading();}if(editionPage){el('voucher-hero-image').alt=t('viewVoucher');el('voucher-expand').textContent=t(el('voucher-view').classList.contains('expanded')?'viewLess':'viewWhole');}for(const entry of orders)updateOrderUI(entry.order,entry.section);if(toastKey)renderToast(toastKey);if(editorStatusKey)el('editor-status').textContent=t(editorStatusKey);if(checkoutStatusKey)el('checkout-status').textContent=t(checkoutStatusKey);if(editingId)el('save-line').textContent=t('save');
+    let hasSavedOrder=false;try{const id=sessionStorage.getItem(ORDER_KEY+'latest');hasSavedOrder=!!id&&!!sessionStorage.getItem(ORDER_KEY+id);}catch{}
+    document.querySelectorAll('[data-order-link]').forEach(n=>{n.href='order.html?lang='+encodeURIComponent(uiLocale);n.hidden=!hasSavedOrder;});
+    if(!editionPage)document.title=t(orderPage?'order':'shop')+' · Poetry Voucher · Hanpu Li';
+    if(orderPageStatus)el('order-page-status').textContent=t(orderPageStatus);
+    if(ready){renderBag();renderCheckout();if(currentWork())editorPrice();}
+    productHeading();
+    if(editionPage)el('voucher-hero-image').alt=t('viewVoucher');
+    for(const entry of orders)updateOrderUI(entry.order,entry.section);
+    if(toastKey)renderToast(toastKey);if(editorStatusKey)el('editor-status').textContent=t(editorStatusKey);if(checkoutStatusKey)el('checkout-status').textContent=t(checkoutStatusKey);if(editingId)el('save-line').textContent=t('save');
   }
-  document.querySelectorAll('[data-close]').forEach(n=>n.addEventListener('click',()=>{if(busy)return;if(editionPage&&n.dataset.close==='bag-dialog'&&n.dataset.shop==='continue')location.assign(backToCatalogue());else close(n.dataset.close);}));
-  document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();}));
+  document.querySelectorAll('[data-close]').forEach(n=>n.addEventListener('click',()=>{if(busy)return;if(editionPage&&n.dataset.close==='bag-dialog'&&n.dataset.shop==='continue')location.assign(backToList());else close(n.dataset.close);}));
+  document.querySelectorAll('dialog').forEach(dialog=>{dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});dialog.addEventListener('close',placeNotice);});
   el('open-bag').addEventListener('click',()=>show('bag-dialog'));el('save-line').addEventListener('click',saveEditor);
-  el('browse-all').addEventListener('click',()=>{catalogueExpanded=true;catalogue();syncCollectionURL();el('current-collection').focus({preventScroll:true});});
-  el('back-to-collections').addEventListener('click',()=>{catalogueExpanded=false;el('shop-filter').value='all';el('shop-search').value='';catalogue();el('collection-picker').querySelector('button')?.focus({preventScroll:true});});
-  el('shop-search').addEventListener('input',catalogue);el('shop-filter').addEventListener('change',()=>{catalogue();syncCollectionURL();});el('to-checkout').addEventListener('click',checkout);el('place-order').addEventListener('click',placeOrder);
+  // The paired printer's window keeps the editor on this page; everywhere else a line of the list is an ordinary link.
+  document.querySelector('main').addEventListener('click',event=>{const link=event.target.closest('[data-price-list] [data-work]');if(link&&window.parent!==window){event.preventDefault();openEditor(link.dataset.work);}});
+  el('to-checkout').addEventListener('click',checkout);el('place-order').addEventListener('click',placeOrder);
   el('back-to-bag').addEventListener('click',()=>{close('checkout-dialog');show('bag-dialog');});
   document.querySelector('.controls').addEventListener('input',()=>{editorPrice();schedulePreview();});el('work').addEventListener('change',()=>{editorPrice();schedulePreview();});el('original-script').addEventListener('change',()=>{editorPrice();schedulePreview();});
   document.addEventListener('presslocalechange',translateUI);
-  if(editionPage){
-    el('voucher-expand').addEventListener('click',()=>{const view=el('voucher-view'),open=!view.classList.contains('expanded');view.classList.toggle('expanded',open);el('voucher-expand').setAttribute('aria-expanded',String(open));el('voucher-expand').textContent=t(open?'viewLess':'viewWhole');if(!open)view.scrollIntoView({block:'nearest'});});
-    // Keep the choices beside the long paper while they fit above the purchase bar.
-    const controls=document.querySelector('.controls'),bar=document.querySelector('.editor-actions');
-    const fit=()=>controls.classList.toggle('is-sticky',innerWidth>780&&controls.offsetHeight+24+bar.offsetHeight+16<=innerHeight);
-    // Opening a fold may release the sticky column; keep the clicked heading under the pointer.
-    let anchor=null;
-    controls.addEventListener('click',event=>{const summary=event.target.closest('summary');if(summary)anchor={node:summary,top:summary.getBoundingClientRect().top};},true);
-    controls.addEventListener('toggle',()=>{if(!anchor)return;const {node,top}=anchor;anchor=null;fit();const moved=node.getBoundingClientRect().top-top;if(Math.abs(moved)>1)scrollBy({top:moved,behavior:'instant'});},true);
-    new ResizeObserver(fit).observe(controls);addEventListener('resize',fit);fit();
-  }
   const initialise=()=>{
     if(ready)return;ready=true;restore();translateUI();
     const params=new URL(location.href).searchParams,requested=params.get('work');
@@ -540,13 +536,13 @@
       }
       openEditor(work.id,line);if(!line)applyEditionURL(work,params);return;
     }
-    const collection=params.get('collection');
-    if(collection&&[...el('shop-filter').options].some(o=>o.value===collection)){
-      el('shop-filter').value=collection;catalogue();
-    }
-    // Returning from a product page: put the reader back on the card they left.
+    // An address from the shop's former shelves opens at that shelf's first poem.
+    const shelf=works.find(work=>work.shelf===params.get('collection'));
+    if(shelf&&!location.hash)el('work-choose-'+shelf.id)?.scrollIntoView({behavior:'instant'});
+    // Returning from a product page: put the reader back on the line they left, where the browser's own jump
+    // to the address will also put them.
     const returnTo=location.hash.startsWith('#work-choose-')&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if(returnTo&&params.get('bag')!=='1'){returnTo.scrollIntoView({block:'center'});returnTo.focus({preventScroll:true});}
+    if(returnTo&&params.get('bag')!=='1'){returnTo.scrollIntoView({behavior:'instant'});returnTo.focus({preventScroll:true});}
     if(requested){
       const work=findWork(requested);
       if(work&&window.parent===window){location.replace(editionLink(work.id));return;}
@@ -557,8 +553,21 @@
       show('bag-dialog');
     }
   };
+  // When its type changes size, with a reading option or the width of the window, an upright block keeps in WebKit
+  // the width it had, and its last column leaves the page. Laid out anew, it has the width it needs.
+  let laidOutAt=innerWidth;
+  const layAnew=()=>{
+    const top=scrollY,blocks=document.querySelectorAll('.rl,.it-line');
+    for(const block of blocks)block.hidden=true;
+    void document.body.offsetHeight;
+    for(const block of blocks)block.hidden=false;
+    laidOutAt=innerWidth;if(scrollY!==top)scrollTo({top,behavior:'instant'});
+  };
+  addEventListener('resize',()=>{if(innerWidth!==laidOutAt)layAnew();});
+  document.addEventListener('change',event=>{if(event.target.closest?.('[data-reading-pref]'))layAnew();});
+  document.addEventListener('click',event=>{if(event.target.closest?.('[data-reading-reset]'))layAnew();});
   document.addEventListener('catalogueready',initialise);
-  document.addEventListener('catalogueerror',()=>{notify('loadError');if(editionPage)el('edition-from').textContent=t('loadError');el('collection-picker').replaceChildren();el('no-results').hidden=false;el('no-results').textContent=t('loadError');});
+  document.addEventListener('catalogueerror',()=>{notify('loadError');if(editionPage)el('editor-status').textContent=t('loadError');});
   translateUI();renderBag();if(works.length)initialise();
   function recoverBasket(purchased){
     if(busy||!Array.isArray(purchased)||purchased.length>24)return false;
