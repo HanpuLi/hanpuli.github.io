@@ -284,7 +284,12 @@ class Pages:
         groups = ['<section class="poetry-index-section" aria-labelledby="poetry-classical"><h2 id="poetry-classical">'+esc(ui['classical'])+'</h2><ol class="poetry-collection-list">']
         for collection in self.lib.collections.values():
             count = ui['count'].replace('{n}',str(len(collection['members'])))
-            groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+self.excerpt(collection['members'][0],locale)+'</li>')
+            # A pair names both poems on its card, each with its own opening; a longer sequence shows how it begins.
+            inside = ('<ul class="poetry-pair-members">'
+                      + ''.join(f'<li><h4><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h4>'+self.excerpt(wid,locale)+'</li>'
+                                for wid in collection['members'])
+                      + '</ul>') if collection['kind']=='pair' else self.excerpt(collection['members'][0],locale)
+            groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+inside+'</li>')
         groups.append('</ol><ol class="poetry-catalogue">')
         groups.extend(self.work_entry(w,locale) for w in standalone if w['form']!='modern-poem')
         groups.append('</ol></section>')

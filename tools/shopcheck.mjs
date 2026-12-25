@@ -20,7 +20,7 @@ const add=async(id,{script=null,translations=null,font=null,size=null}={})=>{
   const input=page.locator(`#translation-options input[value=${language}]`);
   if(translations.includes(language))await input.check();else await input.uncheck();
  }
- if(font||size){await page.locator('.advanced-type summary').click();if(font)await page.locator('#font').selectOption(font);if(size)await page.locator('#size').selectOption(String(size));}
+ if(font)await page.locator('#font').selectOption(font);if(size)await page.locator('#size').selectOption(String(size));
  await page.locator('#save-line').click();await page.locator('#bag-dialog').waitFor({state:'visible',timeout:30000});
  await page.locator('[data-close="bag-dialog"]').first().click();
 };
@@ -33,13 +33,13 @@ const issue=async(p=page)=>{
 };
 try{
  await page.goto(base+'/poetry-voucher/shop.html?lang=en');
- await page.waitForFunction(n=>document.querySelectorAll('.product-card').length===n,catalogue.length);
- assert.equal(await page.locator('.collection-tile').count(),5);
+ await page.waitForFunction(()=>!!window.poetryShop);
+ assert.equal(await page.locator('.shop-line').count(),catalogue.length,'every edition has its line in the price list');
  await add(catalogue[0].id);await add(catalogue[0].id);await add(catalogue[1].id);
  let bag=(await state()).bag;assert.equal(bag.length,2);assert.equal(bag[0].quantity,2);
  await page.locator('#open-bag').click();await page.locator('.bag-line').first().getByRole('button',{name:'Edit'}).click();
  await page.waitForURL(/\/poetry-voucher\/edition\.html\?/);
- await page.locator('.advanced-type summary').click();await page.locator('#font').selectOption('site');
+ await page.locator('#font').selectOption('site');
  await page.locator('#edition-back').click();await page.waitForURL(/\/poetry-voucher\/shop\.html\?/);
  assert(await page.locator('#bag-dialog').isVisible());
  await page.locator('[data-close="bag-dialog"]').first().click();
@@ -82,11 +82,10 @@ try{
   }
  }
  await page.locator('[data-locale="en"]').click();await page.setViewportSize({width:390,height:844});
- await page.locator('#browse-all').click();
  for(const surface of ['shop','bag','checkout']){
   if(surface==='bag'){await add(catalogue[0].id);await page.locator('#open-bag').click();}
   if(surface==='checkout')await page.locator('#to-checkout').click();
-  const a11y=await new AxeBuilder({page}).analyze();
+  const a11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']).analyze();
   assert.deepEqual(a11y.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[],surface+' axe');
  }
  const stressContext=await browser.newContext(),stress=await stressContext.newPage();

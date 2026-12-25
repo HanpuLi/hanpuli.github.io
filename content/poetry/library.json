@@ -1313,13 +1313,13 @@
       "date": "2026-11",
       "kind": "revision",
       "label": {
-        "en": "Another draft",
+        "en": "Another version",
         "zh": "又稿",
         "zh-hans": "又稿",
         "ja": "別稿",
-        "de": "Weitere Fassung",
+        "de": "Andere Fassung",
         "fr": "Autre version",
-        "ru": "Другая редакция"
+        "ru": "Другой вариант"
       },
       "parts": [
         "chaozhongcuo-20181023-another-202611"
@@ -2539,7 +2539,7 @@
           "body": "鷦金梳作暗香英，來去亦無聲。\n偶影欄前晝暮，風梳朱髮成旌。\n\n簪纓十尺，鳳鳴尚可，眸未曾青。\n脣呡自懸銀磬，所鍾正在鐘鈴。"
         },
         "en": {
-          "title": "To the tune of Chaozhongcuo — another draft",
+          "title": "To the tune of Chaozhongcuo — another version",
           "body": "Feather-gold combed into a blossom of hidden scent; coming or going, there is no sound either.\nWith only a shadow for company at the railing, day into dusk, while the wind combs red hair into a pennant.\n\nCap-pins and tassels ten feet long; a phoenix song, passable enough; in the eyes, not once yet have the pupils turned in welcome.\nAt the lips a silver chime-stone hangs by itself; what love gathers on is, just there, the bells."
         },
         "ja": {
@@ -2547,7 +2547,7 @@
           "body": "羽の金を梳いて、ほのかな香りの花にする。行くも来るも、また音がない。\n欄干の前、影を伴侶に昼から暮れまで。風が朱い髪を梳いて、旗にする。\n\n冠の簪と紐は十尺。鳳の鳴き声はまずまず。瞳はまだ一度も青眼を見せたことがない。\n唇のあたりに、銀の磬がひとりでに懸かる。心の集まるところは、まさに鐘と鈴にある。"
         },
         "de": {
-          "title": "Nach der Melodie Chaozhongcuo — weitere Fassung",
+          "title": "Nach der Melodie Chaozhongcuo — andere Fassung",
           "body": "Federgold, zu einer Blüte verborgenen Dufts gekämmt; auch das Kommen und Gehen ohne einen Laut.\nNur den Schatten zum Gefährten am Geländer, vom Tag bis in den Abend; der Wind kämmt rotes Haar zum Banner.\n\nHutnadel und Bänder der Amtskappe, zehn Fuß lang; der Ruf des Phönix: ganz leidlich; in den Augen noch nie die zugewandten Pupillen eines Willkommens.\nAn den Lippen hängt von selbst ein silberner Klangstein; woran das Herz sich sammelt, das sind eben die Glocken und Glöckchen."
         },
         "fr": {
@@ -2555,7 +2555,7 @@
           "body": "L’or des plumes peigné en fleur au parfum secret ; les allées et venues, elles aussi, sans un bruit.\nDevant la balustrade, une ombre pour seule compagnie, du jour au soir ; le vent peigne des cheveux rouges en bannière.\n\nÉpingle et brides de la coiffe d’apparat, longues de dix pieds ; le chant du phénix, passable ; dans les yeux, pas une fois encore les prunelles tournées pour accueillir.\nAux lèvres pend d’elle-même une pierre sonore d’argent ; ce à quoi le cœur s’attache, ce sont justement les cloches et les clochettes."
         },
         "ru": {
-          "title": "На мелодию Chaozhongcuo — другая редакция",
+          "title": "На мелодию Chaozhongcuo — другой вариант",
           "body": "Золото перьев причёсано в цветок с потаённым ароматом; и приходы, и уходы — тоже без звука.\nУ перил, с одной лишь тенью в пару, с утра до сумерек; ветер расчёсывает алые волосы в знамя.\n\nШпилька и завязки чиновной шапки — длиной в десять чи; клич феникса — сойдёт; а в глазах зрачки ни разу ещё не обратились с приветом.\nУ губ сам собою висит серебряный каменный гонг; к чему прикипело сердце — так это как раз к колоколам и колокольчикам."
         }
       }

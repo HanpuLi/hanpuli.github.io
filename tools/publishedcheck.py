@@ -510,6 +510,84 @@ def small_pixel_faces_carry_the_catalogue() -> list[str]:
     return errors
 
 
+# ── the price list ──
+SHOP_LANG = {"en": "en", "zh": "zh-Hant", "zh-hans": "zh-Hans", "ja": "ja", "de": "de", "fr": "fr", "ru": "ru"}
+
+
+def price_lists() -> dict[str, str]:
+    source = PAGES.get(ROOT / "poetry-voucher/shop.html", "")
+    found = dict(re.findall(r'<div class="rl [^"]*" data-price-list="([^"]+)">(.*?)</div>(?=</main>|</template>)', source, re.S))
+    return {locale: found[lang] for locale, lang in SHOP_LANG.items() if lang in found}
+
+
+def every_poem_has_its_line_in_the_price_list() -> list[str]:
+    """In seven languages, with rates over every row of the sheet, and no two lines that read the same."""
+    errors, lists = [], price_lists()
+    works = json.loads((CONTENT / "poetry-voucher-app/editions.json").read_text(encoding="utf-8"))["works"]
+    poem_of = {work["id"]: work["work_id"] for work in works}
+    copies = json.loads((CONTENT / "poetry-voucher.json").read_text(encoding="utf-8"))
+    text = lambda markup: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+    cell = lambda name, markup: re.search(rf'<span class="{name}">(.*?)</span>', markup, re.S)[1]
+    for locale, lang in SHOP_LANG.items():
+        lines = re.findall(r'<li><a class="shop-line" href="edition\.html\?lang=([\w-]+)&amp;work=([\w-]+)" data-work="([\w-]+)">(.*?)</a></li>', lists.get(locale, ""), re.S)
+        if [work for _lang, _href, work, _markup in lines] != list(poem_of):
+            errors.append(f"{lang}: {len(lines)} lines for {len(works)} editions, or out of order")
+            continue
+        errors += [f"{lang} {work}: the line leads to {href} in {to}" for to, href, work, _markup in lines if (to, href) != (lang, work)]
+        called = {work: text(cell("rl-t", markup)) for _lang, _href, work, markup in lines}
+        named = {work: text(re.search(r"<b>(.*?)</b>", markup, re.S)[1]) for _lang, _href, work, markup in lines}
+        read = collections.Counter(text(cell("rl-no", markup)) + " " + called[work] for _lang, _href, work, markup in lines)
+        errors += [f"{lang}: {times} lines read “{line}”" for line, times in read.items() if times > 1]
+        for work, poem in poem_of.items():  # drafts sold under names of their own say which poem they are drafts of
+            if len({named[other] for other in named if poem_of[other] == poem}) > 1 and LIB.title(poem, locale) not in called[work]:
+                errors.append(f"{lang} {work}: “{called[work]}” does not say it is a draft of {LIB.title(poem, locale)}")
+        for work in works:
+            if work["form"] == "qu" and " · " not in named[work["id"]]:
+                errors.append(f"{lang} {work['id']}: “{named[work['id']]}” is the tune of a qu without its mode")
+            again = copies[locale]["price_list"]["another"]  # 又稿: one word for it in a language, titles included
+            if LIB.versions[work["version_id"]]["label"]["zh"].startswith("又稿") and again not in called[work["id"]]:
+                errors.append(f"{lang} {work['id']}: “{called[work['id']]}” is not called {again}")
+        for sheet in re.findall(r"<ol\b[^>]*>(.*?)</ol>", lists[locale], re.S):
+            rates = re.match(r'<li class="rl-key">(.*?)</li>', sheet, re.S)
+            if not rates or sum(bool(text(rate)) for rate in re.findall(r'<span class="rl-[np]">(.*?)</span>', rates[1], re.S)) != 4:
+                errors.append(f"{lang}: a row of the sheet begins without its rates")
+    return errors
+
+
+def the_shop_stands_under_the_site_header() -> list[str]:
+    """The same six words to the same places, the languages and the reading options."""
+    entries = lambda source: re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.search(r'<nav class="z-nav".*?</nav>', source, re.S)[0], re.S)
+    errors, site = [], entries(PAGES[ROOT / "zh/about.html"])
+    for name in ("shop", "edition", "order"):
+        source = PAGES[ROOT / f"poetry-voucher/{name}.html"]
+        header = re.search(r'<header class="z-top">.*?</header>', source, re.S)
+        if not header or len(site) != 6 or entries(header[0]) != site:
+            errors.append(f"{name}.html: the navigation is not the site's")
+        elif 'class="reading-tools' not in header[0] or header[0].count('data-locale="') != 7:
+            errors.append(f"{name}.html: the header lacks the reading options or a language")
+        if re.search(r'\sstyle="', source):
+            errors.append(f"{name}.html: an inline style, which its own security policy refuses")
+    return errors
+
+
+def the_next_99_stays_with_its_word() -> list[str]:
+    """“.99” alone on a line is not a price: a no-break space holds it to the word before."""
+    sources = {f"price list, {locale}": source for locale, source in price_lists().items()}
+    sources["shop-copy.js"] = (CONTENT / "poetry-voucher-app/shop-copy.js").read_text(encoding="utf-8")
+    return [f"{name}: “{found}” can break before the pence" for name, source in sources.items() for found in re.findall(r"\w+ [.,]99", source)]
+
+
+def the_shop_keeps_no_idle_copy() -> list[str]:
+    app = CONTENT / "poetry-voucher-app"
+    keys = re.findall(r"(?<![\w'\"])([A-Za-z]\w*):\[['\"]", (app / "shop-copy.js").read_text(encoding="utf-8"))
+    used = "".join((app / name).read_text(encoding="utf-8") for name in ("shop.js", "order-reading.js", "h10-print.js", "gallery.js", "i18n.js"))
+    used += (ROOT / "templates/poetry-voucher-shop.html").read_text(encoding="utf-8")
+    composed = {"translation" + code for code in ("En", "Ja", "De", "Fr", "Ru")}
+    if len(keys) < 40:
+        return [f"shop-copy.js: only {len(keys)} lines read"]
+    return [f"shop-copy.js: nothing shows {key}" for key in keys if key not in composed and not re.search("['\"]" + key + "['\"]", used)]
+
+
 def handwritten(locale: str) -> list[tuple[str, str, str]]:
     """(file, key, text) of the copy written by hand in one language, before the library names the works."""
     files = [f"locales/{locale}.json", f"design/{locale}.json"] + ["about-site.json", "contexts.json", "poetry-voucher.json", "first-love-public.json"]
@@ -573,6 +651,7 @@ def every_line_of_copy_is_shown() -> list[str]:
     errors = []
     for locale in HTML_LANG:
         sources = [source for path, source in PAGES.items() if (path.relative_to(ROOT).parts[0] == locale if locale != "en" else path.relative_to(ROOT).parts[0] not in HTML_LANG)]
+        sources.append(price_lists().get(locale, ""))  # the shop has every language at one address
         shown = letters(html.unescape(" ".join(re.sub(r"<[^>]+>", "", source) + " ".join(re.findall(r'="([^"]*)"', source)) for source in sources)))
         for name, key, text in handwritten(locale):
             last = key.rsplit(".", 1)[-1]
@@ -627,9 +706,9 @@ def a_thing_has_one_name_on_every_page() -> list[str]:
         row = [copy[locale]["common"]["reading"][key] for locale in order]
         if json.dumps(row, ensure_ascii=False, separators=(",", ":")) not in shop:
             errors.append(f"i18n.js: the shop does not translate the reading option “{row[1]}” as the site does")
-        for name in ("poetry-voucher-shop.html", "poetry-voucher-studio.html"):
-            if f">{row[0]}<" not in (ROOT / "templates" / name).read_text(encoding="utf-8"):
-                errors.append(f"templates/{name}: the reading option “{row[0]}” is worded differently")
+        for name in ("poetry-voucher/shop.html", "templates/poetry-voucher-studio.html"):
+            if f">{row[0]}<" not in (ROOT / name).read_text(encoding="utf-8"):
+                errors.append(f"{name}: the reading option “{row[0]}” is worded differently")
     study = json.loads((CONTENT / "first-love-public.json").read_text(encoding="utf-8"))
     for locale in order:
         if copy[locale]["home"]["writing"]["first_love_meta"] != study[locale]["eyebrow"]:
@@ -656,15 +735,16 @@ def the_study_keeps_its_numbers_in_the_captions() -> list[str]:
     return errors
 
 
-def drafts_cost_the_same_on_both_pages() -> list[str]:
-    errors = []
+def drafts_cost_the_same_everywhere() -> list[str]:
+    """On the home page, on the project page and in the shop's English price list."""
+    errors, listed = [], re.findall(r'data-work="roof-splits-draft-[12]">.*?<span class="rl-p">(.*?)</span>', price_lists().get("en", ""), re.S)
     for locale in LANGS:
         (home, front), (project, notes) = page(locale, ""), page(locale, "poetry-voucher/")
         block = re.search(r'<div class="z-two">.*?</div>', front, re.S)
         asked = re.findall(r"<b>(£[\d.]+)</b>", block.group()) if block else []
         priced = re.findall(r'<p class="pv-price">.*?(£[\d.]+)</p>', notes)
-        if len(asked) != 2 or asked != priced:
-            errors.append(f"{home} asks {asked}, {project} {priced}")
+        if len(asked) != 2 or asked != priced or asked != listed:
+            errors.append(f"{home} asks {asked}, {project} {priced}, the shop {listed}")
     return errors
 
 
@@ -696,7 +776,11 @@ RULES = (
     traditional_copy_writes_a_word_one_way,
     a_thing_has_one_name_on_every_page,
     the_study_keeps_its_numbers_in_the_captions,
-    drafts_cost_the_same_on_both_pages,
+    drafts_cost_the_same_everywhere,
+    every_poem_has_its_line_in_the_price_list,
+    the_shop_stands_under_the_site_header,
+    the_next_99_stays_with_its_word,
+    the_shop_keeps_no_idle_copy,
 )
 
 

@@ -28,7 +28,7 @@ def publication_data(root):
     app = root / "content" / "poetry-voucher-app"
     paths = [app / name for name in (
         "gallery.js", "shop.js", "order-core.js", "h10-print.js", "order-reading.js", "shop-copy.js", "i18n.js",
-        "studio.css", "shop.css", "accessibility.css",
+        "studio.css", "shop.css",
     )]
     paths.append(root / "templates" / "poetry-voucher-shop.html")
     used = "".join((app / name).read_text(encoding="utf-8") for name in ("studio.css", "gallery.js"))
