@@ -172,6 +172,21 @@ try {
     if (whole.length || kb > HOME_FONT_KB(locale)) fail('the home page needs only the small Chinese faces', `/${locale}: ${Math.round(kb)} KB${whole.length ? `, with ${whole.join(' and ')}` : ''}; rebuild the font subsets`);
     await page.context().close();
   }
+  // The navigation is one row before the type arrives as well as after.
+  await Promise.all(LOCALES.map(async locale => {
+    const page = await (await browser.newContext({viewport: {width: 1280, height: 800}, reducedMotion: 'reduce'})).newPage();
+    await page.route(/\.(?:woff2|webp|jpe?g|png)(?:\?|$)|workers\.dev/, route => route.abort());
+    for (const name of ['', 'poetry/feiwu-20261206/', 'writing/first-love/']) {
+      await page.goto(`${BASE}/${locale}${name}`, {waitUntil: 'load'});
+      for (const width of [1280, 1100, 1024, 930, 917, 900]) {
+        await page.setViewportSize({width, height: 800});
+        await twoFrames(page);
+        const rows = await page.evaluate(() => new Set([...document.querySelectorAll('.z-nav > *')].map(item => Math.round(item.getBoundingClientRect().top))).size);
+        if (rows !== 1) fail('the navigation is one row before its type arrives', `/${locale}${name} @ ${width}: ${rows} rows`);
+      }
+    }
+    await page.context().close();
+  }));
   // The shop draws its samples in the small pixel faces, and nothing the reader sees moves while the
   // catalogue and the type are on their way: in German, whose labels are the longest, as in Chinese.
   const visits = [];
@@ -217,4 +232,4 @@ if (failures.size) {
   console.error(`layoutcheck: ok=0 code=3 reason=rules ${failures.size} fail`);
   process.exit(3);
 }
-console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables, the First Love page weight, the home page fonts and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);
+console.log(`layoutcheck: ${measured} page widths without a collapsed column, photograph rows, essay tables, the First Love page weight, the home page fonts, the navigation without them and the shop passed; the navigation has at least ${tightest.spare}px to spare (${tightest.at})`);
