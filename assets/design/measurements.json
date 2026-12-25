@@ -1199,8 +1199,8 @@
       },
       "publication": {
         "schema": 1,
-        "renderer": "pv-render-aa750225a769ea56",
-        "renderer_sha256": "aa750225a769ea565c336675ba11e8e208ac82feb9cdb16b31b01a1697c1900d",
+        "renderer": "pv-render-ce9aaf81675b92e5",
+        "renderer_sha256": "ce9aaf81675b92e58e85fde99dec79dd9f1472eb3e13137eaceadd74b27c7b58",
         "catalogue_sha256": "541aadeba266c7dc56fa4f71fbcd66e533d33bd3dd1413d464c04dc3931c5266",
         "files": {
           "assets/fonts/courier-prime-latin-400.woff2": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f",
@@ -1242,7 +1242,7 @@
           "content/poetry-voucher-app/shop.css": "5924365a440714a940e59d283c3a5e4cfbfc9ba30bf1d79f2e5802d0c466503c",
           "content/poetry-voucher-app/shop.js": "437153428ff1455eb3f25d4da4051d6f6ef0bf7a9db01ce285e864857a38cfed",
           "content/poetry-voucher-app/studio.css": "7983f179e620ae0fdf85af88733d18938d01f9364896af6ff9b61177cbafe7f8",
-          "templates/poetry-voucher-shop.html": "0119705feafadf6ac623cad6f71c8e6b1a13e1dd5a7e42589385640982d5e712"
+          "templates/poetry-voucher-shop.html": "00f44822885e39403fef162eaef9a245032c7b65225e3624c9dbd4ee2ba48045"
         },
         "textSnapshotSha256": "f6e24f6ce9a034b4c44080f5784966afce008f97fafb74f9fa76617b3ab148b8"
       },
@@ -1931,12 +1931,12 @@
     "assets/fonts/shippori-mincho-subset.woff2": "b2a4717f0d158fc0c48a50826c919c4ab70ec66e5945670bdd23d064038173d3",
     "assets/fonts/site-mono-symbols.woff2": "fadbd0f4d13c2c485e8e6024af69843425886bfc2037dceedbcabfe49cc5c391",
     "assets/fonts/site-serif-symbols.woff2": "8ff8272632821b9b4dc8a5ebf270640175b6e05507a58e0abc3706a13db6e1fb",
-    "index.html": "010057956199dfd2dfdfb4c0685d3f58bd6cf0ec1929d3ce386a40dd3d5bd8ca",
-    "zh/index.html": "3c28b055c25b701f99b75a30df35db9aea91d9e4c138496125bb65f1315a8afb",
-    "zh-hans/index.html": "e4fa01634060cde582f281ecbdb9ba8a598640b23a43ddd3ced53438fe3f7be0",
-    "ja/index.html": "f5b05bf7175f5c47bbbcff47516416018710baeb9482c13f88acf89aa497bcd3",
-    "de/index.html": "893d67657c74a48e9bd342146e86193641151f0f1daef50ab2b7ba20b45dd64b",
-    "fr/index.html": "297e39f62981201ba766f6207cd2943b266f947bb98d74a9f30dc0fa150a3589",
-    "ru/index.html": "da4d32f5beebfdb7ed5d2f458b31c6719856407eff6cb5bb4cba011bfa0a8340"
+    "index.html": "5538a872b205aeabb08d75eb797f5a0cebbab935ac107c05d9b1f43c00e1bf81",
+    "zh/index.html": "2962ef0e8a83091dd6f10cd7cc0ef6eac10369a5e5bebb1eaaf1bb955031abbb",
+    "zh-hans/index.html": "1f0bea63cf11dde2953bad513928ff98ae35d2cd2e7ff3158879ce9f11dd2f2a",
+    "ja/index.html": "a243c2217bce385288dc940bc108a6e4a6c12e7b91545934a5ab6d39c7c6fac3",
+    "de/index.html": "99da7f7d6f056f0f904428b23494be5388239139380c0ae6d161f38bc70f71fb",
+    "fr/index.html": "5fa9d8b29c1006c07e62baee5ba9ed39363497702536f4c26c3f0eda7ca90884",
+    "ru/index.html": "25f4d67905effbec3a3b47350cbf0fc7d926a73dbe4334cd1cac590ff6931d76"
   }
 }
