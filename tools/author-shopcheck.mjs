@@ -1,22 +1,21 @@
 #!/usr/bin/env node
 // Author-only publication, accessible exports and historical-order compatibility.
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 import AxeBuilder from '@axe-core/playwright';
 
 const catalogueSize=JSON.parse(await readFile(new URL('../content/poetry-voucher-app/editions.json',import.meta.url),'utf8')).works.length;
 const base=process.env.SHOP_BASE||'http://127.0.0.1:19853';
 const artifacts=process.env.PV_ARTIFACT_DIR||'/tmp/poetry-voucher-author-check';
 await mkdir(artifacts,{recursive:true});
-const server=process.env.SHOP_BASE?null:spawn('python3',['-m','http.server','19853','--bind','127.0.0.1'],{stdio:'ignore'});
+const server=process.env.SHOP_BASE?null:await ownServer(19853);
 let browser;
 const results=[];
 try{
-  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(resolve=>setTimeout(resolve,100));}
   browser=await chromium.launch();
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));

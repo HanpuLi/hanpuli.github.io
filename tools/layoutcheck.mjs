@@ -6,10 +6,10 @@
 //
 // 退出码(两字段约定):0 = 全部规则成立;1 = 意外错误(浏览器或本地服务起不来);3 = 有规则不成立(逐条列在 stderr);4 = 五分钟内没跑完。
 // 失败时 stderr 打一行 layoutcheck: ok=0 code=<n> reason=<标识>。
-import {spawn} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {chromium, webkit} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 
 const PORT = Number(process.env.PORT || (28000 + (process.pid % 10000)));
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -34,12 +34,11 @@ const fail = (rule, message) => failures.set(rule, [...(failures.get(rule) || []
 const twoFrames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 const settled = async page => { await twoFrames(page); await page.evaluate(() => document.fonts.ready); await twoFrames(page); };
 
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], {stdio: 'ignore'});
+const server = await ownServer(PORT);
 let browser, measured = 0, tightest = {spare: Infinity};
 setTimeout(() => { console.error('layoutcheck: ok=0 code=4 reason=timeout'); server.kill('SIGTERM'); process.exit(4); }, 300_000).unref();
 process.on('uncaughtExceptionMonitor', () => console.error('layoutcheck: ok=0 code=1 reason=unexpected'));
 try {
-  for (let i = 0; i < 50; i += 1) { try { if ((await fetch(BASE)).ok) break; } catch { /* starting */ } await sleep(100); }
   browser = await chromium.launch();
 
   // One text column, one navigation row, one heading style.

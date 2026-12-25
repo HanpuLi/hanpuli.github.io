@@ -3,14 +3,12 @@
 // that comes to; its own page adds the same sum up in the open; an option changes the price by what it says.
 import assert from 'node:assert/strict';
 import {chromium,webkit} from '@playwright/test';
-import {spawn} from 'node:child_process';
+import {ownServer} from './own-server.mjs';
 import {readFile} from 'node:fs/promises';
 const base='http://127.0.0.1:19864';
 const works=JSON.parse(await readFile(new URL('../poetry-voucher/editions.json',import.meta.url),'utf8')).works;
 const LANGS=['en','zh-Hant','zh-Hans','ja','de','fr','ru'];
-const server=spawn('python3',['-u','-m','http.server','19864','--bind','127.0.0.1'],{stdio:['ignore','pipe','ignore']});
-// Only this server's own word that it is up will do: one left on the port by an earlier run would answer for another folder.
-await new Promise((up,down)=>{server.stdout.once('data',up);server.once('exit',()=>down(new Error('port 19864 is held by another server')));});
+const server=await ownServer(19864);
 const browser=await chromium.launch();
 
 // How each edition writes a number and a sum of money, worked out here and not taken from the page.

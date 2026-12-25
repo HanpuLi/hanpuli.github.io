@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Browser geometry alone cannot catch a punctuation mark or two words stranded on a line.
-import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 
 const port = 19000 + (process.pid % 10000);
 const base = `http://127.0.0.1:${port}`;
-const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { stdio: 'ignore' });
+const server = await ownServer(port);
 const failures = [];
 let browser;
 
@@ -85,10 +85,6 @@ async function waitForAnchor(page, id) {
 }
 
 try {
-  for (let attempt = 0; attempt < 50; attempt += 1) {
-    try { if ((await fetch(base)).ok) break; } catch { /* server starting */ }
-    await sleep(100);
-  }
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
 

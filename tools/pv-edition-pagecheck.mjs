@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 // Public product routes must be full documents, not dialogs over the catalogue.
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 import AxeBuilder from '@axe-core/playwright';
 import {withFlat} from './flat-face.mjs';
 
 const port=19893,base=`http://127.0.0.1:${port}`;
-const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
+const server=await ownServer(port);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-for(let i=0;i<70;i++){try{if((await fetch(base)).ok)break;}catch{}await sleep(120);}
 const browser=await chromium.launch();
 const errors=[];
 try{

@@ -2,9 +2,9 @@
 // Optical-size and tariff regression, no printing or private API calls.
 import assert from 'node:assert/strict';
 import {installStudioFixture} from './studio-test-fixture.mjs';
-import {spawn} from 'node:child_process';
 import {writeFile} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 const BASIC_SPECIMEN=Object.freeze({
   workId:'jia-yi-b3-text',
   created:'2026-09-22T12:00:00Z',
@@ -16,10 +16,9 @@ const BASIC_SPECIMEN=Object.freeze({
   method:'cash'
 });
 const port=19847,base=`http://127.0.0.1:${port}`;
-const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{stdio:'ignore'});
+const server=await ownServer(port);
 let browser;
 try{
-  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   browser=process.env.PLAYWRIGHT_CDP_URL?await chromium.connectOverCDP(process.env.PLAYWRIGHT_CDP_URL):await chromium.launch();
   const context=browser.contexts()[0]||await browser.newContext();const page=await context.newPage();
   await installStudioFixture(page,base);

@@ -3,11 +3,11 @@
 // This is an authoring helper only; it does not print or contact a private device.
 import assert from 'node:assert/strict';
 import {installStudioFixture} from './studio-test-fixture.mjs';
-import {spawn} from 'node:child_process';
 import {writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const EDITORIAL_SPECIMEN=Object.freeze({
@@ -25,12 +25,11 @@ const EDITORIAL_SPECIMEN=Object.freeze({
   webpQuality:.94
 });
 const port=19849,base=`http://127.0.0.1:${port}`;
-const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:ROOT,stdio:'ignore'});
+const server=await ownServer(port,ROOT);
 let browser;
 const decode=data=>Buffer.from(data.slice(data.indexOf(',')+1),'base64');
 
 try{
-  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   browser=process.env.PLAYWRIGHT_CDP_URL?await chromium.connectOverCDP(process.env.PLAYWRIGHT_CDP_URL):await chromium.launch();
   const context=browser.contexts()[0]||await browser.newContext();
   const page=await context.newPage();

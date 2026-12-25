@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Exercise the public order page inside a paired-origin frame without a printer.
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import {chromium} from '@playwright/test';
+import {ownServer} from './own-server.mjs';
 
 const shopOrigin='http://127.0.0.1:19854';
 const terminalOrigin='http://127.0.0.1:18859';
-const server=spawn('python3',['-m','http.server','19854','--bind','127.0.0.1'],{stdio:'ignore'});
+const server=await ownServer(19854);
 const parent=createServer((request,response)=>{
   response.setHeader('Content-Type','text/html');
   response.end(`
@@ -24,10 +24,6 @@ const parent=createServer((request,response)=>{
 let browser;
 try{
   await new Promise((resolve,reject)=>parent.once('error',reject).listen(18859,'127.0.0.1',resolve));
-  for(let i=0;i<50;i++){
-    try{if((await fetch(shopOrigin)).ok)break;}catch{}
-    await new Promise(resolve=>setTimeout(resolve,100));
-  }
   browser=await chromium.launch();
   const page=await browser.newPage();
   const errors=[];
