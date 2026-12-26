@@ -60,9 +60,10 @@ try{
     assert(!(await page.locator('#jia-10').textContent()).includes('集外'));redirects++;
     for(const [route,version] of Object.entries(library.legacy.moved)){
       await page.goto(base+prefix+'poetry/'+route+'/');
-      const fragment=library.versions.find(v=>v.id===version).fragment;
-      await page.waitForURL(base+prefix+'poetry/jia-yi/#'+fragment);
-      assert.equal(await page.locator('#'+fragment).getAttribute('data-poetry-text'),version);redirects++;
+      const {fragment,work:wid}=library.versions.find(v=>v.id===version),work=library.works.find(w=>w.id===wid);
+      const home=library.collections.find(c=>c.members.includes(wid))||work;
+      await page.waitForURL(base+prefix+'poetry/'+home.route+'/'+(fragment?'#'+fragment:''));
+      assert.equal(await page.locator('#'+(fragment||work.id)).getAttribute('data-poetry-text'),version);redirects++;
     }
     await page.goto(base+prefix+'shi.html#summer-archive-link-title');
     await page.waitForURL(base+prefix+'poetry/summer-2017/');redirects++;

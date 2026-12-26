@@ -86,8 +86,9 @@ class Library:
                     raise ValueError('Invalid related work: ' + related)
             # A work may carry its own overall title and preface above several
             # texts (each text then keeps only its tune name). Both are full
-            # seven-language records; a preface needs an overall title.
-            for key in ('title', 'preface'):
+            # seven-language records; a preface needs an overall title. A note is
+            # the author's own word for what the text is, set below it as an open note.
+            for key in ('title', 'preface', 'note'):
                 if key in work and (not isinstance(work[key], dict) or set(work[key]) != set(LANGS)
                                     or any(not isinstance(v, str) or not v.strip() or '\n' in v
                                            for v in work[key].values())):

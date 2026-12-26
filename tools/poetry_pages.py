@@ -440,6 +440,10 @@ class Pages:
                                 '<summary>訓点校注（編集）</summary>'
                                 f'<div class="poem-version kundoku"><ul class="kundoku-notes">{body}</ul>'
                                 '</div></details>')
+        if 'note' in work and tid == version['parts'][-1]:
+            # Set as the annotations are, but it does not fold: what the text is, in the author's word.
+            rows.append(f'<div class="poetry-reading-aids poetry-open-note"><p>{esc(ui["note"])}</p>'
+                        f'<div class="poetry-annotations"><p>{esc(work["note"][locale])}</p></div></div>')
         # A whole-version paper edition is linked once, after its last part.
         offer_id = tid if tid in lib.offers else (
             version['id'] if version['id'] in lib.offers and tid == version['parts'][-1] else None)

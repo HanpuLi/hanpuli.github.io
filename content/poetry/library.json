@@ -798,22 +798,31 @@
       "related": []
     },
     {
-      "id": "sorry-2022",
+      "id": "sorry-2020",
       "kind": "poem",
       "form": "modern-poem",
       "composed": {
-        "start": "2022-11-12",
-        "end": "2022-11-12",
+        "start": "2020-10-22",
+        "end": "2020-10-22",
         "basis": "work-date"
       },
-      "route": "sorry-2022",
+      "route": "sorry-2020",
       "fragment": "",
       "voice": null,
       "authorial_label": null,
       "versions": [
-        "sorry-2022-text"
+        "sorry-2020-text"
       ],
-      "related": []
+      "related": [],
+      "note": {
+        "en": "Last words",
+        "zh": "遺書",
+        "zh-hans": "遗书",
+        "ja": "遺書",
+        "de": "Letzte Worte",
+        "fr": "Derniers mots",
+        "ru": "Последние слова"
+      }
     },
     {
       "id": "a-little-further-2023",
@@ -1728,9 +1737,9 @@
       "fragment": ""
     },
     {
-      "id": "sorry-2022-text",
-      "work": "sorry-2022",
-      "date": "2022-11-12",
+      "id": "sorry-2020-text",
+      "work": "sorry-2020",
+      "date": "2020-10-22",
       "kind": "text",
       "label": {
         "en": "",
@@ -1742,7 +1751,7 @@
         "ru": ""
       },
       "parts": [
-        "sorry-2022-text"
+        "sorry-2020-text"
       ],
       "fragment": ""
     },
@@ -3297,10 +3306,10 @@
       }
     },
     {
-      "id": "sorry-2022-text",
-      "version": "sorry-2022-text",
+      "id": "sorry-2020-text",
+      "version": "sorry-2020-text",
       "part": null,
-      "source_date": "二〇二二年十一月十二日作",
+      "source_date": "二〇二〇年十月二十二日作",
       "editions": {
         "zh": {
           "title": "抱歉",
@@ -4091,7 +4100,8 @@
       "w12"
     ],
     "moved": {
-      "linjiangxian-chongzuo": "linjiangxian-chongzuo-revised-202611"
+      "linjiangxian-chongzuo": "linjiangxian-chongzuo-revised-202611",
+      "sorry-2022": "sorry-2020-text"
     }
   },
   "summer_metadata": {
