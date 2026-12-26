@@ -6,7 +6,7 @@ The poetry site is organised around works, not around the first collection that 
 
 `content/poetry/library.json` contains:
 
-- **works**: stable semantic identities, literary form, first-date precision, narrator where applicable, related works and their versions; an optional `note` is the author’s own word for what a text is, set below the poem as the one note that does not fold;
+- **works**: stable semantic identities, literary form, first-date precision, narrator where applicable, related works and their versions; an optional `form_label` is the author’s own word for what a text is, shown in place of the form on its page, in the catalogue and in the chronology (the work stays on the shelf of its `form`);
 - **collections**: an explicit ordered membership list, independent of the members’ narrator and form;
 - **versions**: one work’s authored text versions, with their own dates and ordered parts;
 - **texts**: one complete text or version-part, with the Chinese original and the translations belonging to that version;

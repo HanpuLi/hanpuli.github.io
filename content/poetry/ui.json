@@ -39,8 +39,7 @@
     "layout_simple": "Single-column reading uses horizontal text.",
     "layout_rhymes": "Mark rhymes",
     "index_description": "Poems in classical and modern forms, listed by work: sequences, single poems and their drafts, in Chinese and in translation.",
-    "chronology_description": "All the poems in the order in which they were first written, in Chinese and in translation.",
-    "note": "Note"
+    "chronology_description": "All the poems in the order in which they were first written, in Chinese and in translation."
   },
   "zh": {
     "heading": "詩歌",
@@ -82,8 +81,7 @@
     "layout_simple": "單欄閲讀使用橫排。",
     "layout_rhymes": "標韻",
     "index_description": "按作品排列的詩歌總目：舊體與現代詩，組詩、單篇與各稿。",
-    "chronology_description": "全部詩歌，按初作時間先後排列。",
-    "note": "箋注"
+    "chronology_description": "全部詩歌，按初作時間先後排列。"
   },
   "zh-hans": {
     "heading": "诗歌",
@@ -125,8 +123,7 @@
     "layout_simple": "单栏阅读使用横排。",
     "layout_rhymes": "标韵",
     "index_description": "按作品排列的诗歌总目：旧体与现代诗，组诗、单篇与各稿。",
-    "chronology_description": "全部诗歌，按初作时间先后排列。",
-    "note": "笺注"
+    "chronology_description": "全部诗歌，按初作时间先后排列。"
   },
   "ja": {
     "heading": "詩歌",
@@ -168,8 +165,7 @@
     "layout_simple": "単一列の表示では横書きになります。",
     "layout_rhymes": "韻字に印",
     "index_description": "作品ごとの詩歌一覧。古典詩詞と現代詩、連作と単篇、それぞれの稿を原文と翻訳で。",
-    "chronology_description": "全詩歌を初作の時期順に並べた一覧。原文と翻訳で。",
-    "note": "注"
+    "chronology_description": "全詩歌を初作の時期順に並べた一覧。原文と翻訳で。"
   },
   "de": {
     "heading": "Lyrik",
@@ -211,8 +207,7 @@
     "layout_simple": "Die einspaltige Ansicht verwendet horizontalen Text.",
     "layout_rhymes": "Reime markieren",
     "index_description": "Gedichte in klassischen und modernen Formen, nach Werken geordnet: Zyklen, Einzelgedichte und ihre Fassungen, auf Chinesisch und in Übersetzung.",
-    "chronology_description": "Alle Gedichte in der Reihenfolge ihrer Entstehung, auf Chinesisch und in Übersetzung.",
-    "note": "Anmerkung"
+    "chronology_description": "Alle Gedichte in der Reihenfolge ihrer Entstehung, auf Chinesisch und in Übersetzung."
   },
   "fr": {
     "heading": "Poésie",
@@ -254,8 +249,7 @@
     "layout_simple": "La lecture en une colonne utilise le texte horizontal.",
     "layout_rhymes": "Marquer les rimes",
     "index_description": "Poèmes de formes classiques et modernes, classés par œuvre : cycles, poèmes individuels et leurs versions, en chinois et en traduction.",
-    "chronology_description": "Tous les poèmes dans l’ordre de leur première rédaction, en chinois et en traduction.",
-    "note": "Note"
+    "chronology_description": "Tous les poèmes dans l’ordre de leur première rédaction, en chinois et en traduction."
   },
   "ru": {
     "heading": "Поэзия",
@@ -297,7 +291,6 @@
     "layout_simple": "В одноколоночном режиме текст расположен горизонтально.",
     "layout_rhymes": "Отметить рифмы",
     "index_description": "Стихи в классических и современных формах, по произведениям: циклы, отдельные стихи и их редакции, на китайском и в переводе.",
-    "chronology_description": "Все стихи в порядке их создания, на китайском и в переводе.",
-    "note": "Примечание"
+    "chronology_description": "Все стихи в порядке их создания, на китайском и в переводе."
   }
 }

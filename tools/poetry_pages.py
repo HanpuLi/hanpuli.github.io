@@ -267,12 +267,16 @@ class Pages:
         tag = self.base.LANG_BY_ID[locale]['html_lang'] if self.lib.edition(tid,locale) else 'zh-Hant-HK'
         return f'<p class="poetry-excerpt" lang="{tag}">{esc(text)}</p>'
 
+    def form_label(self, work: dict[str, Any], locale: str) -> str:
+        """The author's own word for what a text is, where given, stands in place of its form."""
+        return work['form_label'][locale] if 'form_label' in work else self.ui[locale][work['form']]
+
     def work_entry(self, work: dict[str, Any], locale: str) -> str:
         ui, wid = self.ui[locale], work['id']
         versions = len(work['versions'])
         # Roof keeps its two-part, two-draft label wherever it is listed.
         badge = (esc(ui['parts_versions']) if wid=='roof-splits' else
-                 esc(ui[work['form']]) + (' · '+str(versions)+' '+esc(ui['versions']) if versions>1 else ''))
+                 esc(self.form_label(work,locale)) + (' · '+str(versions)+' '+esc(ui['versions']) if versions>1 else ''))
         return (f'<li class="poetry-catalogue-entry"><div class="poetry-entry-meta">{self.dated(work["composed"],locale)}<span>{badge}</span></div>'
                 f'<h3><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h3>'
                 + self.excerpt(wid,locale) + '</li>')
@@ -302,7 +306,7 @@ class Pages:
     def chronology(self, locale: str, copy: dict[str, Any]) -> str:
         ui = self.ui[locale]
         entries = [(c['dates']['start'],c['dates'],c['title'][locale],self.lib.path(c['route'],locale), ui['count'].replace('{n}',str(len(c['members'])))) for c in self.lib.collections.values()]
-        entries += [(w['composed']['start'],w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),ui['parts_versions'] if w['id']=='roof-splits' else ui[w['form']]) for w in self.lib.standalone()]
+        entries += [(w['composed']['start'],w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),ui['parts_versions'] if w['id']=='roof-splits' else self.form_label(w,locale)) for w in self.lib.standalone()]
         rows = ['<ol class="poetry-timeline">']
         for _,dates,title,url,label in sorted(entries,key=lambda x:(x[0],x[2])):
             rows.append('<li><div class="poetry-entry-meta">'+self.dated(dates,locale)+f'<span>{esc(label)}</span></div><h2><a href="{url}">{esc(title)}</a></h2></li>')
@@ -440,10 +444,6 @@ class Pages:
                                 '<summary>訓点校注（編集）</summary>'
                                 f'<div class="poem-version kundoku"><ul class="kundoku-notes">{body}</ul>'
                                 '</div></details>')
-        if 'note' in work and tid == version['parts'][-1]:
-            # Set as the annotations are, but it does not fold: what the text is, in the author's word.
-            rows.append(f'<div class="poetry-reading-aids poetry-open-note"><p>{esc(ui["note"])}</p>'
-                        f'<div class="poetry-annotations"><p>{esc(work["note"][locale])}</p></div></div>')
         # A whole-version paper edition is linked once, after its last part.
         offer_id = tid if tid in lib.offers else (
             version['id'] if version['id'] in lib.offers and tid == version['parts'][-1] else None)
@@ -499,8 +499,8 @@ class Pages:
         return ''.join(rows)
 
     def work_page(self, wid: str, locale: str, copy: dict[str, Any], title: str) -> str:
-        work, ui = self.lib.works[wid],self.ui[locale]
-        intro = self.work_preface(wid, locale) + '<p>'+esc(ui[work['form']])+'</p>'
+        work = self.lib.works[wid]
+        intro = self.work_preface(wid, locale) + '<p>'+esc(self.form_label(work,locale))+'</p>'
         # A work's own overall title is not a repeat of the poem's title, so it stays visible.
         page_class = 'poetry-reader poetry-single' + (' poetry-titled' if 'title' in work else '')
         return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),title=title,work=wid,description=self.opening(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
