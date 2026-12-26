@@ -5,7 +5,7 @@
   <id>https://hanpuli.github.io/</id>
   <link rel="alternate" type="text/html" href="https://hanpuli.github.io/"/>
   <link rel="self" type="application/atom+xml" href="https://hanpuli.github.io/feed.xml"/>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>Hanpu Li</name><uri>https://hanpuli.github.io/</uri></author>
   <entry>
     <title>To the tune of Yeyougong · Riding past a certain place</title>
@@ -205,21 +205,21 @@
     <summary>perhaps, each has seen smoke beneath the lighthouse, snow inside the whirlpool</summary>
   </entry>
   <entry>
-    <title>Sorry</title>
-    <id>https://hanpuli.github.io/poetry/sorry-2022/</id>
-    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/sorry-2022/"/>
-    <published>2022-11-12T00:00:00Z</published>
-    <updated>2026-12-19T00:00:00Z</updated>
-    <category term="poem"/>
-    <summary>Once Cold Dew has passed it is deep autumn</summary>
-  </entry>
-  <entry>
     <title>To the tune of Manjianghong · 2022</title>
     <id>https://hanpuli.github.io/poetry/manjianghong-2022/</id>
     <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/manjianghong-2022/"/>
     <updated>2026-12-25T00:00:00Z</updated>
     <category term="poem"/>
     <summary>The old split barely sewn, spring wind again presses a guest to stay.</summary>
+  </entry>
+  <entry>
+    <title>Sorry</title>
+    <id>https://hanpuli.github.io/poetry/sorry-2020/</id>
+    <link rel="alternate" type="text/html" href="https://hanpuli.github.io/poetry/sorry-2020/"/>
+    <published>2020-10-22T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="poem"/>
+    <summary>Once Cold Dew has passed it is deep autumn</summary>
   </entry>
   <entry>
     <title>To the tune of Mantingfang · Thinking of Chutan from afar</title>

@@ -178,7 +178,7 @@ def main() -> None:
                or f'href="{target}"' not in document:
                 errors.append('Moved reading address lost its bridge: '+str(moved.relative_to(ROOT)))
             page=(ROOT/target.partition('#')[0].strip('/')/'index.html').read_text(encoding='utf-8')
-            if f'id="{target.partition("#")[2]}" data-poetry-text="{library.versions[vid]["parts"][0]}"' not in page:
+            if f'id="{target.partition("#")[2] or library.versions[vid]["work"]}" data-poetry-text="{library.versions[vid]["parts"][0]}"' not in page:
                 errors.append('Moved reading address points nowhere: '+target)
         # A work with its own overall title (2026-12-06, 飛烏): the title is the
         # page heading, the preface stands under it in every language (with its
