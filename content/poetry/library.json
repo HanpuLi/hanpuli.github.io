@@ -847,8 +847,8 @@
       "kind": "poem",
       "form": "modern-poem",
       "composed": {
-        "start": "2026-12-19",
-        "end": "2026-12-19",
+        "start": "2026-12-29",
+        "end": "2026-12-29",
         "basis": "work-date"
       },
       "route": "turning-damp-2026",
@@ -892,7 +892,26 @@
       "voice": null,
       "authorial_label": null,
       "versions": [
-        "chaitoufeng-20261225-text"
+        "chaitoufeng-20261225-text",
+        "caisangzi-20261229-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "dingfengbo-20261229",
+      "kind": "poem",
+      "form": "ci",
+      "composed": {
+        "start": "2026-12-29",
+        "end": "2026-12-29",
+        "basis": "work-date"
+      },
+      "route": "dingfengbo-20261229",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "dingfengbo-20261229-text"
       ],
       "related": []
     }
@@ -1777,7 +1796,7 @@
     {
       "id": "turning-damp-2026-text",
       "work": "turning-damp-2026",
-      "date": "2026-12-19",
+      "date": "2026-12-29",
       "kind": "text",
       "label": {
         "en": "",
@@ -1828,6 +1847,44 @@
       },
       "parts": [
         "chaitoufeng-20261225-text"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "caisangzi-20261229-text",
+      "work": "chaitoufeng-20261225",
+      "date": "2026-12-29",
+      "kind": "draft",
+      "label": {
+        "en": "Another version",
+        "zh": "又稿",
+        "zh-hans": "又稿",
+        "ja": "別稿",
+        "de": "Andere Fassung",
+        "fr": "Autre version",
+        "ru": "Другой вариант"
+      },
+      "parts": [
+        "caisangzi-20261229-text"
+      ],
+      "fragment": "caisangzi"
+    },
+    {
+      "id": "dingfengbo-20261229-text",
+      "work": "dingfengbo-20261229",
+      "date": "2026-12-29",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "dingfengbo-20261229-text"
       ],
       "fragment": ""
     }
@@ -3373,31 +3430,31 @@
       "id": "turning-damp-2026-text",
       "version": "turning-damp-2026-text",
       "part": null,
-      "source_date": "二〇二六年十二月十九日作",
+      "source_date": "二〇二六年十二月二十九日作",
       "editions": {
         "zh": {
           "title": "回潮",
-          "body": "冬至之後，夜一天長過一天\n火是有的，隔着玻璃。\n這邊的草深一些，深到住得下人\n\n一抹鹽 泡開 泡回原來的海 外面的燈 一盞一盞浮上去 愈沉愈温 樹的另一半在這裏 悶着頭喝\n\n在海裏，沉醉、沉醉。\n\n活着要每晚驗一遍算\n餘數是鹹的\n\n從前的燈是會哭的，\n一夜一夜，紅淚垂到天明。\n如今滿城的燈都不流淚了\n亮得很乾\n\n她身上也停過幾盞 累年不滅 非鹹不明 明不及面 把臉又遞上去 再鹹一點 再鹹 鹹到天明 鹹到上面\n\n有一盞回潮"
+          "body": "冬至之後，夜一天長過一天\n有時 她懶怠着 伏在桌沿\n給一枝素梅 一日染一瓣\n胭脂見了底 頭一個九 還沒有數完\n窗關着 潮濕仍一枝一枝 遞進來\n\n她需要對一些過於深刻的抱歉\n表示理解\n關於消失 不再議了 關於被愛 仍在查證\n從詩經裏來的那陣風 在米缸裏住不慣 入夏以後 跟着一壟稻子走了\n寺仍破着 她進去避過一場沒有下的雨 雪化了 長別的事 擱在那裏 沒有人再提\n\n巷子末端 水已經漫到門檻 她在門檻上坐着 一坐幾個冬天\n\n在海裏，沉醉、沉醉。\n\n寫信的那一位也在 沒有老 也沒有認出她來\n\n遲復為歉 歉字寫得很慢 一筆等着一筆\n海上無所有 聊寄一抹鹽 准其回潮\n又及 梨花白過了六回。"
         },
         "en": {
           "title": "Turning Damp",
-          "body": "After the winter solstice, each night longer than the last\nthere is fire, behind the glass.\nThe grass on this side is a little deeper, deep enough for a person to live in\n\nA streak of salt, soaking open, soaking back into its original sea, the lamps outside floating up one by one, the deeper, the warmer, the tree’s other half is here, head down, drinking\n\nIn the sea, drunk deep, drunk deep.\n\nBeing alive has to be checked each night, the sum gone over once\nthe remainder is salty\n\nThe lamps of before would cry,\nnight after night, red tears hanging down till daylight.\nNow the lamps of the whole city shed no tears\nshining very dry\n\nOn her body too a few have perched, unquenched for years, no light unless salty, light short of the face, the face handed up again, a little saltier, saltier, salty till daylight, salty all the way up\n\nThere is one turning damp"
+          "body": "After the winter solstice, each night longer than the last\nSometimes, she, listless, slumps at the table’s edge\ncolouring a branch of plain plum, a petal a day\nThe rouge is down to the bottom, the first nine, not yet counted through\nThe window is shut, the damp is still handed in, branch by branch\n\nShe needs, for some apologies overly deep,\nto show understanding\nAs regards vanishing, no further discussion, as regards being loved, still under verification\nThe wind that came out of the Book of Songs, never at home in the rice jar, after summer set in, followed a row of rice away\nThe temple is still ruined, she once went in to shelter from a rain that did not fall, the snow has melted, the matter of the long parting, left lying there, no one brings it up any more\n\nAt the tail end of the lane, the water has already risen to the threshold, she is sitting on the threshold, several winters at one sitting\n\nIn the sea, drunk deep, drunk deep.\n\nThe one who wrote the letter is there too, has not grown old, has not recognised her either\n\nWith apologies for the late reply, the word apologies written very slowly, one stroke waiting for the next\nOn the sea there is nothing, for now a streak of salt enclosed, permission granted for its turning damp\nP.S. The pear blossom has whitened six times."
         },
         "ja": {
           "title": "潮気が戻る",
-          "body": "冬至を過ぎて、夜が一日ごとに長くなる\n火はある、ガラスの向こうに。\nこちらの草のほうが少し深い、人が住めるほど深い\n\nひと刷けの塩　ほどけて　ほどけてもとの海へ戻る　外の灯が　ひとつひとつ浮かび上がっていく　沈むほどに温かい　木のもう半分はここにあって　うつむいて黙々と飲む\n\n海の中で、酔いしれ、酔いしれ。\n\n生きていることは毎晩いちど検算がいる\n余りは塩からい\n\n昔の灯は泣くものだった、\nひと夜ひと夜、赤い涙が夜明けまで垂れた。\n今では町じゅうの灯がもう涙を流さない\nひどく乾いて明るい\n\n彼女の身にもいくつか留まったことがある　累年消えず　塩からくなければ明るまず　明るさは顔まで届かず　また顔を差し出す　もう少し塩からく　もっと塩からく　夜明けまで塩からく　上まで塩からく\n\nひとつ、潮気が戻る"
+          "body": "冬至を過ぎて、夜が一日ごとに長くなる\nときおり　彼女はけだるいまま　机の縁に伏して\n色のない梅のひと枝を　一日ひとひらずつ染める\n臙脂は底が見えた　ひとつめの九は　まだ数え終わっていない\n窓は閉まっている　湿り気はなおもひと枝ひと枝　手渡しで入ってくる\n\n彼女はいくつかの深すぎる詫びに対して\n理解を示さなければならない\n消えることについては　再議せず　愛されることについては　なお確認中\n詩経から来たあの風は　米甕の中に住み慣れず　夏に入ってから　ひと畝の稲に付いて出て行った\n寺はなお破れている　彼女は降らなかったひと雨を避けに入ったことがある　雪は解けた　長い別れのことは　そこに置かれたまま　もう誰も口にしない\n\n小路の末端　水はもう敷居まで満ちてきた　彼女は敷居の上に座っている　座ったきり幾冬\n\n海の中で、酔いしれ、酔いしれ。\n\n手紙を書いたあの方もいる　老いていない　彼女だと気づいてもいない\n\nご返事の遅れをお詫びします　詫の字はひどくゆっくり書かれ　一画が一画を待っている\n海上には何もなし　ひとまずひと刷けの塩を送る　これに潮気が戻ることを許可する\n追伸　梨の花が六回白く過ぎた。"
         },
         "de": {
           "title": "Rückfeuchte",
-          "body": "Nach der Wintersonnenwende, die Nacht jeden Tag ein Stück länger\nFeuer gibt es, hinter dem Glas.\nDas Gras auf dieser Seite ist etwas tiefer, so tief, dass ein Mensch darin wohnen kann\n\nEin Strich Salz, löst sich, löst sich zurück ins ursprüngliche Meer, die Lampen draußen treiben eine nach der anderen nach oben, je tiefer, desto wärmer, die andere Hälfte des Baums ist hier, trinkt mit gesenktem Kopf vor sich hin\n\nIm Meer, trunken, trunken.\n\nDas Lebendigsein will jede Nacht einmal nachgerechnet sein\nder Rest ist salzig\n\nDie Lampen von früher konnten weinen,\nNacht um Nacht hingen rote Tränen herab bis zum Hellwerden.\nHeute vergießen die Lampen der ganzen Stadt keine Tränen mehr\nsie leuchten sehr trocken\n\nAuch auf ihr haben sich ein paar niedergelassen, seit Jahren nicht erloschen, nicht salzig, nicht hell, hell nicht bis ans Gesicht, das Gesicht wieder hinaufgereicht, noch ein wenig salziger, noch salziger, salzig bis zum Hellwerden, salzig bis hinauf\n\nEine zieht wieder Feuchtigkeit"
+          "body": "Nach der Wintersonnenwende, die Nacht jeden Tag ein Stück länger\nManchmal ist sie träge, auf den Tischrand gesunken\nfärbt einen Zweig farbloser Pflaumenblüten, jeden Tag ein Blütenblatt\nIm Rouge zeigt sich der Boden, die erste Neun, noch nicht zu Ende gezählt\nDas Fenster ist zu, die Feuchtigkeit wird noch immer, Zweig um Zweig, hereingereicht\n\nFür manches zu tief reichende Bitten um Verzeihung muss sie\nVerstehen zeigen\nIn Sachen Verschwinden, nicht mehr in Beratung, in Sachen Geliebtwerden, noch in Prüfung\nDer Wind, der aus dem Buch der Lieder herkam, hat sich im Reiskrug nicht eingelebt, seit Sommeranfang, mit einer Reihe Reis fort\nDer Tempel ist noch immer verfallen, sie hat sich darin einmal vor einem Regen untergestellt, der nicht fiel, der Schnee ist geschmolzen, die Sache mit dem langen Abschied, die liegt da, niemand spricht mehr davon\n\nAm Ende der Gasse, das Wasser ist schon bis an die Schwelle gestiegen, sie sitzt auf der Schwelle, sitzt ein paar Winter lang\n\nIm Meer, trunken, trunken.\n\nWer den Brief schrieb, ist auch da, nicht gealtert, hat sie auch nicht erkannt\n\nMit der Bitte um Verzeihung für die späte Antwort, das Wort Verzeihung sehr langsam geschrieben, ein Strich wartet auf den nächsten\nAuf dem Meer gibt es nichts, anbei einstweilen ein Strich Salz, Rückfeuchte genehmigt\nNachschrift, die Birnblüten sind sechsmal weiß gewesen."
         },
         "fr": {
           "title": "Retour de l’humide",
-          "body": "Après le solstice d’hiver, la nuit s’allonge de jour en jour\ndu feu, il y en a, derrière la vitre.\nL’herbe de ce côté est un peu plus profonde, assez profonde pour y loger quelqu’un\n\nUne traînée de sel, infuser, infuser jusqu’à redevenir la mer d’origine, les lampes du dehors remontent une à une, plus bas, plus tiède, l’autre moitié de l’arbre est ici, à boire sans lever la tête\n\nDans la mer, ivre, ivre.\n\nÊtre en vie, chaque nuit il faut en refaire une fois le calcul\nle reste est salé\n\nLes lampes d’autrefois savaient pleurer,\nnuit après nuit, des larmes rouges pendaient jusqu’à l’aube.\nAujourd’hui les lampes de toute la ville ne versent plus de larmes\nelles brillent très sec\n\nSur elle aussi quelques-unes se sont posées, des années sans s’éteindre, nulle clarté sinon salée, clarté qui n’atteint pas le visage, tendre de nouveau le visage vers le haut, un peu plus salé, plus salé, salé jusqu’à l’aube, salé jusqu’en haut\n\nIl y en a une où l’humide revient"
+          "body": "Après le solstice d’hiver, la nuit s’allonge de jour en jour\nparfois elle, indolente, penchée au bord de la table\nsur un rameau de prunier sans couleur, teint un pétale par jour\nle rouge est usé jusqu’au fond, le premier neuf, pas encore fini de compter\nla fenêtre est fermée, l’humidité entre toujours, rameau par rameau, de main en main\n\nElle a besoin, pour certains pardons trop profonds,\nde dire sa compréhension\nquant à disparaître, il n’en est plus délibéré, quant à être aimé, toujours en cours de vérification\nle vent venu du Classique des vers, jamais habitué à la jarre à riz, l’été commencé, s’en est allé avec un sillon de riz\nle temple est toujours ruiné, elle y est entrée s’abriter d’une pluie qui n’est pas tombée, la neige a fondu, l’affaire du long adieu, laissée là, plus personne n’en parle\n\nÀ l’extrémité de la ruelle, les eaux ont déjà gagné le seuil, elle est assise sur le seuil, assise quelques hivers\n\nDans la mer, ivre, ivre.\n\nLa personne qui a écrit la lettre est là aussi, n’a pas vieilli, n’a pas vu non plus que c’était elle\n\nPardon de répondre si tard, le mot pardon s’écrit très lentement, un trait attend l’autre\nen mer il n’y a rien, pour tout envoi une traînée de sel, le retour de l’humide lui est accordé\npost-scriptum, les fleurs de poirier ont blanchi six fois."
         },
         "ru": {
           "title": "Прилив сырости",
-          "body": "После зимнего солнцестояния ночь с каждым днём длиннее\nогонь есть, за стеклом.\nТрава с этой стороны чуть глубже, так глубоко, что в ней может жить человек\n\nМазок соли, размокнуть, размокнуть обратно в прежнее море, лампы снаружи всплывают одна за другой, чем глубже, тем теплее, другая половина дерева здесь, пьёт, не поднимая головы\n\nВ море, хмелея, хмелея.\n\nЖизнь надо каждую ночь разок перепроверить счётом\nостаток солёный\n\nРаньше лампы умели плакать,\nночь за ночью, красные слёзы стекали до рассвета.\nТеперь лампы по всему городу больше не льют слёз\nсветят очень сухо\n\nНа неё тоже садились несколько, годами не гаснут, не солоны, так не светят, свет не достаёт до лица, снова подать лицо наверх, ещё немного солонее, ещё солонее, солоно до рассвета, солоно доверху\n\nУ одной прилив сырости"
+          "body": "После зимнего солнцестояния ночь с каждым днём длиннее\nПорой, она ленится, припав к краю стола\nкрасит ветку некрашеной сливы, по лепестку в день\nВ румянах показалось дно, первая девятка, ещё не досчитана\nОкно закрыто, сырость всё ещё подают внутрь, ветку за веткой\n\nОна должна к кое-каким слишком глубоким просьбам о прощении\nпроявить понимание\nКасательно исчезновения, обсуждению больше не подлежит, касательно того, чтобы быть любимой, всё ещё на проверке\nТот ветер, что пришёл из «Шицзина», в рисовом чане не прижился, с наступлением лета ушёл следом за рядком риса\nХрам всё ещё разрушен, она заходила переждать невыпавший дождь, снег растаял, долгая разлука, так там и лежит, никто больше об этом не заговаривает\n\nНа краю переулка, вода уже разлилась до порога, на пороге сидит она, как села, так несколько зим\n\nВ море, хмелея, хмелея.\n\nТот человек, что писал письмо, тоже здесь, не постарел, и её не узнал\n\nЗа поздний ответ прошу прощения, слово «прощения» пишется очень медленно, черта ждёт черту\nНа море ничего нет, посылаю хоть мазок соли, прилив сырости дозволить\nP. S. Цветы груши белели шесть раз."
         }
       }
     },
@@ -3462,6 +3519,70 @@
         "ru": {
           "title": "На мелодию Chaitoufeng · В эту ночь",
           "body": "Голос льнёт к одеялу, в подушке — сокровенное;\nчерез горы звучит нараспев, пока кто-то не уснёт первым.\nБыстра последняя ночная стража; слушать — не наслушаться.\nЧуть движется помада на губах; на краю сна — всё ещё наказ.\nЧитай, читай, читай.\n\nТеперь уже явь, пусто, словно вымыто;\nищу опять — нахожу лишь клятву забыть меня.\nСнова закрываю глаза, с этого места продолжаю.\nПохлопываю по одеялу, отбивая такт; подражая тебе, читаю вполголоса.\nЧитай, читай, читай."
+        }
+      }
+    },
+    {
+      "id": "caisangzi-20261229-text",
+      "version": "caisangzi-20261229-text",
+      "part": null,
+      "source_date": "二〇二六年十二月二十九日作（又稿）",
+      "editions": {
+        "zh": {
+          "title": "《采桑子 · 後四日》",
+          "body": "劍門細雨聽卿讀，為我低聲。為我低聲。\n低到無時夢已成。\n\n年庚里貫旁人誦，不解低聲。不解低聲。\n那夜伊猶睡太平。"
+        },
+        "en": {
+          "title": "To the tune of Caisangzi · Four days later",
+          "body": "Sword Gate, fine rain, listening to you read.\nThe voice lowered, for me.\nThe voice lowered, for me.\nLower, till there is none, the dream already made.\n\nYear and hour of birth, native place, recited by others.\nNot knowing how to lower the voice.\nNot knowing how to lower the voice.\nThat night, that person still slept peacefully."
+        },
+        "ja": {
+          "title": "采桑子の調べ · 四日後",
+          "body": "剣門、細い雨、あなたが読むのを聴く。\n私のために、声を低くする。\n私のために、声を低くする。\n低くなって消えたとき、夢はもう結ばれていた。\n\n生まれた年と刻、里の名を、ほかの人が読みあげる。\n声を低くすることを知らない。\n声を低くすることを知らない。\nあの夜、あの人の眠りは、まだ太平だった。"
+        },
+        "de": {
+          "title": "Nach der Melodie Caisangzi · Vier Tage später",
+          "body": "Jianmen, feiner Regen, ich höre dich lesen,\nmir zuliebe leise,\nmir zuliebe leise,\nleiser, bis nichts mehr ist; der Traum ist schon da.\n\nJahr und Stunde der Geburt, Heimatort, von anderen vorgelesen.\nLeise können sie nicht.\nLeise können sie nicht.\nIn jener Nacht schlief jener Mensch noch im tiefsten Frieden."
+        },
+        "fr": {
+          "title": "Sur l’air de Caisangzi · Quatre jours plus tard",
+          "body": "La passe de Jianmen, la pluie fine, t’écouter lire.\nLa voix baissée, pour moi.\nLa voix baissée, pour moi.\nQuand elle a baissé jusqu’à rien, déjà le rêve est fait.\n\nL’année et l’heure de naissance, le pays natal, d’autres les récitent.\nSans savoir baisser la voix.\nSans savoir baisser la voix.\nCette nuit-là, son sommeil était encore paisible."
+        },
+        "ru": {
+          "title": "На мелодию Caisangzi · Четыре дня спустя",
+          "body": "Цзяньмэнь, мелкий дождь, слушаю, как ты читаешь.\nРади меня вполголоса.\nРади меня вполголоса.\nКогда и полголоса сошло на нет, сон уже сложился.\n\nГод и час рождения, откуда родом — другие читают вслух.\nНе умеют вполголоса.\nНе умеют вполголоса.\nВ ту ночь тот человек ещё мирно спал."
+        }
+      }
+    },
+    {
+      "id": "dingfengbo-20261229-text",
+      "version": "dingfengbo-20261229-text",
+      "part": null,
+      "source_date": "二〇二六年十二月二十九日作",
+      "editions": {
+        "zh": {
+          "title": "《定風波 · 歲暮歸途》",
+          "body": "舊誓忘儂誓已忘。雲羅萬里雁成行。\n幾度人前雙耳熱。誰説。巴山暗自漲秋塘。\n\n卻怪此情名不得。聲寂。占卿只有一街長。\n陌上無花歸亦緩。天晚。到門先解玉璫藏。"
+        },
+        "en": {
+          "title": "To the tune of Dingfengbo · Going home at year’s end",
+          "body": "The old vow to forget me, the vow already forgotten.\nA net of cloud across ten thousand li; the wild geese form a line.\nHow often, in front of others, both ears burning.\nWho speaks?\nIn the mountains of Ba, in secret, the autumn pond swells.\n\nStrange, though, that this feeling cannot be named.\nAll goes quiet.\nTo have you to myself is only one street long.\nNo flowers along the field paths; the way home is slow all the same.\nIt grows late.\nAt the door, first, the jade earrings are taken off, and hidden."
+        },
+        "ja": {
+          "title": "定風波の調べ · 年の暮れの帰り道",
+          "body": "私を忘れるという昔の誓い。誓いはもう忘れられている。\n雲が網のように万里をおおい、雁は列をなす。\n幾度も、人前で両の耳が熱くなった。\n誰が言っている。\n巴山では、秋の池がひそかに水かさを増す。\n\nけれど不思議と、この情には名がつけられない。\nしんと静まる。\nあなたをわがものにできるのは、通り一本の長さだけ。\n畦道に花はない。やはり、ゆっくり帰る。\n日が暮れた。\n門に着くと、まず玉の耳飾りを外して、しまいこむ。"
+        },
+        "de": {
+          "title": "Nach der Melodie Dingfengbo · Heimweg am Ende des Jahres",
+          "body": "Der alte Schwur, mich zu vergessen, der Schwur ist schon vergessen.\nDas Netz der Wolken zehntausend Li weit, die Wildgänse in einer Reihe.\nWie oft, vor anderen, beide Ohren heiß.\nWer redet?\nIn den Bergen von Ba schwillt im Stillen der herbstliche Teich.\n\nDoch seltsam, dieses Gefühl lässt sich nicht benennen.\nEs wird still.\nDich für mich, nur eine Straße lang.\nAuf dem Feldweg keine Blumen; auch so geht es langsam heim.\nEs wird spät.\nAn der Tür zuerst die Ohrgehänge aus Jade lösen, verbergen."
+        },
+        "fr": {
+          "title": "Sur l’air de Dingfengbo · Fin d’année, chemin du retour",
+          "body": "Le vieux serment de m’oublier, serment déjà oublié.\nLe filet des nuages sur dix mille li ; les oies sauvages s’alignent.\nCombien de fois, devant les autres, les deux oreilles brûlantes.\nQui parlait ?\nAux monts Ba, un étang d’automne gonfle en secret.\n\nÉtrange, pourtant, qu’on ne puisse nommer ce sentiment.\nLe silence se fait.\nJe ne t’ai à moi que sur la longueur d’une rue.\nSur les sentiers des champs, pas de fleurs ; le retour est tout aussi lent.\nIl se fait tard.\nÀ la porte, d’abord ôter le jade des oreilles, le cacher."
+        },
+        "ru": {
+          "title": "На мелодию Dingfengbo · Год на исходе, дорога домой",
+          "body": "Старая клятва забыть меня — клятва уже забыта.\nОблака сетью на десять тысяч ли, дикие гуси вереницей.\nСколько раз при людях горели оба уха.\nЧьи речи?\nВ горах Ба втайне полнится осенний пруд.\n\nНо странно: этого чувства не назвать.\nСтихло.\nЗабрать тебя себе — лишь на длину одной улицы.\nНа меже нет цветов, а домой всё равно не спеша.\nСтемнело.\nУ двери сперва снять нефритовые серьги, спрятать."
         }
       }
     }

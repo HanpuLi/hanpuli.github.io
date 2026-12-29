@@ -25002,6 +25002,679 @@
        "construe": "read"
       }
      ]
+    },
+    "dingfengbo-20261229-text": {
+     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "segments": [
+      {
+       "start": 0,
+       "src": "舊誓忘儂誓已忘。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "old",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "vow",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "forget",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "me",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "vow",
+         "order": 5
+        },
+        {
+         "i": 5,
+         "gloss": "already",
+         "order": 6
+        },
+        {
+         "i": 6,
+         "gloss": "forgotten",
+         "order": 7
+        }
+       ],
+       "construe": "[the] old vow [to] forget me [the] vow [is] already forgotten"
+      },
+      {
+       "start": 8,
+       "src": "雲羅萬里雁成行。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "cloud",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "net",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "ten-thousand",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "li",
+         "order": 4
+        },
+        {
+         "i": 12,
+         "gloss": "wild-geese",
+         "order": 5
+        },
+        {
+         "i": 13,
+         "gloss": "form",
+         "order": 6
+        },
+        {
+         "i": 14,
+         "gloss": "line",
+         "order": 7
+        }
+       ],
+       "construe": "[a] cloud net [over] ten-thousand li wild-geese form [a] line"
+      },
+      {
+       "start": 17,
+       "src": "幾度人前雙耳熱。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "how-many",
+         "order": 1
+        },
+        {
+         "i": 18,
+         "gloss": "times",
+         "order": 2
+        },
+        {
+         "i": 19,
+         "gloss": "people",
+         "order": 4
+        },
+        {
+         "i": 20,
+         "gloss": "before",
+         "order": 3
+        },
+        {
+         "i": 21,
+         "gloss": "both",
+         "order": 5
+        },
+        {
+         "i": 22,
+         "gloss": "ears",
+         "order": 6
+        },
+        {
+         "i": 23,
+         "gloss": "hot",
+         "order": 7
+        }
+       ],
+       "construe": "how-many times before people both ears [are] hot"
+      },
+      {
+       "start": 25,
+       "src": "誰説。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "who",
+         "order": 1
+        },
+        {
+         "i": 26,
+         "gloss": "speaks",
+         "order": 2
+        }
+       ],
+       "construe": "who speaks"
+      },
+      {
+       "start": 28,
+       "src": "巴山暗自漲秋塘。",
+       "tokens": [
+        {
+         "i": 28,
+         "gloss": "Ba",
+         "order": 1
+        },
+        {
+         "i": 29,
+         "gloss": "mountains",
+         "order": 2
+        },
+        {
+         "i": 30,
+         "gloss": "secretly",
+         "order": 5
+        },
+        {
+         "i": 31,
+         "gloss": "of-itself",
+         "order": 6
+        },
+        {
+         "i": 32,
+         "gloss": "swells",
+         "order": 7
+        },
+        {
+         "i": 33,
+         "gloss": "autumn",
+         "order": 3
+        },
+        {
+         "i": 34,
+         "gloss": "pond",
+         "order": 4
+        }
+       ],
+       "construe": "[in the] Ba mountains [the] autumn pond secretly of-itself swells"
+      },
+      {
+       "start": 38,
+       "src": "卻怪此情名不得。",
+       "tokens": [
+        {
+         "i": 38,
+         "gloss": "yet",
+         "order": 1
+        },
+        {
+         "i": 39,
+         "gloss": "strange",
+         "order": 2
+        },
+        {
+         "i": 40,
+         "gloss": "this",
+         "order": 3
+        },
+        {
+         "i": 41,
+         "gloss": "feeling",
+         "order": 4
+        },
+        {
+         "i": 42,
+         "gloss": "name",
+         "order": 7
+        },
+        {
+         "i": 43,
+         "gloss": "not",
+         "order": 6
+        },
+        {
+         "i": 44,
+         "gloss": "can",
+         "order": 5
+        }
+       ],
+       "construe": "yet [it is] strange [that] this feeling can not [be] name[d]"
+      },
+      {
+       "start": 46,
+       "src": "聲寂。",
+       "tokens": [
+        {
+         "i": 46,
+         "gloss": "sound",
+         "order": 1
+        },
+        {
+         "i": 47,
+         "gloss": "quiet",
+         "order": 2
+        }
+       ],
+       "construe": "[the] sound [goes] quiet"
+      },
+      {
+       "start": 49,
+       "src": "占卿只有一街長。",
+       "tokens": [
+        {
+         "i": 49,
+         "gloss": "possess",
+         "order": 1
+        },
+        {
+         "i": 50,
+         "gloss": "you",
+         "order": 2
+        },
+        {
+         "i": 51,
+         "gloss": "only",
+         "order": 4
+        },
+        {
+         "i": 52,
+         "gloss": "there-is",
+         "order": 3
+        },
+        {
+         "i": 53,
+         "gloss": "one",
+         "order": 5
+        },
+        {
+         "i": 54,
+         "gloss": "street",
+         "order": 6
+        },
+        {
+         "i": 55,
+         "gloss": "length",
+         "order": 7
+        }
+       ],
+       "construe": "[to] possess you there-is only one street['s] length"
+      },
+      {
+       "start": 58,
+       "src": "陌上無花歸亦緩。",
+       "tokens": [
+        {
+         "i": 58,
+         "gloss": "field-paths",
+         "order": 2
+        },
+        {
+         "i": 59,
+         "gloss": "on",
+         "order": 1
+        },
+        {
+         "i": 60,
+         "gloss": "without",
+         "order": 3
+        },
+        {
+         "i": 61,
+         "gloss": "flowers",
+         "order": 4
+        },
+        {
+         "i": 62,
+         "gloss": "return",
+         "order": 5
+        },
+        {
+         "i": 63,
+         "gloss": "also",
+         "order": 6
+        },
+        {
+         "i": 64,
+         "gloss": "slow",
+         "order": 7
+        }
+       ],
+       "construe": "on [the] field-paths without flowers [the] return [is] also slow"
+      },
+      {
+       "start": 66,
+       "src": "天晚。",
+       "tokens": [
+        {
+         "i": 66,
+         "gloss": "sky",
+         "order": 1
+        },
+        {
+         "i": 67,
+         "gloss": "late",
+         "order": 2
+        }
+       ],
+       "construe": "[the] sky [grows] late"
+      },
+      {
+       "start": 69,
+       "src": "到門先解玉璫藏。",
+       "tokens": [
+        {
+         "i": 69,
+         "gloss": "reaching",
+         "order": 1
+        },
+        {
+         "i": 70,
+         "gloss": "door",
+         "order": 2
+        },
+        {
+         "i": 71,
+         "gloss": "first",
+         "order": 3
+        },
+        {
+         "i": 72,
+         "gloss": "unfasten",
+         "order": 4
+        },
+        {
+         "i": 73,
+         "gloss": "jade",
+         "order": 5
+        },
+        {
+         "i": 74,
+         "gloss": "earrings",
+         "order": 6
+        },
+        {
+         "i": 75,
+         "gloss": "hide",
+         "order": 7
+        }
+       ],
+       "construe": "reaching [the] door first unfasten [the] jade earrings [and] hide [them]"
+      }
+     ]
+    },
+    "caisangzi-20261229-text": {
+     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "segments": [
+      {
+       "start": 0,
+       "src": "劍門細雨聽卿讀，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Sword",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "Gate",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "fine",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "rain",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "listen",
+         "order": 5
+        },
+        {
+         "i": 5,
+         "gloss": "you",
+         "order": 6
+        },
+        {
+         "i": 6,
+         "gloss": "read",
+         "order": 7
+        }
+       ],
+       "construe": "Sword Gate fine rain listen[ing to] you read"
+      },
+      {
+       "start": 8,
+       "src": "為我低聲。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "for",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "me",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "lower",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "voice",
+         "order": 4
+        }
+       ],
+       "construe": "for me lower [the] voice"
+      },
+      {
+       "start": 13,
+       "src": "為我低聲。",
+       "tokens": [
+        {
+         "i": 13,
+         "gloss": "for",
+         "order": 1
+        },
+        {
+         "i": 14,
+         "gloss": "me",
+         "order": 2
+        },
+        {
+         "i": 15,
+         "gloss": "lower",
+         "order": 3
+        },
+        {
+         "i": 16,
+         "gloss": "voice",
+         "order": 4
+        }
+       ],
+       "construe": "for me lower [the] voice"
+      },
+      {
+       "start": 19,
+       "src": "低到無時夢已成。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "lower",
+         "order": 2
+        },
+        {
+         "i": 20,
+         "gloss": "until",
+         "order": 3
+        },
+        {
+         "i": 21,
+         "gloss": "none",
+         "order": 4
+        },
+        {
+         "i": 22,
+         "gloss": "time",
+         "order": 1
+        },
+        {
+         "i": 23,
+         "gloss": "dream",
+         "order": 5
+        },
+        {
+         "i": 24,
+         "gloss": "already",
+         "order": 6
+        },
+        {
+         "i": 25,
+         "gloss": "made",
+         "order": 7
+        }
+       ],
+       "construe": "[at the] time [it is] lower[ed] until [there is] none [the] dream [is] already made"
+      },
+      {
+       "start": 29,
+       "src": "年庚里貫旁人誦，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "year",
+         "order": 4
+        },
+        {
+         "i": 30,
+         "gloss": "of-birth",
+         "order": 5
+        },
+        {
+         "i": 31,
+         "gloss": "village",
+         "order": 6
+        },
+        {
+         "i": 32,
+         "gloss": "of-origin",
+         "order": 7
+        },
+        {
+         "i": 33,
+         "gloss": "other",
+         "order": 1
+        },
+        {
+         "i": 34,
+         "gloss": "people",
+         "order": 2
+        },
+        {
+         "i": 35,
+         "gloss": "recite",
+         "order": 3
+        }
+       ],
+       "construe": "other people recite [the] year [and hour] of-birth [and the] village of-origin"
+      },
+      {
+       "start": 37,
+       "src": "不解低聲。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "not",
+         "order": 1
+        },
+        {
+         "i": 38,
+         "gloss": "know",
+         "order": 2
+        },
+        {
+         "i": 39,
+         "gloss": "lower",
+         "order": 3
+        },
+        {
+         "i": 40,
+         "gloss": "voice",
+         "order": 4
+        }
+       ],
+       "construe": "not know[ing how to] lower [the] voice"
+      },
+      {
+       "start": 42,
+       "src": "不解低聲。",
+       "tokens": [
+        {
+         "i": 42,
+         "gloss": "not",
+         "order": 1
+        },
+        {
+         "i": 43,
+         "gloss": "know",
+         "order": 2
+        },
+        {
+         "i": 44,
+         "gloss": "lower",
+         "order": 3
+        },
+        {
+         "i": 45,
+         "gloss": "voice",
+         "order": 4
+        }
+       ],
+       "construe": "not know[ing how to] lower [the] voice"
+      },
+      {
+       "start": 48,
+       "src": "那夜伊猶睡太平。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "that",
+         "order": 1
+        },
+        {
+         "i": 49,
+         "gloss": "night",
+         "order": 2
+        },
+        {
+         "i": 50,
+         "gloss": "that-one",
+         "order": 3
+        },
+        {
+         "i": 51,
+         "gloss": "still",
+         "order": 4
+        },
+        {
+         "i": 52,
+         "gloss": "slept",
+         "order": 5
+        },
+        {
+         "i": 53,
+         "gloss": "great",
+         "order": 6
+        },
+        {
+         "i": 54,
+         "gloss": "peace",
+         "order": 7
+        }
+       ],
+       "construe": "that night that-one still slept [in] great peace"
+      }
+     ]
     }
    }
   },
@@ -43064,6 +43737,488 @@
         {
          "i": 84,
          "gloss": "lesen"
+        }
+       ]
+      }
+     ]
+    },
+    "dingfengbo-20261229-text": {
+     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "segments": [
+      {
+       "start": 0,
+       "src": "舊誓忘儂誓已忘。雲羅萬里雁成行。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "alt"
+        },
+        {
+         "i": 1,
+         "gloss": "Schwur"
+        },
+        {
+         "i": 2,
+         "gloss": "vergessen"
+        },
+        {
+         "i": 3,
+         "gloss": "ich"
+        },
+        {
+         "i": 4,
+         "gloss": "Schwur"
+        },
+        {
+         "i": 5,
+         "gloss": "bereits"
+        },
+        {
+         "i": 6,
+         "gloss": "vergessen"
+        },
+        {
+         "i": 8,
+         "gloss": "Wolke"
+        },
+        {
+         "i": 9,
+         "gloss": "Netz"
+        },
+        {
+         "i": 10,
+         "gloss": "zehntausend"
+        },
+        {
+         "i": 11,
+         "gloss": "Li"
+        },
+        {
+         "i": 12,
+         "gloss": "Wildgans"
+        },
+        {
+         "i": 13,
+         "gloss": "werden"
+        },
+        {
+         "i": 14,
+         "gloss": "Reihe"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "幾度人前雙耳熱。誰説。巴山暗自漲秋塘。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "wie-viele"
+        },
+        {
+         "i": 18,
+         "gloss": "Mal"
+        },
+        {
+         "i": 19,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 20,
+         "gloss": "vor"
+        },
+        {
+         "i": 21,
+         "gloss": "Paar"
+        },
+        {
+         "i": 22,
+         "gloss": "Ohr"
+        },
+        {
+         "i": 23,
+         "gloss": "heiß"
+        },
+        {
+         "i": 25,
+         "gloss": "wer"
+        },
+        {
+         "i": 26,
+         "gloss": "sprechen"
+        },
+        {
+         "i": 28,
+         "gloss": "Ba"
+        },
+        {
+         "i": 29,
+         "gloss": "Berg"
+        },
+        {
+         "i": 30,
+         "gloss": "heimlich"
+        },
+        {
+         "i": 31,
+         "gloss": "selbst"
+        },
+        {
+         "i": 32,
+         "gloss": "anschwellen"
+        },
+        {
+         "i": 33,
+         "gloss": "Herbst"
+        },
+        {
+         "i": 34,
+         "gloss": "Teich"
+        }
+       ]
+      },
+      {
+       "start": 38,
+       "src": "卻怪此情名不得。聲寂。占卿只有一街長。",
+       "tokens": [
+        {
+         "i": 38,
+         "gloss": "doch"
+        },
+        {
+         "i": 39,
+         "gloss": "seltsam-finden"
+        },
+        {
+         "i": 40,
+         "gloss": "dies"
+        },
+        {
+         "i": 41,
+         "gloss": "Gefühl"
+        },
+        {
+         "i": 42,
+         "gloss": "nennen"
+        },
+        {
+         "i": 43,
+         "gloss": "nicht"
+        },
+        {
+         "i": 44,
+         "gloss": "können"
+        },
+        {
+         "i": 46,
+         "gloss": "Laut"
+        },
+        {
+         "i": 47,
+         "gloss": "still"
+        },
+        {
+         "i": 49,
+         "gloss": "in-Besitz-nehmen"
+        },
+        {
+         "i": 50,
+         "gloss": "du"
+        },
+        {
+         "i": 51,
+         "gloss": "nur"
+        },
+        {
+         "i": 52,
+         "gloss": "vorhanden-sein"
+        },
+        {
+         "i": 53,
+         "gloss": "ein"
+        },
+        {
+         "i": 54,
+         "gloss": "Straße"
+        },
+        {
+         "i": 55,
+         "gloss": "lang"
+        }
+       ]
+      },
+      {
+       "start": 58,
+       "src": "陌上無花歸亦緩。天晚。到門先解玉璫藏。",
+       "tokens": [
+        {
+         "i": 58,
+         "gloss": "Feldweg"
+        },
+        {
+         "i": 59,
+         "gloss": "auf"
+        },
+        {
+         "i": 60,
+         "gloss": "ohne"
+        },
+        {
+         "i": 61,
+         "gloss": "Blüte"
+        },
+        {
+         "i": 62,
+         "gloss": "heimkehren"
+        },
+        {
+         "i": 63,
+         "gloss": "auch"
+        },
+        {
+         "i": 64,
+         "gloss": "langsam"
+        },
+        {
+         "i": 66,
+         "gloss": "Himmel"
+        },
+        {
+         "i": 67,
+         "gloss": "spät"
+        },
+        {
+         "i": 69,
+         "gloss": "gelangen"
+        },
+        {
+         "i": 70,
+         "gloss": "Tür"
+        },
+        {
+         "i": 71,
+         "gloss": "zuerst"
+        },
+        {
+         "i": 72,
+         "gloss": "lösen"
+        },
+        {
+         "i": 73,
+         "gloss": "Jade"
+        },
+        {
+         "i": 74,
+         "gloss": "Ohrgehänge"
+        },
+        {
+         "i": 75,
+         "gloss": "verstecken"
+        }
+       ]
+      }
+     ]
+    },
+    "caisangzi-20261229-text": {
+     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "segments": [
+      {
+       "start": 0,
+       "src": "劍門細雨聽卿讀，為我低聲。為我低聲。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Schwert"
+        },
+        {
+         "i": 1,
+         "gloss": "Tor"
+        },
+        {
+         "i": 2,
+         "gloss": "fein"
+        },
+        {
+         "i": 3,
+         "gloss": "Regen"
+        },
+        {
+         "i": 4,
+         "gloss": "hören"
+        },
+        {
+         "i": 5,
+         "gloss": "du"
+        },
+        {
+         "i": 6,
+         "gloss": "lesen"
+        },
+        {
+         "i": 8,
+         "gloss": "für"
+        },
+        {
+         "i": 9,
+         "gloss": "ich"
+        },
+        {
+         "i": 10,
+         "gloss": "leise"
+        },
+        {
+         "i": 11,
+         "gloss": "Stimme"
+        },
+        {
+         "i": 13,
+         "gloss": "für"
+        },
+        {
+         "i": 14,
+         "gloss": "ich"
+        },
+        {
+         "i": 15,
+         "gloss": "leise"
+        },
+        {
+         "i": 16,
+         "gloss": "Stimme"
+        }
+       ]
+      },
+      {
+       "start": 19,
+       "src": "低到無時夢已成。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "leise"
+        },
+        {
+         "i": 20,
+         "gloss": "bis"
+        },
+        {
+         "i": 21,
+         "gloss": "nichts"
+        },
+        {
+         "i": 22,
+         "gloss": "Zeit"
+        },
+        {
+         "i": 23,
+         "gloss": "Traum"
+        },
+        {
+         "i": 24,
+         "gloss": "bereits"
+        },
+        {
+         "i": 25,
+         "gloss": "werden"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "年庚里貫旁人誦，不解低聲。不解低聲。",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "Jahr"
+        },
+        {
+         "i": 30,
+         "gloss": "Geburtszeit"
+        },
+        {
+         "i": 31,
+         "gloss": "Heimatdorf"
+        },
+        {
+         "i": 32,
+         "gloss": "Herkunft"
+        },
+        {
+         "i": 33,
+         "gloss": "Seite"
+        },
+        {
+         "i": 34,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 35,
+         "gloss": "vorlesen"
+        },
+        {
+         "i": 37,
+         "gloss": "nicht"
+        },
+        {
+         "i": 38,
+         "gloss": "verstehen"
+        },
+        {
+         "i": 39,
+         "gloss": "leise"
+        },
+        {
+         "i": 40,
+         "gloss": "Stimme"
+        },
+        {
+         "i": 42,
+         "gloss": "nicht"
+        },
+        {
+         "i": 43,
+         "gloss": "verstehen"
+        },
+        {
+         "i": 44,
+         "gloss": "leise"
+        },
+        {
+         "i": 45,
+         "gloss": "Stimme"
+        }
+       ]
+      },
+      {
+       "start": 48,
+       "src": "那夜伊猶睡太平。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "jen"
+        },
+        {
+         "i": 49,
+         "gloss": "Nacht"
+        },
+        {
+         "i": 50,
+         "gloss": "jener-Mensch"
+        },
+        {
+         "i": 51,
+         "gloss": "noch"
+        },
+        {
+         "i": 52,
+         "gloss": "schlafen"
+        },
+        {
+         "i": 53,
+         "gloss": "höchst"
+        },
+        {
+         "i": 54,
+         "gloss": "friedlich"
         }
        ]
       }
@@ -82833,6 +83988,1088 @@
        ]
       }
      ]
+    },
+    "dingfengbo-20261229-text": {
+     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "segments": [
+      {
+       "start": 0,
+       "src": "舊誓忘儂誓已忘。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "vieux ; ancien"
+        },
+        {
+         "i": 1,
+         "gloss": "serment"
+        },
+        {
+         "i": 2,
+         "gloss": "oublier"
+        },
+        {
+         "i": 3,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 4,
+         "gloss": "serment"
+        },
+        {
+         "i": 5,
+         "gloss": "déjà"
+        },
+        {
+         "i": 6,
+         "gloss": "oublier"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0,
+          1
+         ],
+         "src": "舊誓",
+         "fr": "Le vieux serment"
+        },
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "忘儂",
+         "fr": "*de* m'oublier"
+        },
+        {
+         "i": [
+          4
+         ],
+         "src": "誓",
+         "fr": "le serment"
+        },
+        {
+         "i": [
+          5,
+          6
+         ],
+         "src": "已忘",
+         "fr": "*est* déjà oublié"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "雲羅萬里雁成行。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "nuage"
+        },
+        {
+         "i": 9,
+         "gloss": "filet ; (dans 雲羅) nuages étendus sur le ciel comme un filet"
+        },
+        {
+         "i": 10,
+         "gloss": "dix mille"
+        },
+        {
+         "i": 11,
+         "gloss": "li (mesure de distance)"
+        },
+        {
+         "i": 12,
+         "gloss": "oie sauvage"
+        },
+        {
+         "i": 13,
+         "gloss": "devenir ; former"
+        },
+        {
+         "i": 14,
+         "gloss": "(háng) rang ; file, ligne"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          9,
+          8
+         ],
+         "src": "羅雲",
+         "fr": "Le filet des-nuages"
+        },
+        {
+         "i": [
+          10,
+          11
+         ],
+         "src": "萬里",
+         "fr": "*sur* dix-mille li"
+        },
+        {
+         "i": [
+          12
+         ],
+         "src": "雁",
+         "fr": "les oies-sauvages"
+        },
+        {
+         "i": [
+          13,
+          14
+         ],
+         "src": "成行",
+         "fr": "forment *une* ligne"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "幾度人前雙耳熱。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "combien ; quelques"
+        },
+        {
+         "i": 18,
+         "gloss": "fois"
+        },
+        {
+         "i": 19,
+         "gloss": "personne ; les autres"
+        },
+        {
+         "i": 20,
+         "gloss": "devant"
+        },
+        {
+         "i": 21,
+         "gloss": "paire ; les deux"
+        },
+        {
+         "i": 22,
+         "gloss": "oreille"
+        },
+        {
+         "i": 23,
+         "gloss": "chaud ; brûlant"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          17,
+          18
+         ],
+         "src": "幾度",
+         "fr": "Combien-de fois"
+        },
+        {
+         "i": [
+          20,
+          19
+         ],
+         "src": "前人",
+         "fr": "devant les-autres"
+        },
+        {
+         "i": [
+          21,
+          22
+         ],
+         "src": "雙耳",
+         "fr": "les deux oreilles"
+        },
+        {
+         "i": [
+          23
+         ],
+         "src": "熱",
+         "fr": "*étaient* brûlantes"
+        }
+       ]
+      },
+      {
+       "start": 25,
+       "src": "誰説。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "qui"
+        },
+        {
+         "i": 26,
+         "gloss": "dire ; parler"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          25
+         ],
+         "src": "誰",
+         "fr": "Qui"
+        },
+        {
+         "i": [
+          26
+         ],
+         "src": "説",
+         "fr": "parlait"
+        }
+       ]
+      },
+      {
+       "start": 28,
+       "src": "巴山暗自漲秋塘。",
+       "tokens": [
+        {
+         "i": 28,
+         "gloss": "Ba (nom de lieu ; ancien pays)"
+        },
+        {
+         "i": 29,
+         "gloss": "montagne"
+        },
+        {
+         "i": 30,
+         "gloss": "en secret ; sans être vu"
+        },
+        {
+         "i": 31,
+         "gloss": "de soi-même"
+        },
+        {
+         "i": 32,
+         "gloss": "(zhǎng) monter, gonfler, en parlant de l'eau"
+        },
+        {
+         "i": 33,
+         "gloss": "automne"
+        },
+        {
+         "i": 34,
+         "gloss": "étang"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          29,
+          28
+         ],
+         "src": "山巴",
+         "fr": "*Aux* monts Ba"
+        },
+        {
+         "i": [
+          34,
+          33
+         ],
+         "src": "塘秋",
+         "fr": "un étang d'-automne"
+        },
+        {
+         "i": [
+          32
+         ],
+         "src": "漲",
+         "fr": "gonfle"
+        },
+        {
+         "i": [
+          30,
+          31
+         ],
+         "src": "暗自",
+         "fr": "en-secret, de-lui-même"
+        }
+       ]
+      },
+      {
+       "start": 38,
+       "src": "卻怪此情名不得。",
+       "tokens": [
+        {
+         "i": 38,
+         "gloss": "mais ; pourtant"
+        },
+        {
+         "i": 39,
+         "gloss": "trouver étrange ; s'étonner"
+        },
+        {
+         "i": 40,
+         "gloss": "ce"
+        },
+        {
+         "i": 41,
+         "gloss": "sentiment"
+        },
+        {
+         "i": 42,
+         "gloss": "nommer ; nom"
+        },
+        {
+         "i": 43,
+         "gloss": "ne… pas"
+        },
+        {
+         "i": 44,
+         "gloss": "obtenir ; (après un verbe) pouvoir"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          38
+         ],
+         "src": "卻",
+         "fr": "Pourtant"
+        },
+        {
+         "i": [
+          39
+         ],
+         "src": "怪",
+         "fr": "*il est* étrange *que*"
+        },
+        {
+         "i": [
+          40,
+          41
+         ],
+         "src": "此情",
+         "fr": "ce sentiment"
+        },
+        {
+         "i": [
+          43,
+          44
+         ],
+         "src": "不得",
+         "fr": "ne puisse pas"
+        },
+        {
+         "i": [
+          42
+         ],
+         "src": "名",
+         "fr": "*être* nommé"
+        }
+       ]
+      },
+      {
+       "start": 46,
+       "src": "聲寂。",
+       "tokens": [
+        {
+         "i": 46,
+         "gloss": "voix ; son"
+        },
+        {
+         "i": 47,
+         "gloss": "silencieux ; se taire"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          46
+         ],
+         "src": "聲",
+         "fr": "Le son"
+        },
+        {
+         "i": [
+          47
+         ],
+         "src": "寂",
+         "fr": "se-tait"
+        }
+       ]
+      },
+      {
+       "start": 49,
+       "src": "占卿只有一街長。",
+       "tokens": [
+        {
+         "i": 49,
+         "gloss": "(zhàn) avoir à soi ; occuper"
+        },
+        {
+         "i": 50,
+         "gloss": "toi"
+        },
+        {
+         "i": 51,
+         "gloss": "seulement"
+        },
+        {
+         "i": 52,
+         "gloss": "avoir ; il y a"
+        },
+        {
+         "i": 53,
+         "gloss": "un ; un seul"
+        },
+        {
+         "i": 54,
+         "gloss": "rue"
+        },
+        {
+         "i": 55,
+         "gloss": "(cháng) longueur ; long"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          50,
+          49
+         ],
+         "src": "卿占",
+         "fr": "T'avoir-à-soi"
+        },
+        {
+         "i": [
+          52,
+          51
+         ],
+         "src": "有只",
+         "fr": "*il* y-a seulement"
+        },
+        {
+         "i": [
+          55
+         ],
+         "src": "長",
+         "fr": "la longueur"
+        },
+        {
+         "i": [
+          53,
+          54
+         ],
+         "src": "一街",
+         "fr": "*d'*une rue"
+        }
+       ]
+      },
+      {
+       "start": 58,
+       "src": "陌上無花歸亦緩。",
+       "tokens": [
+        {
+         "i": 58,
+         "gloss": "sentier entre les champs"
+        },
+        {
+         "i": 59,
+         "gloss": "sur"
+        },
+        {
+         "i": 60,
+         "gloss": "ne pas avoir ; sans"
+        },
+        {
+         "i": 61,
+         "gloss": "fleur"
+        },
+        {
+         "i": 62,
+         "gloss": "rentrer ; retour"
+        },
+        {
+         "i": 63,
+         "gloss": "aussi ; de même"
+        },
+        {
+         "i": 64,
+         "gloss": "lent"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          59,
+          58
+         ],
+         "src": "上陌",
+         "fr": "Sur les sentiers-des-champs"
+        },
+        {
+         "i": [
+          60,
+          61
+         ],
+         "src": "無花",
+         "fr": "*il* n'y-a-pas *de* fleurs"
+        },
+        {
+         "i": [
+          62
+         ],
+         "src": "歸",
+         "fr": "le retour"
+        },
+        {
+         "i": [
+          64,
+          63
+         ],
+         "src": "緩亦",
+         "fr": "*est* lent aussi"
+        }
+       ]
+      },
+      {
+       "start": 66,
+       "src": "天晚。",
+       "tokens": [
+        {
+         "i": 66,
+         "gloss": "jour ; ciel"
+        },
+        {
+         "i": 67,
+         "gloss": "tard ; avancé, en parlant du jour"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          66
+         ],
+         "src": "天",
+         "fr": "Le jour"
+        },
+        {
+         "i": [
+          67
+         ],
+         "src": "晚",
+         "fr": "*est* avancé"
+        }
+       ]
+      },
+      {
+       "start": 69,
+       "src": "到門先解玉璫藏。",
+       "tokens": [
+        {
+         "i": 69,
+         "gloss": "arriver à"
+        },
+        {
+         "i": 70,
+         "gloss": "porte"
+        },
+        {
+         "i": 71,
+         "gloss": "d'abord"
+        },
+        {
+         "i": 72,
+         "gloss": "dénouer ; détacher"
+        },
+        {
+         "i": 73,
+         "gloss": "jade"
+        },
+        {
+         "i": 74,
+         "gloss": "pendant d'oreille"
+        },
+        {
+         "i": 75,
+         "gloss": "(cáng) cacher ; mettre à l'abri"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          69,
+          70
+         ],
+         "src": "到門",
+         "fr": "Arrivant-à la porte"
+        },
+        {
+         "i": [
+          71
+         ],
+         "src": "先",
+         "fr": "d'abord"
+        },
+        {
+         "i": [
+          72
+         ],
+         "src": "解",
+         "fr": "détacher"
+        },
+        {
+         "i": [
+          74,
+          73
+         ],
+         "src": "璫玉",
+         "fr": "les pendants-d'oreilles de-jade"
+        },
+        {
+         "i": [
+          75
+         ],
+         "src": "藏",
+         "fr": "*et les* cacher"
+        }
+       ]
+      }
+     ]
+    },
+    "caisangzi-20261229-text": {
+     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "segments": [
+      {
+       "start": 0,
+       "src": "劍門細雨聽卿讀，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Jian- (élément du nom de lieu 劍門) ; épée"
+        },
+        {
+         "i": 1,
+         "gloss": "-men (élément du nom de lieu 劍門) ; porte"
+        },
+        {
+         "i": 2,
+         "gloss": "fin ; menu"
+        },
+        {
+         "i": 3,
+         "gloss": "pluie"
+        },
+        {
+         "i": 4,
+         "gloss": "écouter"
+        },
+        {
+         "i": 5,
+         "gloss": "toi"
+        },
+        {
+         "i": 6,
+         "gloss": "lire (à voix haute)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0,
+          1
+         ],
+         "src": "劍門",
+         "fr": "*La passe de* Jianmen"
+        },
+        {
+         "i": [
+          3,
+          2
+         ],
+         "src": "雨細",
+         "fr": "la pluie fine"
+        },
+        {
+         "i": [
+          5,
+          4
+         ],
+         "src": "卿聽",
+         "fr": "t'écouter"
+        },
+        {
+         "i": [
+          6
+         ],
+         "src": "讀",
+         "fr": "lire"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "為我低聲。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "(wèi) pour ; à l'intention de"
+        },
+        {
+         "i": 9,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 10,
+         "gloss": "baisser ; bas"
+        },
+        {
+         "i": 11,
+         "gloss": "voix ; son"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          10,
+          11
+         ],
+         "src": "低聲",
+         "fr": "baisser la voix"
+        },
+        {
+         "i": [
+          8,
+          9
+         ],
+         "src": "為我",
+         "fr": "pour moi"
+        }
+       ]
+      },
+      {
+       "start": 13,
+       "src": "為我低聲。",
+       "tokens": [
+        {
+         "i": 13,
+         "gloss": "(wèi) pour ; à l'intention de"
+        },
+        {
+         "i": 14,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 15,
+         "gloss": "baisser ; bas"
+        },
+        {
+         "i": 16,
+         "gloss": "voix ; son"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          15,
+          16
+         ],
+         "src": "低聲",
+         "fr": "baisser la voix"
+        },
+        {
+         "i": [
+          13,
+          14
+         ],
+         "src": "為我",
+         "fr": "pour moi"
+        }
+       ]
+      },
+      {
+       "start": 19,
+       "src": "低到無時夢已成。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "baisser ; bas"
+        },
+        {
+         "i": 20,
+         "gloss": "jusqu'à ; arriver à"
+        },
+        {
+         "i": 21,
+         "gloss": "ne pas avoir ; rien"
+        },
+        {
+         "i": 22,
+         "gloss": "moment ; quand"
+        },
+        {
+         "i": 23,
+         "gloss": "rêve"
+        },
+        {
+         "i": 24,
+         "gloss": "déjà"
+        },
+        {
+         "i": 25,
+         "gloss": "s'accomplir ; se faire"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          22
+         ],
+         "src": "時",
+         "fr": "Quand"
+        },
+        {
+         "i": [
+          19
+         ],
+         "src": "低",
+         "fr": "*elle* a-baissé"
+        },
+        {
+         "i": [
+          20,
+          21
+         ],
+         "src": "到無",
+         "fr": "jusqu'à rien"
+        },
+        {
+         "i": [
+          23
+         ],
+         "src": "夢",
+         "fr": "le rêve"
+        },
+        {
+         "i": [
+          24,
+          25
+         ],
+         "src": "已成",
+         "fr": "*est* déjà fait"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "年庚里貫旁人誦，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "année"
+        },
+        {
+         "i": 30,
+         "gloss": "(dans 年庚) année, mois, jour et heure de la naissance ; (seul) septième tronc céleste"
+        },
+        {
+         "i": 31,
+         "gloss": "village ; (dans 里貫) pays natal"
+        },
+        {
+         "i": 32,
+         "gloss": "(dans 里貫) lieu d'origine ; (seul) enfiler"
+        },
+        {
+         "i": 33,
+         "gloss": "côté ; (dans 旁人) autre"
+        },
+        {
+         "i": 34,
+         "gloss": "personne ; gens"
+        },
+        {
+         "i": 35,
+         "gloss": "réciter ; dire à voix haute"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          29,
+          30
+         ],
+         "src": "年庚",
+         "fr": "L'année *et* l'heure-de-naissance"
+        },
+        {
+         "i": [
+          31,
+          32
+         ],
+         "src": "里貫",
+         "fr": "le pays natal"
+        },
+        {
+         "i": [
+          33,
+          34
+         ],
+         "src": "旁人",
+         "fr": "d'autres gens"
+        },
+        {
+         "i": [
+          35
+         ],
+         "src": "誦",
+         "fr": "*les* récitent"
+        }
+       ]
+      },
+      {
+       "start": 37,
+       "src": "不解低聲。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "ne… pas"
+        },
+        {
+         "i": 38,
+         "gloss": "comprendre ; savoir faire"
+        },
+        {
+         "i": 39,
+         "gloss": "baisser ; bas"
+        },
+        {
+         "i": 40,
+         "gloss": "voix ; son"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          37,
+          38
+         ],
+         "src": "不解",
+         "fr": "Ne sachant pas"
+        },
+        {
+         "i": [
+          39,
+          40
+         ],
+         "src": "低聲",
+         "fr": "baisser la voix"
+        }
+       ]
+      },
+      {
+       "start": 42,
+       "src": "不解低聲。",
+       "tokens": [
+        {
+         "i": 42,
+         "gloss": "ne… pas"
+        },
+        {
+         "i": 43,
+         "gloss": "comprendre ; savoir faire"
+        },
+        {
+         "i": 44,
+         "gloss": "baisser ; bas"
+        },
+        {
+         "i": 45,
+         "gloss": "voix ; son"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          42,
+          43
+         ],
+         "src": "不解",
+         "fr": "Ne sachant pas"
+        },
+        {
+         "i": [
+          44,
+          45
+         ],
+         "src": "低聲",
+         "fr": "baisser la voix"
+        }
+       ]
+      },
+      {
+       "start": 48,
+       "src": "那夜伊猶睡太平。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "ce ; cette (démonstratif de l'éloigné)"
+        },
+        {
+         "i": 49,
+         "gloss": "nuit"
+        },
+        {
+         "i": 50,
+         "gloss": "cette personne ; il ou elle"
+        },
+        {
+         "i": 51,
+         "gloss": "encore"
+        },
+        {
+         "i": 52,
+         "gloss": "dormir"
+        },
+        {
+         "i": 53,
+         "gloss": "(dans 太平) grand ; (seul) trop, très"
+        },
+        {
+         "i": 54,
+         "gloss": "paisible ; (dans 太平) paix"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          48,
+          49
+         ],
+         "src": "那夜",
+         "fr": "Cette nuit-là"
+        },
+        {
+         "i": [
+          50
+         ],
+         "src": "伊",
+         "fr": "cette-personne"
+        },
+        {
+         "i": [
+          52,
+          51
+         ],
+         "src": "睡猶",
+         "fr": "dormait encore"
+        },
+        {
+         "i": [
+          53,
+          54
+         ],
+         "src": "太平",
+         "fr": "*en* grande paix"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -103954,6 +106191,573 @@
         }
        ],
        "podstrochnik": "читай, читай, читай."
+      }
+     ]
+    },
+    "dingfengbo-20261229-text": {
+     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "segments": [
+      {
+       "start": 0,
+       "src": "舊誓忘儂誓已忘。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "старый, прежний"
+        },
+        {
+         "i": 1,
+         "gloss": "клятва"
+        },
+        {
+         "i": 2,
+         "gloss": "забывать"
+        },
+        {
+         "i": 3,
+         "gloss": "я"
+        },
+        {
+         "i": 4,
+         "gloss": "клятва"
+        },
+        {
+         "i": 5,
+         "gloss": "уже"
+        },
+        {
+         "i": 6,
+         "gloss": "забывать"
+        }
+       ],
+       "podstrochnik": "старая клятва забыть меня — клятва уже забыта."
+      },
+      {
+       "start": 8,
+       "src": "雲羅萬里雁成行。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "облако"
+        },
+        {
+         "i": 9,
+         "gloss": "сеть; ловчая сеть (雲羅 — облака, раскинутые сетью)"
+        },
+        {
+         "i": 10,
+         "gloss": "десять тысяч"
+        },
+        {
+         "i": 11,
+         "gloss": "ли (мера длины)"
+        },
+        {
+         "i": 12,
+         "gloss": "дикий гусь"
+        },
+        {
+         "i": 13,
+         "gloss": "становиться"
+        },
+        {
+         "i": 14,
+         "gloss": "ряд, вереница (háng)"
+        }
+       ],
+       "podstrochnik": "сеть облаков [на] десять тысяч ли, дикие гуси становятся вереницей."
+      },
+      {
+       "start": 17,
+       "src": "幾度人前雙耳熱。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "сколько; несколько"
+        },
+        {
+         "i": 18,
+         "gloss": "раз (счётное слово)"
+        },
+        {
+         "i": 19,
+         "gloss": "человек, люди"
+        },
+        {
+         "i": 20,
+         "gloss": "перед"
+        },
+        {
+         "i": 21,
+         "gloss": "пара; оба"
+        },
+        {
+         "i": 22,
+         "gloss": "ухо"
+        },
+        {
+         "i": 23,
+         "gloss": "горячий; жар"
+        }
+       ],
+       "podstrochnik": "сколько раз перед людьми оба уха [были] горячи."
+      },
+      {
+       "start": 25,
+       "src": "誰説。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "кто"
+        },
+        {
+         "i": 26,
+         "gloss": "говорить"
+        }
+       ],
+       "podstrochnik": "кем сказано."
+      },
+      {
+       "start": 28,
+       "src": "巴山暗自漲秋塘。",
+       "tokens": [
+        {
+         "i": 28,
+         "gloss": "Ба (древнее царство; 巴山 — горы Ба)"
+        },
+        {
+         "i": 29,
+         "gloss": "гора"
+        },
+        {
+         "i": 30,
+         "gloss": "тайно, незаметно"
+        },
+        {
+         "i": 31,
+         "gloss": "сам (暗自 — втайне)"
+        },
+        {
+         "i": 32,
+         "gloss": "прибывать, подниматься (о воде; zhǎng)"
+        },
+        {
+         "i": 33,
+         "gloss": "осень"
+        },
+        {
+         "i": 34,
+         "gloss": "пруд"
+        }
+       ],
+       "podstrochnik": "[в] горах Ба втайне сам поднимается осенний пруд."
+      },
+      {
+       "start": 38,
+       "src": "卻怪此情名不得。",
+       "tokens": [
+        {
+         "i": 38,
+         "gloss": "однако"
+        },
+        {
+         "i": 39,
+         "gloss": "странный; находить странным"
+        },
+        {
+         "i": 40,
+         "gloss": "этот"
+        },
+        {
+         "i": 41,
+         "gloss": "чувство"
+        },
+        {
+         "i": 42,
+         "gloss": "имя; называть"
+        },
+        {
+         "i": 43,
+         "gloss": "не (отрицание)"
+        },
+        {
+         "i": 44,
+         "gloss": "получаться, быть возможным (名不得 — нельзя назвать)"
+        }
+       ],
+       "podstrochnik": "однако странно: это чувство назвать нельзя."
+      },
+      {
+       "start": 46,
+       "src": "聲寂。",
+       "tokens": [
+        {
+         "i": 46,
+         "gloss": "голос, звук"
+        },
+        {
+         "i": 47,
+         "gloss": "тихий; стихать"
+        }
+       ],
+       "podstrochnik": "звук стих."
+      },
+      {
+       "start": 49,
+       "src": "占卿只有一街長。",
+       "tokens": [
+        {
+         "i": 49,
+         "gloss": "занимать, присваивать (zhàn)"
+        },
+        {
+         "i": 50,
+         "gloss": "ты (卿)"
+        },
+        {
+         "i": 51,
+         "gloss": "только"
+        },
+        {
+         "i": 52,
+         "gloss": "иметься (只有 — лишь, всего)"
+        },
+        {
+         "i": 53,
+         "gloss": "один"
+        },
+        {
+         "i": 54,
+         "gloss": "улица"
+        },
+        {
+         "i": 55,
+         "gloss": "длинный; длина (cháng)"
+        }
+       ],
+       "podstrochnik": "присвоить тебя — только [на] длину одной улицы."
+      },
+      {
+       "start": 58,
+       "src": "陌上無花歸亦緩。",
+       "tokens": [
+        {
+         "i": 58,
+         "gloss": "межа, тропа между полями"
+        },
+        {
+         "i": 59,
+         "gloss": "верх; на (陌上 — на меже)"
+        },
+        {
+         "i": 60,
+         "gloss": "не иметь"
+        },
+        {
+         "i": 61,
+         "gloss": "цветок"
+        },
+        {
+         "i": 62,
+         "gloss": "возвращаться"
+        },
+        {
+         "i": 63,
+         "gloss": "тоже"
+        },
+        {
+         "i": 64,
+         "gloss": "медленный, неспешный"
+        }
+       ],
+       "podstrochnik": "на меже нет цветов, возвращаться тоже медленно."
+      },
+      {
+       "start": 66,
+       "src": "天晚。",
+       "tokens": [
+        {
+         "i": 66,
+         "gloss": "небо; день"
+        },
+        {
+         "i": 67,
+         "gloss": "поздно; вечер"
+        }
+       ],
+       "podstrochnik": "день [уже] поздний."
+      },
+      {
+       "start": 69,
+       "src": "到門先解玉璫藏。",
+       "tokens": [
+        {
+         "i": 69,
+         "gloss": "достигать"
+        },
+        {
+         "i": 70,
+         "gloss": "дверь"
+        },
+        {
+         "i": 71,
+         "gloss": "сначала"
+        },
+        {
+         "i": 72,
+         "gloss": "развязывать; снимать"
+        },
+        {
+         "i": 73,
+         "gloss": "нефрит"
+        },
+        {
+         "i": 74,
+         "gloss": "ушная подвеска (玉璫 — нефритовые серьги)"
+        },
+        {
+         "i": 75,
+         "gloss": "прятать, убирать (cáng)"
+        }
+       ],
+       "podstrochnik": "дойдя [до] двери, сначала снять нефритовые серьги [и] спрятать."
+      }
+     ]
+    },
+    "caisangzi-20261229-text": {
+     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "segments": [
+      {
+       "start": 0,
+       "src": "劍門細雨聽卿讀，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "меч (劍門 — горная застава Цзяньмэнь)"
+        },
+        {
+         "i": 1,
+         "gloss": "дверь, ворота"
+        },
+        {
+         "i": 2,
+         "gloss": "тонкий, мелкий"
+        },
+        {
+         "i": 3,
+         "gloss": "дождь"
+        },
+        {
+         "i": 4,
+         "gloss": "слушать"
+        },
+        {
+         "i": 5,
+         "gloss": "ты (卿)"
+        },
+        {
+         "i": 6,
+         "gloss": "читать (вслух)"
+        }
+       ],
+       "podstrochnik": "Цзяньмэнь, мелкий дождь, слушать, [как] ты читаешь [вслух],"
+      },
+      {
+       "start": 8,
+       "src": "為我低聲。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "для, ради (wèi)"
+        },
+        {
+         "i": 9,
+         "gloss": "я"
+        },
+        {
+         "i": 10,
+         "gloss": "низкий, тихий; понижать"
+        },
+        {
+         "i": 11,
+         "gloss": "голос, звук (低聲 — вполголоса)"
+        }
+       ],
+       "podstrochnik": "ради меня понизить голос."
+      },
+      {
+       "start": 13,
+       "src": "為我低聲。",
+       "tokens": [
+        {
+         "i": 13,
+         "gloss": "для, ради (wèi)"
+        },
+        {
+         "i": 14,
+         "gloss": "я"
+        },
+        {
+         "i": 15,
+         "gloss": "низкий, тихий; понижать"
+        },
+        {
+         "i": 16,
+         "gloss": "голос, звук (低聲 — вполголоса)"
+        }
+       ],
+       "podstrochnik": "ради меня понизить голос."
+      },
+      {
+       "start": 19,
+       "src": "低到無時夢已成。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "низкий, тихий; понижаться"
+        },
+        {
+         "i": 20,
+         "gloss": "до, достигать"
+        },
+        {
+         "i": 21,
+         "gloss": "не иметь; отсутствие"
+        },
+        {
+         "i": 22,
+         "gloss": "время, пора"
+        },
+        {
+         "i": 23,
+         "gloss": "сон"
+        },
+        {
+         "i": 24,
+         "gloss": "уже"
+        },
+        {
+         "i": 25,
+         "gloss": "становиться, складываться"
+        }
+       ],
+       "podstrochnik": "когда [голос] понизился до исчезновения, сон уже сложился."
+      },
+      {
+       "start": 29,
+       "src": "年庚里貫旁人誦，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "год"
+        },
+        {
+         "i": 30,
+         "gloss": "седьмой из десяти «небесных стволов» (年庚 — год, месяц, день и час рождения)"
+        },
+        {
+         "i": 31,
+         "gloss": "селение, родная деревня"
+        },
+        {
+         "i": 32,
+         "gloss": "место приписки рода (里貫 — родные места)"
+        },
+        {
+         "i": 33,
+         "gloss": "бок, рядом (旁人 — другие люди)"
+        },
+        {
+         "i": 34,
+         "gloss": "человек, люди"
+        },
+        {
+         "i": 35,
+         "gloss": "читать вслух, произносить"
+        }
+       ],
+       "podstrochnik": "год [и час] рождения, родные места — другие люди читают вслух,"
+      },
+      {
+       "start": 37,
+       "src": "不解低聲。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "не (отрицание)"
+        },
+        {
+         "i": 38,
+         "gloss": "понимать, уметь"
+        },
+        {
+         "i": 39,
+         "gloss": "низкий, тихий; понижать"
+        },
+        {
+         "i": 40,
+         "gloss": "голос, звук (低聲 — вполголоса)"
+        }
+       ],
+       "podstrochnik": "не умеют понизить голос."
+      },
+      {
+       "start": 42,
+       "src": "不解低聲。",
+       "tokens": [
+        {
+         "i": 42,
+         "gloss": "не (отрицание)"
+        },
+        {
+         "i": 43,
+         "gloss": "понимать, уметь"
+        },
+        {
+         "i": 44,
+         "gloss": "низкий, тихий; понижать"
+        },
+        {
+         "i": 45,
+         "gloss": "голос, звук (低聲 — вполголоса)"
+        }
+       ],
+       "podstrochnik": "не умеют понизить голос."
+      },
+      {
+       "start": 48,
+       "src": "那夜伊猶睡太平。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "тот"
+        },
+        {
+         "i": 49,
+         "gloss": "ночь"
+        },
+        {
+         "i": 50,
+         "gloss": "тот человек (местоимение 3-го лица)"
+        },
+        {
+         "i": 51,
+         "gloss": "всё ещё"
+        },
+        {
+         "i": 52,
+         "gloss": "спать"
+        },
+        {
+         "i": 53,
+         "gloss": "великий, крайний"
+        },
+        {
+         "i": 54,
+         "gloss": "ровный, мирный (太平 — мир, покой)"
+        }
+       ],
+       "podstrochnik": "[в] ту ночь тот человек всё ещё спит мирно."
       }
      ]
     }
