@@ -194,7 +194,7 @@ Six separate works, each with one text: 《我聽風就是雨》, 《為什麼�
 - 《月球上的河》: six stanzas of 4, 11, 8, 10, 6 and 4 lines. Keep the unusual measure words 一記 (病句) and 一碎碎 (日曆) as unusual counts; do not normalise them. Keep the chains of 的 (如潮濕的生活的你的眼底的湖心; 燈下的魚缸的綠色的苔蘚的呼吸) with the same number of links, one stacked on the next. A language may have to stack them in reverse order; it does not smooth them into clauses.
 - 《抱歉》: three stanzas of 10, 6 and 8 lines. The poem uses three different third-person pronouns, 她, 他 and 祂. Keep the three mutually distinguishable in every language, and do not replace any of them with a name. 一枝雨 counts rain with the measure word for a branch; keep the count.
 - 《我們又走遠了一些》: seven stanzas of 4, 9, 4, 5, 4, 3 and 2 lines. The title repeats the first line, which returns as the first line of the sixth stanza; translate all three the same way.
-- 《回潮》: seven stanzas of 3, 1, 1, 2, 4, 1 and 1 lines. The second and sixth stanzas are each a single unbroken line, paced by spaces; keep each as one line. The only personal pronoun is 她 at the start of the sixth stanza; no other subject is added. 驗一遍算 splits the word 驗算 on purpose, and 驗算 and 餘數 (the remainder of a division) are schoolbook arithmetic words. 冬至之後 is literal: after the solstice, while the line says the nights grow longer. 停過 is said of the lamps as of something that alights. Keep the pause in 沉醉、沉醉. The last line, 有一盞回潮, stands alone after a blank line.
+- 《回潮》: six stanzas of 5, 5, 1, 1, 1 and 3 lines. The third, fourth and fifth stanzas are single lines, paced by spaces; keep each as one line. 她 is the only personal pronoun, and it is translated only where it stands; 寫信的那一位 is a respectful “that one”, with no gender. 冬至之後 is literal: after the solstice, while the line says the nights grow longer. 素梅, one petal tinted a day, and 頭一個九, the first nine, are translated literally, without a note. 一枝一枝 counts the damp with the measure word for a branch; keep the count. 沒有下的雨 is a rain that did not fall. 不再議, 仍在查證 and 准其 are the wording of an office; 遲復為歉, 聊寄 and 又及 are the wording of a letter. 歉字 names the character itself. 白過 is to have been white. The lines are uneven on purpose: do not balance them, and add no connectives. Keep the pause in 沉醉、沉醉.
 
 ## Two ci of 25 December 2026
 
@@ -211,3 +211,31 @@ A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every for
 - 人先睡: someone falls asleep first; who it is stays open.
 - 忘儂誓: a vow to forget me.
 - 讀，讀，讀 closes both stanzas. All six use one identical form in each language.
+
+## Two ci of 29 December 2026
+
+《定風波 · 歲暮歸途》 stands on a page of its own. 《采桑子 · 後四日》 is published as a further version, labelled 又稿, after the two poems of 25 December 2026. In every foreign edition 《定風波》 has stanzas of five and six lines, one for each phrase that rhymes in the original, and 《采桑子》 has two stanzas of four.
+
+### 《定風波 · 歲暮歸途》
+
+- The title: the end of the year, on the way home.
+- 舊誓忘儂誓已忘: the old vow was to forget me, and that vow has been forgotten. 儂 is I. Both 忘 read wáng. The original does not say whose vow it was. Keep the repeated 誓 and the repeated 忘.
+- 雲羅 is cloud spread over the sky like a net, after 李商隱《春雨》 萬里雲羅一雁飛. 行 reads háng, a row.
+- 誰説 is a whole sentence in two characters: who is saying it. So are 聲寂, the sound falls silent, and 天晚, it has grown late. Keep all three short.
+- 巴山 and 漲秋塘 recall 李商隱《夜雨寄北》 巴山夜雨漲秋池. 暗自 is unseen, of itself. 漲 reads zhǎng.
+- 名不得: cannot be named. 名 is a verb.
+- 占卿 is to have you to oneself; 占 reads zhàn. The measure is the length of one street; 長 reads cháng.
+- 陌上無花歸亦緩 recalls 蘇軾《陌上花》 陌上花開，可緩緩歸矣. 亦 is as well, all the same.
+- 玉璫 are ear pendants of jade. 藏 reads cáng, to put away out of sight.
+- No gender is stated for the speaker or for 卿.
+
+### 《采桑子 · 後四日》
+
+- The title: four days later.
+- 劍門細雨聽卿讀 sets three things side by side: 劍門, fine rain, listening to you read (陸游《劍門道中遇微雨》 細雨騎驢入劍門). Set them side by side in translation too. 讀 is reading aloud.
+- 為我低聲 is said twice, and 不解低聲 is said twice. In each language the repeated lines are identical, and 低聲 is one and the same word in both stanzas. 為 reads wèi, for my sake.
+- 低到無時夢已成: lowered until there is nothing left, and by then the dream is made. 低 is the 低 of 低聲.
+- 年庚 is the year, month, day and hour of a birth, 里貫 the native place. The original does not say whose. 旁人 are other people; 誦 is to read out.
+- 不解 is not to know how.
+- 伊 is a third-person pronoun, that one. No gender is stated for anyone in the poem.
+- 睡太平 is to sleep in peace.

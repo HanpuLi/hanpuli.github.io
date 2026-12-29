@@ -27,12 +27,19 @@ await page.evaluate(async () => { await document.fonts.ready; await Promise.all(
 const missing = await page.evaluate(() => [...document.fonts].filter(face => face.status === 'error').map(face => face.family));
 if (missing.length) stop(3, `fonts ${missing.join(' ')}`);
 // Columns that would be cut by the edge are left out whole. A poem that loses any stops at the end of
-// a stanza where that keeps at least half of what fits, and says 節選 under its label.
+// a stanza where that keeps at least half of what fits, and says 節選 under its label.  A line a little
+// longer than the card is tall makes the small text smaller, to fit; a much longer one is left out with
+// the columns after it, so no character is cut in half at the foot.
 const poems = await page.evaluate(() => {
   const found = {};
   for (const poem of document.querySelectorAll('.v')) {
     const edge = poem.getBoundingClientRect().left + 6, lines = [...poem.querySelectorAll('.rest p')];
-    const out = lines.findIndex(line => line.getBoundingClientRect().left < edge);
+    const over = line => line.scrollHeight / poem.clientHeight, longest = Math.max(0, ...lines.map(over));
+    if (longest > 1 && longest < 1.12) {
+      const rest = poem.querySelector('.rest');
+      rest.style.fontSize = `${parseFloat(getComputedStyle(rest).fontSize) / longest}px`;
+    }
+    const out = lines.findIndex(line => line.getBoundingClientRect().left < edge || over(line) > 1.01);
     let cut = 'partial' in poem.dataset;
     if (out >= 0) {
       const stanza = lines.slice(0, out + 1).findLastIndex(line => /gap|next/.test(line.className));

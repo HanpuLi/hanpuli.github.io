@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "d6f5f715f2d874b023b818ccd7e49fbf136bae0c0c247b1c2de73d7de8ce3070",
+  "source_sha256": "9b127df746e20963b392753d8251c88fa88f2f4d636229663f713c52ab68f833",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -50,9 +50,11 @@
     "river-on-the-moon-2019-text": "54ff4573f710fa7033bf4732fca0914ef51e2bf3b5787ed7a3a179baec85b03c",
     "sorry-2020-text": "d3c89b94b0ffaee5c2fd4e91e4a51702e77f527ddfe8112d9c9f162a6240c813",
     "a-little-further-2023-text": "4169a3db3d79ab9a97f677cc22c905ab7b4c13d50d40232344106710d5d40e40",
-    "turning-damp-2026-text": "d38708407f8e2a715fc8ac482b8d80efb282811049a42fddf4379d4883a38bdd",
+    "turning-damp-2026-text": "d4fcca811d988397a5f566c0ca3abda10c3495ebd4f42c356e19c032691c25ff",
     "yeyougong-20261225-text": "b5e74e08c0209336cb8ecb20b2411593212375d4d2518a562be968c1bd125601",
-    "chaitoufeng-20261225-text": "7d44c9f9e2d2d9b1fdc07d3a1e6d91f1e9293752441bbc112d9fc93c1f6bf0ce"
+    "chaitoufeng-20261225-text": "7d44c9f9e2d2d9b1fdc07d3a1e6d91f1e9293752441bbc112d9fc93c1f6bf0ce",
+    "caisangzi-20261229-text": "90a71c8237824cbd4c7a47fd52a59da658cb1e6499e1cc4f118acfde2c6318df",
+    "dingfengbo-20261229-text": "53b2c79b8e9c2219624f152079486b2d50610660cec16eb9b08f93dfcbc556e4"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -249,7 +251,7 @@
     },
     "turning-damp-2026-text": {
       "title": "回潮",
-      "body": "冬至之后，夜一天长过一天\n火是有的，隔着玻璃。\n这边的草深一些，深到住得下人\n\n一抹盐 泡开 泡回原来的海 外面的灯 一盏一盏浮上去 愈沉愈温 树的另一半在这里 闷着头喝\n\n在海里，沉醉、沉醉。\n\n活着要每晚验一遍算\n余数是咸的\n\n从前的灯是会哭的，\n一夜一夜，红泪垂到天明。\n如今满城的灯都不流泪了\n亮得很干\n\n她身上也停过几盏 累年不灭 非咸不明 明不及面 把脸又递上去 再咸一点 再咸 咸到天明 咸到上面\n\n有一盏回潮"
+      "body": "冬至之后，夜一天长过一天\n有时 她懒怠着 伏在桌沿\n给一枝素梅 一日染一瓣\n胭脂见了底 头一个九 还没有数完\n窗关着 潮湿仍一枝一枝 递进来\n\n她需要对一些过于深刻的抱歉\n表示理解\n关于消失 不再议了 关于被爱 仍在查证\n从诗经里来的那阵风 在米缸里住不惯 入夏以后 跟着一垄稻子走了\n寺仍破着 她进去避过一场没有下的雨 雪化了 长别的事 搁在那里 没有人再提\n\n巷子末端 水已经漫到门槛 她在门槛上坐着 一坐几个冬天\n\n在海里，沉醉、沉醉。\n\n写信的那一位也在 没有老 也没有认出她来\n\n迟复为歉 歉字写得很慢 一笔等着一笔\n海上无所有 聊寄一抹盐 准其回潮\n又及 梨花白过了六回。"
     },
     "yeyougong-20261225-text": {
       "title": "《夜游宫 · 车过某处》",
@@ -258,6 +260,14 @@
     "chaitoufeng-20261225-text": {
       "title": "《钗头凤 · 是夜》",
       "body": "声偎被，枕中秘，隔山吟到人先睡。\n残更速，听难足。口脂轻动，梦边犹嘱。\n读，读，读。\n\n今醒矣，空如洗，再寻惟得忘侬誓。\n重瞑目，从兹续。拍衾成节，学君低读。\n读，读，读。"
+    },
+    "caisangzi-20261229-text": {
+      "title": "《采桑子 · 后四日》",
+      "body": "剑门细雨听卿读，为我低声。为我低声。\n低到无时梦已成。\n\n年庚里贯旁人诵，不解低声。不解低声。\n那夜伊犹睡太平。"
+    },
+    "dingfengbo-20261229-text": {
+      "title": "《定风波 · 岁暮归途》",
+      "body": "旧誓忘侬誓已忘。云罗万里雁成行。\n几度人前双耳热。谁说。巴山暗自涨秋塘。\n\n却怪此情名不得。声寂。占卿只有一街长。\n陌上无花归亦缓。天晚。到门先解玉珰藏。"
     }
   }
 }

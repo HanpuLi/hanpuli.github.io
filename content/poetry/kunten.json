@@ -12723,6 +12723,512 @@
         "「重瞑目」の重は再びの意の平声で「かさねて」。瞑目は「めいもく」と音読すると死を指すことがあるので、「目を瞑り」と訓む。",
         "「學君低讀」の學は模倣の意で「まねぶ」。君からレ点で返る。"
       ]
+    },
+    "dingfengbo-20261229-text": {
+      "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 0,
+          "char": "舊",
+          "furigana": "ふる",
+          "okurigana": "キ"
+        },
+        {
+          "position": 1,
+          "char": "誓",
+          "okurigana": "ヒハ"
+        },
+        {
+          "position": 2,
+          "char": "忘",
+          "okurigana": "ルルニアリ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 3,
+          "char": "儂",
+          "furigana": "われ",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 4,
+          "char": "誓",
+          "okurigana": "ヒ"
+        },
+        {
+          "position": 5,
+          "char": "已",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 6,
+          "char": "忘",
+          "okurigana": "レタリ"
+        },
+        {
+          "position": 12,
+          "char": "雁",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 13,
+          "char": "成",
+          "okurigana": "ス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 14,
+          "char": "行",
+          "furigana": "かう",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 18,
+          "char": "度",
+          "okurigana": "カ"
+        },
+        {
+          "position": 20,
+          "char": "前",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 23,
+          "char": "熱",
+          "okurigana": "シ"
+        },
+        {
+          "position": 25,
+          "char": "誰",
+          "okurigana": "カ"
+        },
+        {
+          "position": 26,
+          "char": "説",
+          "okurigana": "ク"
+        },
+        {
+          "position": 30,
+          "char": "暗",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 31,
+          "char": "自",
+          "furigana": "おのづか",
+          "okurigana": "ラ"
+        },
+        {
+          "position": 32,
+          "char": "漲",
+          "furigana": "みなぎ",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 34,
+          "char": "塘",
+          "furigana": "たう",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 38,
+          "char": "卻",
+          "okurigana": "ツテ"
+        },
+        {
+          "position": 39,
+          "char": "怪",
+          "okurigana": "シム",
+          "kaeriten": "二"
+        },
+        {
+          "position": 40,
+          "char": "此",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 41,
+          "char": "情",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 42,
+          "char": "名",
+          "furigana": "な",
+          "okurigana": "ヅケ"
+        },
+        {
+          "position": 43,
+          "char": "不",
+          "okurigana": "ザルヲ",
+          "kaeriten": "一レ"
+        },
+        {
+          "position": 44,
+          "char": "得",
+          "furigana": "え"
+        },
+        {
+          "position": 47,
+          "char": "寂",
+          "furigana": "せき",
+          "okurigana": "タリ"
+        },
+        {
+          "position": 49,
+          "char": "占",
+          "furigana": "し",
+          "okurigana": "ムルハ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 50,
+          "char": "卿",
+          "furigana": "けい",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 51,
+          "char": "只",
+          "okurigana": "ダ"
+        },
+        {
+          "position": 52,
+          "char": "有",
+          "okurigana": "ルノミ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 54,
+          "char": "街",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 55,
+          "char": "長",
+          "okurigana": "サ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 58,
+          "char": "陌",
+          "furigana": "はく"
+        },
+        {
+          "position": 59,
+          "char": "上",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 60,
+          "char": "無",
+          "okurigana": "ク",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 62,
+          "char": "歸",
+          "okurigana": "ルコト"
+        },
+        {
+          "position": 63,
+          "char": "亦",
+          "okurigana": "タ"
+        },
+        {
+          "position": 64,
+          "char": "緩",
+          "okurigana": "ヤカナリ"
+        },
+        {
+          "position": 67,
+          "char": "晚",
+          "furigana": "く",
+          "okurigana": "ル"
+        },
+        {
+          "position": 69,
+          "char": "到",
+          "okurigana": "リテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 70,
+          "char": "門",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 71,
+          "char": "先",
+          "okurigana": "ヅ"
+        },
+        {
+          "position": 72,
+          "char": "解",
+          "okurigana": "キテ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 74,
+          "char": "璫",
+          "furigana": "たう",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 75,
+          "char": "藏",
+          "okurigana": "ス"
+        }
+      ],
+      "title": [
+        [],
+        [
+          {
+            "position": 0,
+            "char": "歲",
+            "furigana": "さい"
+          },
+          {
+            "position": 1,
+            "char": "暮",
+            "furigana": "ぼ",
+            "okurigana": "ノ"
+          }
+        ]
+      ],
+      "notes": [
+        "「舊誓忘儂」は「旧き誓いは儂を忘るるにあり」。忘は儂からレ点で返る。「にあり」は誓いの中身を示す補読。下の「誓」と同じ訓が耳に残るよう、舊誓は音読せず「旧き誓い」と訓む。",
+        "「誓已忘」は「誓い已に忘れたり」。忘れる対象の誓が前に出ているので返り点を付けない。誰が誓い、誰が忘れたかは原文にないので補わない。",
+        "「雲羅」は網のように空をおおう雲で、絹織物の意ではない。「雲羅萬里」は名詞の並置として返読しない。",
+        "「雁成行」は「雁は行（こう）を成す」。行は列の意の平声で、杜甫「贈衛八處士」の「忽成行」を「忽ち行（こう）を成す」と訓むのと同じ。雁に「ハ」を送り、「雁行」と一語に読まれないようにする。",
+        "「誰説」は「誰か説く」。話し手も話の中身も補わない。",
+        "「漲秋塘」は「秋塘に漲る」。漲は二点で「塘」から返る。李商隠「夜雨寄北」の「漲秋池」を「秋池に漲る」と訓む通例に従う。漲は水かさが増す意。巴山は所を示すので、書き下しではその後に読点を置く。「自」は「おのずから」と訓む。",
+        "「怪此情名不得」は「此の情の名づけ得ざるを怪しむ」。不は得からレ点で返り、一レ点として怪（二点）に返る。名は動詞で「なづく」。動詞の後に不得を置いて不可能をいう形で、白居易「賣炭翁」の「惜不得」を「惜しみ得ず」と訓むのと同じ。",
+        "「聲寂」は「声寂（せき）たり」。二字の句なので、短く言い切る。",
+        "「占卿只有一街長」の占は我がものとする意の去声で「しむ」と訓み、占う意ではない。長は平声で「長さ」。有は二点で「長」から返り、限定の「只」を受けて「有るのみ」と結ぶ。",
+        "「陌上無花歸亦緩」は「陌上に花無く、帰ること亦た緩やかなり」。花のないことと帰りの緩やかなこととの関係は原文にないので、逆接にも順接にもせず連用形で続ける。",
+        "「天晚」は「天晩（く）る」。晩を動詞に訓む。『名義抄』に「クル」「ヒクレヌ」の訓がある（『字通』所引）。",
+        "「先解玉璫藏」は「先ず玉璫を解きて蔵す」。解は二字の「玉璫」から二一点で返る。藏は平声の動詞で、句末で順に読む。",
+        "題「歲暮歸途」の歲暮は年の暮れの意で「さいぼ」と読む。贈り物をいう「せいぼ」ではない。"
+      ]
+    },
+    "caisangzi-20261229-text": {
+      "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 4,
+          "char": "聽",
+          "okurigana": "ク",
+          "kaeriten": "二"
+        },
+        {
+          "position": 5,
+          "char": "卿",
+          "furigana": "けい",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 6,
+          "char": "讀",
+          "okurigana": "ムヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 8,
+          "char": "為",
+          "okurigana": "ニ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 9,
+          "char": "我",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 10,
+          "char": "低",
+          "okurigana": "クス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 11,
+          "char": "聲",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 13,
+          "char": "為",
+          "okurigana": "ニ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 14,
+          "char": "我",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 15,
+          "char": "低",
+          "okurigana": "クス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 16,
+          "char": "聲",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 19,
+          "char": "低",
+          "okurigana": "クシテ"
+        },
+        {
+          "position": 20,
+          "char": "到",
+          "okurigana": "ル",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 21,
+          "char": "無",
+          "okurigana": "キニ"
+        },
+        {
+          "position": 24,
+          "char": "已",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 25,
+          "char": "成",
+          "okurigana": "ル"
+        },
+        {
+          "position": 30,
+          "char": "庚",
+          "furigana": "かう"
+        },
+        {
+          "position": 32,
+          "char": "貫",
+          "furigana": "くわん"
+        },
+        {
+          "position": 33,
+          "char": "旁",
+          "furigana": "ばう"
+        },
+        {
+          "position": 35,
+          "char": "誦",
+          "furigana": "しょう",
+          "okurigana": "シ"
+        },
+        {
+          "position": 37,
+          "char": "不",
+          "okurigana": "ズ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 38,
+          "char": "解",
+          "furigana": "かい",
+          "okurigana": "セ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 39,
+          "char": "低",
+          "okurigana": "クスルヲ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 40,
+          "char": "聲",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 42,
+          "char": "不",
+          "okurigana": "ズ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 43,
+          "char": "解",
+          "furigana": "かい",
+          "okurigana": "セ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 44,
+          "char": "低",
+          "okurigana": "クスルヲ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 45,
+          "char": "聲",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 48,
+          "char": "那",
+          "furigana": "か",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 50,
+          "char": "伊",
+          "furigana": "い",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 51,
+          "char": "猶",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 52,
+          "char": "睡",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 54,
+          "char": "平",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        }
+      ],
+      "title": [
+        [],
+        [
+          {
+            "position": 0,
+            "char": "後",
+            "furigana": "のち"
+          }
+        ]
+      ],
+      "notes": [
+        "「劍門細雨」は名詞を並べたまま音読し、「の」も「に」も補わない。聴く場所とも、読まれる文句とも決めない。",
+        "「聽卿讀」は「卿の読むを聴く」。聽は二点で「讀」から返る。讀は声に出して読むこと。",
+        "「為我低聲」は「我が為に声を低くす」。為は去声で「ために」と訓み、我からレ点で返る。低は動詞で、聲からレ点で返る。主語は補わない。二度とも同じ訓に揃える。",
+        "「低到無時」は「低くして無きに到る時」。到は無からレ点で返り、「無きに到る」が時に係る。低は前の二つの「低聲」を受けるので、同じ「ひくし」で訓む。",
+        "「夢已成」は「夢已に成る」。誰の夢かは補わない。",
+        "「年庚里貫旁人誦」は「年庚里貫、旁人誦し」。誦の対象が前に出ているので返り点を付けず、字順に読む。誰の年庚里貫かは補わない。",
+        "「不解低聲」は「声を低くするを解せず」。解は心得ている、できるの意で「かいす」と読み（杜甫「月夜」の「未解憶長安」と同じ）、「げす」とは読まない。レ点を三つ重ね、聲・低・解・不の順に返る。二度とも同じ訓に揃える。",
+        "「伊」は三人称の代名詞。音で「い」と読む。誰を指すかは補わない。",
+        "「睡太平」は「太平に睡る」。睡は二字の「太平」から二一点で返る。",
+        "題「後四日」は「後（のち）四日」。四日たった後の意。"
+      ]
     }
   }
 }

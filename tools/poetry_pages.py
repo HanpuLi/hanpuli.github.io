@@ -460,7 +460,9 @@ class Pages:
             rows.append('<nav class="poetry-version-nav" aria-label="'+esc(ui['versions'])+'">')
             for vid in work['versions']:
                 v=lib.versions[vid]
-                rows.append(f'<a href="#{esc(v["fragment"])}">{esc(self.version_label(work,v,locale))}</a>')
+                # Among other works a first version without an anchor is reached by its article, not by the top of the page.
+                anchor=v['fragment'] or (wid if sequence else '')
+                rows.append(f'<a href="#{esc(anchor)}">{esc(self.version_label(work,v,locale))}</a>')
             rows.append('</nav>')
         for vid in work['versions']:
             version=lib.versions[vid]
