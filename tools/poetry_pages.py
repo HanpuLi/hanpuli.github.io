@@ -281,18 +281,38 @@ class Pages:
                 f'<h3><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h3>'
                 + self.excerpt(wid,locale) + '</li>')
 
+    def poem_count(self, n: int, locale: str) -> str:
+        """The number of poems. Russian has a second form for 2 to 4, 22 to 24 and so on."""
+        ui = self.ui[locale]
+        few = 'count_few' in ui and n%10 in (2,3,4) and n%100 not in (12,13,14)
+        return ui['count_few' if few else 'count'].replace('{n}',str(n))
+
+    def collection_count(self, collection: dict[str, Any], locale: str) -> str:
+        """How many poems a collection holds. Another version of the whole set is counted apart."""
+        count = self.poem_count(len(collection['members']),locale)
+        return count + (' · '+self.ui[locale]['another_count'] if 'another' in collection else '')
+
+    def another_link(self, collection: dict[str, Any], locale: str, css: str) -> str:
+        """Another version of the whole set, named one level below the poems."""
+        if 'another' not in collection:
+            return ''
+        wid = collection['another']
+        label = self.lib.versions[self.lib.works[wid]['versions'][0]]['label'][locale]
+        return (f'<p class="{css}"><span>{esc(label)}</span> '
+                f'<a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></p>')
+
     def index(self, locale: str, copy: dict[str, Any]) -> str:
         """Two shelves: classical forms (sequences, then single works), then modern poems."""
         ui = self.ui[locale]
         standalone = self.lib.standalone()
         groups = ['<section class="poetry-index-section" aria-labelledby="poetry-classical"><h2 id="poetry-classical">'+esc(ui['classical'])+'</h2><ol class="poetry-collection-list">']
         for collection in self.lib.collections.values():
-            count = ui['count'].replace('{n}',str(len(collection['members'])))
+            count = self.collection_count(collection,locale)
             # A pair names both poems on its card, each with its own opening; a longer sequence shows how it begins.
             inside = ('<ul class="poetry-pair-members">'
                       + ''.join(f'<li><h4><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h4>'+self.excerpt(wid,locale)+'</li>'
                                 for wid in collection['members'])
-                      + '</ul>') if collection['kind']=='pair' else self.excerpt(collection['members'][0],locale)
+                      + '</ul>'+self.another_link(collection,locale,'poetry-pair-another')) if collection['kind']=='pair' else self.excerpt(collection['members'][0],locale)
             groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+inside+'</li>')
         groups.append('</ol><ol class="poetry-catalogue">')
         groups.extend(self.work_entry(w,locale) for w in standalone if w['form']!='modern-poem')
@@ -305,7 +325,7 @@ class Pages:
 
     def chronology(self, locale: str, copy: dict[str, Any]) -> str:
         ui = self.ui[locale]
-        entries = [(c['dates']['start'],c['dates'],c['title'][locale],self.lib.path(c['route'],locale), ui['count'].replace('{n}',str(len(c['members'])))) for c in self.lib.collections.values()]
+        entries = [(c['dates']['start'],c['dates'],c['title'][locale],self.lib.path(c['route'],locale), self.collection_count(c,locale)) for c in self.lib.collections.values()]
         entries += [(w['composed']['start'],w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),ui['parts_versions'] if w['id']=='roof-splits' else self.form_label(w,locale)) for w in self.lib.standalone()]
         rows = ['<ol class="poetry-timeline">']
         for _,dates,title,url,label in sorted(entries,key=lambda x:(x[0],x[2])):
@@ -325,9 +345,10 @@ class Pages:
         lib, ui = self.lib, self.ui[locale]
         cid = lib.memberships.get(wid)
         ids = lib.collections[cid]['members'] if cid else [w['id'] for w in lib.standalone()]
-        index = ids.index(wid)
         links = []
-        for i,kind in ((index-1,'previous'),(index+1,'next')):
+        # Another version of the whole set has no neighbours, only the contents.
+        index = None if lib.is_another(wid) else ids.index(wid)
+        for i,kind in () if index is None else ((index-1,'previous'),(index+1,'next')):
             if 0<=i<len(ids):
                 target = ids[i]
                 code = lib.works[target]['authorial_label']
@@ -468,7 +489,7 @@ class Pages:
             version=lib.versions[vid]
             if len(version['parts'])>1:
                 rows.append(f'<section class="poetry-version" id="{esc(version["fragment"])}"><h2>{esc(version["label"][locale])} · {date_span(version["date"])}</h2>')
-            elif len(work['versions'])>1 and version['label'][locale]:
+            elif (len(work['versions'])>1 or lib.is_another(wid)) and version['label'][locale]:
                 rows.append('<p class="poetry-version-label">'+esc(version['label'][locale])+'</p>')
             rows.extend(self.text_html(t,locale,single=not sequence and len(version['parts'])==1 and len(work['versions'])==1) for t in version['parts'])
             if len(version['parts'])>1: rows.append('</section>')
@@ -515,10 +536,13 @@ class Pages:
             code=self.lib.works[wid]['authorial_label']
             label=self.lib.label(code,locale) if code else ''
             rows.append(f'<li><a href="{self.lib.work_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
-        rows.append('</ol></nav>')
-        rows.extend(self.work_contents(wid,locale,sequence=True) for wid in group['members'])
+        rows.append('</ol>'+self.another_link(group,locale,'poetry-member-another')+'</nav>')
+        rows.extend(self.work_contents(wid,locale,sequence=True) for wid in self.lib.contents(group))
         note=ui[{'jia-yi':'jia_note','september-2026':'september_note','december-2026':'december_note'}[cid]]
-        intro='<p>'+esc(note)+'</p><p>'+esc(ui['count'].replace('{n}',str(len(group['members']))))+' · '+date_range(group['dates'])+'</p>'
+        # The poems and another version of the set are counted and dated on lines of their own.
+        intro='<p>'+esc(note)+'</p><p>'+esc(self.poem_count(len(group['members']),locale))+' · '+date_range(group['dates'])+'</p>'
+        if 'another' in group:
+            intro+='<p>'+esc(ui['another_count'])+' · '+self.dated(self.lib.works[group['another']]['composed'],locale)+'</p>'
         return self.shell(route=group['route'],locale=locale,copy=copy,heading=group['title'][locale],description=note,intro=intro,content='\n'.join(rows),breadcrumbs=self.breadcrumbs(locale))
 
     def legacy(self, page: str, locale: str, copy: dict[str, Any]) -> str:

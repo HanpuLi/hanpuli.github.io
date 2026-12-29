@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 
 const root=process.cwd(), fixtures=JSON.parse(await readFile('tools/fixtures/poetry-before-refactor.json','utf8'));
 const library=JSON.parse(await readFile('content/poetry/library.json','utf8'));
-const collectedWorks=new Set(library.collections.flatMap(collection=>collection.members));
+const collectedWorks=new Set(library.collections.flatMap(collection=>[...collection.members,...(collection.another?[collection.another]:[])]));
 const standaloneWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.layout!=='summer-mirror');
 const modernWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.form==='modern-poem');
 // A cycle member may carry a further draft: the A/B page reads one article per text part.

@@ -234,7 +234,7 @@ class HomeZi:
         tr = (f'<div class="z-tr"><div><p class="z-tu">{title}</p><div class="z-st">{render(first)}</div></div>'
               f'<div><div class="z-st">{render(rest)}</div><p class="z-date">{h["poetry"]["preview_date"]}</p></div></div>')
         p = h["poetry"]
-        latest = sorted((w for w in b.POETRY.works.values() if w["form"] == "ci"),
+        latest = sorted((w for w in b.POETRY.works.values() if w["form"] == "ci" and not b.POETRY.is_another(w["id"])),
                         key=lambda w: (w["composed"]["start"], w["id"]), reverse=True)[:2]
         recent = '<span class="z-sep" aria-hidden="true"> · </span>'.join(
             f'<a href="{b.POETRY.work_url(w["id"], lid)}">{E(b.POETRY.short_title(w["id"], lid))}</a>' for w in latest)

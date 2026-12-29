@@ -49,11 +49,20 @@ class Library:
         self.receipt_codes = read(self.content / 'poetry/receipt-codes.json')
         self.memberships = {}
         for collection in self.collections.values():
-            for wid in collection['members']:
+            for wid in self.contents(collection):
                 if wid in self.memberships:
                     raise ValueError('Ambiguous primary collection for ' + wid)
                 self.memberships[wid] = collection['id']
         self.validate()
+
+    @staticmethod
+    def contents(collection: dict[str, Any]) -> list[str]:
+        """The works on a collection's page: its poems in order, then another version of the whole set."""
+        return collection['members'] + ([collection['another']] if 'another' in collection else [])
+
+    def is_another(self, wid: str) -> bool:
+        """Whether a work is another version of a whole collection rather than one of its poems."""
+        return wid in self.memberships and self.collections[self.memberships[wid]].get('another') == wid
 
     def _index(self, key: str) -> dict[str, Any]:
         values = self.data[key]
@@ -109,6 +118,11 @@ class Library:
                 raise ValueError('Duplicate collection member')
             if any(wid not in self.works for wid in collection['members']):
                 raise ValueError('Unknown collection member')
+            if 'another' in collection:
+                other = self.works.get(collection['another'])
+                if (other is None or other['id'] in collection['members'] or other['route'] != collection['route'] or not other['fragment']
+                        or any(not self.versions[vid]['label'][locale] for vid in other['versions'] for locale in LANGS)):
+                    raise ValueError('Another version of a collection is a labelled work of its own on that page: ' + collection['id'])
         if set(self.simplified['texts']) != set(self.texts):
             raise ValueError('Simplified text parts differ from canonical library')
         for tid, text in self.texts.items():
@@ -318,7 +332,7 @@ class Library:
         data['aliases'] = copy.deepcopy(self.data['legacy']['catalogue'])
         data['works'] = []
         groups = list(self.collections.values())
-        ordered = [wid for group in groups for wid in group['members']]
+        ordered = [wid for group in groups for wid in self.contents(group)]
         ordered += [w['id'] for w in self.standalone()]
         for wid in ordered:
             work = self.works[wid]
