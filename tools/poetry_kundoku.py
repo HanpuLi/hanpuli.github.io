@@ -47,16 +47,17 @@ class Kundoku:
             shape = lambda text: [len(stanza.splitlines()) for stanza in text.split('\n\n')]
             if shape(body) != shape(source):
                 raise ValueError('Kundoku must preserve original lines and stanzas: ' + tid)
-        # A work-level preface (library work 'preface') is read like a title part.
+        # The preface of a work or of a collection is read like a title part.
         self.prefaces: dict[str, Any] = self.data.get('prefaces', {})
         expected = {wid for wid, work in library.works.items()
                     if 'preface' in work and work['form'] in ('ci', 'shi', 'qu')}
+        expected |= {cid for cid, collection in library.collections.items() if 'preface' in collection}
         if set(self.prefaces) != expected:
-            raise ValueError('Kundoku must read exactly the classical work prefaces')
+            raise ValueError('Kundoku must read exactly the classical prefaces')
         for wid, reading in self.prefaces.items():
-            digest = hashlib.sha256(library.works[wid]['preface']['zh'].encode()).hexdigest()
+            digest = hashlib.sha256(library.preface(wid)['zh'].encode()).hexdigest()
             if reading['source_sha256'] != digest:
-                raise ValueError('Review kundoku after a work-preface change: ' + wid)
+                raise ValueError('Review kundoku after a preface change: ' + wid)
             if not isinstance(reading['body'], str) or not reading['body'].strip() or '\n' in reading['body']:
                 raise ValueError('Kundoku preface must be one non-empty line: ' + wid)
 

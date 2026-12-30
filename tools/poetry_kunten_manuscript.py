@@ -140,18 +140,20 @@ def main(write: bool = False) -> None:
             persisted[tid] = expected
         elif persisted[tid] != expected:
             raise ValueError("Stale or different compiled annotations: " + tid)
-    # A work-level preface (library work 'preface', 2026-12-06) is marked in
+    # The preface of a work or of a collection (2026-12-06, 2026-12-30) is marked in
     # the manuscript and compiled here as a check; the viewer shows only the
     # texts, so the page carries the preface's 書き下し, not its 返り点.
     prefaces = read(root / "content/poetry/kunten-manuscripts.json").get("prefaces", {})
     if set(prefaces) != set(Kundoku(lib).prefaces):
         raise ValueError("Every read work preface needs manuscript marks")
     for wid, entry in prefaces.items():
-        phrase = lib.works[wid]["preface"]["zh"]
+        phrase = lib.preface(wid)["zh"]
         marks = compile_manuscript(phrase, entry["annotated"])
         points = {m["position"]: m["kaeriten"] for m in marks if "kaeriten" in m}
         gofu = frozenset(m["position"] for m in marks if m.get("gofu"))
         if wid == "feiwu-20261206" and trace_simple_returns(phrase, points, gofu) != "臘日藏彄，例奇人以飛烏為":
+            raise ValueError("Wrong preface return order for " + wid)
+        if wid == "geshanyin" and "蜀郡山崩上言，江壅" not in trace_simple_returns(phrase, points, gofu):
             raise ValueError("Wrong preface return order for " + wid)
     if write:
         path = root / "content/poetry/kunten.json"

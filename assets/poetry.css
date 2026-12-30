@@ -28,6 +28,8 @@
 .poetry-dates { color:var(--muted); font: .7rem/1.7 var(--mono); margin:0 0 1.5rem; }
 .poetry-paper-link { margin:1.5rem 0 .5rem; font: .7rem/1.6 var(--mono); }
 .poetry-paper-link a { display:inline-block; min-height:44px; padding:.7rem 0; }
+/* A preface is the author's text, so it stands in ink above the site's own line, with its translation as a paragraph of its own. */
+.literary-page.poetry-page .poetry-intro .poetry-work-preface { margin-bottom:.9rem; color:var(--ink); }
 .poetry-kundoku, .poetry-kunten-notes, .poetry-kundoku-preface { margin-top:1.5rem; }
 :is(.poetry-kundoku, .poetry-kunten-notes, .poetry-kundoku-preface) > summary { width:fit-content; min-height:44px; padding:.7rem 0; color:var(--muted); font:.75rem/1.7 var(--mono); cursor:pointer; }
 :is(.poetry-kundoku, .poetry-kunten-notes, .poetry-kundoku-preface) > summary:hover, :is(.poetry-kundoku, .poetry-kunten-notes, .poetry-kundoku-preface)[open] > summary { color:var(--ink); }

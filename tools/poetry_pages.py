@@ -109,16 +109,20 @@ class Pages:
         return titles
 
     def opening(self, wid: str, locale: str) -> str:
-        """How a work begins, in the page's language and the poem's own words: its first sentence, and the
-        next while that is very short. A line without a stop counts as a sentence and ends in a space."""
+        """How a work begins, in the page's language and the poem's own words."""
         tid = self.lib.first_text(wid)
         translated = self.lib.edition(tid,locale)
         edition = translated or self.lib.edition(tid,'zh')
-        wide = locale in ('zh','zh-hans','ja') or not translated
-        least, most = (12, 75) if wide else (40, 155)
         lines = [line.strip() for line in edition['body'].splitlines() if line.strip()]
+        return self.beginning(lines[1:] if lines[0]==edition['title'] else lines, locale in ('zh','zh-hans','ja') or not translated)
+
+    @staticmethod
+    def beginning(lines: list[str], wide: bool) -> str:
+        """The first sentence, and the next while that is very short. A line without a stop counts as a
+        sentence and ends in a space."""
+        least, most = (12, 75) if wide else (40, 155)
         text, ends = '', []
-        for line in lines[1:] if lines[0]==edition['title'] else lines:
+        for line in lines:
             text += (' ' if text and not (wide and unicodedata.category(text[-1])[0]=='P') else '') + line
             ends += [len(text)-len(line)+match.end() for match in SENTENCE_END.finditer(line)]
             if unicodedata.category(line[-1])[0]!='P':
@@ -480,32 +484,31 @@ class Pages:
         rows.append(self.sequence_nav(wid,locale,sequence=sequence))
         return '\n'.join(rows)
 
-    def work_preface(self, wid: str, locale: str) -> str:
-        """A work-level preface under the overall title: original, translation, ja reading."""
-        work = self.lib.works[wid]
-        if 'preface' not in work:
+    def preface(self, ident: str, locale: str) -> str:
+        """The preface of a work or a collection, under its title: original, translation, ja reading."""
+        preface = self.lib.preface(ident)
+        if not preface:
             return ''
-        preface = work['preface']
         original_locale = 'zh-hans' if locale == 'zh-hans' else 'zh'
         tag = 'zh-Hans' if locale == 'zh-hans' else 'zh-Hant-HK'
-        rows = [f'<p class="poetry-work-preface source" lang="{tag}" data-poetry-preface="{esc(wid)}">'
+        rows = [f'<p class="poetry-work-preface source" lang="{tag}" data-poetry-preface="{esc(ident)}">'
                 f'{esc(preface[original_locale])}</p>']
         if locale not in ('zh', 'zh-hans'):
             rows.append(f'<p class="poetry-work-preface translation" lang="{self.base.LANG_BY_ID[locale]["html_lang"]}">'
                         f'{esc(preface[locale])}</p>')
-        reading = self.kundoku.preface(wid) if locale == 'ja' else None
+        reading = self.kundoku.preface(ident) if locale == 'ja' else None
         if reading:
             notes = reading.get('notes', [])
             note_html = ('<ul class="kundoku-notes">' + ''.join(f'<li>{esc(n)}</li>' for n in notes)
                          + '</ul>') if notes else ''
-            rows.append(f'<details class="poetry-kundoku-preface" lang="ja" data-poetry-kundoku-preface="{esc(wid)}">'
+            rows.append(f'<details class="poetry-kundoku-preface" lang="ja" data-poetry-kundoku-preface="{esc(ident)}">'
                         f'<summary>{esc(self.kundoku.label)}</summary><div class="poem-version kundoku">'
                         f'<div class="body">{esc(reading["body"])}</div>{note_html}</div></details>')
         return ''.join(rows)
 
     def work_page(self, wid: str, locale: str, copy: dict[str, Any], title: str) -> str:
         work = self.lib.works[wid]
-        intro = self.work_preface(wid, locale) + '<p>'+esc(self.form_label(work,locale))+'</p>'
+        intro = self.preface(wid, locale) + '<p>'+esc(self.form_label(work,locale))+'</p>'
         # A work's own overall title is not a repeat of the poem's title, so it stays visible.
         page_class = 'poetry-reader poetry-single' + (' poetry-titled' if 'title' in work else '')
         return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),title=title,work=wid,description=self.opening(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
@@ -520,8 +523,10 @@ class Pages:
             rows.append(f'<li><a href="{self.lib.member_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
         rows.append('</ol></nav>')
         rows.extend(self.work_contents(wid,locale,sequence=True) for wid in group['members'])
-        note=ui[{'jia-yi':'jia_note','geshanyin':'geshanyin_note'}[cid]]
-        intro='<p>'+esc(note)+'</p><p>'+esc(self.poem_count(len(group['members']),locale))+' · '+date_range(group['dates'])+'</p>'
+        # A collection opens with its author's preface; A and B, which has none, with a line on how it is read.
+        preface=self.preface(cid,locale)
+        note=self.beginning([group['preface'][locale]],locale in ('zh','zh-hans','ja')) if preface else ui['jia_note']
+        intro=(preface or '<p>'+esc(note)+'</p>')+'<p>'+esc(self.poem_count(len(group['members']),locale))+' · '+date_range(group['dates'])+'</p>'
         return self.shell(route=group['route'],locale=locale,copy=copy,heading=group['title'][locale],description=note,intro=intro,content='\n'.join(rows),breadcrumbs=self.breadcrumbs(locale))
 
     def legacy(self, page: str, locale: str, copy: dict[str, Any]) -> str:

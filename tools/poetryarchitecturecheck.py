@@ -187,8 +187,7 @@ def main() -> None:
                 if target not in targets.values() or f'id="{anchor}" data-poetry-text="{tid}"' not in page:
                     errors.append('Moved reading address points nowhere: '+target)
         # A work with its own overall title (2026-12-06, 飛烏): the title is the
-        # page heading, the preface stands under it in every language (with its
-        # 書き下し on ja), and each text keeps only its tune name.
+        # page heading, and each text keeps only its tune name.
         for work in library.works.values():
             if 'title' not in work:
                 continue
@@ -198,19 +197,24 @@ def main() -> None:
                 errors.append('Work title is not the page heading: '+str(page.relative_to(ROOT)))
             if not re.search(r'<body class="[^"]*\bpoetry-titled\b',document):
                 errors.append('Overall work title must not be hidden like a repeated poem title: '+str(page.relative_to(ROOT)))
-            if 'preface' in work:
-                original=work['preface']['zh-hans' if locale=='zh-hans' else 'zh']
-                if f'data-poetry-preface="{work["id"]}">{html.escape(original)}</p>' not in document:
-                    errors.append('Work preface missing under the title: '+str(page.relative_to(ROOT)))
-                if locale not in ('zh','zh-hans') and f'>{html.escape(work["preface"][locale])}</p>' not in document:
-                    errors.append('Work preface translation missing: '+str(page.relative_to(ROOT)))
-                reading=kundoku.preface(work['id'])
-                if locale=='ja' and reading and f'data-poetry-kundoku-preface="{work["id"]}"' not in document:
-                    errors.append('Work preface reading missing: '+str(page.relative_to(ROOT)))
             for vid in work['versions']:
                 for tid in library.versions[vid]['parts']:
                     if '·' in library.edition(tid,'zh')['title']:
                         errors.append('A text under a work title keeps only its tune name: '+tid)
+        # A preface, to a work or to a whole collection, stands under the title in
+        # every language, with its 書き下し on ja.
+        for holder in [*library.works.values(),*library.collections.values()]:
+            if 'preface' not in holder:
+                continue
+            page=ROOT/library.path(holder['route'],locale).strip('/')/'index.html'
+            document=page.read_text(encoding='utf-8') if page.is_file() else ''
+            original=holder['preface']['zh-hans' if locale=='zh-hans' else 'zh']
+            if f'data-poetry-preface="{holder["id"]}">{html.escape(original)}</p>' not in document:
+                errors.append('Preface missing under the title: '+str(page.relative_to(ROOT)))
+            if locale not in ('zh','zh-hans') and f'>{html.escape(holder["preface"][locale])}</p>' not in document:
+                errors.append('Preface translation missing: '+str(page.relative_to(ROOT)))
+            if locale=='ja' and kundoku.preface(holder['id']) and f'data-poetry-kundoku-preface="{holder["id"]}"' not in document:
+                errors.append('Preface reading missing: '+str(page.relative_to(ROOT)))
         index=(ROOT/library.path('',locale).strip('/')/'index.html').read_text()
         for group in library.collections.values():
             if f'href="{library.path(group["route"],locale)}"' not in index:
