@@ -6,6 +6,7 @@ import html
 import json
 from pathlib import Path
 
+import asset_versions
 import page_dates
 import zi_layout as ZI
 
@@ -355,7 +356,7 @@ def build(root: Path, check: bool = False) -> list[Path]:
                 copy,
                 writing,
             )
-            rendered = "\n".join(line.rstrip() for line in rendered.splitlines()) + "\n"
+            rendered = asset_versions.page("\n".join(line.rstrip() for line in rendered.splitlines()) + "\n")
             old = target.read_text(encoding="utf-8") if target.exists() else None
             if old != rendered:
                 changed.append(target)

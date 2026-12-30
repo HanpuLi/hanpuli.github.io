@@ -18,7 +18,7 @@
 
 @font-face {
   font-family: "EB Garamond";
-  src: url("fonts/eb-garamond-cyrillic-400.woff2") format("woff2");
+  src: url("fonts/eb-garamond-cyrillic-400.woff2?v=c88d58568eac") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -27,7 +27,7 @@
 
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("fonts/opendyslexic-regular.woff2") format("woff2");
+  src: url("fonts/opendyslexic-regular.woff2?v=0441bc21071e") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -35,7 +35,7 @@
 
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("fonts/opendyslexic-italic.woff2") format("woff2");
+  src: url("fonts/opendyslexic-italic.woff2?v=b18685dcb99b") format("woff2");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -43,7 +43,7 @@
 
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("fonts/opendyslexic-bold.woff2") format("woff2");
+  src: url("fonts/opendyslexic-bold.woff2?v=b534a0b84ef3") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -51,7 +51,7 @@
 
 @font-face {
   font-family: "OpenDyslexic";
-  src: url("fonts/opendyslexic-bold-italic.woff2") format("woff2");
+  src: url("fonts/opendyslexic-bold-italic.woff2?v=1aadc8fa9656") format("woff2");
   font-style: italic;
   font-weight: 700;
   font-display: swap;
@@ -59,7 +59,7 @@
 
 @font-face {
   font-family: "EB Garamond";
-  src: url("fonts/eb-garamond-cyrillic-italic-400.woff2") format("woff2");
+  src: url("fonts/eb-garamond-cyrillic-italic-400.woff2?v=2471084322da") format("woff2");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -68,7 +68,7 @@
 
 @font-face {
   font-family: "EB Garamond";
-  src: url("fonts/eb-garamond-latin-400.woff2") format("woff2");
+  src: url("fonts/eb-garamond-latin-400.woff2?v=a802a5187277") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -77,7 +77,7 @@
 
 @font-face {
   font-family: "EB Garamond";
-  src: url("fonts/eb-garamond-latin-italic-400.woff2") format("woff2");
+  src: url("fonts/eb-garamond-latin-italic-400.woff2?v=f8d5e562014c") format("woff2");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -86,7 +86,7 @@
 
 @font-face {
   font-family: "Courier Prime";
-  src: url("fonts/courier-prime-latin-400.woff2") format("woff2");
+  src: url("fonts/courier-prime-latin-400.woff2?v=21bf7ff8d9e0") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -95,7 +95,7 @@
 
 @font-face {
   font-family: "Cousine RU";
-  src: url("fonts/cousine-cyrillic-400.woff2") format("woff2");
+  src: url("fonts/cousine-cyrillic-400.woff2?v=7fab714f77d0") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -104,7 +104,7 @@
 
 @font-face {
   font-family: "Cousine RU";
-  src: url("fonts/cousine-latin-400.woff2") format("woff2");
+  src: url("fonts/cousine-latin-400.woff2?v=fb542bb367b2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -113,7 +113,7 @@
 
 @font-face {
   font-family: "Site Serif Symbols";
-  src: url("fonts/site-serif-symbols.woff2") format("woff2");
+  src: url("fonts/site-serif-symbols.woff2?v=8ff827263282") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -122,7 +122,7 @@
 
 @font-face {
   font-family: "Site Mono Symbols";
-  src: url("fonts/site-mono-symbols.woff2") format("woff2");
+  src: url("fonts/site-mono-symbols.woff2?v=fadbd0f4d13c") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -131,21 +131,21 @@
 
 @font-face {
   font-family: "Shippori Common";
-  src: url("fonts/shippori-mincho-common.woff2") format("woff2");
+  src: url("fonts/shippori-mincho-common.woff2?v=1be8cd0f6dda") format("woff2");
   font-display: swap;
   unicode-range: U+51FD, U+65E5, U+674E, U+749E, U+7559, U+7E41, U+8A5E, U+8B49;
 }
 
 @font-face {
   font-family: "Shippori Mincho";
-  src: url("fonts/shippori-mincho-subset.woff2") format("woff2");
+  src: url("fonts/shippori-mincho-subset.woff2?v=9f6c71588a74") format("woff2");
   font-display: swap;
   unicode-range: U+3000-303F, U+3040-30FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 
 @font-face {
   font-family: "Shippori Mincho";
-  src: url("fonts/shippori-mincho-home.woff2") format("woff2");
+  src: url("fonts/shippori-mincho-home.woff2?v=91a2f8b1435f") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -154,7 +154,7 @@
 
 @font-face {
   font-family: "Noto Serif SC Site";
-  src: url("fonts/noto-serif-sc-subset.woff2") format("woff2");
+  src: url("fonts/noto-serif-sc-subset.woff2?v=3b3c81f60a1d") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -163,7 +163,7 @@
 
 @font-face {
   font-family: "Noto Serif SC Locale";
-  src: url("fonts/noto-serif-sc-locale.woff2") format("woff2");
+  src: url("fonts/noto-serif-sc-locale.woff2?v=4ff651e1566c") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -172,14 +172,14 @@
 
 @font-face {
   font-family: "Hanpu CJK Gap";
-  src: url("fonts/hanpu-cjk-gap.woff2") format("woff2");
+  src: url("fonts/hanpu-cjk-gap.woff2?v=cabe2e02bfaf") format("woff2");
   font-display: swap;
   unicode-range: U+49A8, U+5461, U+55BB, U+5615, U+5690, U+60E6, U+6237, U+62CB, U+645E, U+67E5, U+6C61, U+8E29, U+8EB2, U+903A, U+9109, U+9CEF;
 }
 
 @font-face {
   font-family: "Hanpu Chinese Common";
-  src: url("fonts/hanpu-chinese-common.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese-common.woff2?v=bb9b7882b4c2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -188,7 +188,7 @@
 
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("fonts/hanpu-chinese-home.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese-home.woff2?v=7715e1eed8cd") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -197,7 +197,7 @@
 
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("fonts/hanpu-chinese-home-shared.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese-home-shared.woff2?v=bd535ab7edf1") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -206,7 +206,7 @@
 
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("fonts/hanpu-chinese-home-hant.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese-home-hant.woff2?v=8048e0e59da8") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -215,7 +215,7 @@
 
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("fonts/hanpu-chinese-home-hans.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese-home-hans.woff2?v=056cba20f201") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -224,7 +224,7 @@
 
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("fonts/hanpu-chinese.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese.woff2?v=65ac1bc0681b") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -233,7 +233,7 @@
 
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("fonts/hanpu-chinese-gap.woff2") format("woff2");
+  src: url("fonts/hanpu-chinese-gap.woff2?v=213433bb30f2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -2052,7 +2052,7 @@ html[data-reading-simple] .contexts-page .contexts-date {
    ───────────────────────────────────────────────────────────────────────── */
 @font-face {
   font-family: "Hanpu IPA";
-  src: url("fonts/hanpu-ipa.woff2") format("woff2");
+  src: url("fonts/hanpu-ipa.woff2?v=7ebc337798aa") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -2060,7 +2060,7 @@ html[data-reading-simple] .contexts-page .contexts-date {
 }
 @font-face {
   font-family: "Hanpu IPA";
-  src: url("fonts/hanpu-ipa-tone.woff2") format("woff2");
+  src: url("fonts/hanpu-ipa-tone.woff2?v=5800fe91f9cd") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
