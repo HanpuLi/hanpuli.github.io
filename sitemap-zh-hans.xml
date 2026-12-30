@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://hanpuli.github.io/zh-hans/poetry/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://hanpuli.github.io/poetry/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant-HK" href="https://hanpuli.github.io/zh/poetry/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hanpuli.github.io/zh-hans/poetry/" />
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://hanpuli.github.io/zh-hans/poetry/chronology/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://hanpuli.github.io/poetry/chronology/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant-HK" href="https://hanpuli.github.io/zh/poetry/chronology/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hanpuli.github.io/zh-hans/poetry/chronology/" />
@@ -98,28 +98,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hanpuli.github.io/poetry/jia-yi/" />
   </url>
   <url>
-    <loc>https://hanpuli.github.io/zh-hans/poetry/september-2026/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://hanpuli.github.io/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hant-HK" href="https://hanpuli.github.io/zh/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hanpuli.github.io/zh-hans/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://hanpuli.github.io/ja/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://hanpuli.github.io/de/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://hanpuli.github.io/fr/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://hanpuli.github.io/ru/poetry/september-2026/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hanpuli.github.io/poetry/september-2026/" />
-  </url>
-  <url>
-    <loc>https://hanpuli.github.io/zh-hans/poetry/december-2026/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://hanpuli.github.io/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hant-HK" href="https://hanpuli.github.io/zh/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hanpuli.github.io/zh-hans/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://hanpuli.github.io/ja/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://hanpuli.github.io/de/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://hanpuli.github.io/fr/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://hanpuli.github.io/ru/poetry/december-2026/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hanpuli.github.io/poetry/december-2026/" />
+    <loc>https://hanpuli.github.io/zh-hans/poetry/geshanyin/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://hanpuli.github.io/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant-HK" href="https://hanpuli.github.io/zh/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hanpuli.github.io/zh-hans/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hanpuli.github.io/ja/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://hanpuli.github.io/de/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hanpuli.github.io/fr/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://hanpuli.github.io/ru/poetry/geshanyin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hanpuli.github.io/poetry/geshanyin/" />
   </url>
   <url>
     <loc>https://hanpuli.github.io/zh-hans/poetry/zhegutian-20260909/</loc>
@@ -420,6 +408,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hanpuli.github.io/fr/poetry/chaitoufeng-20261225/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://hanpuli.github.io/ru/poetry/chaitoufeng-20261225/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hanpuli.github.io/poetry/chaitoufeng-20261225/" />
+  </url>
+  <url>
+    <loc>https://hanpuli.github.io/zh-hans/poetry/caisangzi-20261229/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://hanpuli.github.io/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant-HK" href="https://hanpuli.github.io/zh/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hanpuli.github.io/zh-hans/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hanpuli.github.io/ja/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://hanpuli.github.io/de/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hanpuli.github.io/fr/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://hanpuli.github.io/ru/poetry/caisangzi-20261229/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hanpuli.github.io/poetry/caisangzi-20261229/" />
   </url>
   <url>
     <loc>https://hanpuli.github.io/zh-hans/poetry/dingfengbo-20261229/</loc>

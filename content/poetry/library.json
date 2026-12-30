@@ -39,48 +39,30 @@
       }
     },
     {
-      "id": "september-2026",
-      "kind": "pair",
-      "route": "september-2026",
+      "id": "geshanyin",
+      "kind": "cycle",
+      "route": "geshanyin",
       "title": {
-        "en": "Two poems · 9 September 2026",
-        "zh": "九月九日二首",
-        "zh-hans": "九月九日二首",
-        "ja": "九月九日の二首",
-        "de": "Zwei Gedichte · 9. September 2026",
-        "fr": "Deux poèmes · 9 septembre 2026",
-        "ru": "Два стихотворения · 9 сентября 2026"
+        "en": "Murmured Across the Mountains",
+        "zh": "隔山吟",
+        "zh-hans": "隔山吟",
+        "ja": "隔山吟",
+        "de": "Über Berge hinweg gesprochen",
+        "fr": "Dits par-delà la montagne",
+        "ru": "Нараспев через горы"
       },
       "members": [
         "zhegutian-20260909",
-        "linjiangxian-20260909"
-      ],
-      "dates": {
-        "start": "2026-09-09",
-        "end": "2026-09-09"
-      }
-    },
-    {
-      "id": "december-2026",
-      "kind": "pair",
-      "route": "december-2026",
-      "title": {
-        "en": "Two poems · 25 December 2026",
-        "zh": "十二月廿五日二首",
-        "zh-hans": "十二月廿五日二首",
-        "ja": "十二月二十五日の二首",
-        "de": "Zwei Gedichte · 25. Dezember 2026",
-        "fr": "Deux poèmes · 25 décembre 2026",
-        "ru": "Два стихотворения · 25 декабря 2026"
-      },
-      "members": [
+        "linjiangxian-20260909",
         "yeyougong-20261225",
-        "chaitoufeng-20261225"
+        "chaitoufeng-20261225",
+        "caisangzi-20261229",
+        "dingfengbo-20261229"
       ],
       "another": "caisangzi-20261229",
       "dates": {
-        "start": "2026-12-25",
-        "end": "2026-12-25"
+        "start": "2026-09-09",
+        "end": "2026-12-29"
       }
     }
   ],
@@ -906,8 +888,8 @@
         "end": "2026-12-29",
         "basis": "work-date"
       },
-      "route": "december-2026",
-      "fragment": "caisangzi",
+      "route": "caisangzi-20261229",
+      "fragment": "",
       "voice": null,
       "authorial_label": null,
       "versions": [
@@ -1885,7 +1867,7 @@
       "parts": [
         "caisangzi-20261229-text"
       ],
-      "fragment": "caisangzi"
+      "fragment": ""
     },
     {
       "id": "dingfengbo-20261229-text",
@@ -4240,7 +4222,9 @@
     ],
     "moved": {
       "linjiangxian-chongzuo": "linjiangxian-chongzuo-revised-202611",
-      "sorry-2022": "sorry-2020-text"
+      "sorry-2022": "sorry-2020-text",
+      "september-2026": "geshanyin",
+      "december-2026": "geshanyin"
     }
   },
   "summer_metadata": {

@@ -137,15 +137,13 @@ def poem_card(tids: list[str], label: str, note: str = "", whole: bool = WHOLE_P
 
 
 def poem_pages() -> dict[str, tuple[list[str], str, str]]:
-    """Route → the texts on its card, the label, and the line under the label.  A pair stands whole; a longer
-    sequence is shown by its first poem, under that poem's number."""
+    """Route → the texts on its card, the label, and the line under the label.  A sequence is shown by its
+    first poem, under that poem's number, or its tune where the poems are not numbered."""
     pages = {work["route"]: ([LIB.first_text(wid)], poem_label(LIB.first_text(wid)), "") for wid, work in LIB.works.items() if wid not in LIB.memberships or work["fragment"] == ""}
     for group in LIB.collections.values():
-        tids, name = [LIB.first_text(wid) for wid in group["members"]], group["title"]["zh"].strip("《》")
-        if len(tids) == 2:
-            pages[group["route"]] = (tids, name, "　".join(poem_label(tid) for tid in tids))
-        else:
-            pages[group["route"]] = (tids[:1], f'{name}・{LIB.title(group["members"][0], "zh").split("《")[0]}', "")
+        first, name = LIB.first_text(group["members"][0]), group["title"]["zh"]
+        number = LIB.title(group["members"][0], "zh").split("《")[0]
+        pages[group["route"]] = ([first], f"{name}・{number}", "") if number else ([first], name, poem_label(first))
     return pages
 
 

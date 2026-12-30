@@ -5,6 +5,10 @@ The original Chinese and each translation belong to an explicit text version in 
 
 This file records semantic constraints distilled from the author's current annotations. It is a translation/QA aid, not a substitute for the canonical Chinese editions in `library.json`.
 
+## Collection titles
+
+- 《隔山吟》 takes its name from 《釵頭鳳》「隔山吟到人先睡」. In every language the title and that line use the same words.
+
 ## Author clarifications, 7 December 2026
 
 - 《飛烏》又稿二《戚氏》「飛烏去、且讓滿堂娛」: 且 is 暫且, for the time being. Render it in every language (for now; しばし; einstweilen; pour l’heure; пока что); it is not the conjunction "and".
