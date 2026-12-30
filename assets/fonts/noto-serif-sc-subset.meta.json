@@ -1,7 +1,7 @@
 {
   "upstream_commit": "f2bd09badbc763d8757951d52deec29da27e85fb",
   "upstream_sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
-  "character_count": 1711,
-  "character_set_sha256": "3dbb3986db393cd5351736b8cbb67febf81c8a62730f98ca5942fc99ebf87c67",
-  "font_sha256": "87571ee287eeebba68c2bb52c3dec6b9276580c6df89159eb60ec1e785f55ed1"
+  "character_count": 1723,
+  "character_set_sha256": "5affbc33b7bd69e5020aa5d27332213150ebd4292c7478ce83089b72ff607d99",
+  "font_sha256": "3b3c81f60a1d57521b6c3f85060bbea52d9eef49d2f1d3be15ee7fca44f93399"
 }

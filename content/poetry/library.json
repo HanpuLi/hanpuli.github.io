@@ -63,6 +63,7 @@
       "members": [
         "zhegutian-20260909",
         "linjiangxian-20260909",
+        "yudi-20261230",
         "yeyougong-20261225",
         "chaitoufeng-20261225",
         "caisangzi-20261229",
@@ -71,7 +72,7 @@
       "another": "caisangzi-20261229",
       "dates": {
         "start": "2026-09-09",
-        "end": "2026-12-29"
+        "end": "2026-12-30"
       }
     }
   ],
@@ -921,6 +922,25 @@
       "authorial_label": null,
       "versions": [
         "dingfengbo-20261229-text"
+      ],
+      "related": []
+    },
+    {
+      "id": "yudi-20261230",
+      "kind": "poem",
+      "form": "ci",
+      "composed": {
+        "start": "2026-12-30",
+        "end": "2026-12-30",
+        "basis": "work-date"
+      },
+      "route": "yudi-20261230",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "yudi-20261230-tasuoxing",
+        "yudi-20261230-dianjiangchun"
       ],
       "related": []
     }
@@ -1896,6 +1916,44 @@
         "dingfengbo-20261229-text"
       ],
       "fragment": ""
+    },
+    {
+      "id": "yudi-20261230-tasuoxing",
+      "work": "yudi-20261230",
+      "date": "2026-12-30",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "yudi-20261230-tasuoxing"
+      ],
+      "fragment": ""
+    },
+    {
+      "id": "yudi-20261230-dianjiangchun",
+      "work": "yudi-20261230",
+      "date": "2026-12-30",
+      "kind": "draft",
+      "label": {
+        "en": "Another version",
+        "zh": "又稿",
+        "zh-hans": "又稿",
+        "ja": "別稿",
+        "de": "Andere Fassung",
+        "fr": "Autre version",
+        "ru": "Другой вариант"
+      },
+      "parts": [
+        "yudi-20261230-dianjiangchun"
+      ],
+      "fragment": "dianjiangchun"
     }
   ],
   "texts": [
@@ -3592,6 +3650,70 @@
         "ru": {
           "title": "На мелодию Dingfengbo · Год на исходе, дорога домой",
           "body": "Старая клятва забыть меня — клятва уже забыта.\nОблака сетью на десять тысяч ли, дикие гуси вереницей.\nСколько раз при людях горели оба уха.\nЧьи речи?\nВ горах Ба втайне полнится осенний пруд.\n\nНо странно: этого чувства не назвать.\nСтихло.\nЗабрать тебя себе — лишь на длину одной улицы.\nНа меже нет цветов, а домой всё равно не спеша.\nСтемнело.\nУ двери сперва снять нефритовые серьги, спрятать."
+        }
+      }
+    },
+    {
+      "id": "yudi-20261230-tasuoxing",
+      "version": "yudi-20261230-tasuoxing",
+      "part": null,
+      "source_date": "二〇二六年十二月三十日作",
+      "editions": {
+        "zh": {
+          "title": "《踏莎行 · 餘地》",
+          "body": "暫寄人家，種君簷下。更誰相問何煩也。\n斜陽照我立多時，衣裳連影都如借。\n\n久假忘歸，手刪才罷。滿身枝葉猶牽掛。\n還他方寸土重平，竹根早入西南舍。"
+        },
+        "en": {
+          "title": "To the tune of Tasuoxing · Ground to spare",
+          "body": "Lodging awhile in another’s house,\nI plant you beneath the eaves.\nAnd who is left to ask me, why go to the trouble?\nThe slanting sun shines on me, standing here so long;\nmy clothes, even my shadow, all as if borrowed.\n\nSo long on loan, forgetful of return;\ncut away with my own hand, and only just done.\nAll over me, branches and leaves still catch and cling.\nThe square inch given back to its owner, the earth is level again;\nthe bamboo’s roots have long since entered the house to the southwest."
+        },
+        "ja": {
+          "title": "踏莎行の調べ · 余地",
+          "body": "しばらく人の家に身を寄せ、\n軒の下にあなたを植える。\nこのうえ誰が訊くだろう、なぜそんな手間を、と。\n日が斜めに私を照らす。長いこと立っている。\n衣も、影までも、みな借りもののようだ。\n\n長く借りて、返すのを忘れた。\nこの手で伐り払い、いま終えたばかり。\n体じゅうに、枝と葉がまだまつわっている。\n方寸の地をあるじに返し、土はまた平らになった。\n竹の根はとうに、西南の家へ入っている。"
+        },
+        "de": {
+          "title": "Nach der Melodie Tasuoxing · Was an Boden bleibt",
+          "body": "Für eine Weile in fremdem Haus untergekommen,\npflanze ich dich unter die Traufe.\nUnd wer fragt da noch: wozu die Mühe?\nSchräg scheint die Sonne auf mich, so lange stehe ich schon;\ndie Kleider, selbst der Schatten, alles wie geliehen.\n\nSo lange geborgt, zurückzugeben vergessen;\nmit eigener Hand weggeschnitten, eben erst fertig.\nAm ganzen Leib haken und hängen noch Zweige und Blätter.\nDem Hausherrn die Handbreit zurückgegeben, die Erde wieder eben;\nlängst sind die Wurzeln des Bambus in das Haus im Südwesten gedrungen."
+        },
+        "fr": {
+          "title": "Sur l’air de Tasuoxing · Terre de reste",
+          "body": "Logeant pour un temps chez autrui,\nje te plante sous l’avant-toit.\nEt qui viendrait encore me demander : à quoi bon cette peine ?\nLe soleil oblique m’éclaire, depuis longtemps debout ;\nles vêtements, l’ombre même, tout est comme emprunté.\n\nEn prêt si longtemps, j’ai oublié de rendre ;\ncoupé de ma main, à peine est-ce fini.\nPar tout le corps, branches et feuilles s’accrochent encore.\nLe pouce de terrain rendu au maître, la terre de nouveau aplanie ;\ndepuis longtemps les racines du bambou sont entrées dans la maison du sud-ouest."
+        },
+        "ru": {
+          "title": "На мелодию Tasuoxing · Остаток земли",
+          "body": "Приютившись на время в чужом доме,\nсажаю тебя под стрехой.\nИ кому ещё спросить: к чему столько хлопот?\nКосое солнце светит на меня, стою давно;\nодежда, даже тень — всё словно взято взаймы.\n\nДолго взаймы — вернуть позабылось;\nсрублено своей рукой, только что кончено.\nПо всему телу ещё цепляются ветки и листья.\nПядь возвращена хозяину, земля снова ровна;\nкорни бамбука давно уже вошли в дом на юго-западе."
+        }
+      }
+    },
+    {
+      "id": "yudi-20261230-dianjiangchun",
+      "version": "yudi-20261230-dianjiangchun",
+      "part": null,
+      "source_date": "二〇二六年十二月三十日作（又稿）",
+      "editions": {
+        "zh": {
+          "title": "《點絳唇 · 餘地》",
+          "body": "優孟衣冠，開筵坐待君來罵。\n摩儂輕赦，笑向空堂謝。\n\n烽火由他，與子還家夜。\n憑誰借。曲終人啞，偷得從頭寫。"
+        },
+        "en": {
+          "title": "To the tune of Dianjiangchun · Ground to spare",
+          "body": "The player Meng, in another’s robe and cap:\nthe feast is laid, I sit and wait for you to come and curse me.\nYou stroke me, lightly pardon me;\nlaughing, I give thanks to the empty hall.\n\nLet the beacon fires do as they will:\nthe night of going home with you,\nfrom whom can it be borrowed?\nThe song ends, one falls mute;\nI steal it, and write it from the beginning."
+        },
+        "ja": {
+          "title": "点絳唇の調べ · 余地",
+          "body": "優孟が人の衣冠を着ける。\n宴を張り、あなたが罵りに来るのを坐って待つ。\n私をなで、かるく赦す。\n笑って、がらんとした広間に礼を言う。\n\nのろしの火は、燃えるにまかせる。\nあなたと家へ帰る夜を、\n誰に借りればいいのだろう。\n曲は終わり、人は声をなくした。\n盗みとって、はじめから書く。"
+        },
+        "de": {
+          "title": "Nach der Melodie Dianjiangchun · Was an Boden bleibt",
+          "body": "Der Schauspieler Meng in fremdem Gewand und Hut:\ndie Tafel ist gedeckt, ich sitze und warte, dass du kommst und schimpfst.\nDu streichelst mich, sprichst mich leichthin frei;\nlachend danke ich dem leeren Saal.\n\nDie Signalfeuer, sollen sie brennen:\ndie Nacht, da es mit dir nach Hause geht,\nbei wem sie leihen?\nDas Lied ist aus, jemand verstummt;\nich stehle sie und schreibe sie von vorn."
+        },
+        "fr": {
+          "title": "Sur l’air de Dianjiangchun · Terre de reste",
+          "body": "L’acteur Meng, en robe et bonnet d’un autre :\nle banquet est dressé ; à table, j’attends que tu viennes m’injurier.\nTu me caresses, et doucement m’absous ;\nen riant, je rends grâce à la salle vide.\n\nLes feux d’alarme, qu’ils brûlent :\nla nuit du retour à la maison avec toi,\nà qui l’emprunter ?\nLe chant finit, quelqu’un reste sans voix ;\nje la vole, et l’écris à partir du début."
+        },
+        "ru": {
+          "title": "На мелодию Dianjiangchun · Остаток земли",
+          "body": "Лицедей Мэн в чужом платье и шапке:\nстол накрыт, сижу и жду, что придёшь браниться.\nГладишь меня, легко прощаешь;\nсмеясь, благодарю пустой зал.\n\nСигнальные огни — пусть себе горят:\nночь, когда идём с тобой домой,\nкто даст её взаймы?\nНапев окончен, кто-то немеет;\nкраду её — и пишу с самого начала."
         }
       }
     }

@@ -4706,6 +4706,94 @@
    ],
    "pinyin": [],
    "liangdu": []
+  },
+  "yudi-20261230-tasuoxing": {
+   "source_body_sha256": "e7c3f5b5c9830de132a34b488ae381a9884cb54de8ad41944743df05a9f6e2b5",
+   "rusheng": [
+    {
+     "i": 23,
+     "char": "立",
+     "trad": "立",
+     "guangyun": "力入切（緝韻·入聲）",
+     "sbgy": [
+      "w543b0706"
+     ]
+    },
+    {
+     "i": 50,
+     "char": "叶",
+     "trad": "葉",
+     "guangyun": "與涉切（葉韻·入聲）；書涉切（葉韻·入聲）",
+     "sbgy": [
+      "w546b0401",
+      "w546b0802"
+     ]
+    },
+    {
+     "i": 64,
+     "char": "竹",
+     "trad": "竹",
+     "guangyun": "張六切（屋韻·入聲）",
+     "sbgy": [
+      "w506a0105"
+     ]
+    },
+    {
+     "i": 67,
+     "char": "入",
+     "trad": "入",
+     "guangyun": "人執切（緝韻·入聲）",
+     "sbgy": [
+      "w543b0203"
+     ]
+    }
+   ],
+   "pinyin": [],
+   "liangdu": []
+  },
+  "yudi-20261230-dianjiangchun": {
+   "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+   "rusheng": [
+    {
+     "i": 43,
+     "char": "曲",
+     "trad": "曲",
+     "guangyun": "丘玉切（燭韻·入聲）",
+     "sbgy": [
+      "w509a0107"
+     ]
+    },
+    {
+     "i": 49,
+     "char": "得",
+     "trad": "得",
+     "guangyun": "多則切（德韻·入聲）",
+     "sbgy": [
+      "w542a0303"
+     ]
+    }
+   ],
+   "pinyin": [
+    {
+     "i": 6,
+     "char": "筵",
+     "pinyin": "yán",
+     "source": "kTGHZ2013 422.150:yán"
+    },
+    {
+     "i": 15,
+     "char": "侬",
+     "pinyin": "nóng",
+     "source": "kTGHZ2013 269.150:nóng"
+    },
+    {
+     "i": 27,
+     "char": "烽",
+     "pinyin": "fēng",
+     "source": "kTGHZ2013 098.040:fēng"
+    }
+   ],
+   "liangdu": []
   }
  }
 }

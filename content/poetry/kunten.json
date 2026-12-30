@@ -13229,6 +13229,498 @@
         "「睡太平」は「太平に睡る」。睡は二字の「太平」から二一点で返る。",
         "題「後四日」は「後（のち）四日」。四日たった後の意。"
       ]
+    },
+    "yudi-20261230-tasuoxing": {
+      "source_body_sha256": "e7c3f5b5c9830de132a34b488ae381a9884cb54de8ad41944743df05a9f6e2b5",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 0,
+          "char": "暫",
+          "furigana": "しばら",
+          "okurigana": "ク"
+        },
+        {
+          "position": 1,
+          "char": "寄",
+          "okurigana": "リ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 3,
+          "char": "家",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 5,
+          "char": "種",
+          "furigana": "う",
+          "okurigana": "ウ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 6,
+          "char": "君",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 7,
+          "char": "簷",
+          "furigana": "えん"
+        },
+        {
+          "position": 8,
+          "char": "下",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 10,
+          "char": "更",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 11,
+          "char": "誰",
+          "okurigana": "カ"
+        },
+        {
+          "position": 12,
+          "char": "相",
+          "kaeriten": "二",
+          "gofu": true
+        },
+        {
+          "position": 13,
+          "char": "問",
+          "okurigana": "ハン"
+        },
+        {
+          "position": 14,
+          "char": "何",
+          "okurigana": "ゾ"
+        },
+        {
+          "position": 15,
+          "char": "煩",
+          "furigana": "わづら",
+          "okurigana": "ハサン"
+        },
+        {
+          "position": 16,
+          "char": "也",
+          "furigana": "や",
+          "okurigana": "ト",
+          "kaeriten": "一"
+        },
+        {
+          "position": 21,
+          "char": "照",
+          "okurigana": "ラシテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 22,
+          "char": "我",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 23,
+          "char": "立",
+          "okurigana": "ツコト"
+        },
+        {
+          "position": 25,
+          "char": "時",
+          "okurigana": "ナリ"
+        },
+        {
+          "position": 28,
+          "char": "裳",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 29,
+          "char": "連",
+          "furigana": "つら",
+          "okurigana": "ネテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 30,
+          "char": "影",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 31,
+          "char": "都",
+          "okurigana": "テ"
+        },
+        {
+          "position": 32,
+          "char": "如",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 33,
+          "char": "借",
+          "okurigana": "ルガ"
+        },
+        {
+          "position": 37,
+          "char": "久",
+          "okurigana": "シク"
+        },
+        {
+          "position": 38,
+          "char": "假",
+          "furigana": "か",
+          "okurigana": "リテ"
+        },
+        {
+          "position": 39,
+          "char": "忘",
+          "okurigana": "レ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 40,
+          "char": "歸",
+          "furigana": "かへ",
+          "okurigana": "スヲ"
+        },
+        {
+          "position": 42,
+          "char": "手",
+          "okurigana": "ヅカラ"
+        },
+        {
+          "position": 43,
+          "char": "刪",
+          "furigana": "けづ",
+          "okurigana": "リテ"
+        },
+        {
+          "position": 44,
+          "char": "才",
+          "furigana": "わづ",
+          "okurigana": "カニ"
+        },
+        {
+          "position": 45,
+          "char": "罷",
+          "furigana": "や",
+          "okurigana": "ム"
+        },
+        {
+          "position": 48,
+          "char": "身",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 51,
+          "char": "猶",
+          "okurigana": "ホ"
+        },
+        {
+          "position": 52,
+          "char": "牽",
+          "furigana": "ひ",
+          "okurigana": "キ"
+        },
+        {
+          "position": 53,
+          "char": "掛",
+          "furigana": "か",
+          "okurigana": "カル"
+        },
+        {
+          "position": 56,
+          "char": "還",
+          "furigana": "かへ",
+          "okurigana": "シ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 57,
+          "char": "他",
+          "furigana": "た",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 59,
+          "char": "寸",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 61,
+          "char": "重",
+          "furigana": "かさ",
+          "okurigana": "ネテ"
+        },
+        {
+          "position": 62,
+          "char": "平",
+          "okurigana": "ラカナリ"
+        },
+        {
+          "position": 66,
+          "char": "早",
+          "furigana": "つと",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 67,
+          "char": "入",
+          "okurigana": "レリ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 69,
+          "char": "南",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 70,
+          "char": "舍",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        }
+      ],
+      "title": [
+        [],
+        []
+      ],
+      "notes": [
+        "「暫寄人家」は「暫く人家に寄る」。『世説新語』任誕の「暫寄人空宅住」（暫く人の空宅に寄りて住す）に合わせ、寄を「よる」と訓む。身を寄せる意。",
+        "「種君簷下」は「君を簷下に種う」。種は去声の動詞。君は二人称で、同じ条の「何可一日無此君」により竹の異称でもある。どちらかに決めず「君」のまま訓む。",
+        "「更誰相問何煩也」は「更に誰か何ぞ煩わさんやと相問わん」。問いの中身「何煩也」を先に読み、一点から「相問」に返る。相問は合符で一語とする。相は動作の向かう先を示し、互いにの意ではない。文末の也は「や」と読む。",
+        "「照我立多時」は「我を照らして立つこと多時なり」。照は我からレ点で返る。多時は長い間。",
+        "「連影都如借」の「連…都…」は「…までも、みな」の意の語法で、連を「つらねて」、都を「すべて」と訓む。如は借からレ点で返る。",
+        "「久假忘歸」は『孟子』尽心上の「久假而不歸」（久しく仮りて帰さず）による。假は上声で借りる意。歸は返す意の他動詞なので「かへす」と訓む。忘は平声に読む。",
+        "「手刪才罷」の刪は切り除く意で「けづる」。罷は終える意。何を刪ったかは原文にないので補わない。",
+        "「牽掛」は二つの動詞を並べて「牽き掛かる」と訓む。",
+        "「還他方寸」は「他に方寸を還す」。還は返す意の平声の動詞で、「また」ではない。重は再びの意の平声で「かさねて」。",
+        "「早入」は「早に入れり」。早は「つとに」、すでに早くの意。舍は去声で家屋の意。"
+      ]
+    },
+    "yudi-20261230-dianjiangchun": {
+      "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 0,
+          "char": "優",
+          "furigana": "いう"
+        },
+        {
+          "position": 1,
+          "char": "孟",
+          "furigana": "まう",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 5,
+          "char": "開",
+          "okurigana": "キ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 6,
+          "char": "筵",
+          "furigana": "えん",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 7,
+          "char": "坐",
+          "okurigana": "シテ"
+        },
+        {
+          "position": 8,
+          "char": "待",
+          "okurigana": "ツ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 9,
+          "char": "君",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 10,
+          "char": "來",
+          "okurigana": "タリテ"
+        },
+        {
+          "position": 11,
+          "char": "罵",
+          "furigana": "ののし",
+          "okurigana": "ルヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 14,
+          "char": "摩",
+          "furigana": "な",
+          "okurigana": "デテ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 15,
+          "char": "儂",
+          "furigana": "われ",
+          "okurigana": "ヲ"
+        },
+        {
+          "position": 16,
+          "char": "輕",
+          "okurigana": "ク"
+        },
+        {
+          "position": 17,
+          "char": "赦",
+          "furigana": "ゆる",
+          "okurigana": "ス"
+        },
+        {
+          "position": 19,
+          "char": "笑",
+          "okurigana": "ヒテ"
+        },
+        {
+          "position": 20,
+          "char": "向",
+          "okurigana": "カヒテ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 22,
+          "char": "堂",
+          "okurigana": "ニ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 23,
+          "char": "謝",
+          "okurigana": "ス"
+        },
+        {
+          "position": 28,
+          "char": "火",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 29,
+          "char": "由",
+          "furigana": "まか",
+          "okurigana": "ス",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 30,
+          "char": "他",
+          "furigana": "た",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 32,
+          "char": "與",
+          "furigana": "と",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 33,
+          "char": "子",
+          "furigana": "し"
+        },
+        {
+          "position": 34,
+          "char": "還",
+          "furigana": "かへ",
+          "okurigana": "ル",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 35,
+          "char": "家",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 39,
+          "char": "憑",
+          "furigana": "よ",
+          "okurigana": "リテカ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 40,
+          "char": "誰",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 41,
+          "char": "借",
+          "okurigana": "ラン"
+        },
+        {
+          "position": 44,
+          "char": "終",
+          "okurigana": "ハリテ"
+        },
+        {
+          "position": 46,
+          "char": "啞",
+          "furigana": "あ",
+          "okurigana": "タリ"
+        },
+        {
+          "position": 48,
+          "char": "偷",
+          "furigana": "ぬす",
+          "okurigana": "ミ"
+        },
+        {
+          "position": 49,
+          "char": "得",
+          "furigana": "え",
+          "okurigana": "テ"
+        },
+        {
+          "position": 50,
+          "char": "從",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 51,
+          "char": "頭",
+          "furigana": "はじめ",
+          "okurigana": "ヨリ"
+        },
+        {
+          "position": 52,
+          "char": "寫",
+          "okurigana": "ス"
+        }
+      ],
+      "title": [
+        [],
+        []
+      ],
+      "notes": [
+        "「優孟衣冠」は『史記』滑稽列伝の「即為孫叔敖衣冠」による名詞句。体言のまま置き、返読しない。冠は平声で、かんむりの意。",
+        "「坐待君來罵」は「坐して君の来たりて罵るを待つ」。待は「君來罵」全体から二一点で返る。",
+        "「摩儂輕赦」の摩は撫でる意で「なづ」。儂は一人称。撫でて赦す人は前の句の君と読めるが、書き下しに主語を補わない。前後で動作の主が替わるので「赦す」と言い切る。",
+        "「笑向空堂謝」は「笑いて空堂に向かいて謝す」。空は平声で、人のいないこと。",
+        "「由他」は「他に由す」。なりゆきに任せる意の口語で、他は特定の人を指さない。",
+        "「與子還家夜」は「子と家に還る夜」。與は「と」と読んでレ点で返る。還は帰る意の動詞。「與子」は『詩経』撃鼓の「與子成說」「與子偕老」に見える。",
+        "「憑誰借」は「誰に憑りてか借らん」。憑は頼る意。借りる物は前の句の夜と読めるが、補わない。",
+        "「人啞」の啞は「啞（あ）たり」。声が出ないさまの上声。",
+        "「偷得」は「偷み得て」。得は動詞の後に添えて、できたことを示す。「從頭」は「頭（はじめ）より」。寫は書く意。"
+      ]
     }
   }
 }

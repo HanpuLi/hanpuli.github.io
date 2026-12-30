@@ -10,10 +10,11 @@ const library=JSON.parse(await readFile('content/poetry/library.json','utf8'));
 const collectedWorks=new Set(library.collections.flatMap(collection=>collection.members));
 const standaloneWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.layout!=='summer-mirror');
 const modernWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.form==='modern-poem');
-// A cycle member may carry a further draft: the A/B page reads one article per text part.
-const cycleTexts=library.collections.find(c=>c.id==='jia-yi').members
+// A member of a set may carry a further draft: the page of the set reads one article per text part.
+const textsIn=set=>set.members
   .flatMap(id=>library.works.find(w=>w.id===id).versions)
   .flatMap(id=>library.versions.find(v=>v.id===id).parts).length;
+const cycleTexts=textsIn(library.collections.find(c=>c.id==='jia-yi'));
 const catalogue=JSON.parse(await readFile('poetry-voucher/editions.json','utf8'));
 const target='queqiaoxian-20181222-revised-202610';
 const old=fixtures.legacy_catalogue_examples.find(w=>w.id==='ci-w12');
@@ -64,7 +65,7 @@ try{
       if(set){
         // The former page of a smaller set opens the set that holds its poems now, and an old anchor opens at its poem.
         await page.waitForURL(base+prefix+'poetry/'+set.route+'/');
-        assert.equal(await page.locator('.reader-poem').count(),set.members.length);
+        assert.equal(await page.locator('.reader-poem').count(),textsIn(set));
         await page.goto(base+prefix+'poetry/'+route+'/#'+set.members[1]);
         await page.waitForURL(base+prefix+'poetry/'+set.route+'/#'+set.members[1]);
         assert.equal(await page.locator('#'+set.members[1]).count(),1);redirects+=2;
