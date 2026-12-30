@@ -296,6 +296,27 @@ try {
   }
   assert.equal(coveredChinese.size, Object.keys(readingAids.texts).length * 2);
   await cold.close();
+  // The notes of a Chinese poem take the column a translation has in the other languages, so the poem keeps one place;
+  // on a narrower page the poem and its notes share the centred column.
+  const desk = await browser.newPage({viewport:{width:1440, height:900}});
+  const places = async route => {
+    await desk.goto(base + route, {waitUntil:'load'});
+    await settle(desk);
+    return desk.evaluate(() => [...document.querySelectorAll('.reader-poem')].map(article => {
+      const box = selector => { const b = article.querySelector(selector)?.getBoundingClientRect(); return b && {left:b.left, right:b.right, top:b.top}; };
+      return {id:article.id, poem:box('.source .poetry-composition'), source:box('.source'), notes:box(':scope > .poetry-reading-aids')};
+    }));
+  };
+  const english = await places('/poetry/geshanyin/');
+  for (const [i, {id, poem, source, notes}] of (await places('/zh/poetry/geshanyin/')).entries()) {
+    assert.ok(Math.abs(poem.left - english[i].poem.left) <= 1, `${id}: the poem moves when the language changes`);
+    assert.ok(notes.left >= source.right && Math.abs(notes.top - source.top) <= 1, `${id}: the notes are not beside the poem`);
+  }
+  await desk.setViewportSize({width:820, height:900});
+  for (const {id, source, notes} of await places('/zh/poetry/geshanyin/')) {
+    assert.ok(Math.abs(source.left + source.right - notes.left - notes.right) <= 2, `${id}: the poem and its notes are not on one axis`);
+  }
+  await desk.close();
   assert.deepEqual(errors, []);
   console.log(`poetrylayoutcheck: ${engineName}, ${layouts} layouts; ${classicalRoutes.length} classical routes; seven locales; 320–1280 px; ${coveredReadings.size} kundoku readings and ${coveredChinese.size} Chinese readings/annotations; independent native keyboard disclosures without JavaScript; authored lines, titles, labels, translations, preference memory, simple reading and blocked storage OK`);
 } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }
