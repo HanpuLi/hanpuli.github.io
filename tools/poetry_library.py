@@ -49,19 +49,14 @@ class Library:
         self.receipt_codes = read(self.content / 'poetry/receipt-codes.json')
         self.memberships = {}
         for collection in self.collections.values():
-            for wid in self.contents(collection):
+            for wid in collection['members']:
                 if wid in self.memberships:
                     raise ValueError('Ambiguous primary collection for ' + wid)
                 self.memberships[wid] = collection['id']
         self.validate()
 
-    @staticmethod
-    def contents(collection: dict[str, Any]) -> list[str]:
-        """The works on a collection's page: its poems in order, then another version of the whole set."""
-        return collection['members'] + ([collection['another']] if 'another' in collection else [])
-
     def is_another(self, wid: str) -> bool:
-        """Whether a work is another version of a whole collection rather than one of its poems."""
+        """Whether a work stands in its collection as another version, under the author's label."""
         return wid in self.memberships and self.collections[self.memberships[wid]].get('another') == wid
 
     def _index(self, key: str) -> dict[str, Any]:
@@ -118,11 +113,9 @@ class Library:
                 raise ValueError('Duplicate collection member')
             if any(wid not in self.works for wid in collection['members']):
                 raise ValueError('Unknown collection member')
-            if 'another' in collection:
-                other = self.works.get(collection['another'])
-                if (other is None or other['id'] in collection['members'] or other['route'] != collection['route'] or not other['fragment']
-                        or any(not self.versions[vid]['label'][locale] for vid in other['versions'] for locale in LANGS)):
-                    raise ValueError('Another version of a collection is a labelled work of its own on that page: ' + collection['id'])
+            if 'another' in collection and (collection['another'] not in collection['members'] or any(
+                    not self.versions[vid]['label'][locale] for vid in self.works[collection['another']]['versions'] for locale in LANGS)):
+                raise ValueError('Another version in a collection is a labelled member: ' + collection['id'])
         if set(self.simplified['texts']) != set(self.texts):
             raise ValueError('Simplified text parts differ from canonical library')
         for tid, text in self.texts.items():
@@ -143,11 +136,11 @@ class Library:
             if tid not in self.offers or alias not in self.offers[tid]['legacy_ids']:
                 raise ValueError('Invalid shop alias: ' + alias)
         current = {w['route'] for w in self.works.values()} | {c['route'] for c in self.collections.values()}
-        for route, vid in self.moved().items():
+        for route, ident in self.moved().items():
             if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', route) or route in current or route in ('', 'chronology'):
                 raise ValueError('A moved reading address must not shadow a current route: ' + route)
-            if vid not in self.versions:
-                raise ValueError('Moved reading address without a version: ' + route)
+            if (ident in self.versions) == (ident in self.collections):
+                raise ValueError('A moved reading address leads to exactly one version or collection: ' + route)
         self.validate_receipt_codes()
 
     def offer_work(self, offer: dict[str, Any]) -> dict[str, Any]:
@@ -266,6 +259,14 @@ class Library:
         work = self.works[wid]
         return self.path(work['route'], locale) + ('#' + work['fragment'] if work['fragment'] else '')
 
+    def anchor(self, wid: str) -> str:
+        """The place of a work on a page it shares with others."""
+        return self.works[wid]['fragment'] or wid
+
+    def member_url(self, wid: str, locale: str = 'en') -> str:
+        """A work on the page of its collection, where it may also have a page of its own."""
+        return self.path(self.collections[self.memberships[wid]]['route'], locale) + '#' + self.anchor(wid)
+
     def text_url(self, tid: str, locale: str = 'en') -> str:
         text = self.texts[tid]
         version = self.versions[text['version']]
@@ -303,8 +304,16 @@ class Library:
                                  + [w['route'] for w in self.works.values()]))
 
     def moved(self) -> dict[str, str]:
-        """Former work routes, kept as redirects to the version that now lives elsewhere."""
+        """Former reading routes, kept as redirects to the version or collection that now holds their text."""
         return self.data['legacy'].get('moved', {})
+
+    def moved_targets(self, ident: str, locale: str) -> dict[str, str]:
+        """Where a former address leads. A collection also answers for each poem that had an anchor on the old page."""
+        if ident in self.versions:
+            return {'': self.version_url(ident, locale)}
+        collection = self.collections[ident]
+        return {'': self.path(collection['route'], locale),
+                **{self.anchor(wid): self.member_url(wid, locale) for wid in collection['members']}}
 
     def legacy_targets(self, page: str, locale: str) -> dict[str, str]:
         prefix = '/' if locale == 'en' else '/' + locale + '/'
@@ -313,7 +322,7 @@ class Library:
             result = {key:self.text_url(tid,locale) for key,tid in self.data['legacy']['ci'].items()}
             result.update({'':self.path('',locale), 'poems':self.path('',locale),
                            'ci-cycle-heading':self.path('jia-yi',locale),
-                           'ci-separate-heading':self.path('september-2026',locale),
+                           'ci-separate-heading':self.path('geshanyin',locale),
                            'ci-revisions-2026-10-heading':self.path('chronology',locale),
                            'ci-response-2026-10-heading':self.work_url('manjianghong-rereading-202610',locale),
                            'voucher-heading':paper_url})
@@ -332,7 +341,7 @@ class Library:
         data['aliases'] = copy.deepcopy(self.data['legacy']['catalogue'])
         data['works'] = []
         groups = list(self.collections.values())
-        ordered = [wid for group in groups for wid in self.contents(group)]
+        ordered = [wid for group in groups for wid in group['members']]
         ordered += [w['id'] for w in self.standalone()]
         for wid in ordered:
             work = self.works[wid]

@@ -168,18 +168,24 @@ def main() -> None:
             for old,target in targets.items():
                 if old and (f'id="{old}"' not in document or f'href="{target}"' not in document):
                     errors.append('No-script recovery missing: '+old)
-        for route,vid in library.moved().items():
-            # A former work address stays a noindex bridge to where its text now lives.
+        for route,ident in library.moved().items():
+            # A former reading address stays a noindex bridge to where its text now lives.
             moved=ROOT/library.path(route,locale).strip('/')/'index.html'
             document=moved.read_text(encoding='utf-8') if moved.is_file() else ''
-            target=library.version_url(vid,locale)
+            targets=library.moved_targets(ident,locale)
             match=re.search(r'<script id="poetry-legacy-map" type="application/json">(.*?)</script>',document,re.S)
-            if not match or json.loads(match[1])!={'':target} or 'content="noindex,follow"' not in document \
-               or f'href="{target}"' not in document:
+            if not match or json.loads(match[1])!=targets or 'content="noindex,follow"' not in document \
+               or f'href="{targets[""]}"' not in document:
                 errors.append('Moved reading address lost its bridge: '+str(moved.relative_to(ROOT)))
-            page=(ROOT/target.partition('#')[0].strip('/')/'index.html').read_text(encoding='utf-8')
-            if f'id="{target.partition("#")[2] or library.versions[vid]["work"]}" data-poetry-text="{library.versions[vid]["parts"][0]}"' not in page:
-                errors.append('Moved reading address points nowhere: '+target)
+            if ident in library.collections:
+                places=[(library.member_url(wid,locale),library.anchor(wid),library.first_text(wid)) for wid in library.collections[ident]['members']]
+            else:
+                version=library.versions[ident]
+                places=[(targets[''],targets[''].partition('#')[2] or version['work'],version['parts'][0])]
+            for target,anchor,tid in places:
+                page=(ROOT/target.partition('#')[0].strip('/')/'index.html').read_text(encoding='utf-8')
+                if target not in targets.values() or f'id="{anchor}" data-poetry-text="{tid}"' not in page:
+                    errors.append('Moved reading address points nowhere: '+target)
         # A work with its own overall title (2026-12-06, 飛烏): the title is the
         # page heading, the preface stands under it in every language (with its
         # 書き下し on ja), and each text keeps only its tune name.
@@ -210,22 +216,16 @@ def main() -> None:
             if f'href="{library.path(group["route"],locale)}"' not in index:
                 errors.append('Collection missing from catalogue: '+group['id'])
         for group in library.collections.values():
-            if 'another' not in group:
-                continue
-            # Another version of the whole set: on the set's page only, dated by itself, named one level below the poems.
-            other=library.works[group['another']]
-            text=f'data-poetry-text="{library.first_text(other["id"])}"'
-            page=(ROOT/library.path(group['route'],locale).strip('/')/'index.html').read_text()
-            last=page.rfind(f'data-poetry-text="{library.first_text(group["members"][-1])}"')
-            if page.count(text)!=1 or page.find(text)<last or 'class="poetry-member-another"' not in page:
-                errors.append('Another version is not set apart after the poems: '+group['id'])
-            if f'datetime="{other["composed"]["start"]}"' not in page[page.find(text):]:
-                errors.append('Another version does not carry its own date: '+group['id'])
-            if 'class="poetry-pair-another"' not in index:
-                errors.append('Another version missing from the catalogue card: '+group['id'])
-            for wid in group['members']:
-                if text in (ROOT/library.path(library.works[wid]['route'],locale).strip('/')/'index.html').read_text() and library.works[wid]['route']!=group['route']:
-                    errors.append('Another version of a set appears on a single poem: '+wid)
+            # Every poem stands on the page of its set, in order; another version among them is named as one.
+            page=(ROOT/library.path(group['route'],locale).strip('/')/'index.html').read_text(encoding='utf-8')
+            places=[page.find(f'id="{library.anchor(wid)}" data-poetry-text="{library.first_text(wid)}"') for wid in group['members']]
+            if -1 in places or places!=sorted(places):
+                errors.append('A set does not read its poems in order: '+group['id']+' '+locale)
+            elif 'another' in group:
+                start=places[group['members'].index(group['another'])]
+                label=library.versions[library.works[group['another']]['versions'][0]]['label'][locale]
+                if f'<p class="poetry-version-label">{html.escape(label)}</p>' not in page[page.rfind('</article>',0,start):start]:
+                    errors.append('Another version stands in its set without its label: '+group['id']+' '+locale)
         for work in library.standalone():
             if f'href="{library.work_url(work["id"],locale)}"' not in index:
                 errors.append('Independent/multipart work missing from catalogue: '+work['id'])

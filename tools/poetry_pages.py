@@ -287,33 +287,14 @@ class Pages:
         few = 'count_few' in ui and n%10 in (2,3,4) and n%100 not in (12,13,14)
         return ui['count_few' if few else 'count'].replace('{n}',str(n))
 
-    def collection_count(self, collection: dict[str, Any], locale: str) -> str:
-        """How many poems a collection holds. Another version of the whole set is counted apart."""
-        count = self.poem_count(len(collection['members']),locale)
-        return count + (' · '+self.ui[locale]['another_count'] if 'another' in collection else '')
-
-    def another_link(self, collection: dict[str, Any], locale: str, css: str) -> str:
-        """Another version of the whole set, named one level below the poems."""
-        if 'another' not in collection:
-            return ''
-        wid = collection['another']
-        label = self.lib.versions[self.lib.works[wid]['versions'][0]]['label'][locale]
-        return (f'<p class="{css}"><span>{esc(label)}</span> '
-                f'<a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></p>')
-
     def index(self, locale: str, copy: dict[str, Any]) -> str:
         """Two shelves: classical forms (sequences, then single works), then modern poems."""
         ui = self.ui[locale]
         standalone = self.lib.standalone()
         groups = ['<section class="poetry-index-section" aria-labelledby="poetry-classical"><h2 id="poetry-classical">'+esc(ui['classical'])+'</h2><ol class="poetry-collection-list">']
         for collection in self.lib.collections.values():
-            count = self.collection_count(collection,locale)
-            # A pair names both poems on its card, each with its own opening; a longer sequence shows how it begins.
-            inside = ('<ul class="poetry-pair-members">'
-                      + ''.join(f'<li><h4><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h4>'+self.excerpt(wid,locale)+'</li>'
-                                for wid in collection['members'])
-                      + '</ul>'+self.another_link(collection,locale,'poetry-pair-another')) if collection['kind']=='pair' else self.excerpt(collection['members'][0],locale)
-            groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+inside+'</li>')
+            count = self.poem_count(len(collection['members']),locale)
+            groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+self.excerpt(collection['members'][0],locale)+'</li>')
         groups.append('</ol><ol class="poetry-catalogue">')
         groups.extend(self.work_entry(w,locale) for w in standalone if w['form']!='modern-poem')
         groups.append('</ol></section>')
@@ -325,7 +306,7 @@ class Pages:
 
     def chronology(self, locale: str, copy: dict[str, Any]) -> str:
         ui = self.ui[locale]
-        entries = [(c['dates']['start'],c['dates'],c['title'][locale],self.lib.path(c['route'],locale), self.collection_count(c,locale)) for c in self.lib.collections.values()]
+        entries = [(c['dates']['start'],c['dates'],c['title'][locale],self.lib.path(c['route'],locale), self.poem_count(len(c['members']),locale)) for c in self.lib.collections.values()]
         entries += [(w['composed']['start'],w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),ui['parts_versions'] if w['id']=='roof-splits' else self.form_label(w,locale)) for w in self.lib.standalone()]
         rows = ['<ol class="poetry-timeline">']
         for _,dates,title,url,label in sorted(entries,key=lambda x:(x[0],x[2])):
@@ -341,19 +322,20 @@ class Pages:
             value += ' <span aria-hidden="true">·</span> '+esc(ui['revision_date'])+' '+date_span(version['date'])
         return '<p class="poetry-dates">'+value+'</p>'
 
-    def sequence_nav(self, wid: str, locale: str) -> str:
+    def sequence_nav(self, wid: str, locale: str, *, sequence: bool = False) -> str:
         lib, ui = self.lib, self.ui[locale]
         cid = lib.memberships.get(wid)
         ids = lib.collections[cid]['members'] if cid else [w['id'] for w in lib.standalone()]
         links = []
-        # Another version of the whole set has no neighbours, only the contents.
-        index = None if lib.is_another(wid) else ids.index(wid)
-        for i,kind in () if index is None else ((index-1,'previous'),(index+1,'next')):
+        index = ids.index(wid)
+        for i,kind in ((index-1,'previous'),(index+1,'next')):
             if 0<=i<len(ids):
                 target = ids[i]
                 code = lib.works[target]['authorial_label']
                 label = lib.label(code,locale) if code else lib.title(target,locale)
-                links.append(f'<a class="poetry-{kind}" href="{lib.work_url(target,locale)}"><span>{esc(ui[kind])}</span> {esc(label)}</a>')
+                # On the page of a collection the neighbours are further up and down the same page.
+                href = lib.member_url(target,locale) if sequence else lib.work_url(target,locale)
+                links.append(f'<a class="poetry-{kind}" href="{href}"><span>{esc(ui[kind])}</span> {esc(label)}</a>')
         if cid:
             group = lib.collections[cid]
             links.insert(1,f'<a href="{lib.path(group["route"],locale)}#contents">{esc(ui["contents"])}</a>')
@@ -495,7 +477,7 @@ class Pages:
             if len(version['parts'])>1: rows.append('</section>')
         if work['related']:
             rows.append('<aside class="poetry-related" aria-labelledby="related-'+esc(wid)+'"><h2 id="related-'+esc(wid)+'">'+esc(ui['related'])+'</h2><ul>'+''.join(f'<li><a href="{lib.work_url(r,locale)}">{esc(lib.title(r,locale))}</a></li>' for r in work['related'])+'</ul></aside>')
-        rows.append(self.sequence_nav(wid,locale))
+        rows.append(self.sequence_nav(wid,locale,sequence=sequence))
         return '\n'.join(rows)
 
     def work_preface(self, wid: str, locale: str) -> str:
@@ -535,14 +517,11 @@ class Pages:
             title=self.lib.title(wid,locale)
             code=self.lib.works[wid]['authorial_label']
             label=self.lib.label(code,locale) if code else ''
-            rows.append(f'<li><a href="{self.lib.work_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
-        rows.append('</ol>'+self.another_link(group,locale,'poetry-member-another')+'</nav>')
-        rows.extend(self.work_contents(wid,locale,sequence=True) for wid in self.lib.contents(group))
-        note=ui[{'jia-yi':'jia_note','september-2026':'september_note','december-2026':'december_note'}[cid]]
-        # The poems and another version of the set are counted and dated on lines of their own.
+            rows.append(f'<li><a href="{self.lib.member_url(wid,locale)}" title="{esc(title)}">{esc(label or title)}</a></li>')
+        rows.append('</ol></nav>')
+        rows.extend(self.work_contents(wid,locale,sequence=True) for wid in group['members'])
+        note=ui[{'jia-yi':'jia_note','geshanyin':'geshanyin_note'}[cid]]
         intro='<p>'+esc(note)+'</p><p>'+esc(self.poem_count(len(group['members']),locale))+' · '+date_range(group['dates'])+'</p>'
-        if 'another' in group:
-            intro+='<p>'+esc(ui['another_count'])+' · '+self.dated(self.lib.works[group['another']]['composed'],locale)+'</p>'
         return self.shell(route=group['route'],locale=locale,copy=copy,heading=group['title'][locale],description=note,intro=intro,content='\n'.join(rows),breadcrumbs=self.breadcrumbs(locale))
 
     def legacy(self, page: str, locale: str, copy: dict[str, Any]) -> str:
@@ -567,22 +546,26 @@ class Pages:
         rows.append('<script id="poetry-legacy-map" type="application/json">'+payload+'</script>')
         return self.shell(route='' if page=='ci' else 'roof-splits',locale=locale,copy=copy,heading=self.ui[locale]['heading'],description=self.ui[locale]['intro'] if page=='ci' else None,content='\n'.join(rows),extra_head='<meta name="robots" content="noindex,follow">',canonical=self.base.BASE_URL+default,page_class='poetry-legacy')
 
-    def moved(self, route: str, vid: str, locale: str, copy: dict[str, Any]) -> str:
-        """A former work address: noindex, canonical to its new page, script and no-script link onward."""
+    def moved(self, ident: str, locale: str, copy: dict[str, Any]) -> str:
+        """A former reading address: noindex, canonical to its new page, script and no-script link onward."""
         lib, ui = self.lib, self.ui[locale]
-        version = lib.versions[vid]
-        work = lib.works[version['work']]
-        target = lib.version_url(vid,locale)
-        names = [lib.collections[lib.memberships[work['id']]]['title'][locale]] if work['id'] in lib.memberships else [lib.title(work['id'],locale)]
-        if work['authorial_label']: names.append(self.authorial(work['authorial_label'],locale))
-        names.append(self.version_label(work,version,locale))
+        targets = lib.moved_targets(ident,locale)
+        if ident in lib.collections:
+            home, names = lib.collections[ident]['route'], [lib.collections[ident]['title'][locale]]
+        else:
+            version = lib.versions[ident]
+            work = lib.works[version['work']]
+            home = work['route']
+            names = [lib.collections[lib.memberships[work['id']]]['title'][locale]] if work['id'] in lib.memberships else [lib.title(work['id'],locale)]
+            if work['authorial_label']: names.append(self.authorial(work['authorial_label'],locale))
+            names.append(self.version_label(work,version,locale))
         rows=['<p>'+esc(ui['moved'])+'</p><ul class="poetry-legacy-links">',
-              f'<li><a href="{target}">{esc(" · ".join(names))}</a></li></ul>']
-        payload=json.dumps({'':target},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+              f'<li><a href="{targets[""]}">{esc(" · ".join(names))}</a></li></ul>']
+        payload=json.dumps(targets,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
         rows.append('<script id="poetry-legacy-map" type="application/json">'+payload+'</script>')
-        return self.shell(route=work['route'],locale=locale,copy=copy,heading=ui['heading'],content='\n'.join(rows),
+        return self.shell(route=home,locale=locale,copy=copy,heading=ui['heading'],content='\n'.join(rows),
                           extra_head='<meta name="robots" content="noindex,follow">',
-                          canonical=self.base.BASE_URL+lib.path(work['route'],locale),page_class='poetry-legacy')
+                          canonical=self.base.BASE_URL+lib.path(home,locale),page_class='poetry-legacy')
 
     def build(self, locales: dict[str,Any], *, check: bool = False) -> list[Path]:
         changed=[]
@@ -599,7 +582,7 @@ class Pages:
                     work=next(w for w in self.lib.works.values() if w['route']==route)
                     rendered=self.work_page(work['id'],locale,copy,titles[work['id']])
                 pages.append((route,rendered))
-            pages += [(route,self.moved(route,vid,locale,copy)) for route,vid in self.lib.moved().items()]
+            pages += [(route,self.moved(ident,locale,copy)) for route,ident in self.lib.moved().items()]
             for route,rendered in pages:
                 path=self.base.ROOT/self.lib.path(route,locale).strip('/')/'index.html'
                 if not rendered.endswith('\n'): rendered+='\n'

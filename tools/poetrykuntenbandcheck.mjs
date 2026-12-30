@@ -21,7 +21,7 @@ for (const tid of Object.keys(data)) {
   assert.ok(work?.route,'Annotated text must resolve to a canonical work: '+tid);
 }
 // Every generated Japanese page that carries a kanbun reader, including
-// collection pages that repeat a poem (e.g. september-2026).
+// collection pages that repeat a poem (e.g. geshanyin).
 const routes = new Map();
 for (const dir of (await readdir('ja/poetry',{withFileTypes:true})).filter(d=>d.isDirectory())) {
   const html = await readFile(path.join('ja/poetry',dir.name,'index.html'),'utf8').catch(()=>'');

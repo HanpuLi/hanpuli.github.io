@@ -16,7 +16,7 @@ const kundoku = JSON.parse(await readFile(path.join(root, 'content/poetry/kundok
 const readingAids = JSON.parse(await readFile(path.join(root, 'content/poetry/reading-aids.json'), 'utf8'));
 const classicalRoutes = [...new Set(library.works.filter(work => ['ci', 'shi', 'qu'].includes(work.form))
   .map(work => `/zh/poetry/${work.route}/`))];
-classicalRoutes.push('/zh/poetry/september-2026/');
+classicalRoutes.push('/zh/poetry/geshanyin/');
 const mime = {'.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript',
   '.woff2':'font/woff2', '.json':'application/json', '.png':'image/png', '.webp':'image/webp'};
 const server = createServer(async (req, res) => {

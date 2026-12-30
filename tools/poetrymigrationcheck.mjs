@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 
 const root=process.cwd(), fixtures=JSON.parse(await readFile('tools/fixtures/poetry-before-refactor.json','utf8'));
 const library=JSON.parse(await readFile('content/poetry/library.json','utf8'));
-const collectedWorks=new Set(library.collections.flatMap(collection=>[...collection.members,...(collection.another?[collection.another]:[])]));
+const collectedWorks=new Set(library.collections.flatMap(collection=>collection.members));
 const standaloneWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.layout!=='summer-mirror');
 const modernWorks=library.works.filter(work=>!collectedWorks.has(work.id) && work.form==='modern-poem');
 // A cycle member may carry a further draft: the A/B page reads one article per text part.
@@ -60,6 +60,16 @@ try{
     assert(!(await page.locator('#jia-10').textContent()).includes('集外'));redirects++;
     for(const [route,version] of Object.entries(library.legacy.moved)){
       await page.goto(base+prefix+'poetry/'+route+'/');
+      const set=library.collections.find(c=>c.id===version);
+      if(set){
+        // The former page of a smaller set opens the set that holds its poems now, and an old anchor opens at its poem.
+        await page.waitForURL(base+prefix+'poetry/'+set.route+'/');
+        assert.equal(await page.locator('.reader-poem').count(),set.members.length);
+        await page.goto(base+prefix+'poetry/'+route+'/#'+set.members[1]);
+        await page.waitForURL(base+prefix+'poetry/'+set.route+'/#'+set.members[1]);
+        assert.equal(await page.locator('#'+set.members[1]).count(),1);redirects+=2;
+        continue;
+      }
       const {fragment,work:wid}=library.versions.find(v=>v.id===version),work=library.works.find(w=>w.id===wid);
       const home=library.collections.find(c=>c.members.includes(wid))||work;
       await page.waitForURL(base+prefix+'poetry/'+home.route+'/'+(fragment?'#'+fragment:''));
