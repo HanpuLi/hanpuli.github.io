@@ -109,6 +109,9 @@ class Library:
         if sorted(used_versions) != sorted(self.versions) or sorted(used_texts) != sorted(self.texts):
             raise ValueError('Orphaned or multiply-owned poetry text/version')
         for collection in self.collections.values():
+            if 'preface' in collection and (set(collection['preface']) != set(LANGS) or any(
+                    not isinstance(v, str) or not v.strip() or '\n' in v for v in collection['preface'].values())):
+                raise ValueError('Collection preface must be a non-empty one-line value in every language: ' + collection['id'])
             if len(collection['members']) != len(set(collection['members'])):
                 raise ValueError('Duplicate collection member')
             if any(wid not in self.works for wid in collection['members']):
@@ -302,6 +305,10 @@ class Library:
     def routes(self) -> list[str]:
         return list(dict.fromkeys(['', 'chronology'] + [c['route'] for c in self.collections.values()]
                                  + [w['route'] for w in self.works.values()]))
+
+    def preface(self, ident: str) -> dict[str, str] | None:
+        """The author's preface to a work or to a whole collection, in every language."""
+        return (self.works.get(ident) or self.collections[ident]).get('preface')
 
     def moved(self) -> dict[str, str]:
         """Former reading routes, kept as redirects to the version or collection that now holds their text."""
