@@ -18,6 +18,9 @@
 .poetry-pair-members { list-style:none; padding:0; margin:0; }
 .poetry-pair-members li + li { margin-top:1.2rem; }
 .poetry-page .poetry-pair-members h4 { font-size:1.15rem; font-weight:400; margin:.5rem 0 .25rem; line-height:1.45; }
+/* Another version of a whole set sits one level below its poems, in the contents and on the card. */
+.poetry-pair-another, .poetry-member-another { margin:1.2rem 0 0; font-size:.95rem; line-height:1.6; }
+:is(.poetry-pair-another, .poetry-member-another) > span { margin-right:.6em; color:var(--muted); font:.7rem/1.7 var(--mono); }
 .poetry-catalogue { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem 3rem; }
 /* Classical forms: sequences first, then single works, as two groups under one heading. */
 .poetry-collection-list + .poetry-catalogue { margin-top:2rem; }

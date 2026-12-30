@@ -209,6 +209,23 @@ def main() -> None:
         for group in library.collections.values():
             if f'href="{library.path(group["route"],locale)}"' not in index:
                 errors.append('Collection missing from catalogue: '+group['id'])
+        for group in library.collections.values():
+            if 'another' not in group:
+                continue
+            # Another version of the whole set: on the set's page only, dated by itself, named one level below the poems.
+            other=library.works[group['another']]
+            text=f'data-poetry-text="{library.first_text(other["id"])}"'
+            page=(ROOT/library.path(group['route'],locale).strip('/')/'index.html').read_text()
+            last=page.rfind(f'data-poetry-text="{library.first_text(group["members"][-1])}"')
+            if page.count(text)!=1 or page.find(text)<last or 'class="poetry-member-another"' not in page:
+                errors.append('Another version is not set apart after the poems: '+group['id'])
+            if f'datetime="{other["composed"]["start"]}"' not in page[page.find(text):]:
+                errors.append('Another version does not carry its own date: '+group['id'])
+            if 'class="poetry-pair-another"' not in index:
+                errors.append('Another version missing from the catalogue card: '+group['id'])
+            for wid in group['members']:
+                if text in (ROOT/library.path(library.works[wid]['route'],locale).strip('/')/'index.html').read_text() and library.works[wid]['route']!=group['route']:
+                    errors.append('Another version of a set appears on a single poem: '+wid)
         for work in library.standalone():
             if f'href="{library.work_url(work["id"],locale)}"' not in index:
                 errors.append('Independent/multipart work missing from catalogue: '+work['id'])

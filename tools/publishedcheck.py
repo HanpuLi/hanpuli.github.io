@@ -190,7 +190,7 @@ def sections_are_numbered_one_way() -> list[str]:
 
 # ── recent poems ──
 def home_names_the_latest_ci() -> list[str]:
-    works = sorted((w for w in LIB.works.values() if w["form"] == "ci"),
+    works = sorted((w for w in LIB.works.values() if w["form"] == "ci" and not LIB.is_another(w["id"])),
                    key=lambda w: (w["composed"]["start"], w["id"]), reverse=True)[:2]
     errors = []
     for locale in LANGS:
