@@ -32,7 +32,7 @@ def publication_data(root):
     )]
     paths.append(root / "templates" / "poetry-voucher-shop.html")
     used = "".join((app / name).read_text(encoding="utf-8") for name in ("studio.css", "gallery.js"))
-    for relative in sorted(set(re.findall(r"/assets/fonts/[^\s)'\"]+", used))):
+    for relative in sorted(set(re.findall(r"/assets/fonts/[^\s)'\"?]+", used))):
         paths.append(root / relative.lstrip("/"))
     hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
               for path in sorted(set(paths))}

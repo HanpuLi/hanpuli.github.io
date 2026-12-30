@@ -148,8 +148,10 @@ uv run --with fonttools --with brotli python tools/rebuild-chinese-fonts.py
 uv run --with fonttools --with brotli python tools/rebuild-chinese-fonts.py --check
 ```
 
-Run `python3 tools/build_site.py` again after the fonts change to refresh the
-public render identity. If `tools/designcheck.py` reports stale specimen font
+Run `python3 tools/build_site.py` again after the fonts change: it writes the
+version in each font address (`tools/asset_versions.py`), so that no browser sets
+a new page with a font it kept from before, and refreshes the public render
+identity. If `tools/designcheck.py` reports stale specimen font
 hashes, run `node tools/build_design_specimens.mjs`, then build the site again.
 
 Never add Garamond Premier Pro or another licensed local font to the repository.

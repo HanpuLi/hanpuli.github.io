@@ -368,7 +368,7 @@ try {
   for (const locale of ['', 'de/', 'fr/', 'ru/']) {
     const page = await (await browser.newContext({viewport: {width: 390, height: 844}})).newPage();
     const bodies = [];
-    page.on('response', response => bodies.push(response.body().then(body => [response.url().split('/').pop() || 'index.html', /woff2|png|webp|jpe?g/.test(response.url()) ? body.length : gzipSync(body).length]).catch(() => ['', 0])));
+    page.on('response', response => bodies.push(response.body().then(body => [new URL(response.url()).pathname.split('/').pop() || 'index.html', /woff2|png|webp|jpe?g/.test(response.url()) ? body.length : gzipSync(body).length]).catch(() => ['', 0])));
     const path = `/${locale}writing/first-love/`;
     await page.goto(BASE + path, {waitUntil: 'load'});
     await page.evaluate(() => document.fonts.ready);
@@ -382,7 +382,7 @@ try {
     const page = await (await browser.newContext({viewport: {width: 1280, height: 900}, reducedMotion: 'reduce'})).newPage();
     const fonts = new Map();
     await page.route(/workers\.dev/, route => route.abort());
-    page.on('response', response => { const name = response.url().split('/').pop(); if (/^(hanpu-c|shippori|noto).*woff2$/.test(name)) fonts.set(name, response.body().then(body => body.length / 1024)); });
+    page.on('response', response => { const name = new URL(response.url()).pathname.split('/').pop(); if (/^(hanpu-c|shippori|noto).*woff2$/.test(name)) fonts.set(name, response.body().then(body => body.length / 1024)); });
     await page.goto(BASE + '/' + locale, {waitUntil: 'load'});
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(done => requestAnimationFrame(done)); }
@@ -419,7 +419,7 @@ try {
       const [path, locale, width] = visits.shift();
       const page = await (await browser.newContext({viewport: {width, height: 844}, reducedMotion: 'reduce'})).newPage();
       const fonts = new Map(), where = `${path}lang=${locale} @ ${width}`;
-      page.on('response', response => { const file = response.url().split('/').pop(); if (/^(hanpu-c|shippori|noto|fusion).*woff2$/.test(file)) fonts.set(file, response.body().then(body => body.length / 1024)); });
+      page.on('response', response => { const file = new URL(response.url()).pathname.split('/').pop(); if (/^(hanpu-c|shippori|noto|fusion).*woff2$/.test(file)) fonts.set(file, response.body().then(body => body.length / 1024)); });
       await page.route(/workers\.dev/, route => route.abort());
       await page.route(/editions\.json|woff2/, async route => { await sleep(/json/.test(route.request().url()) ? 900 : 400); await route.continue(); });
       await page.addInitScript(() => {

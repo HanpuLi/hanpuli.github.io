@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import asset_versions
 import page_dates
 from first_love_public_pages import build as build_first_love_pages, path_for as first_love_page_path
 from design_plates import load as design_copy, site_html as design_site, voucher_html as design_voucher, specimen_css
@@ -514,7 +515,7 @@ def render_template(template: str, locale: dict[str, Any], specials: dict[str, A
     leftovers = TOKEN_RE.findall(rendered)
     if leftovers:
         raise BuildError("unresolved template tokens: " + ", ".join(sorted(set(leftovers))))
-    return rendered
+    return asset_versions.page(rendered)
 
 
 def flow_html(items: list[str]) -> str:
@@ -845,7 +846,7 @@ def shop_documents() -> dict[str, str]:
             text = text.replace("{{" + key + "}}", value)
         if "{{" in text:
             raise BuildError(f"shop template: {text[text.index('{{'):][:40]} has nothing to stand for it")
-        documents[f"{page}.html"] = text
+        documents[f"{page}.html"] = asset_versions.page(text)
     return documents
 
 
@@ -1234,6 +1235,20 @@ def photograph_ratios(css: str) -> str:
     return before + start + ratio_css() + "\n" + end + after
 
 
+def build_stylesheets(check: bool) -> list[Path]:
+    """The stylesheets that name the fonts. They come before the pages, which carry the version of site.css."""
+    changed = []
+    for name in asset_versions.STYLESHEETS:
+        path = ROOT / name
+        old = path.read_text(encoding="utf-8")
+        css = asset_versions.fonts(photograph_ratios(old) if name == "assets/site.css" else old)
+        if css != old:
+            changed.append(path)
+            if not check:
+                path.write_text(css, encoding="utf-8")
+    return changed
+
+
 def build_sitemaps(check: bool) -> tuple[list[Path], dict[str, str]]:
     """sitemap.xml with every indexable address, the same entries by language, and their index.
     An entry is dated by the last change to the page's text, so this runs once all pages are written.
@@ -1424,7 +1439,7 @@ def build(check: bool = False) -> list[Path]:
         "original_draft":17, "revision":"2026-10-08",
     }:
         raise BuildError("summer poem: publication dates changed unexpectedly")
-    changed: list[Path] = materialize_poetry(check=check)
+    changed: list[Path] = build_stylesheets(check) + materialize_poetry(check=check)
     poetry_pages = PoetryPages(sys.modules[__name__])
     changed.extend(poetry_pages.build(locales,check=check))
     verify_kunten_manuscripts()
@@ -1553,12 +1568,6 @@ def build(check: bool = False) -> list[Path]:
         changed.append(design_css_path)
         if not check:
             design_css_path.write_text(design_css)
-    site_css_path = ROOT / "assets" / "site.css"
-    site_css = photograph_ratios(site_css_path.read_text(encoding="utf-8"))
-    if site_css_path.read_text(encoding="utf-8") != site_css:
-        changed.append(site_css_path)
-        if not check:
-            site_css_path.write_text(site_css, encoding="utf-8")
     from voucher_publication import build_publication
     changed.extend(build_publication(ROOT, check=check))
     changed.extend(build_first_love_pages(ROOT, check=check))

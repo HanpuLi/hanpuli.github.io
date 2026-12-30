@@ -89,7 +89,7 @@ try {
       if (state.homeHref !== homeHref) {
         failures.push(path + " @ " + width + ": home href " + state.homeHref + " != " + homeHref);
       }
-      if (!state.stylesheetLoaded || state.stylesheetLink !== "/assets/site.css") {
+      if (!state.stylesheetLoaded || !/^\/assets\/site\.css\?v=[0-9a-f]{12}$/.test(state.stylesheetLink)) {
         failures.push(path + " @ " + width + ": root stylesheet did not load from /assets/site.css");
       }
       if (state.scrollWidth > state.innerWidth + 1) {

@@ -5,12 +5,12 @@
    distributed Japanese and Chinese webfonts. */
 @font-face {
   font-family:"Shippori Mincho";
-  src:url("../fonts/shippori-mincho-subset.woff2") format("woff2");
+  src:url("../fonts/shippori-mincho-subset.woff2?v=9f6c71588a74") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 @font-face {
   font-family: "Shippori Mincho";
-  src: url("../fonts/shippori-mincho-home.woff2") format("woff2");
+  src: url("../fonts/shippori-mincho-home.woff2?v=91a2f8b1435f") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -18,18 +18,18 @@
 }
 @font-face {
   font-family:"Shippori Common";
-  src:url("../fonts/shippori-mincho-common.woff2") format("woff2");
+  src:url("../fonts/shippori-mincho-common.woff2?v=1be8cd0f6dda") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
   unicode-range:U+51FD,U+65E5,U+674E,U+749E,U+7559,U+7E41,U+8A5E,U+8B49;
 }
 @font-face {
   font-family:"Hanpu Chinese";
-  src:url("../fonts/hanpu-chinese.woff2") format("woff2");
+  src:url("../fonts/hanpu-chinese.woff2?v=65ac1bc0681b") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("../fonts/hanpu-chinese-home.woff2") format("woff2");
+  src: url("../fonts/hanpu-chinese-home.woff2?v=7715e1eed8cd") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -37,7 +37,7 @@
 }
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("../fonts/hanpu-chinese-home-shared.woff2") format("woff2");
+  src: url("../fonts/hanpu-chinese-home-shared.woff2?v=bd535ab7edf1") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -45,7 +45,7 @@
 }
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("../fonts/hanpu-chinese-home-hant.woff2") format("woff2");
+  src: url("../fonts/hanpu-chinese-home-hant.woff2?v=8048e0e59da8") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -53,7 +53,7 @@
 }
 @font-face {
   font-family: "Hanpu Chinese";
-  src: url("../fonts/hanpu-chinese-home-hans.woff2") format("woff2");
+  src: url("../fonts/hanpu-chinese-home-hans.woff2?v=056cba20f201") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
