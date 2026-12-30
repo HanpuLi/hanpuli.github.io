@@ -25675,6 +25675,644 @@
        "construe": "that night that-one still slept [in] great peace"
       }
      ]
+    },
+    "yudi-20261230-tasuoxing": {
+     "source_body_sha256": "e7c3f5b5c9830de132a34b488ae381a9884cb54de8ad41944743df05a9f6e2b5",
+     "segments": [
+      {
+       "start": 0,
+       "src": "暫寄人家，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "briefly",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "lodge",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "another's",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "house",
+         "order": 4
+        }
+       ],
+       "construe": "briefly lodge [in] another's house"
+      },
+      {
+       "start": 5,
+       "src": "種君簷下。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "plant",
+         "order": 1
+        },
+        {
+         "i": 6,
+         "gloss": "you",
+         "order": 2
+        },
+        {
+         "i": 7,
+         "gloss": "eaves",
+         "order": 4
+        },
+        {
+         "i": 8,
+         "gloss": "under",
+         "order": 3
+        }
+       ],
+       "construe": "plant you under [the] eaves"
+      },
+      {
+       "start": 10,
+       "src": "更誰相問何煩也。",
+       "tokens": [
+        {
+         "i": 10,
+         "gloss": "further",
+         "order": 1
+        },
+        {
+         "i": 11,
+         "gloss": "who",
+         "order": 2
+        },
+        {
+         "i": 12,
+         "gloss": "me",
+         "order": 4
+        },
+        {
+         "i": 13,
+         "gloss": "ask",
+         "order": 3
+        },
+        {
+         "i": 14,
+         "gloss": "why",
+         "order": 5
+        },
+        {
+         "i": 15,
+         "gloss": "trouble",
+         "order": 6
+        },
+        {
+         "i": 16,
+         "gloss": "—",
+         "order": null
+        }
+       ],
+       "construe": "further who [is there to] ask me why trouble"
+      },
+      {
+       "start": 19,
+       "src": "斜陽照我立多時，",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "slanting",
+         "order": 1
+        },
+        {
+         "i": 20,
+         "gloss": "sun",
+         "order": 2
+        },
+        {
+         "i": 21,
+         "gloss": "lights",
+         "order": 3
+        },
+        {
+         "i": 22,
+         "gloss": "me",
+         "order": 4
+        },
+        {
+         "i": 23,
+         "gloss": "stand",
+         "order": 5
+        },
+        {
+         "i": 24,
+         "gloss": "much",
+         "order": 6
+        },
+        {
+         "i": 25,
+         "gloss": "time",
+         "order": 7
+        }
+       ],
+       "construe": "[the] slanting sun lights me stand[ing] much time"
+      },
+      {
+       "start": 27,
+       "src": "衣裳連影都如借。",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "robe",
+         "order": 1
+        },
+        {
+         "i": 28,
+         "gloss": "skirt",
+         "order": 2
+        },
+        {
+         "i": 29,
+         "gloss": "including",
+         "order": 3
+        },
+        {
+         "i": 30,
+         "gloss": "shadow",
+         "order": 4
+        },
+        {
+         "i": 31,
+         "gloss": "all",
+         "order": 5
+        },
+        {
+         "i": 32,
+         "gloss": "as-if",
+         "order": 6
+        },
+        {
+         "i": 33,
+         "gloss": "borrow",
+         "order": 7
+        }
+       ],
+       "construe": "robe [and] skirt including [the] shadow all as-if borrow[ed]"
+      },
+      {
+       "start": 37,
+       "src": "久假忘歸，",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "long",
+         "order": 1
+        },
+        {
+         "i": 38,
+         "gloss": "borrow",
+         "order": 2
+        },
+        {
+         "i": 39,
+         "gloss": "forget",
+         "order": 3
+        },
+        {
+         "i": 40,
+         "gloss": "return",
+         "order": 4
+        }
+       ],
+       "construe": "long borrow[ed] forget [to] return"
+      },
+      {
+       "start": 42,
+       "src": "手刪才罷。",
+       "tokens": [
+        {
+         "i": 42,
+         "gloss": "hand",
+         "order": 1
+        },
+        {
+         "i": 43,
+         "gloss": "cut-away",
+         "order": 2
+        },
+        {
+         "i": 44,
+         "gloss": "barely",
+         "order": 3
+        },
+        {
+         "i": 45,
+         "gloss": "finished",
+         "order": 4
+        }
+       ],
+       "construe": "[by] hand cut-away barely finished"
+      },
+      {
+       "start": 47,
+       "src": "滿身枝葉猶牽掛。",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "all-over",
+         "order": 1
+        },
+        {
+         "i": 48,
+         "gloss": "body",
+         "order": 2
+        },
+        {
+         "i": 49,
+         "gloss": "branches",
+         "order": 3
+        },
+        {
+         "i": 50,
+         "gloss": "leaves",
+         "order": 4
+        },
+        {
+         "i": 51,
+         "gloss": "still",
+         "order": 5
+        },
+        {
+         "i": 52,
+         "gloss": "catch",
+         "order": 6
+        },
+        {
+         "i": 53,
+         "gloss": "hang",
+         "order": 7
+        }
+       ],
+       "construe": "all-over [the] body branches [and] leaves still catch [and] hang"
+      },
+      {
+       "start": 56,
+       "src": "還他方寸土重平，",
+       "tokens": [
+        {
+         "i": 56,
+         "gloss": "give-back",
+         "order": 1
+        },
+        {
+         "i": 57,
+         "gloss": "him",
+         "order": 2
+        },
+        {
+         "i": 58,
+         "gloss": "square",
+         "order": 3
+        },
+        {
+         "i": 59,
+         "gloss": "inch",
+         "order": 4
+        },
+        {
+         "i": 60,
+         "gloss": "earth",
+         "order": 5
+        },
+        {
+         "i": 61,
+         "gloss": "again",
+         "order": 6
+        },
+        {
+         "i": 62,
+         "gloss": "level",
+         "order": 7
+        }
+       ],
+       "construe": "give-back [to] him [the] square inch [the] earth again level"
+      },
+      {
+       "start": 64,
+       "src": "竹根早入西南舍。",
+       "tokens": [
+        {
+         "i": 64,
+         "gloss": "bamboo",
+         "order": 1
+        },
+        {
+         "i": 65,
+         "gloss": "roots",
+         "order": 2
+        },
+        {
+         "i": 66,
+         "gloss": "long-since",
+         "order": 3
+        },
+        {
+         "i": 67,
+         "gloss": "enter",
+         "order": 4
+        },
+        {
+         "i": 68,
+         "gloss": "west",
+         "order": 6
+        },
+        {
+         "i": 69,
+         "gloss": "south",
+         "order": 5
+        },
+        {
+         "i": 70,
+         "gloss": "house",
+         "order": 7
+        }
+       ],
+       "construe": "bamboo roots long-since enter[ed the] south west house"
+      }
+     ]
+    },
+    "yudi-20261230-dianjiangchun": {
+     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "segments": [
+      {
+       "start": 0,
+       "src": "優孟衣冠，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "actor",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "Meng",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "robe",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "cap",
+         "order": 4
+        }
+       ],
+       "construe": "[the] actor Meng['s] robe [and] cap"
+      },
+      {
+       "start": 5,
+       "src": "開筵坐待君來罵。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "open",
+         "order": 1
+        },
+        {
+         "i": 6,
+         "gloss": "feast",
+         "order": 2
+        },
+        {
+         "i": 7,
+         "gloss": "sit",
+         "order": 3
+        },
+        {
+         "i": 8,
+         "gloss": "await",
+         "order": 4
+        },
+        {
+         "i": 9,
+         "gloss": "you",
+         "order": 5
+        },
+        {
+         "i": 10,
+         "gloss": "come",
+         "order": 6
+        },
+        {
+         "i": 11,
+         "gloss": "curse",
+         "order": 7
+        }
+       ],
+       "construe": "open [the] feast sit [and] await you come [and] curse"
+      },
+      {
+       "start": 14,
+       "src": "摩儂輕赦，",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "stroke",
+         "order": 1
+        },
+        {
+         "i": 15,
+         "gloss": "me",
+         "order": 2
+        },
+        {
+         "i": 16,
+         "gloss": "lightly",
+         "order": 3
+        },
+        {
+         "i": 17,
+         "gloss": "pardon",
+         "order": 4
+        }
+       ],
+       "construe": "stroke me lightly pardon"
+      },
+      {
+       "start": 19,
+       "src": "笑向空堂謝。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "laugh",
+         "order": 1
+        },
+        {
+         "i": 20,
+         "gloss": "towards",
+         "order": 3
+        },
+        {
+         "i": 21,
+         "gloss": "empty",
+         "order": 4
+        },
+        {
+         "i": 22,
+         "gloss": "hall",
+         "order": 5
+        },
+        {
+         "i": 23,
+         "gloss": "thank",
+         "order": 2
+        }
+       ],
+       "construe": "laugh [and] thank towards [the] empty hall"
+      },
+      {
+       "start": 27,
+       "src": "烽火由他，",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "beacon",
+         "order": 1
+        },
+        {
+         "i": 28,
+         "gloss": "fires",
+         "order": 2
+        },
+        {
+         "i": 29,
+         "gloss": "let",
+         "order": 3
+        },
+        {
+         "i": 30,
+         "gloss": "them",
+         "order": 4
+        }
+       ],
+       "construe": "beacon fires let them [be]"
+      },
+      {
+       "start": 32,
+       "src": "與子還家夜。",
+       "tokens": [
+        {
+         "i": 32,
+         "gloss": "with",
+         "order": 4
+        },
+        {
+         "i": 33,
+         "gloss": "you",
+         "order": 5
+        },
+        {
+         "i": 34,
+         "gloss": "return",
+         "order": 2
+        },
+        {
+         "i": 35,
+         "gloss": "home",
+         "order": 3
+        },
+        {
+         "i": 36,
+         "gloss": "night",
+         "order": 1
+        }
+       ],
+       "construe": "[the] night [of] return[ing] home with you"
+      },
+      {
+       "start": 39,
+       "src": "憑誰借。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "relying-on",
+         "order": 2
+        },
+        {
+         "i": 40,
+         "gloss": "whom",
+         "order": 3
+        },
+        {
+         "i": 41,
+         "gloss": "borrow",
+         "order": 1
+        }
+       ],
+       "construe": "borrow relying-on whom"
+      },
+      {
+       "start": 43,
+       "src": "曲終人啞，",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "tune",
+         "order": 1
+        },
+        {
+         "i": 44,
+         "gloss": "ends",
+         "order": 2
+        },
+        {
+         "i": 45,
+         "gloss": "person",
+         "order": 3
+        },
+        {
+         "i": 46,
+         "gloss": "mute",
+         "order": 4
+        }
+       ],
+       "construe": "[the] tune ends [the] person [is] mute"
+      },
+      {
+       "start": 48,
+       "src": "偷得從頭寫。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "steal",
+         "order": 1
+        },
+        {
+         "i": 49,
+         "gloss": "obtained",
+         "order": 2
+        },
+        {
+         "i": 50,
+         "gloss": "from",
+         "order": 4
+        },
+        {
+         "i": 51,
+         "gloss": "beginning",
+         "order": 5
+        },
+        {
+         "i": 52,
+         "gloss": "write",
+         "order": 3
+        }
+       ],
+       "construe": "steal [and have it] obtained write from [the] beginning"
+      }
+     ]
     }
    }
   },
@@ -44219,6 +44857,460 @@
         {
          "i": 54,
          "gloss": "friedlich"
+        }
+       ]
+      }
+     ]
+    },
+    "yudi-20261230-tasuoxing": {
+     "source_body_sha256": "e7c3f5b5c9830de132a34b488ae381a9884cb54de8ad41944743df05a9f6e2b5",
+     "segments": [
+      {
+       "start": 0,
+       "src": "暫寄人家，種君簷下。更誰相問何煩也。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "vorübergehend"
+        },
+        {
+         "i": 1,
+         "gloss": "unterkommen"
+        },
+        {
+         "i": 2,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 3,
+         "gloss": "Haus"
+        },
+        {
+         "i": 5,
+         "gloss": "pflanzen"
+        },
+        {
+         "i": 6,
+         "gloss": "du"
+        },
+        {
+         "i": 7,
+         "gloss": "Traufe"
+        },
+        {
+         "i": 8,
+         "gloss": "unter"
+        },
+        {
+         "i": 10,
+         "gloss": "ferner"
+        },
+        {
+         "i": 11,
+         "gloss": "wer"
+        },
+        {
+         "i": 12,
+         "gloss": "jemanden"
+        },
+        {
+         "i": 13,
+         "gloss": "fragen"
+        },
+        {
+         "i": 14,
+         "gloss": "wozu"
+        },
+        {
+         "i": 15,
+         "gloss": "sich-bemühen"
+        },
+        {
+         "i": 16,
+         "gloss": "—"
+        }
+       ]
+      },
+      {
+       "start": 19,
+       "src": "斜陽照我立多時，衣裳連影都如借。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "schräg"
+        },
+        {
+         "i": 20,
+         "gloss": "Sonne"
+        },
+        {
+         "i": 21,
+         "gloss": "beleuchten"
+        },
+        {
+         "i": 22,
+         "gloss": "ich"
+        },
+        {
+         "i": 23,
+         "gloss": "stehen"
+        },
+        {
+         "i": 24,
+         "gloss": "viel"
+        },
+        {
+         "i": 25,
+         "gloss": "Zeit"
+        },
+        {
+         "i": 27,
+         "gloss": "Gewand"
+        },
+        {
+         "i": 28,
+         "gloss": "Rock"
+        },
+        {
+         "i": 29,
+         "gloss": "mitsamt"
+        },
+        {
+         "i": 30,
+         "gloss": "Schatten"
+        },
+        {
+         "i": 31,
+         "gloss": "alle"
+        },
+        {
+         "i": 32,
+         "gloss": "wie"
+        },
+        {
+         "i": 33,
+         "gloss": "leihen"
+        }
+       ]
+      },
+      {
+       "start": 37,
+       "src": "久假忘歸，手刪才罷。滿身枝葉猶牽掛。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "lange"
+        },
+        {
+         "i": 38,
+         "gloss": "borgen"
+        },
+        {
+         "i": 39,
+         "gloss": "vergessen"
+        },
+        {
+         "i": 40,
+         "gloss": "zurückgeben"
+        },
+        {
+         "i": 42,
+         "gloss": "Hand"
+        },
+        {
+         "i": 43,
+         "gloss": "wegschneiden"
+        },
+        {
+         "i": 44,
+         "gloss": "eben-erst"
+        },
+        {
+         "i": 45,
+         "gloss": "beenden"
+        },
+        {
+         "i": 47,
+         "gloss": "voll"
+        },
+        {
+         "i": 48,
+         "gloss": "Leib"
+        },
+        {
+         "i": 49,
+         "gloss": "Zweig"
+        },
+        {
+         "i": 50,
+         "gloss": "Blatt"
+        },
+        {
+         "i": 51,
+         "gloss": "noch"
+        },
+        {
+         "i": 52,
+         "gloss": "ziehen"
+        },
+        {
+         "i": 53,
+         "gloss": "hängen"
+        }
+       ]
+      },
+      {
+       "start": 56,
+       "src": "還他方寸土重平，竹根早入西南舍。",
+       "tokens": [
+        {
+         "i": 56,
+         "gloss": "zurückgeben"
+        },
+        {
+         "i": 57,
+         "gloss": "er"
+        },
+        {
+         "i": 58,
+         "gloss": "Quadrat"
+        },
+        {
+         "i": 59,
+         "gloss": "Zoll"
+        },
+        {
+         "i": 60,
+         "gloss": "Erde"
+        },
+        {
+         "i": 61,
+         "gloss": "erneut"
+        },
+        {
+         "i": 62,
+         "gloss": "eben"
+        },
+        {
+         "i": 64,
+         "gloss": "Bambus"
+        },
+        {
+         "i": 65,
+         "gloss": "Wurzel"
+        },
+        {
+         "i": 66,
+         "gloss": "früh"
+        },
+        {
+         "i": 67,
+         "gloss": "eintreten"
+        },
+        {
+         "i": 68,
+         "gloss": "West"
+        },
+        {
+         "i": 69,
+         "gloss": "Süd"
+        },
+        {
+         "i": 70,
+         "gloss": "Behausung"
+        }
+       ]
+      }
+     ]
+    },
+    "yudi-20261230-dianjiangchun": {
+     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "segments": [
+      {
+       "start": 0,
+       "src": "優孟衣冠，開筵坐待君來罵。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Schauspieler"
+        },
+        {
+         "i": 1,
+         "gloss": "Meng"
+        },
+        {
+         "i": 2,
+         "gloss": "Gewand"
+        },
+        {
+         "i": 3,
+         "gloss": "Kappe"
+        },
+        {
+         "i": 5,
+         "gloss": "eröffnen"
+        },
+        {
+         "i": 6,
+         "gloss": "Festmahl"
+        },
+        {
+         "i": 7,
+         "gloss": "sitzen"
+        },
+        {
+         "i": 8,
+         "gloss": "warten"
+        },
+        {
+         "i": 9,
+         "gloss": "du"
+        },
+        {
+         "i": 10,
+         "gloss": "kommen"
+        },
+        {
+         "i": 11,
+         "gloss": "beschimpfen"
+        }
+       ]
+      },
+      {
+       "start": 14,
+       "src": "摩儂輕赦，笑向空堂謝。",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "streicheln"
+        },
+        {
+         "i": 15,
+         "gloss": "ich"
+        },
+        {
+         "i": 16,
+         "gloss": "leicht"
+        },
+        {
+         "i": 17,
+         "gloss": "begnadigen"
+        },
+        {
+         "i": 19,
+         "gloss": "lachen"
+        },
+        {
+         "i": 20,
+         "gloss": "zu"
+        },
+        {
+         "i": 21,
+         "gloss": "leer"
+        },
+        {
+         "i": 22,
+         "gloss": "Saal"
+        },
+        {
+         "i": 23,
+         "gloss": "danken"
+        }
+       ]
+      },
+      {
+       "start": 27,
+       "src": "烽火由他，與子還家夜。",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "Signal"
+        },
+        {
+         "i": 28,
+         "gloss": "Feuer"
+        },
+        {
+         "i": 29,
+         "gloss": "überlassen"
+        },
+        {
+         "i": 30,
+         "gloss": "er"
+        },
+        {
+         "i": 32,
+         "gloss": "mit"
+        },
+        {
+         "i": 33,
+         "gloss": "du"
+        },
+        {
+         "i": 34,
+         "gloss": "zurückkehren"
+        },
+        {
+         "i": 35,
+         "gloss": "Haus"
+        },
+        {
+         "i": 36,
+         "gloss": "Nacht"
+        }
+       ]
+      },
+      {
+       "start": 39,
+       "src": "憑誰借。曲終人啞，偷得從頭寫。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "sich-stützen-auf"
+        },
+        {
+         "i": 40,
+         "gloss": "wer"
+        },
+        {
+         "i": 41,
+         "gloss": "leihen"
+        },
+        {
+         "i": 43,
+         "gloss": "Melodie"
+        },
+        {
+         "i": 44,
+         "gloss": "enden"
+        },
+        {
+         "i": 45,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 46,
+         "gloss": "stumm"
+        },
+        {
+         "i": 48,
+         "gloss": "stehlen"
+        },
+        {
+         "i": 49,
+         "gloss": "erlangen"
+        },
+        {
+         "i": 50,
+         "gloss": "von"
+        },
+        {
+         "i": 51,
+         "gloss": "Anfang"
+        },
+        {
+         "i": 52,
+         "gloss": "schreiben"
         }
        ]
       }
@@ -85070,6 +86162,1035 @@
        ]
       }
      ]
+    },
+    "yudi-20261230-tasuoxing": {
+     "source_body_sha256": "e7c3f5b5c9830de132a34b488ae381a9884cb54de8ad41944743df05a9f6e2b5",
+     "segments": [
+      {
+       "start": 0,
+       "src": "暫寄人家，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "pour un temps ; provisoirement"
+        },
+        {
+         "i": 1,
+         "gloss": "loger chez ; confier"
+        },
+        {
+         "i": 2,
+         "gloss": "personne ; autrui"
+        },
+        {
+         "i": 3,
+         "gloss": "maison ; famille"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0
+         ],
+         "src": "暫",
+         "fr": "Pour-un-temps"
+        },
+        {
+         "i": [
+          1
+         ],
+         "src": "寄",
+         "fr": "loger"
+        },
+        {
+         "i": [
+          3,
+          2
+         ],
+         "src": "家人",
+         "fr": "*dans* la maison d'-autrui"
+        }
+       ]
+      },
+      {
+       "start": 5,
+       "src": "種君簷下。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "(zhòng) planter"
+        },
+        {
+         "i": 6,
+         "gloss": "vous ; toi (terme de respect)"
+        },
+        {
+         "i": 7,
+         "gloss": "avant-toit"
+        },
+        {
+         "i": 8,
+         "gloss": "sous"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          5
+         ],
+         "src": "種",
+         "fr": "planter"
+        },
+        {
+         "i": [
+          6
+         ],
+         "src": "君",
+         "fr": "toi"
+        },
+        {
+         "i": [
+          8,
+          7
+         ],
+         "src": "下簷",
+         "fr": "sous l'avant-toit"
+        }
+       ]
+      },
+      {
+       "start": 10,
+       "src": "更誰相問何煩也。",
+       "tokens": [
+        {
+         "i": 10,
+         "gloss": "(gèng) encore ; de plus"
+        },
+        {
+         "i": 11,
+         "gloss": "qui"
+        },
+        {
+         "i": 12,
+         "gloss": "mutuellement ; (devant un verbe) moi, à moi"
+        },
+        {
+         "i": 13,
+         "gloss": "demander ; interroger"
+        },
+        {
+         "i": 14,
+         "gloss": "pourquoi ; à quoi bon"
+        },
+        {
+         "i": 15,
+         "gloss": "se donner du tracas ; ennuyer"
+        },
+        {
+         "i": 16,
+         "gloss": "— (particule finale)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          11
+         ],
+         "src": "誰",
+         "fr": "Qui"
+        },
+        {
+         "i": [
+          10
+         ],
+         "src": "更",
+         "fr": "encore"
+        },
+        {
+         "i": [
+          12,
+          13
+         ],
+         "src": "相問",
+         "fr": "me demande"
+        },
+        {
+         "i": [
+          14
+         ],
+         "src": "何",
+         "fr": "pourquoi"
+        },
+        {
+         "i": [
+          15,
+          16
+         ],
+         "src": "煩也",
+         "fr": "se-donner-du-tracas ?"
+        }
+       ]
+      },
+      {
+       "start": 19,
+       "src": "斜陽照我立多時，",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "oblique"
+        },
+        {
+         "i": 20,
+         "gloss": "soleil"
+        },
+        {
+         "i": 21,
+         "gloss": "éclairer"
+        },
+        {
+         "i": 22,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 23,
+         "gloss": "se tenir debout"
+        },
+        {
+         "i": 24,
+         "gloss": "nombreux ; beaucoup"
+        },
+        {
+         "i": 25,
+         "gloss": "temps ; moment"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          20,
+          19
+         ],
+         "src": "陽斜",
+         "fr": "Le soleil oblique"
+        },
+        {
+         "i": [
+          22,
+          21
+         ],
+         "src": "我照",
+         "fr": "m'éclaire"
+        },
+        {
+         "i": [
+          23
+         ],
+         "src": "立",
+         "fr": "debout"
+        },
+        {
+         "i": [
+          24,
+          25
+         ],
+         "src": "多時",
+         "fr": "*depuis* un-long moment"
+        }
+       ]
+      },
+      {
+       "start": 27,
+       "src": "衣裳連影都如借。",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "vêtement (du haut)"
+        },
+        {
+         "i": 28,
+         "gloss": "vêtement du bas ; jupe"
+        },
+        {
+         "i": 29,
+         "gloss": "joindre ; y compris"
+        },
+        {
+         "i": 30,
+         "gloss": "ombre"
+        },
+        {
+         "i": 31,
+         "gloss": "tous ; entièrement"
+        },
+        {
+         "i": 32,
+         "gloss": "comme"
+        },
+        {
+         "i": 33,
+         "gloss": "emprunter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          27,
+          28
+         ],
+         "src": "衣裳",
+         "fr": "Les vêtements"
+        },
+        {
+         "i": [
+          29,
+          30
+         ],
+         "src": "連影",
+         "fr": "y-compris l'ombre"
+        },
+        {
+         "i": [
+          31
+         ],
+         "src": "都",
+         "fr": "tout"
+        },
+        {
+         "i": [
+          32,
+          33
+         ],
+         "src": "如借",
+         "fr": "*est* comme emprunté"
+        }
+       ]
+      },
+      {
+       "start": 37,
+       "src": "久假忘歸，",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "longtemps"
+        },
+        {
+         "i": 38,
+         "gloss": "(jiǎ) emprunter"
+        },
+        {
+         "i": 39,
+         "gloss": "oublier"
+        },
+        {
+         "i": 40,
+         "gloss": "rendre ; revenir"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          38,
+          37
+         ],
+         "src": "假久",
+         "fr": "Emprunter longtemps"
+        },
+        {
+         "i": [
+          39
+         ],
+         "src": "忘",
+         "fr": "oublier"
+        },
+        {
+         "i": [
+          40
+         ],
+         "src": "歸",
+         "fr": "*de* rendre"
+        }
+       ]
+      },
+      {
+       "start": 42,
+       "src": "手刪才罷。",
+       "tokens": [
+        {
+         "i": 42,
+         "gloss": "main ; de sa main"
+        },
+        {
+         "i": 43,
+         "gloss": "retrancher ; couper"
+        },
+        {
+         "i": 44,
+         "gloss": "à peine ; tout juste"
+        },
+        {
+         "i": 45,
+         "gloss": "cesser ; achever"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          43,
+          42
+         ],
+         "src": "刪手",
+         "fr": "Couper de-sa-main"
+        },
+        {
+         "i": [
+          44,
+          45
+         ],
+         "src": "才罷",
+         "fr": "à-peine achevé"
+        }
+       ]
+      },
+      {
+       "start": 47,
+       "src": "滿身枝葉猶牽掛。",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "plein ; couvrir"
+        },
+        {
+         "i": 48,
+         "gloss": "corps ; soi-même"
+        },
+        {
+         "i": 49,
+         "gloss": "branche ; rameau"
+        },
+        {
+         "i": 50,
+         "gloss": "feuille"
+        },
+        {
+         "i": 51,
+         "gloss": "encore ; toujours"
+        },
+        {
+         "i": 52,
+         "gloss": "tirer ; accrocher"
+        },
+        {
+         "i": 53,
+         "gloss": "pendre ; suspendre"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          47,
+          48
+         ],
+         "src": "滿身",
+         "fr": "*Par* tout-le corps"
+        },
+        {
+         "i": [
+          49,
+          50
+         ],
+         "src": "枝葉",
+         "fr": "branches *et* feuilles"
+        },
+        {
+         "i": [
+          52,
+          53
+         ],
+         "src": "牽掛",
+         "fr": "accrochent *et* pendent"
+        },
+        {
+         "i": [
+          51
+         ],
+         "src": "猶",
+         "fr": "encore"
+        }
+       ]
+      },
+      {
+       "start": 56,
+       "src": "還他方寸土重平，",
+       "tokens": [
+        {
+         "i": 56,
+         "gloss": "(huán) rendre"
+        },
+        {
+         "i": 57,
+         "gloss": "il ; lui"
+        },
+        {
+         "i": 58,
+         "gloss": "carré"
+        },
+        {
+         "i": 59,
+         "gloss": "pouce (mesure de longueur)"
+        },
+        {
+         "i": 60,
+         "gloss": "terre"
+        },
+        {
+         "i": 61,
+         "gloss": "(chóng) de nouveau"
+        },
+        {
+         "i": 62,
+         "gloss": "plat ; égal"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          57,
+          56
+         ],
+         "src": "他還",
+         "fr": "Lui rendre"
+        },
+        {
+         "i": [
+          59,
+          58
+         ],
+         "src": "寸方",
+         "fr": "le pouce carré"
+        },
+        {
+         "i": [
+          60
+         ],
+         "src": "土",
+         "fr": "la terre"
+        },
+        {
+         "i": [
+          61,
+          62
+         ],
+         "src": "重平",
+         "fr": "*est* de-nouveau plane"
+        }
+       ]
+      },
+      {
+       "start": 64,
+       "src": "竹根早入西南舍。",
+       "tokens": [
+        {
+         "i": 64,
+         "gloss": "bambou"
+        },
+        {
+         "i": 65,
+         "gloss": "racine"
+        },
+        {
+         "i": 66,
+         "gloss": "tôt ; depuis longtemps"
+        },
+        {
+         "i": 67,
+         "gloss": "entrer"
+        },
+        {
+         "i": 68,
+         "gloss": "ouest"
+        },
+        {
+         "i": 69,
+         "gloss": "sud"
+        },
+        {
+         "i": 70,
+         "gloss": "(shè) maison ; logis"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          65,
+          64
+         ],
+         "src": "根竹",
+         "fr": "Les racines du-bambou"
+        },
+        {
+         "i": [
+          66
+         ],
+         "src": "早",
+         "fr": "depuis-longtemps"
+        },
+        {
+         "i": [
+          67
+         ],
+         "src": "入",
+         "fr": "*sont* entrées-dans"
+        },
+        {
+         "i": [
+          70
+         ],
+         "src": "舍",
+         "fr": "la maison"
+        },
+        {
+         "i": [
+          69,
+          68
+         ],
+         "src": "南西",
+         "fr": "*du* sud-ouest"
+        }
+       ]
+      }
+     ]
+    },
+    "yudi-20261230-dianjiangchun": {
+     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "segments": [
+      {
+       "start": 0,
+       "src": "優孟衣冠，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "acteur ; bouffon"
+        },
+        {
+         "i": 1,
+         "gloss": "Meng (nom)"
+        },
+        {
+         "i": 2,
+         "gloss": "vêtement ; habit"
+        },
+        {
+         "i": 3,
+         "gloss": "(guān) coiffe ; bonnet"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "衣冠",
+         "fr": "Le vêtement *et* la coiffe"
+        },
+        {
+         "i": [
+          0,
+          1
+         ],
+         "src": "優孟",
+         "fr": "*de* l'acteur Meng"
+        }
+       ]
+      },
+      {
+       "start": 5,
+       "src": "開筵坐待君來罵。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "ouvrir"
+        },
+        {
+         "i": 6,
+         "gloss": "festin ; banquet"
+        },
+        {
+         "i": 7,
+         "gloss": "être assis ; s'asseoir"
+        },
+        {
+         "i": 8,
+         "gloss": "attendre"
+        },
+        {
+         "i": 9,
+         "gloss": "vous ; toi (terme de respect)"
+        },
+        {
+         "i": 10,
+         "gloss": "venir"
+        },
+        {
+         "i": 11,
+         "gloss": "injurier ; gronder"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          5,
+          6
+         ],
+         "src": "開筵",
+         "fr": "Ouvrir le banquet"
+        },
+        {
+         "i": [
+          7,
+          8
+         ],
+         "src": "坐待",
+         "fr": "assis attendre"
+        },
+        {
+         "i": [
+          9,
+          10
+         ],
+         "src": "君來",
+         "fr": "*que* tu viennes"
+        },
+        {
+         "i": [
+          11
+         ],
+         "src": "罵",
+         "fr": "injurier"
+        }
+       ]
+      },
+      {
+       "start": 14,
+       "src": "摩儂輕赦，",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "caresser ; frotter"
+        },
+        {
+         "i": 15,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 16,
+         "gloss": "léger ; légèrement"
+        },
+        {
+         "i": 17,
+         "gloss": "pardonner ; gracier"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          15,
+          14
+         ],
+         "src": "儂摩",
+         "fr": "Me caresser"
+        },
+        {
+         "i": [
+          16,
+          17
+         ],
+         "src": "輕赦",
+         "fr": "légèrement pardonner"
+        }
+       ]
+      },
+      {
+       "start": 19,
+       "src": "笑向空堂謝。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "rire ; sourire"
+        },
+        {
+         "i": 20,
+         "gloss": "vers ; se tourner vers"
+        },
+        {
+         "i": 21,
+         "gloss": "(kōng) vide"
+        },
+        {
+         "i": 22,
+         "gloss": "salle"
+        },
+        {
+         "i": 23,
+         "gloss": "remercier"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          19
+         ],
+         "src": "笑",
+         "fr": "Riant"
+        },
+        {
+         "i": [
+          23
+         ],
+         "src": "謝",
+         "fr": "remercier"
+        },
+        {
+         "i": [
+          20
+         ],
+         "src": "向",
+         "fr": "vers"
+        },
+        {
+         "i": [
+          22,
+          21
+         ],
+         "src": "堂空",
+         "fr": "la salle vide"
+        }
+       ]
+      },
+      {
+       "start": 27,
+       "src": "烽火由他，",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "feu d'alarme (aux frontières)"
+        },
+        {
+         "i": 28,
+         "gloss": "feu"
+        },
+        {
+         "i": 29,
+         "gloss": "laisser faire ; suivre"
+        },
+        {
+         "i": 30,
+         "gloss": "il ; lui"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          27,
+          28
+         ],
+         "src": "烽火",
+         "fr": "Les feux-d'alarme"
+        },
+        {
+         "i": [
+          29,
+          30
+         ],
+         "src": "由他",
+         "fr": "laisser-les *faire*"
+        }
+       ]
+      },
+      {
+       "start": 32,
+       "src": "與子還家夜。",
+       "tokens": [
+        {
+         "i": 32,
+         "gloss": "(yǔ) avec"
+        },
+        {
+         "i": 33,
+         "gloss": "vous ; toi (terme d'adresse)"
+        },
+        {
+         "i": 34,
+         "gloss": "(huán) revenir ; rentrer"
+        },
+        {
+         "i": 35,
+         "gloss": "maison ; foyer"
+        },
+        {
+         "i": 36,
+         "gloss": "nuit"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          36
+         ],
+         "src": "夜",
+         "fr": "La nuit"
+        },
+        {
+         "i": [
+          34,
+          35
+         ],
+         "src": "還家",
+         "fr": "*de* rentrer *à la* maison"
+        },
+        {
+         "i": [
+          32,
+          33
+         ],
+         "src": "與子",
+         "fr": "avec toi"
+        }
+       ]
+      },
+      {
+       "start": 39,
+       "src": "憑誰借。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "s'appuyer sur ; recourir à"
+        },
+        {
+         "i": 40,
+         "gloss": "qui"
+        },
+        {
+         "i": 41,
+         "gloss": "emprunter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          39,
+          40
+         ],
+         "src": "憑誰",
+         "fr": "En-recourant-à qui"
+        },
+        {
+         "i": [
+          41
+         ],
+         "src": "借",
+         "fr": "*l'*emprunter"
+        }
+       ]
+      },
+      {
+       "start": 43,
+       "src": "曲終人啞，",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "air ; chanson"
+        },
+        {
+         "i": 44,
+         "gloss": "fin ; finir"
+        },
+        {
+         "i": 45,
+         "gloss": "personne ; quelqu'un"
+        },
+        {
+         "i": 46,
+         "gloss": "(yǎ) muet"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          43,
+          44
+         ],
+         "src": "曲終",
+         "fr": "L'air finit"
+        },
+        {
+         "i": [
+          45
+         ],
+         "src": "人",
+         "fr": "la personne"
+        },
+        {
+         "i": [
+          46
+         ],
+         "src": "啞",
+         "fr": "*est* muette"
+        }
+       ]
+      },
+      {
+       "start": 48,
+       "src": "偷得從頭寫。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "dérober ; voler"
+        },
+        {
+         "i": 49,
+         "gloss": "obtenir ; (complément de résultat)"
+        },
+        {
+         "i": 50,
+         "gloss": "depuis ; à partir de"
+        },
+        {
+         "i": 51,
+         "gloss": "tête ; début"
+        },
+        {
+         "i": 52,
+         "gloss": "écrire"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          48,
+          49
+         ],
+         "src": "偷得",
+         "fr": "Avoir-dérobé"
+        },
+        {
+         "i": [
+          52
+         ],
+         "src": "寫",
+         "fr": "*et* écrire"
+        },
+        {
+         "i": [
+          50,
+          51
+         ],
+         "src": "從頭",
+         "fr": "depuis *le* début"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -106758,6 +108879,545 @@
         }
        ],
        "podstrochnik": "[в] ту ночь тот человек всё ещё спит мирно."
+      }
+     ]
+    },
+    "yudi-20261230-tasuoxing": {
+     "source_body_sha256": "e7c3f5b5c9830de132a34b488ae381a9884cb54de8ad41944743df05a9f6e2b5",
+     "segments": [
+      {
+       "start": 0,
+       "src": "暫寄人家，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "временно"
+        },
+        {
+         "i": 1,
+         "gloss": "поселиться, найти приют"
+        },
+        {
+         "i": 2,
+         "gloss": "человек, люди"
+        },
+        {
+         "i": 3,
+         "gloss": "дом, семья (人家 — чужой дом)"
+        }
+       ],
+       "podstrochnik": "временно поселиться [в] чужом доме,"
+      },
+      {
+       "start": 5,
+       "src": "種君簷下。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "сажать (zhòng)"
+        },
+        {
+         "i": 6,
+         "gloss": "ты, вы (вежливое)"
+        },
+        {
+         "i": 7,
+         "gloss": "стреха, свес крыши"
+        },
+        {
+         "i": 8,
+         "gloss": "под"
+        }
+       ],
+       "podstrochnik": "посадить тебя под стрехой."
+      },
+      {
+       "start": 10,
+       "src": "更誰相問何煩也。",
+       "tokens": [
+        {
+         "i": 10,
+         "gloss": "ещё, вдобавок (gèng)"
+        },
+        {
+         "i": 11,
+         "gloss": "кто"
+        },
+        {
+         "i": 12,
+         "gloss": "взаимно; (перед глаголом) меня"
+        },
+        {
+         "i": 13,
+         "gloss": "спрашивать"
+        },
+        {
+         "i": 14,
+         "gloss": "что; зачем"
+        },
+        {
+         "i": 15,
+         "gloss": "хлопотать, утруждаться"
+        },
+        {
+         "i": 16,
+         "gloss": "конечная частица"
+        }
+       ],
+       "podstrochnik": "кто ещё спросит [меня], зачем утруждаться?"
+      },
+      {
+       "start": 19,
+       "src": "斜陽照我立多時，",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "косой"
+        },
+        {
+         "i": 20,
+         "gloss": "солнце"
+        },
+        {
+         "i": 21,
+         "gloss": "освещать"
+        },
+        {
+         "i": 22,
+         "gloss": "я"
+        },
+        {
+         "i": 23,
+         "gloss": "стоять"
+        },
+        {
+         "i": 24,
+         "gloss": "много"
+        },
+        {
+         "i": 25,
+         "gloss": "время"
+        }
+       ],
+       "podstrochnik": "косое солнце освещает меня, стоять долгое время,"
+      },
+      {
+       "start": 27,
+       "src": "衣裳連影都如借。",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "одежда"
+        },
+        {
+         "i": 28,
+         "gloss": "нижняя одежда, юбка (衣裳 — одежда)"
+        },
+        {
+         "i": 29,
+         "gloss": "соединять; вместе с"
+        },
+        {
+         "i": 30,
+         "gloss": "тень"
+        },
+        {
+         "i": 31,
+         "gloss": "все, полностью"
+        },
+        {
+         "i": 32,
+         "gloss": "как, словно"
+        },
+        {
+         "i": 33,
+         "gloss": "брать взаймы"
+        }
+       ],
+       "podstrochnik": "одежда вместе с тенью — всё словно взято взаймы."
+      },
+      {
+       "start": 37,
+       "src": "久假忘歸，",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "долго"
+        },
+        {
+         "i": 38,
+         "gloss": "брать взаймы (jiǎ)"
+        },
+        {
+         "i": 39,
+         "gloss": "забывать"
+        },
+        {
+         "i": 40,
+         "gloss": "возвращать; возвращаться"
+        }
+       ],
+       "podstrochnik": "долго брать взаймы [и] забыть вернуть,"
+      },
+      {
+       "start": 42,
+       "src": "手刪才罷。",
+       "tokens": [
+        {
+         "i": 42,
+         "gloss": "рука"
+        },
+        {
+         "i": 43,
+         "gloss": "срезать, удалять"
+        },
+        {
+         "i": 44,
+         "gloss": "только что"
+        },
+        {
+         "i": 45,
+         "gloss": "заканчивать"
+        }
+       ],
+       "podstrochnik": "[своей] рукой срезать, только что закончить."
+      },
+      {
+       "start": 47,
+       "src": "滿身枝葉猶牽掛。",
+       "tokens": [
+        {
+         "i": 47,
+         "gloss": "полный; весь"
+        },
+        {
+         "i": 48,
+         "gloss": "тело"
+        },
+        {
+         "i": 49,
+         "gloss": "ветка"
+        },
+        {
+         "i": 50,
+         "gloss": "лист"
+        },
+        {
+         "i": 51,
+         "gloss": "всё ещё"
+        },
+        {
+         "i": 52,
+         "gloss": "тянуть, цеплять"
+        },
+        {
+         "i": 53,
+         "gloss": "висеть"
+        }
+       ],
+       "podstrochnik": "[по] всему телу ветки [и] листья всё ещё цепляются [и] висят."
+      },
+      {
+       "start": 56,
+       "src": "還他方寸土重平，",
+       "tokens": [
+        {
+         "i": 56,
+         "gloss": "возвращать, отдавать (huán)"
+        },
+        {
+         "i": 57,
+         "gloss": "он; другой"
+        },
+        {
+         "i": 58,
+         "gloss": "квадратный"
+        },
+        {
+         "i": 59,
+         "gloss": "цунь, вершок"
+        },
+        {
+         "i": 60,
+         "gloss": "земля"
+        },
+        {
+         "i": 61,
+         "gloss": "снова (chóng)"
+        },
+        {
+         "i": 62,
+         "gloss": "ровный"
+        }
+       ],
+       "podstrochnik": "вернуть ему квадратный цунь, земля снова ровна,"
+      },
+      {
+       "start": 64,
+       "src": "竹根早入西南舍。",
+       "tokens": [
+        {
+         "i": 64,
+         "gloss": "бамбук"
+        },
+        {
+         "i": 65,
+         "gloss": "корень"
+        },
+        {
+         "i": 66,
+         "gloss": "рано; давно"
+        },
+        {
+         "i": 67,
+         "gloss": "входить"
+        },
+        {
+         "i": 68,
+         "gloss": "запад"
+        },
+        {
+         "i": 69,
+         "gloss": "юг"
+        },
+        {
+         "i": 70,
+         "gloss": "дом, жилище (shè)"
+        }
+       ],
+       "podstrochnik": "корни бамбука давно вошли [в] юго-западный дом."
+      }
+     ]
+    },
+    "yudi-20261230-dianjiangchun": {
+     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "segments": [
+      {
+       "start": 0,
+       "src": "優孟衣冠，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "актёр, лицедей"
+        },
+        {
+         "i": 1,
+         "gloss": "Мэн (имя)"
+        },
+        {
+         "i": 2,
+         "gloss": "одежда"
+        },
+        {
+         "i": 3,
+         "gloss": "шапка (guān)"
+        }
+       ],
+       "podstrochnik": "одежда [и] шапка лицедея Мэна,"
+      },
+      {
+       "start": 5,
+       "src": "開筵坐待君來罵。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "открывать"
+        },
+        {
+         "i": 6,
+         "gloss": "пир, пиршественная циновка"
+        },
+        {
+         "i": 7,
+         "gloss": "сидеть"
+        },
+        {
+         "i": 8,
+         "gloss": "ждать"
+        },
+        {
+         "i": 9,
+         "gloss": "ты, вы (вежливое)"
+        },
+        {
+         "i": 10,
+         "gloss": "приходить"
+        },
+        {
+         "i": 11,
+         "gloss": "бранить, ругать"
+        }
+       ],
+       "podstrochnik": "открыть пир, сидеть [и] ждать, [когда] ты придёшь бранить."
+      },
+      {
+       "start": 14,
+       "src": "摩儂輕赦，",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "гладить"
+        },
+        {
+         "i": 15,
+         "gloss": "я"
+        },
+        {
+         "i": 16,
+         "gloss": "лёгкий, легко"
+        },
+        {
+         "i": 17,
+         "gloss": "прощать, миловать"
+        }
+       ],
+       "podstrochnik": "погладить меня, легко простить,"
+      },
+      {
+       "start": 19,
+       "src": "笑向空堂謝。",
+       "tokens": [
+        {
+         "i": 19,
+         "gloss": "смеяться"
+        },
+        {
+         "i": 20,
+         "gloss": "направляться к; к"
+        },
+        {
+         "i": 21,
+         "gloss": "пустой (kōng)"
+        },
+        {
+         "i": 22,
+         "gloss": "зал"
+        },
+        {
+         "i": 23,
+         "gloss": "благодарить"
+        }
+       ],
+       "podstrochnik": "смеясь, благодарить, [обратясь] к пустому залу."
+      },
+      {
+       "start": 27,
+       "src": "烽火由他，",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "сигнальный огонь"
+        },
+        {
+         "i": 28,
+         "gloss": "огонь"
+        },
+        {
+         "i": 29,
+         "gloss": "предоставлять, пускай"
+        },
+        {
+         "i": 30,
+         "gloss": "он; другой (由他 — пускай себе)"
+        }
+       ],
+       "podstrochnik": "сигнальные огни — пускай себе,"
+      },
+      {
+       "start": 32,
+       "src": "與子還家夜。",
+       "tokens": [
+        {
+         "i": 32,
+         "gloss": "с, вместе с (yǔ)"
+        },
+        {
+         "i": 33,
+         "gloss": "ты (子 — вежливое обращение)"
+        },
+        {
+         "i": 34,
+         "gloss": "возвращаться (huán)"
+        },
+        {
+         "i": 35,
+         "gloss": "дом, семья"
+        },
+        {
+         "i": 36,
+         "gloss": "ночь"
+        }
+       ],
+       "podstrochnik": "ночь, [когда] вместе с тобой возвращаться домой."
+      },
+      {
+       "start": 39,
+       "src": "憑誰借。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "опираться, полагаться"
+        },
+        {
+         "i": 40,
+         "gloss": "кто"
+        },
+        {
+         "i": 41,
+         "gloss": "брать взаймы"
+        }
+       ],
+       "podstrochnik": "у кого взять взаймы?"
+      },
+      {
+       "start": 43,
+       "src": "曲終人啞，",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "мелодия"
+        },
+        {
+         "i": 44,
+         "gloss": "конец, заканчиваться"
+        },
+        {
+         "i": 45,
+         "gloss": "человек"
+        },
+        {
+         "i": 46,
+         "gloss": "немой (yǎ)"
+        }
+       ],
+       "podstrochnik": "мелодия закончилась, человек нем,"
+      },
+      {
+       "start": 48,
+       "src": "偷得從頭寫。",
+       "tokens": [
+        {
+         "i": 48,
+         "gloss": "красть"
+        },
+        {
+         "i": 49,
+         "gloss": "получить (результатив)"
+        },
+        {
+         "i": 50,
+         "gloss": "от, с"
+        },
+        {
+         "i": 51,
+         "gloss": "голова, начало"
+        },
+        {
+         "i": 52,
+         "gloss": "писать"
+        }
+       ],
+       "podstrochnik": "украсть [и] писать с начала."
       }
      ]
     }

@@ -244,3 +244,28 @@ A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every for
 - 不解 is not to know how.
 - 伊 is a third-person pronoun, that one. No gender is stated for anyone in the poem.
 - 睡太平 is to sleep in peace.
+
+## Two ci of 30 December 2026
+
+One work in two versions with the same title, 餘地: 《踏莎行》 and, labelled 又稿, 《點絳唇》. It stands third in 《隔山吟》, between 《臨江仙》 and 《夜遊宮》; the author does not order the set by date. In every foreign edition 《踏莎行》 has two stanzas of five lines, and 《點絳唇》 one of four and one of five.
+
+- The title 餘地 is ground left over, and also room to spare, leeway. Prefer a phrase that holds both. It is the same in both versions.
+- No gender is stated for the speaker or for 君 and 子, both of them you.
+
+### 《踏莎行 · 餘地》
+
+- 種君簷下: 種 reads zhòng, to plant. 君 is you, and by 《世說新語》 何可一日無此君 also a name for bamboo. Translate it as you; the bamboo is named only in the last line.
+- 更誰相問何煩也: who is there to ask me, why go to the trouble (《世說新語》 暫住何煩爾). 相 points to the speaker; it is not mutual.
+- 借 and 假 both mean to borrow. Use two different words.
+- 久假忘歸 recalls 《孟子》 久假而不歸: 歸 is to give back. Where one word holds both giving back and going home, use it. 忘 reads wáng.
+- 手刪才罷: cut away by one's own hand, and only just finished. What was cut is not named.
+- 還他方寸: the square inch is given back to its owner. 還 reads huán. 重 reads chóng, again.
+- 竹根早入西南舍: 早 is long since. The southwest is a compass direction (《齊民要術》 竹性愛向西南引).
+
+### 《點絳唇 · 餘地》
+
+- 優孟衣冠: 優孟, a player of Chu, put on the robe and cap of the dead minister 孫叔敖 and was taken for him. Say that the clothes are another's; do not add who.
+- 開筵坐待君來罵: 罵 is to curse or rail at. The one who strokes and pardons in the next line is 君.
+- 由他: let it be. 他 names no person.
+- 與子還家夜 is a noun, a night; it is what 借 asks for and what 偷得 takes. Make sure the pronoun in the last line can only mean the night, and not the song.
+- 曲終人啞: 人 is someone, not named. 啞 is without a voice.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "c852a1731a5752cf52b51317fd34d34e0c81ca71b20d9a548a8a3af0367076dc",
+  "source_sha256": "3e0f03d6bc3326aa66c65990a0a84db0845d4f7c76cd5cef58c868ad9157ba67",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -54,7 +54,9 @@
     "yeyougong-20261225-text": "b5e74e08c0209336cb8ecb20b2411593212375d4d2518a562be968c1bd125601",
     "chaitoufeng-20261225-text": "7d44c9f9e2d2d9b1fdc07d3a1e6d91f1e9293752441bbc112d9fc93c1f6bf0ce",
     "caisangzi-20261229-text": "90a71c8237824cbd4c7a47fd52a59da658cb1e6499e1cc4f118acfde2c6318df",
-    "dingfengbo-20261229-text": "53b2c79b8e9c2219624f152079486b2d50610660cec16eb9b08f93dfcbc556e4"
+    "dingfengbo-20261229-text": "53b2c79b8e9c2219624f152079486b2d50610660cec16eb9b08f93dfcbc556e4",
+    "yudi-20261230-tasuoxing": "3beec605eb86d5be21c71f34480a64b0c61a914b20bad0a99f013ed70ebe85cc",
+    "yudi-20261230-dianjiangchun": "50107aea0bf260a24c1c9dd7321f5d3d110eadccb914301b59a2c5512a1d5bbd"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -268,6 +270,14 @@
     "dingfengbo-20261229-text": {
       "title": "《定风波 · 岁暮归途》",
       "body": "旧誓忘侬誓已忘。云罗万里雁成行。\n几度人前双耳热。谁说。巴山暗自涨秋塘。\n\n却怪此情名不得。声寂。占卿只有一街长。\n陌上无花归亦缓。天晚。到门先解玉珰藏。"
+    },
+    "yudi-20261230-tasuoxing": {
+      "title": "《踏莎行 · 余地》",
+      "body": "暂寄人家，种君檐下。更谁相问何烦也。\n斜阳照我立多时，衣裳连影都如借。\n\n久假忘归，手删才罢。满身枝叶犹牵挂。\n还他方寸土重平，竹根早入西南舍。"
+    },
+    "yudi-20261230-dianjiangchun": {
+      "title": "《点绛唇 · 余地》",
+      "body": "优孟衣冠，开筵坐待君来骂。\n摩侬轻赦，笑向空堂谢。\n\n烽火由他，与子还家夜。\n凭谁借。曲终人哑，偷得从头写。"
     }
   }
 }
