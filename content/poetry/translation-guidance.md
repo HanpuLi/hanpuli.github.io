@@ -8,7 +8,7 @@ This file records semantic constraints distilled from the author's current annot
 ## Collection titles
 
 - 《隔山吟》 takes its name from 《釵頭鳳》「隔山吟到人先睡」. In every language the title and that line use the same words.
-- The preface to 《隔山吟》 is written as entries in an annal of portents. Keep each clause a bare record: no connective or cause that the Chinese does not give, no person, no gloss. The months are lunar: 七月 is the seventh moon, 冬月 the eleventh, called the winter moon. 「有聲如讀」 is a sound like reading aloud, with no reader named.
+- The preface to 《隔山吟》 is written as entries in an annal of portents. Keep each clause a bare record: no connective or cause that the Chinese does not give, no person, no gloss. The months are lunar: 七月 is the seventh month, 冬月 the eleventh. Do not write "moon", which reads as the moon in the sky. Where the language allows, keep the pairs 鳴／鳴, 止／不止 and 壅／通. 「有聲如讀」 is a sound like reading aloud, with no reader named.
 
 ## Author clarifications, 7 December 2026
 

@@ -8,16 +8,16 @@
 .poetry-index-section { margin-block:3rem 4rem; }
 .poetry-index-section > h2 { font-size:1rem; font-weight:400; color:var(--muted); margin-bottom:1.5rem; }
 .poetry-collection-list, .poetry-catalogue, .poetry-timeline { list-style:none; padding:0; margin:0; }
-.poetry-collection-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem; }
 .poetry-collection-list > li, .poetry-catalogue-entry { border-top:1px solid var(--line); padding:1.2rem 0 1.7rem; min-width:0; }
 .poetry-entry-meta { display:flex; flex-wrap:wrap; gap:.25rem .7rem; color:var(--muted); font: .7rem/1.7 var(--mono); }
 .poetry-entry-meta span:last-child { margin-left:auto; }
-.poetry-page .poetry-collection-list h3 { font-size:1.6rem; font-weight:400; margin:.65rem 0; line-height:1.3; }
-.poetry-page .poetry-catalogue h3 { font-size:1.25rem; font-weight:400; margin:.5rem 0; line-height:1.45; }
+.poetry-page .poetry-collection-list h4 { font-size:1.6rem; font-weight:400; margin:.65rem 0; line-height:1.3; }
+.poetry-page .poetry-catalogue :is(h3,h4) { font-size:1.25rem; font-weight:400; margin:.5rem 0; line-height:1.45; }
 .poetry-excerpt { font-size:.95rem; line-height:1.8; color:var(--muted); margin:0; white-space:pre-line; }
-.poetry-catalogue { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem 3rem; }
-/* Classical forms: sequences first, then single works, as two groups under one heading. */
-.poetry-collection-list + .poetry-catalogue { margin-top:2rem; }
+.poetry-collection-list, .poetry-catalogue { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem 3rem; }
+/* Classical forms: sequences first, then single poems, each group under its own name. */
+.poetry-page .poetry-index-section > h3 { font-size:.85rem; font-weight:400; color:var(--muted); margin:0 0 .75rem; }
+.poetry-page .poetry-index-section > h3:not(:first-of-type) { margin-top:2rem; }
 .poetry-member-nav, .poetry-version-nav { border-block:1px solid var(--line); padding:1rem 0; margin-bottom:2.5rem; }
 .poetry-member-nav ol { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; }
 .poetry-member-nav a, .poetry-version-nav a { display:inline-block; padding:.55rem 0; min-height:44px; }
