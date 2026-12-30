@@ -275,14 +275,14 @@ class Pages:
         """The author's own word for what a text is, where given, stands in place of its form."""
         return work['form_label'][locale] if 'form_label' in work else self.ui[locale][work['form']]
 
-    def work_entry(self, work: dict[str, Any], locale: str) -> str:
+    def work_entry(self, work: dict[str, Any], locale: str, level: int = 3) -> str:
         ui, wid = self.ui[locale], work['id']
         versions = len(work['versions'])
         # Roof keeps its two-part, two-draft label wherever it is listed.
         badge = (esc(ui['parts_versions']) if wid=='roof-splits' else
                  esc(self.form_label(work,locale)) + (' · '+str(versions)+' '+esc(ui['versions']) if versions>1 else ''))
         return (f'<li class="poetry-catalogue-entry"><div class="poetry-entry-meta">{self.dated(work["composed"],locale)}<span>{badge}</span></div>'
-                f'<h3><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h3>'
+                f'<h{level}><a href="{self.lib.work_url(wid,locale)}">{esc(self.lib.title(wid,locale))}</a></h{level}>'
                 + self.excerpt(wid,locale) + '</li>')
 
     def poem_count(self, n: int, locale: str) -> str:
@@ -292,15 +292,16 @@ class Pages:
         return ui['count_few' if few else 'count'].replace('{n}',str(n))
 
     def index(self, locale: str, copy: dict[str, Any]) -> str:
-        """Two shelves: classical forms (sequences, then single works), then modern poems."""
+        """Two shelves: classical forms, in two named groups (sequences, single poems), then modern poems."""
         ui = self.ui[locale]
         standalone = self.lib.standalone()
-        groups = ['<section class="poetry-index-section" aria-labelledby="poetry-classical"><h2 id="poetry-classical">'+esc(ui['classical'])+'</h2><ol class="poetry-collection-list">']
+        groups = ['<section class="poetry-index-section" aria-labelledby="poetry-classical"><h2 id="poetry-classical">'+esc(ui['classical'])+'</h2>'
+                  '<h3 id="poetry-sequences">'+esc(ui['collections'])+'</h3><ol class="poetry-collection-list" aria-labelledby="poetry-sequences">']
         for collection in self.lib.collections.values():
             count = self.poem_count(len(collection['members']),locale)
-            groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h3><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h3>'+self.excerpt(collection['members'][0],locale)+'</li>')
-        groups.append('</ol><ol class="poetry-catalogue">')
-        groups.extend(self.work_entry(w,locale) for w in standalone if w['form']!='modern-poem')
+            groups.append(f'<li><div class="poetry-entry-meta">{date_range(collection["dates"])}<span>{esc(count)}</span></div><h4><a href="{self.lib.path(collection["route"],locale)}">{esc(collection["title"][locale])}</a></h4>'+self.excerpt(collection['members'][0],locale)+'</li>')
+        groups.append('</ol><h3 id="poetry-singles">'+esc(ui['singles'])+'</h3><ol class="poetry-catalogue" aria-labelledby="poetry-singles">')
+        groups.extend(self.work_entry(w,locale,4) for w in standalone if w['form']!='modern-poem')
         groups.append('</ol></section>')
         # Same order as single works: first date, then id.
         groups.append('<section class="poetry-index-section" aria-labelledby="poetry-modern"><h2 id="poetry-modern">'+esc(ui['modern'])+'</h2><ol class="poetry-catalogue">')
