@@ -24,7 +24,7 @@ This file records semantic constraints distilled from the author's current annot
 - 甲十「認不真，卻認真」 uses the two expressions differently. Do not translate both as believing something to be true: the uncertainty of recognition and the earnestness of engagement must remain distinct.
 - 九月九日《臨江仙》「重簾」 reads zhòng, a heavy curtain, rather than chóng, layered curtains.
 - W5「炭冰摧過後」 means being struck or broken by charcoal and ice. Charcoal and ice are the forces acting on a person, not things that themselves break up. Preserve the subject's omission where the target language permits.
-- 《應天長·喚回》「空衣」 is an unoccupied garment, with nobody wearing it; 「匙底」 is the bottom of a soup spoon. 「殘齒」 permits remaining and incomplete/broken readings. Do not add whose teeth these are or how they came to be there.
+- 《應天長 · 喚回》「空衣」 is an unoccupied garment, with nobody wearing it; 「匙底」 is the bottom of a soup spoon. 「殘齒」 permits remaining and incomplete/broken readings. Do not add whose teeth these are or how they came to be there.
 - Both drafts of 《屋頂》 use 「丟」 in the sense of "lost", as the author subsequently clarified. This supersedes the earlier reply to retain both loss and discarding. Do not introduce an act of throwing away, sending away, or intentionally disposing of the shadow. Preserve the distinction between the first draft's 「丟不遠」 and the second draft's compressed 「不遠」.
 
 ## General method

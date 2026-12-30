@@ -24,7 +24,7 @@ face, which every other Chinese page adds. Rebuild with
 
 ## Poetry catalogue
 
-`/poetry/` is the shared entrance for poems, sequences and retained versions. It has two shelves: classical forms (the sequences, then single works by first date) and modern poems (by first date, Roof included). Each language has the same work routes. `/poetry/chronology/` indexes first dates across both shelves without splitting a sequence into unrelated entries. The A/B sequence contains its seventeen author-confirmed members, including A10. Roof remains one two-part work in two drafts; the two Manjianghong rewritings share one work, while the later response has its own identity.
+`/poetry/` is the shared entrance for poems, sequences and retained versions. It has two shelves: classical forms (the sequences, then single works by first date) and modern poems (by first date, Roof included). Each language has the same work routes. `/poetry/chronology/` indexes first dates across both shelves. A sequence whose poems all have their own first dates is listed poem by poem, each entry naming the sequence; a sequence known only by a shared date stays one entry. The A/B sequence contains its seventeen author-confirmed members, including A10. Roof remains one two-part work in two drafts; the two Manjianghong rewritings share one work, while the later response has its own identity.
 
 All literary content is authored in `content/poetry/library.json`. The simplified mirror, old ci/shi JSON files, canonical readers, old-route recovery pages and Poetry Voucher catalogue are generated views. See `docs/poetry-architecture.md` for editing and compatibility contracts.
 
