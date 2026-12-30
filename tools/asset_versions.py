@@ -3,7 +3,7 @@
 GitHub Pages lets a browser keep a file for ten minutes, and the font scripts move characters
 between the font files with every new poem. A font kept from before a publication, beside the new
 stylesheet, left the characters that had moved or arrived to a system face. Each address therefore
-ends in the start of its file's hash: a page names the stylesheet it was built with, and the
+ends in the start of its file's hash: a page names the stylesheets it was built with, and a
 stylesheet names its fonts.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # The stylesheets in which the font scripts keep the @font-face rules.
 STYLESHEETS = ("assets/site.css", "assets/kanbun-viewer/viewer.css", "content/poetry-voucher-app/studio.css")
 FONT = re.compile(r"""(?<=fonts/)([a-z0-9-]+\.woff2)(?:\?v=[0-9a-f]+)?(?=["'])""")
-SITE_CSS = re.compile(r'(?<=assets/site\.css)(?:\?v=[0-9a-f]+)?(?=")')
+STYLESHEET = re.compile(r'(?<=assets/)([a-z-]+\.css)(?:\?v=[0-9a-f]+)?(?=")')
 
 
 @lru_cache(maxsize=None)
@@ -31,5 +31,5 @@ def fonts(text: str) -> str:
 
 
 def page(html: str) -> str:
-    """A page with a version on its stylesheet and on its font preloads."""
-    return fonts(SITE_CSS.sub(lambda match: "?v=" + version("assets/site.css"), html))
+    """A page with a version on its stylesheets and on its font preloads."""
+    return fonts(STYLESHEET.sub(lambda match: f"{match[1]}?v={version('assets/' + match[1])}", html))
