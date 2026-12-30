@@ -311,10 +311,21 @@ class Pages:
 
     def chronology(self, locale: str, copy: dict[str, Any]) -> str:
         ui = self.ui[locale]
-        entries = [(c['dates']['start'],c['dates'],c['title'][locale],self.lib.path(c['route'],locale), self.poem_count(len(c['members']),locale)) for c in self.lib.collections.values()]
-        entries += [(w['composed']['start'],w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),ui['parts_versions'] if w['id']=='roof-splits' else self.form_label(w,locale)) for w in self.lib.standalone()]
+        # A sequence is listed poem by poem where every poem has its own date. Where some have
+        # only the date of the sequence, it stays one entry, so that date is not given as theirs.
+        entries = []
+        for c in self.lib.collections.values():
+            members = [self.lib.works[wid] for wid in c['members']]
+            if all(w['composed'].get('basis')=='work-date' for w in members):
+                entries += [(w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),
+                             self.form_label(w,locale)+' · '+c['title'][locale]) for w in members]
+            else:
+                entries.append((c['dates'],c['title'][locale],self.lib.path(c['route'],locale),self.poem_count(len(members),locale)))
+        entries += [(w['composed'],self.lib.title(w['id'],locale),self.lib.work_url(w['id'],locale),
+                     ui['parts_versions'] if w['id']=='roof-splits' else self.form_label(w,locale)) for w in self.lib.standalone()]
         rows = ['<ol class="poetry-timeline">']
-        for _,dates,title,url,label in sorted(entries,key=lambda x:(x[0],x[2])):
+        # The sort is stable: poems of one day keep the order of their sequence, in every language.
+        for dates,title,url,label in sorted(entries,key=lambda x:x[0]['start']):
             rows.append('<li><div class="poetry-entry-meta">'+self.dated(dates,locale)+f'<span>{esc(label)}</span></div><h2><a href="{url}">{esc(title)}</a></h2></li>')
         rows.append('</ol>')
         return self.shell(route='chronology',locale=locale,copy=copy,heading=ui['by_date'],description=ui['chronology_description'],content='\n'.join(rows),intro='<p>'+esc(ui['original_date'])+'</p>',switcher=self.view_switch(locale,True),page_class='poetry-index')
