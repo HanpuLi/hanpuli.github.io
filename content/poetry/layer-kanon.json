@@ -6299,17 +6299,17 @@
     {
      "i": 31,
      "char": "嗔",
-     "kan": "テン",
-     "go": "デン",
+     "kan": "シン",
+     "go": "ジン",
      "common": false,
-     "fanqie": null,
+     "fanqie": "昌眞切",
      "kanwa_form": null,
      "frame": 157,
-     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000157/2723,1575,106,360/full/0/default.jpg",
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000157/2629,1562,73,512/full/0/default.jpg",
      "alt_print": false,
-     "entry": 0,
+     "entry": 1,
      "entries_ok": 2,
-     "doubt": "「綢繆一晌嗔」：怒也當昌真切（瞋下上同，又作嗔）；本書シン/ジン條無反切，呉音濁聲與昌母不合；テン/デン條當徒年切（盛气）"
+     "basis": "いかる、いかり（瞋）；「半晌綢繆一晌嗔」；昌眞切（眞，平聲）；呉音ジン依原書所印（1903、1909兩印本同），昌眞切屬昌母，不合；另條徒年切（先，テン/デン）訓氣の盛んなる貌"
     },
     {
      "i": 35,
@@ -8510,16 +8510,17 @@
     {
      "i": 12,
      "char": "眼",
-     "kan": "ゴン",
-     "go": "ゴン",
-     "common": true,
-     "fanqie": "魚懇切",
+     "kan": "ガン",
+     "go": "ゲン",
+     "common": false,
+     "fanqie": "五限切",
      "kanwa_form": null,
      "frame": 530,
-     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000530/1155,519,115,360/full/0/default.jpg",
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000530/2028,1611,78,500/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
-     "entries_ok": 1
+     "entries_ok": 2,
+     "basis": "め、めだま、まなこ；「故箋翻罷眼猶明」；五限切（潸，上聲）；另條魚懇切（阮，ゴン）訓突出する貌"
     },
     {
      "i": 13,
@@ -22764,16 +22765,17 @@
     {
      "i": 97,
      "char": "陰",
-     "kan": "アン",
+     "kan": "イン",
      "go": "オン",
      "common": false,
-     "fanqie": null,
+     "fanqie": "於今切",
      "kanwa_form": null,
-     "frame": 850,
-     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000850/3325,501,102,360/full/0/default.jpg",
+     "frame": 849,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000849/1817,1570,76,512/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
-     "entries_ok": 1
+     "entries_ok": 3,
+     "basis": "晷影、ひかげ，本條列〔光陰〕歲月、ひま、とき；「幾月光陰忽薄」；於今切（侵，平聲）；另條烏含切（覃，アン/オン）訓いほり，於禁切（沁，去聲）訓おほはる、おほふ，音同"
     },
     {
      "i": 98,
@@ -31420,17 +31422,17 @@
     {
      "i": 79,
      "char": "嗔",
-     "kan": "テン",
-     "go": "デン",
+     "kan": "シン",
+     "go": "ジン",
      "common": false,
-     "fanqie": null,
+     "fanqie": "昌眞切",
      "kanwa_form": null,
      "frame": 157,
-     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000157/2723,1575,106,360/full/0/default.jpg",
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000157/2629,1562,73,512/full/0/default.jpg",
      "alt_print": false,
-     "entry": 0,
+     "entry": 1,
      "entries_ok": 2,
-     "doubt": "「碎情尚嗔天」：怒也當昌真切（瞋下上同，又作嗔）；本書シン/ジン條無反切，呉音濁聲與昌母不合；テン/デン條當徒年切（盛气）"
+     "basis": "いかる、いかり（瞋）；「碎情尚嗔天」；昌眞切（眞，平聲）；呉音ジン依原書所印（1903、1909兩印本同），昌眞切屬昌母，不合；另條徒年切（先，テン/デン）訓氣の盛んなる貌"
     },
     {
      "i": 80,
