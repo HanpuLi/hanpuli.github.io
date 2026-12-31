@@ -210,11 +210,12 @@ A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every for
 - 浴, 掬: the bathing and the cupping in two hands continue the water of 潺湲. Keep both physical.
 - 重裘 and 重瞑目 both read chóng: a thick fur garment; closing the eyes again.
 - 一句也、不曾留宿: not one line stayed the night. 留宿 is to stay overnight; translate it literally.
-- 卿讀平生儂睡熟: 讀 is reading aloud. 卿 and 君 are you, 儂 is I; 平生 is a whole life. No gender is stated for either person.
+- 讀到平生已睡熟: 讀 is reading aloud, and it has got as far as 平生, a whole life; by then someone is sound asleep. Who reads and who sleeps is not said. No gender is stated for anyone in the pair.
 - 如聽哭: as if listening to weeping. The one who weeps is not named.
 - 枕中祕: 《漢書》 枕中鴻寶苑秘書, a secret book kept in the pillow.
 - 人先睡: someone falls asleep first; who it is stays open.
-- 忘儂誓: a vow to forget me.
+- 相忘誓: a vow to forget each other (《莊子·大宗師》 不如相忘於江湖).
+- 學來低讀: read low, in the way it was learned. Whose way it was is not said.
 - 讀，讀，讀 closes both stanzas. All six use one identical form in each language.
 
 ## Two ci of 29 December 2026
@@ -224,7 +225,7 @@ A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every for
 ### 《定風波 · 歲暮歸途》
 
 - The title: the end of the year, on the way home.
-- 舊誓忘儂誓已忘: the old vow was to forget me, and that vow has been forgotten. 儂 is I. Both 忘 read wáng. The original does not say whose vow it was. Keep the repeated 誓 and the repeated 忘.
+- 舊誓相忘誓已忘: the old vow was to forget each other, and that vow has been forgotten. Both 忘 read wáng. The original does not say whose vow it was. Keep the repeated 誓 and the repeated 忘.
 - 雲羅 is cloud spread over the sky like a net, after 李商隱《春雨》 萬里雲羅一雁飛. 行 reads háng, a row.
 - 誰説 is a whole sentence in two characters: who is saying it. So are 聲寂, the sound falls silent, and 天晚, it has grown late. Keep all three short.
 - 巴山 and 漲秋塘 recall 李商隱《夜雨寄北》 巴山夜雨漲秋池. 暗自 is unseen, of itself. 漲 reads zhǎng.
@@ -237,7 +238,7 @@ A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every for
 ### 《采桑子 · 後四日》
 
 - The title: four days later.
-- 劍門細雨聽卿讀 sets three things side by side: 劍門, fine rain, listening to you read (陸游《劍門道中遇微雨》 細雨騎驢入劍門). Set them side by side in translation too. 讀 is reading aloud.
+- 劍門細雨深宵讀 sets three things side by side: 劍門, fine rain, reading deep in the night (陸游《劍門道中遇微雨》 細雨騎驢入劍門). Set them side by side in translation too. 讀 is reading aloud; who reads is not said.
 - 為我低聲 is said twice, and 不解低聲 is said twice. In each language the repeated lines are identical, and 低聲 is one and the same word in both stanzas. 為 reads wèi, for my sake.
 - 低到無時夢已成: lowered until there is nothing left, and by then the dream is made. 低 is the 低 of 低聲.
 - 年庚 is the year, month, day and hour of a birth, 里貫 the native place. The original does not say whose. 旁人 are other people; 誦 is to read out.
@@ -250,7 +251,7 @@ A pair: 《夜遊宮 · 車過某處》 and 《釵頭鳳 · 是夜》. Every for
 One work in two versions with the same title, 餘地: 《踏莎行》 and, labelled 又稿, 《點絳唇》. It stands third in 《隔山吟》, between 《臨江仙》 and 《夜遊宮》; the author does not order the set by date. In every foreign edition 《踏莎行》 has two stanzas of five lines, and 《點絳唇》 one of four and one of five.
 
 - The title 餘地 is ground left over, and also room to spare, leeway. Prefer a phrase that holds both. It is the same in both versions.
-- No gender is stated for the speaker or for 君 and 子, both of them you.
+- No gender is stated for the speaker or for 君 and 子, both of them you. In this pair 君 stands only in 《踏莎行》, and 子 only in 《點絳唇》.
 
 ### 《踏莎行 · 餘地》
 
@@ -265,21 +266,22 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 ### 《點絳唇 · 餘地》
 
 - 優孟衣冠: 優孟, a player of Chu, put on the robe and cap of the dead minister 孫叔敖 and was taken for him. Say that the clothes are another's; do not add who.
-- 開筵坐待君來罵: 罵 is to curse or rail at. The one who strokes and pardons in the next line is 君.
+- 開筵坐待登門罵: 登門 is to come to the door, 罵 to curse or rail at. Who comes is not said.
+- 摩挲輕赦: 摩挲 is to stroke with the hand. Neither the one who strokes and pardons nor the one who is pardoned is named.
 - 由他: let it be. 他 names no person.
 - 與子還家夜 is a noun, a night; it is what 借 asks for and what 偷得 takes. Make sure the pronoun in the last line can only mean the night, and not the song.
 - 曲終人啞: 人 is someone, not named. 啞 is without a voice.
 
 ## Three more ci of 30 December 2026
 
-《浣溪沙 · 涉江》 and 《候潮》, which is one work in two versions with the same title: 《鷓鴣天》 and, labelled 又稿, 《玉樓春》. They close 《隔山吟》, in this order. In every foreign edition each stanza has one line for each phrase of seven characters: 《浣溪沙》 three and three, 《鷓鴣天》 four and four, with its two phrases of three characters on one line, and 《玉樓春》 four and four.
+《浣溪沙 · 涉江》 and 《候潮》, which is one work in two versions with the same title: 《鷓鴣天》 and, labelled 又稿, 《玉樓春》. They stand in this order in 《隔山吟》, before 《清平樂》. In every foreign edition each stanza has one line for each phrase of seven characters: 《浣溪沙》 three and three, 《鷓鴣天》 four and four, with its two phrases of three characters on one line, and 《玉樓春》 four and four.
 
-- No gender is stated for the speaker or for 卿 and 君, both of them you.
+- No gender is stated for the speaker or for 君, which is you. In these three 君 stands only in 《涉江》.
 
 ### 《浣溪沙 · 涉江》
 
 - The title 涉江 is to cross a river on foot (《古詩十九首》 涉江采芙蓉).
-- 夜分 is the middle of the night; 分 reads fēn. The two halves of the first line are one moment in two places.
+- 魚眼 are the fish-eyes, the first small bubbles of water coming to the boil, with a faint sound (《茶經》 其沸如魚目，微有聲，為一沸). Keep the fish-eyes, and let it be clear that they are in water. 聞 is to hear. Who hears is not said.
 - 虛點: 點 is to touch lightly, 虛 is without substance: the touch meets nothing. It is the lips that are touched; do not make them the ones it is for. What the sound is, is not said.
 - 忽問: someone asks; who it is stays open. 斷 is to break off, and 何因 is for what cause; what would break off is not named.
 - 江水竭, 山無陵 and 乾坤未合 take up the oath in 《上邪》: 山無陵，江水為竭…天地合，乃敢與君絕. There they are the conditions of parting; here they are ways to meet. Translate each as what it says, and do not explain the reversal.
@@ -289,7 +291,7 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 ### 《鷓鴣天 · 候潮》
 
 - 候潮 is to wait for the tide. It is the same in both versions.
-- 卿道 is you say; everything after it in the line is what you say. 身如不繫舟 is 蘇軾 身如不繫之舟.
+- 道是 is so it is said, with no speaker named (劉禹錫 道是無晴卻有晴). What is said is 身如不繫舟; the next phrase is not part of it. 身 is the body, oneself. 身如不繫舟 is 蘇軾 身如不繫之舟.
 - 寒江徹夜未曾流 is a plain statement. Give no reason for it.
 - 忘 reads wàng. What the goose forgot is to take its shadow back; 收 is to gather in, not to carry off.
 - 潮信 is the regular coming of the tide, and 信 is also news. Keep a word that can be both.
@@ -307,3 +309,17 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 - 長繩繫日 is to tie the sun with a long rope, so that time does not pass (傅玄 安得長繩繫白日; 李商隱 從來繫日乏長繩). 綯 is to twist a rope (《詩經·七月》 宵爾索綯), and 親 is with one’s own hand. Whose hand it is, is not said.
 - 抱柱: 尾生 waited under a bridge, holding its pillar, while the water rose. Say pillar; the story is not told.
 - 闊 is far between.
+
+## A ci of 31 December 2026
+
+《清平樂 · 裹鈴》 closes 《隔山吟》. In every foreign edition it has two stanzas of four lines, one for each phrase.
+
+- The title 裹鈴 is to wrap a bell.
+- No person is named and no gender is stated. 嗔人 is to chide someone, and that someone stays open.
+- 吞盡: swallowed to the last. What was swallowed is not said. 絮 is the wadding of the pillow, and 飽 is full, having eaten or drunk its fill.
+- 緘封 here are sealed letters, and 赤印 is a red seal on them (劉禹錫《西山蘭若試茶歌》 緘封, 白泥赤印). Turning them over finds none.
+- 潮到五更方信: 五更 is the last of the five watches of the night; 更 reads gēng. 方 is only then. 信 is to believe, and it is also the 信 of 潮信, the regular coming of the tide. The original gives it no subject.
+- 纏綿 is winding round and round, and also a tender attachment. Keep a word that holds both. 裹住 is to wrap up fast. What does the wrapping is not said.
+- 哭與誰聽 is what the chiding says: crying, and for whom to hear? 聽 reads tīng.
+- 金谷三杯: at the feast of 石崇 in 金谷, the Golden Valley, those who could not finish a poem drank three measures as a forfeit (李白《春夜宴桃李園序》 罰依金谷酒數). 貸 is to waive a forfeit, and 且 is for now.
+- 罰陪多少陰晴: the forfeit is to keep company. 多少 is how many; 陰晴 are overcast days and clear ones. Who imposes it, and on whom, is not said.

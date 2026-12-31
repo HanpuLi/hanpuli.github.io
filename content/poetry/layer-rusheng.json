@@ -4233,7 +4233,7 @@
    "liangdu": []
   },
   "yeyougong-20261225-text": {
-   "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+   "source_body_sha256": "b453b5b534a6c7dbaf0e28bea81177b2804a7006f834ee9d1e481c7176796556",
    "rusheng": [
     {
      "i": 5,
@@ -4323,7 +4323,7 @@
      "basis": "《廣韻》息逐切「素也大也舍也說文作㝛止也左傳曰一宿爲舍再宿爲信…」；息救切（宥韻去）「星宿亦宿留」，宿留是停待（「留」力救切條「宿留停待也宿音秀」）。詩中「不曾留宿」是留下過夜，即「止也」「一宿爲舍」，非星宿、停待義，取入聲。旁證：此句在《夜遊宮》韻位（本篇押入聲韻：促、曲、浴、掬、束、熟、哭），與入聲相合。"
     },
     {
-     "i": 56,
+     "i": 55,
      "char": "读",
      "trad": "讀",
      "guangyun": "徒谷切（屋韻·入聲）",
@@ -4383,18 +4383,12 @@
      "char": "裘",
      "pinyin": "qiú",
      "source": "kTGHZ2013 306.170:qiú"
-    },
-    {
-     "i": 59,
-     "char": "侬",
-     "pinyin": "nóng",
-     "source": "kTGHZ2013 269.150:nóng"
     }
    ],
    "liangdu": []
   },
   "chaitoufeng-20261225-text": {
-   "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+   "source_body_sha256": "e0a03203be548349a850b1b23c0cf2f8501dba5ddd3da3109b0a23e6b6b7e0b6",
    "rusheng": [
     {
      "i": 8,
@@ -4550,12 +4544,6 @@
    ],
    "pinyin": [
     {
-     "i": 57,
-     "char": "侬",
-     "pinyin": "nóng",
-     "source": "kTGHZ2013 269.150:nóng"
-    },
-    {
      "i": 62,
      "char": "瞑",
      "pinyin": "míng",
@@ -4571,7 +4559,7 @@
    "liangdu": []
   },
   "dingfengbo-20261229-text": {
-   "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+   "source_body_sha256": "1d7872204a166149fc9f5f9ffd8a00472a78a6506e74f9abeaa536e7c8ba0630",
    "rusheng": [
     {
      "i": 23,
@@ -4663,12 +4651,6 @@
    ],
    "pinyin": [
     {
-     "i": 3,
-     "char": "侬",
-     "pinyin": "nóng",
-     "source": "kTGHZ2013 269.150:nóng"
-    },
-    {
      "i": 74,
      "char": "珰",
      "pinyin": "dāng",
@@ -4678,7 +4660,7 @@
    "liangdu": []
   },
   "caisangzi-20261229-text": {
-   "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+   "source_body_sha256": "e6f6437231e4e5d362145ffa5d87aba8b2cfeb309079e5ae23714d610f2dd85f",
    "rusheng": [
     {
      "i": 6,
@@ -4752,7 +4734,7 @@
    "liangdu": []
   },
   "yudi-20261230-dianjiangchun": {
-   "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+   "source_body_sha256": "4d3f6b154269dfe9752be308c8a8479e89168cea1e672495f859ddf356f7a7c2",
    "rusheng": [
     {
      "i": 43,
@@ -4782,9 +4764,9 @@
     },
     {
      "i": 15,
-     "char": "侬",
-     "pinyin": "nóng",
-     "source": "kTGHZ2013 269.150:nóng"
+     "char": "挲",
+     "pinyin": "suō",
+     "source": "kTGHZ2013 353.180:suō"
     },
     {
      "i": 27,
@@ -4796,7 +4778,7 @@
    "liangdu": []
   },
   "huanxisha-20261230-text": {
-   "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
+   "source_body_sha256": "43490aeaa3000ad4b742ada6f3eeeef838a17322cfc5d3a1c9fb6aa6c4995712",
    "rusheng": [
     {
      "i": 8,
@@ -4859,7 +4841,7 @@
    "liangdu": []
   },
   "houchao-20261230-zhegutian": {
-   "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
+   "source_body_sha256": "c3858dc3a8aa4a3a6d6dc295fdc8db84f1ea6eb54e9640af6f165ed29b395f29",
    "rusheng": [
     {
      "i": 4,
@@ -5062,6 +5044,64 @@
      "char": "绹",
      "pinyin": "táo",
      "source": "kTGHZ2013 362.060:táo"
+    }
+   ],
+   "liangdu": []
+  },
+  "qingpingle-20261231-text": {
+   "source_body_sha256": "0351c0d7b24f774ec293d1fa3ddf28683309f52b886ab11aa8e76a995633dc70",
+   "rusheng": [
+    {
+     "i": 17,
+     "char": "赤",
+     "trad": "赤",
+     "guangyun": "昌石切（昔韻·入聲）",
+     "sbgy": [
+      "w536b0103"
+     ]
+    },
+    {
+     "i": 38,
+     "char": "哭",
+     "trad": "哭",
+     "guangyun": "空谷切（屋韻·入聲）",
+     "sbgy": [
+      "w502a1009"
+     ]
+    },
+    {
+     "i": 45,
+     "char": "谷",
+     "trad": "谷",
+     "guangyun": "古祿切（屋韻·入聲）；盧谷切（屋韻·入聲）；余蜀切（燭韻·入聲）",
+     "sbgy": [
+      "w502a0702",
+      "w503a0303",
+      "w508b0607"
+     ]
+    },
+    {
+     "i": 51,
+     "char": "罚",
+     "trad": "罰",
+     "guangyun": "房越切（月韻·入聲）",
+     "sbgy": [
+      "w516a0803"
+     ]
+    }
+   ],
+   "pinyin": [
+    {
+     "i": 14,
+     "char": "缄",
+     "pinyin": "jiān",
+     "source": "kTGHZ2013 163.120:jiān"
+    },
+    {
+     "i": 36,
+     "char": "嗔",
+     "pinyin": "chēn",
+     "source": "kTGHZ2013 041.140:chēn"
     }
    ],
    "liangdu": []
