@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "297a0d2f377d203cbef76176358fed5331d54987a1e542c60b6eea19cfce9b3d",
+  "source_sha256": "d51f8f9271475149ef351c99bf0446fda12f26b7f88d889b829d5f22c416d734",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -58,8 +58,8 @@
     "yudi-20261230-tasuoxing": "3beec605eb86d5be21c71f34480a64b0c61a914b20bad0a99f013ed70ebe85cc",
     "yudi-20261230-dianjiangchun": "50107aea0bf260a24c1c9dd7321f5d3d110eadccb914301b59a2c5512a1d5bbd",
     "huanxisha-20261230-text": "1f25b7300d1596fe7dc7a2115dd15e2fd9bf65fcec4f91ae6d7fc08acb987ccb",
-    "houchao-20261230-zhegutian": "e6ce82769f966fb79a11ef8e027d9306b51fb861b3c97a046eab29e584f9ef8b",
-    "houchao-20261230-yulouchun": "ef669cc8323e3955e9d726d112441eba92df16cfac9e21a344c085d2d76539b7"
+    "houchao-20261230-zhegutian": "4f32d7c1805feb1066f5f4c4ec73d3ece2535f90827006b3e847785c64fd897b",
+    "houchao-20261230-yulouchun": "8c14e6bea1587ece2c153067756719f5762750f57bb087be26aa0bc5d435f1a5"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -288,11 +288,11 @@
     },
     "houchao-20261230-zhegutian": {
       "title": "《鹧鸪天 · 候潮》",
-      "body": "卿道身如不系舟，寒江彻夜未曾流。\n飞鸿本拟无痕去，影在波心却忘收。\n\n潮信缓，小屏幽。砧刀声里几回头。\n远灯且守明宵岁，占得相陪两度秋。"
+      "body": "卿道身如不系舟，寒江彻夜未曾流。\n飞鸿本拟无痕去，影在波心却忘收。\n\n潮信缓，小屏幽。砧刀声里几回头。\n隔山灯守年华改，占得相陪两度秋。"
     },
     "houchao-20261230-yulouchun": {
       "title": "《玉楼春 · 候潮》",
-      "body": "汉皋佩解怀犹热，入袖尺书终不灭。\n开函千遍认刀头，未许此环翻作玦。\n\n无痕挂角非真物，四壁余明沾亦悦。\n絷驹聊以永今朝，抱柱何妨潮信阔。"
+      "body": "汉皋佩解怀犹热，入袖尺书终不灭。\n开函千遍认刀头，未许此环翻作玦。\n\n无痕挂角非真物，四壁余明沾亦悦。\n长绳系日手亲绹，抱柱何妨潮信阔。"
     }
   }
 }

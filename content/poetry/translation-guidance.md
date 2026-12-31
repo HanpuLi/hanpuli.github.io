@@ -295,7 +295,7 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 - 潮信 is the regular coming of the tide, and 信 is also news. Keep a word that can be both.
 - 小屏幽: 屏 is a screen; keep a word that does not say which kind, and where a language has none, the folding screen. 幽 is dim, secluded and quiet.
 - 砧刀 is a board and a knife in a kitchen. 幾回頭 has no subject.
-- 守歲 is to stay awake on the last night of the year until the new year comes; 明宵 is tomorrow night. The far lamp is spoken to. 且 is only for now: add no word for staying.
+- 隔山燈 is a lamp on the far side of the mountains; 隔 is the same word as in 隔雲唇 and in the title of the set. Whose lamp it is, is not said. 守 is 守歲, to stay awake on the last night of the year until the new year comes. 年華 is the passing year, and 改 is to change: on this night one year becomes the next.
 - 占 reads zhàn, to have for oneself. 秋 is an autumn, and so a year: one night touches two of them.
 
 ### 《玉樓春 · 候潮》
@@ -304,6 +304,6 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 - 刀頭 is the ringed end of a knife; 環, a ring, sounds like 還, to return. 玦 is a ring made with a gap, not a broken one, given at a parting (《荀子》 絕人以玦，反絕以環). The two rings must be two different things in translation. 未許 is not allowing; who does not allow is not said.
 - 無痕掛角非真物: a horn that hangs without a trace is not a true one. 無痕 is the same word as in 《鷓鴣天》: translate it the same way. The antelope is not named.
 - 餘明 is light left over (《戰國策》). 霑 is to be touched, as by dew, and so to share in it; 悅 is joy.
-- 縶駒 is to tether a colt so that a guest cannot leave (《詩經·白駒》). 永 is to lengthen.
+- 長繩繫日 is to tie the sun with a long rope, so that time does not pass (傅玄 安得長繩繫白日; 李商隱 從來繫日乏長繩). 綯 is to twist a rope (《詩經·七月》 宵爾索綯), and 親 is with one’s own hand. Whose hand it is, is not said.
 - 抱柱: 尾生 waited under a bridge, holding its pillar, while the water rose. Say pillar; the story is not told.
 - 闊 is far between.

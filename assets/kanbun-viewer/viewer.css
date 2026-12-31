@@ -5,7 +5,7 @@
    distributed Japanese and Chinese webfonts. */
 @font-face {
   font-family:"Shippori Mincho";
-  src:url("../fonts/shippori-mincho-subset.woff2?v=4a6291500169") format("woff2");
+  src:url("../fonts/shippori-mincho-subset.woff2?v=645e178dfb03") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 @font-face {
@@ -24,7 +24,7 @@
 }
 @font-face {
   font-family:"Hanpu Chinese";
-  src:url("../fonts/hanpu-chinese.woff2?v=22144a9ab358") format("woff2");
+  src:url("../fonts/hanpu-chinese.woff2?v=9d649a55dd75") format("woff2");
   font-weight:400;font-style:normal;font-display:swap;
 }
 @font-face {
