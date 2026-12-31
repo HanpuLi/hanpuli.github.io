@@ -50,8 +50,11 @@ try{
   // load. Observe the settled copy instead of pairing old text with new paint.
   if(route.endsWith('/about.html'))await page.waitForLoadState('networkidle');
   await page.evaluate(()=>{const style=document.createElement('style');style.textContent='*{content-visibility:visible !important}';document.head.append(style);});
-  // Showing skipped content asks for more webfonts, and each batch sets the
-  // poems again. Take node handles only after that is over.
+  // Showing skipped content asks for more webfonts, and so does reading the style
+  // of an element that is not displayed. Each batch that arrives sets the poems
+  // again and replaces their nodes. Read every style once, let the page settle,
+  // and only then choose the nodes to follow.
+  await page.evaluate(()=>{for(const el of document.querySelectorAll('body *'))for(const part of [null,'::before','::after'])void getComputedStyle(el,part).content;});
   await pageSettled(page);
   // The isolated kanbun renderer packs its lines after fonts arrive. Audit
   // settled glyph nodes, not nodes that are being replaced during reflow.
@@ -82,7 +85,7 @@ try{
   const doc=(await client.send('DOM.getDocument',{depth:-1,pierce:true})).root.nodeId;
   for(const t of targets){
     const result=await client.send('DOM.querySelector',{nodeId:doc,selector:'[data-font-audit="'+t.id+'"]'});
-    if(!result.nodeId)continue;
+    assert(result.nodeId,'font probe node left '+route+' ['+t.id+'] '+JSON.stringify(t.text));
     let fonts;
     try {
       ({fonts}=await client.send('CSS.getPlatformFontsForNode',{nodeId:result.nodeId}));

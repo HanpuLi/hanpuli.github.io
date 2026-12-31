@@ -9,7 +9,7 @@
 // Settled means: fonts loaded, every shown kanbun frame ready, and no change to
 // the document's nodes, classes or size for several frames in a row. A page that
 // never settles is an error, not something to measure anyway.
-export async function pageSettled(page, {quietMs = 100, quietFrames = 6, timeoutMs = 15000} = {}) {
+export async function pageSettled(page, {quietMs = 100, quietFrames = 3, timeoutMs = 15000} = {}) {
   const pending = await page.evaluate(({quietMs, quietFrames, timeoutMs}) => new Promise(resolve => {
     const root = document.documentElement;
     const started = performance.now();
