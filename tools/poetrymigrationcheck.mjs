@@ -96,11 +96,22 @@ try{
   assert.equal(await page.locator('.poetry-related a[href="/poetry/manjianghong-rereading-202610/"]').count(),1);
   assert.equal(await page.locator('#sewn').count(),1);assert.equal(await page.locator('#echo').count(),1);
   const nojs=await browser.newContext({javaScriptEnabled:false});const staticPage=await nojs.newPage();
-  await staticPage.goto(base+'/zh/ci.html#w12');await staticPage.locator('#w12 a').press('Enter');await staticPage.waitForURL(base+'/zh/poetry/queqiaoxian-20181222/');
+  // Without scripts, the browser's own jump to a #fragment can land after the
+  // link is focused and take the focus away, so Enter reaches nothing.
+  const pressLink=async selector=>{
+    const link=staticPage.locator(selector);
+    for(let attempt=1;;attempt++){
+      await link.focus();await staticPage.waitForTimeout(50);
+      if(await link.evaluate(el=>el===document.activeElement))break;
+      assert(attempt<10,selector+' does not keep keyboard focus');
+    }
+    await staticPage.keyboard.press('Enter');
+  };
+  await staticPage.goto(base+'/zh/ci.html#w12');await pressLink('#w12 a');await staticPage.waitForURL(base+'/zh/poetry/queqiaoxian-20181222/');
   assert.equal(await staticPage.locator('.poem-version.source .body').textContent(),current.poem);
   await staticPage.goto(base+'/zh/shi.html#summer-archive-link-title');
   assert.equal(await staticPage.locator('#summer-archive-link-title a').textContent(),'你有沒有想起一個夏天');
-  await staticPage.locator('#summer-archive-link-title a').press('Enter');
+  await pressLink('#summer-archive-link-title a');
   await staticPage.waitForURL(base+'/zh/poetry/summer-2017/');
   await nojs.close();
   if(screenshotDir){

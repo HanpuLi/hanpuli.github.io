@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import {chromium} from '@playwright/test';
+import {pageSettled} from './page-settled.mjs';
 
 const root=process.cwd();
 const mime={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'text/javascript',
@@ -64,8 +65,7 @@ try {
       if(mode==='text200'||mode==='readingText200'){
         await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
       }
-      await page.evaluate(()=>document.fonts.ready);
-      await page.waitForTimeout(80);
+      await pageSettled(page);
       const geometry=await page.evaluate(()=>({
         overflow:document.documentElement.scrollWidth-innerWidth,
         font:getComputedStyle(document.documentElement).fontSize,

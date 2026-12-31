@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {chromium} from 'playwright';
+import {pageSettled} from './page-settled.mjs';
 
 const root=process.cwd();
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2'};
@@ -48,7 +49,10 @@ try{
   // This paragraph may be replaced by the regional profile response after
   // load. Observe the settled copy instead of pairing old text with new paint.
   if(route.endsWith('/about.html'))await page.waitForLoadState('networkidle');
-  await page.evaluate(async()=>{const style=document.createElement('style');style.textContent='*{content-visibility:visible !important}';document.head.append(style);await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+  await page.evaluate(()=>{const style=document.createElement('style');style.textContent='*{content-visibility:visible !important}';document.head.append(style);});
+  // Showing skipped content asks for more webfonts, and each batch sets the
+  // poems again. Take node handles only after that is over.
+  await pageSettled(page);
   // The isolated kanbun renderer packs its lines after fonts arrive. Audit
   // settled glyph nodes, not nodes that are being replaced during reflow.
   if (route.startsWith('/assets/kanbun-viewer/works/')) await page.waitForTimeout(450);
