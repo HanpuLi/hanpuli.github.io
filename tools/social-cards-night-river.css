@@ -1,0 +1,10 @@
+/* The share card of a work in the night-river theme: indigo paper, the first sentence in gold, the rest in silver,
+   rhymes marked in silver, and the section's own point lit as the far lamp.  Kept apart from social-cards.css, whose
+   every change asks for a new rendering of all the cards. */
+[data-theme="night-river"] { background: #0c1021; color: #cfd4dc; }
+[data-theme="night-river"] .dot { background: #f9e0a2; }
+[data-theme="night-river"] .tune small { color: #abb1bd; }
+[data-theme="night-river"] .v .big { color: #dac697; }
+[data-theme="night-river"] .v .rest { color: #abb1bd; }
+[data-theme="night-river"] .rh::after { background: #ebedf1; }
+[data-theme="night-river"] .rest .rh::after { background: #f9e0a2; }

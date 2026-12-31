@@ -29,13 +29,24 @@ WHOLE_POEM = True  # the poem runs on small beside its first sentence, as far as
 LIB = Library(ROOT)
 RHYMES = json.loads((CONTENT / "poetry/rhymes.json").read_text(encoding="utf-8"))["texts"]
 COLOURS = ("ecf0ef", "18201e", "3b4643", "c0391f", "0d1210", "e4e9e6", "ff5f3f")  # paper, ink, notes and red, then the dark room's
+THEMED = {"night-river": ("0c1021", "dac697", "cfd4dc", "abb1bd", "ebedf1", "f9e0a2")}  # a work's own theme: paper, gold, silver, notes, marks, lamp
 FORMS = {"ci": "詞", "shi": "詩", "modern-poem": "詩", "qu": "曲"}
 E = html.escape
 BRAND = '<div class="brand"><span class="g">李函璞</span><span class="sm">Hanpu Li</span></div>'
 
 
-def card(kind: str, body: str) -> str:
-    return f'<div class="card {kind}">{body}</div>'
+def card(kind: str, body: str, theme: str | None = None) -> str:
+    themed = f' data-theme="{theme}"' if theme else ""
+    return f'<div class="card {kind}"{themed}>{body}</div>'
+
+
+def theme_of(markup: str) -> str | None:
+    found = re.match(r'<div class="card [^"]*" data-theme="([^"]+)"', markup)
+    return found[1] if found else None
+
+
+def theme_sheet(theme: str) -> bytes:
+    return (ROOT / f"tools/social-cards-{theme}.css").read_bytes()
 
 
 def section(glyph: str, label: str = "") -> str:
@@ -133,7 +144,8 @@ def poem_card(tids: list[str], label: str, note: str = "", whole: bool = WHOLE_P
     # One part of a poem in parts is an excerpt even where that part fits.
     partial = " data-partial" if LIB.texts[tids[0]]["part"] else ""
     return card("poem", section(FORMS[LIB.work_for_text(tids[0])["form"]], under)
-                + f'<div class="v" lang="zh-Hant-HK" style="--b:{size}px"{partial}><div class="big">{large}</div><div class="rest">{rest}</div></div>' + BRAND)
+                + f'<div class="v" lang="zh-Hant-HK" style="--b:{size}px"{partial}><div class="big">{large}</div><div class="rest">{rest}</div></div>' + BRAND,
+                LIB.work_for_text(tids[0]).get("theme"))
 
 
 def poem_pages() -> dict[str, tuple[list[str], str, str]]:
@@ -180,6 +192,8 @@ def address(name: str, markup: str) -> str:
     """The file of a card, and as its version a digest of what it shows and how it is set, pictures included:
     a change to any asks for a new rendering.  The card with a colour photograph is a JPEG."""
     parts = [(ROOT / "tools/social-cards.css").read_bytes(), markup.encode("utf-8")]
+    if theme := theme_of(markup):
+        parts.append(theme_sheet(theme))
     parts += [(ROOT / path).read_bytes() for path in re.findall(r'src="/([^"]+)"', markup)]
     version = hashlib.sha256(b"".join(hashlib.sha256(part).digest() for part in parts)).hexdigest()[:12]
     return f"{name}.{'jpg' if 'class="card photo"' in markup else 'png'}?v={version}"

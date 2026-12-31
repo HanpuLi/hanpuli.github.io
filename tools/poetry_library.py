@@ -21,6 +21,10 @@ LANGS = ('en', 'zh', 'zh-hans', 'ja', 'de', 'fr', 'ru')
 SHOP_LANGS = {'en':'en', 'zh':'zh-Hant', 'zh-hans':'zh-Hans', 'ja':'ja', 'de':'de', 'fr':'fr', 'ru':'ru'}
 
 
+# A work may carry a colour theme of its own; each one is defined in assets/poetry.css and assets/kanbun-viewer/viewer.css.
+THEMES = {'night-river': '#131a2d'}
+
+
 def read(path: Path) -> Any:
     return json.loads(path.read_text(encoding='utf-8'))
 
@@ -81,6 +85,8 @@ class Library:
                 raise ValueError('Voice is a narrator, not collection membership')
             if not work['versions']:
                 raise ValueError('Work without a published version: ' + work['id'])
+            if work.get('theme') not in (None, *THEMES):
+                raise ValueError('Unknown colour theme: ' + work['id'])
             for vid in work['versions']:
                 if self.versions[vid]['work'] != work['id']:
                     raise ValueError('Version belongs to another work: ' + vid)

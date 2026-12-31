@@ -228,8 +228,13 @@ class Kunten:
             {"tid": tid, "body": source, "sha256": self.texts[tid]["source_body_sha256"]},
             ensure_ascii=False, separators=(",", ":"),
         ).replace("<", "\\u003c")
+        work = self.library.work_for_text(tid)
+        theme = work.get("theme")
+        if theme and self.library.texts[tid]["version"] != work["versions"][0]:
+            theme += "-silver"
+        attribute = f' data-kanbun-theme="{esc(theme)}"' if theme else ""
         return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja"{attribute}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
