@@ -58,7 +58,7 @@ This file records semantic constraints distilled from the author's current annot
 - 乙六「幾度誤春痕」: deliberately open. Preserve both the `痕` (trace/mark) and the sense of spring timing/events going awry; do not reduce it to simple poor plant care.
 - 乙六「窗虛留寸土」: an empty/bare window-space with an inch of earth; do not move the earth “beneath” the window without textual basis.
 - 乙六「稚女描新帖」: the child copies/practises from a new writing or calligraphy model; it is not a generic notebook.
-- 乙六「啟緘留指印」: opening the letter leaves a finger-mark. Do not add deliberate staining, rejection of the letter, or a forensic fingerprint. The spring mud remains in the following line. 「君書千里至」 stays later in the poem; the four lines from 「窗前蕙草綠」 through 「深意眼中收」 were removed, so their translations must also be removed.
+- 乙六「啓緘留指印」: opening the letter leaves a finger-mark. Do not add deliberate staining, rejection of the letter, or a forensic fingerprint. The spring mud remains in the following line. 「君書千里至」 stays later in the poem; the four lines from 「窗前蕙草綠」 through 「深意眼中收」 were removed, so their translations must also be removed.
 - 乙六「擱筆無可酬」: no adequate reciprocal answer, not “nothing to say”.
 - 乙六「風過落花休」: `休` carries cessation/rest. Do not add “and that is all”; preserve the way landscape also ends the speech.
 - 乙六「素心終不移」: B's self-description of an unchanged plain/original heart. Do not specify exactly what remains unchanged.
@@ -119,7 +119,7 @@ The cycle becomes weaker if translation decides the dispute between its two voic
 - 「經年後、還留幾許」 leaves unstated what remains and how much. Avoid identifying a surviving scar, affection or other single referent.
 - 「聞人道好，隨人道好」 deliberately repeats the spoken approval. Preserve the echo, which need not mean conviction.
 - 「瓦釜雷鳴何故」 is the speaker's pejorative judgement, not the author's established verdict on a third person. Keep the earthen-vessel image, rather than translating it as a fact about a bad partner.
-- 「逢君仍問近來安」 is an ordinary inquiry. 「說罷了、回身讓路」 ends with a physical turning and making way, not a stated farewell, concession in love or moral lesson.
+- 「逢君仍問近來安」 is an ordinary inquiry. 「説罷了、回身讓路」 ends with a physical turning and making way, not a stated farewell, concession in love or moral lesson.
 
 ## Two Manjianghong rewritings: title versus version
 
