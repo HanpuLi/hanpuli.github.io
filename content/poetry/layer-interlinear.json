@@ -26572,7 +26572,7 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
      "segments": [
       {
        "start": 0,
@@ -26830,45 +26830,45 @@
       },
       {
        "start": 52,
-       "src": "遠燈且守明宵歲，",
+       "src": "隔山燈守年華改，",
        "tokens": [
         {
          "i": 52,
-         "gloss": "far",
-         "order": 1
-        },
-        {
-         "i": 53,
-         "gloss": "lamp",
+         "gloss": "across",
          "order": 2
         },
         {
-         "i": 54,
-         "gloss": "for-now",
+         "i": 53,
+         "gloss": "mountain",
          "order": 3
         },
         {
+         "i": 54,
+         "gloss": "lamp",
+         "order": 1
+        },
+        {
          "i": 55,
-         "gloss": "watch-out",
+         "gloss": "watch-over",
          "order": 4
         },
         {
          "i": 56,
-         "gloss": "tomorrow",
+         "gloss": "year",
          "order": 6
         },
         {
          "i": 57,
-         "gloss": "night",
+         "gloss": "bloom",
          "order": 7
         },
         {
          "i": 58,
-         "gloss": "year",
+         "gloss": "change",
          "order": 5
         }
        ],
-       "construe": "far lamp for-now watch-out [the] year tomorrow night"
+       "construe": "[a] lamp across [the] mountain[s] watch[es]-over [the] change [of the] year['s] bloom"
       },
       {
        "start": 60,
@@ -26915,7 +26915,7 @@
      ]
     },
     "houchao-20261230-yulouchun": {
-     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "source_body_sha256": "ff4f13b46db461bff4e5651d0c7f34a2390902cdb81613138ca088288566eeea",
      "segments": [
       {
        "start": 0,
@@ -27171,45 +27171,45 @@
       },
       {
        "start": 52,
-       "src": "縶駒聊以永今朝，",
+       "src": "長繩繫日手親綯，",
        "tokens": [
         {
          "i": 52,
-         "gloss": "tether",
+         "gloss": "long",
          "order": 1
         },
         {
          "i": 53,
-         "gloss": "colt",
+         "gloss": "rope",
          "order": 2
         },
         {
          "i": 54,
-         "gloss": "just",
+         "gloss": "tether",
          "order": 3
         },
         {
          "i": 55,
-         "gloss": "thereby",
+         "gloss": "sun",
          "order": 4
         },
         {
          "i": 56,
-         "gloss": "lengthen",
+         "gloss": "hand",
          "order": 5
         },
         {
          "i": 57,
-         "gloss": "this",
+         "gloss": "itself",
          "order": 6
         },
         {
          "i": 58,
-         "gloss": "morning",
+         "gloss": "twist",
          "order": 7
         }
        ],
-       "construe": "tether [the] colt just thereby [to] lengthen this morning"
+       "construe": "[the] long rope [to] tether [the] sun [the] hand itself twist[s]"
       },
       {
        "start": 60,
@@ -46455,7 +46455,7 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
      "segments": [
       {
        "start": 0,
@@ -46641,19 +46641,19 @@
       },
       {
        "start": 52,
-       "src": "遠燈且守明宵歲，占得相陪兩度秋。",
+       "src": "隔山燈守年華改，占得相陪兩度秋。",
        "tokens": [
         {
          "i": 52,
-         "gloss": "fern"
+         "gloss": "jenseits"
         },
         {
          "i": 53,
-         "gloss": "Lampe"
+         "gloss": "Berg"
         },
         {
          "i": 54,
-         "gloss": "einstweilen"
+         "gloss": "Lampe"
         },
         {
          "i": 55,
@@ -46661,15 +46661,15 @@
         },
         {
          "i": 56,
-         "gloss": "morgig"
+         "gloss": "Jahr"
         },
         {
          "i": 57,
-         "gloss": "Nacht"
+         "gloss": "Blüte"
         },
         {
          "i": 58,
-         "gloss": "Jahr"
+         "gloss": "wechseln"
         },
         {
          "i": 60,
@@ -46704,7 +46704,7 @@
      ]
     },
     "houchao-20261230-yulouchun": {
-     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "source_body_sha256": "ff4f13b46db461bff4e5651d0c7f34a2390902cdb81613138ca088288566eeea",
      "segments": [
       {
        "start": 0,
@@ -46894,35 +46894,35 @@
       },
       {
        "start": 52,
-       "src": "縶駒聊以永今朝，抱柱何妨潮信闊。",
+       "src": "長繩繫日手親綯，抱柱何妨潮信闊。",
        "tokens": [
         {
          "i": 52,
-         "gloss": "anbinden"
+         "gloss": "lang"
         },
         {
          "i": 53,
-         "gloss": "Fohlen"
+         "gloss": "Seil"
         },
         {
          "i": 54,
-         "gloss": "einstweilen"
+         "gloss": "anbinden"
         },
         {
          "i": 55,
-         "gloss": "damit"
+         "gloss": "Sonne"
         },
         {
          "i": 56,
-         "gloss": "verlängern"
+         "gloss": "Hand"
         },
         {
          "i": 57,
-         "gloss": "heutig"
+         "gloss": "selbst"
         },
         {
          "i": 58,
-         "gloss": "Morgen"
+         "gloss": "drehen"
         },
         {
          "i": 60,
@@ -89252,7 +89252,7 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
      "segments": [
       {
        "start": 0,
@@ -89679,19 +89679,19 @@
       },
       {
        "start": 52,
-       "src": "遠燈且守明宵歲，",
+       "src": "隔山燈守年華改，",
        "tokens": [
         {
          "i": 52,
-         "gloss": "lointain"
+         "gloss": "séparer ; au-delà de"
         },
         {
          "i": 53,
-         "gloss": "lampe"
+         "gloss": "montagne"
         },
         {
          "i": 54,
-         "gloss": "pour l'instant"
+         "gloss": "lampe"
         },
         {
          "i": 55,
@@ -89699,48 +89699,54 @@
         },
         {
          "i": 56,
-         "gloss": "prochain (明宵 : demain soir)"
+         "gloss": "année"
         },
         {
          "i": 57,
-         "gloss": "soir ; nuit"
+         "gloss": "fleur ; éclat (年華 : l'année, le temps)"
         },
         {
          "i": 58,
-         "gloss": "année"
+         "gloss": "changer"
         }
        ],
        "rows": [
         {
          "i": [
-          53,
-          52
+          54
          ],
-         "src": "燈遠",
-         "fr": "Lampe lointaine"
+         "src": "燈",
+         "fr": "La lampe"
         },
         {
          "i": [
-          54,
+          53,
+          52
+         ],
+         "src": "山隔",
+         "fr": "*que* les-montagnes séparent"
+        },
+        {
+         "i": [
           55
          ],
-         "src": "且守",
-         "fr": "pour-l'instant veille"
+         "src": "守",
+         "fr": "veille"
         },
         {
          "i": [
           58
          ],
-         "src": "歲",
-         "fr": "l'année"
+         "src": "改",
+         "fr": "*sur le* changement"
         },
         {
          "i": [
           56,
           57
          ],
-         "src": "明宵",
-         "fr": "demain soir"
+         "src": "年華",
+         "fr": "de l'année"
         }
        ]
       },
@@ -89814,7 +89820,7 @@
      ]
     },
     "houchao-20261230-yulouchun": {
-     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "source_body_sha256": "ff4f13b46db461bff4e5651d0c7f34a2390902cdb81613138ca088288566eeea",
      "segments": [
       {
        "start": 0,
@@ -90244,74 +90250,80 @@
       },
       {
        "start": 52,
-       "src": "縶駒聊以永今朝，",
+       "src": "長繩繫日手親綯，",
        "tokens": [
         {
          "i": 52,
-         "gloss": "entraver ; attacher"
+         "gloss": "(cháng) long"
         },
         {
          "i": 53,
-         "gloss": "poulain"
+         "gloss": "corde"
         },
         {
          "i": 54,
-         "gloss": "faute de mieux"
+         "gloss": "attacher"
         },
         {
          "i": 55,
-         "gloss": "afin de"
+         "gloss": "soleil"
         },
         {
          "i": 56,
-         "gloss": "prolonger"
+         "gloss": "main"
         },
         {
          "i": 57,
-         "gloss": "présent ; ce"
+         "gloss": "en personne"
         },
         {
          "i": 58,
-         "gloss": "(zhāo) matin"
+         "gloss": "tordre (une corde)"
         }
        ],
        "rows": [
         {
          "i": [
+          53,
           52
          ],
-         "src": "縶",
-         "fr": "Attacher"
+         "src": "繩長",
+         "fr": "La longue corde"
         },
         {
          "i": [
-          53
+          54
          ],
-         "src": "駒",
-         "fr": "le poulain"
+         "src": "繫",
+         "fr": "*pour* attacher"
         },
         {
          "i": [
-          54,
           55
          ],
-         "src": "聊以",
-         "fr": "faute-de-mieux pour"
+         "src": "日",
+         "fr": "le soleil"
         },
         {
          "i": [
           56
          ],
-         "src": "永",
-         "fr": "prolonger"
+         "src": "手",
+         "fr": "la main"
         },
         {
          "i": [
-          57,
+          57
+         ],
+         "src": "親",
+         "fr": "elle-même"
+        },
+        {
+         "i": [
           58
          ],
-         "src": "今朝",
-         "fr": "ce matin"
+         "src": "綯",
+         "fr": "*la* tord"
         }
        ]
       },
@@ -112835,7 +112847,7 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
      "segments": [
       {
        "start": 0,
@@ -113052,19 +113064,19 @@
       },
       {
        "start": 52,
-       "src": "遠燈且守明宵歲，",
+       "src": "隔山燈守年華改，",
        "tokens": [
         {
          "i": 52,
-         "gloss": "далёкий"
+         "gloss": "через, отделяя"
         },
         {
          "i": 53,
-         "gloss": "лампа, огонь"
+         "gloss": "гора"
         },
         {
          "i": 54,
-         "gloss": "пока"
+         "gloss": "лампа, огонь"
         },
         {
          "i": 55,
@@ -113072,18 +113084,18 @@
         },
         {
          "i": 56,
-         "gloss": "завтрашний"
+         "gloss": "год"
         },
         {
          "i": 57,
-         "gloss": "вечер, ночь"
+         "gloss": "цветение; блеск (年華 — год, время)"
         },
         {
          "i": 58,
-         "gloss": "год"
+         "gloss": "сменяться"
         }
        ],
-       "podstrochnik": "далёкий огонь, пока посторожи год завтрашней ночью,"
+       "podstrochnik": "лампа за горами сторожит смену года,"
       },
       {
        "start": 60,
@@ -113123,7 +113135,7 @@
      ]
     },
     "houchao-20261230-yulouchun": {
-     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "source_body_sha256": "ff4f13b46db461bff4e5651d0c7f34a2390902cdb81613138ca088288566eeea",
      "segments": [
       {
        "start": 0,
@@ -113337,38 +113349,38 @@
       },
       {
        "start": 52,
-       "src": "縶駒聊以永今朝，",
+       "src": "長繩繫日手親綯，",
        "tokens": [
         {
          "i": 52,
-         "gloss": "привязать, стреножить"
+         "gloss": "длинный (cháng)"
         },
         {
          "i": 53,
-         "gloss": "жеребёнок"
+         "gloss": "верёвка"
         },
         {
          "i": 54,
-         "gloss": "пока хоть"
+         "gloss": "привязать"
         },
         {
          "i": 55,
-         "gloss": "чтобы"
+         "gloss": "солнце"
         },
         {
          "i": 56,
-         "gloss": "продлить"
+         "gloss": "рука"
         },
         {
          "i": 57,
-         "gloss": "нынешний"
+         "gloss": "сам, лично"
         },
         {
          "i": 58,
-         "gloss": "утро (zhāo)"
+         "gloss": "вить (верёвку)"
         }
        ],
-       "podstrochnik": "привязать жеребёнка, хоть чтобы продлить нынешнее утро,"
+       "podstrochnik": "длинную верёвку, [чтобы] привязать солнце, рука сама вьёт,"
       },
       {
        "start": 60,

@@ -4859,7 +4859,7 @@
    "liangdu": []
   },
   "houchao-20261230-zhegutian": {
-   "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+   "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
    "rusheng": [
     {
      "i": 4,
@@ -4889,6 +4889,15 @@
      ]
     },
     {
+     "i": 52,
+     "char": "隔",
+     "trad": "隔",
+     "guangyun": "古核切（麥韻·入聲）",
+     "sbgy": [
+      "w535a0302"
+     ]
+    },
+    {
      "i": 61,
      "char": "得",
      "trad": "得",
@@ -4909,7 +4918,7 @@
    "liangdu": []
   },
   "houchao-20261230-yulouchun": {
-   "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+   "source_body_sha256": "ff4f13b46db461bff4e5651d0c7f34a2390902cdb81613138ca088288566eeea",
    "rusheng": [
     {
      "i": 6,
@@ -5017,12 +5026,12 @@
      ]
     },
     {
-     "i": 52,
-     "char": "絷",
-     "trad": "縶",
-     "guangyun": "陟立切（緝韻·入聲）",
+     "i": 55,
+     "char": "日",
+     "trad": "日",
+     "guangyun": "人質切（質韻·入聲）",
      "sbgy": [
-      "w543b0702"
+      "w511b0304"
      ]
     },
     {
@@ -5049,10 +5058,10 @@
      "source": "kTGHZ2013 188.080:jué"
     },
     {
-     "i": 52,
-     "char": "絷",
-     "pinyin": "zhí",
-     "source": "kTGHZ2013 476.060:zhí"
+     "i": 58,
+     "char": "绹",
+     "pinyin": "táo",
+     "source": "kTGHZ2013 362.060:táo"
     }
    ],
    "liangdu": []
