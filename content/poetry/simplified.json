@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "dd734e9a794ae61e676add8e89043555d74839b3ef0bdc6df85bef17569eb02a",
+  "source_sha256": "14e9c16a0198611f957b219f08486de0c982c790991d570450e454aa4d3c4bbe",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -51,15 +51,16 @@
     "sorry-2020-text": "d3c89b94b0ffaee5c2fd4e91e4a51702e77f527ddfe8112d9c9f162a6240c813",
     "a-little-further-2023-text": "4169a3db3d79ab9a97f677cc22c905ab7b4c13d50d40232344106710d5d40e40",
     "turning-damp-2026-text": "d4fcca811d988397a5f566c0ca3abda10c3495ebd4f42c356e19c032691c25ff",
-    "yeyougong-20261225-text": "b5e74e08c0209336cb8ecb20b2411593212375d4d2518a562be968c1bd125601",
-    "chaitoufeng-20261225-text": "7d44c9f9e2d2d9b1fdc07d3a1e6d91f1e9293752441bbc112d9fc93c1f6bf0ce",
-    "caisangzi-20261229-text": "90a71c8237824cbd4c7a47fd52a59da658cb1e6499e1cc4f118acfde2c6318df",
-    "dingfengbo-20261229-text": "53b2c79b8e9c2219624f152079486b2d50610660cec16eb9b08f93dfcbc556e4",
+    "yeyougong-20261225-text": "5c3bd9c3ea8018d91cf1b0fcd4926143764de48deb500bba1e65d7728a5088a8",
+    "chaitoufeng-20261225-text": "2f1e8d618422b929e5efcee9632b67cd145d0f24393e586391728a493b2d4a3e",
+    "caisangzi-20261229-text": "da30d92e3f3073dee076dbad9c716f914e416464a25c4aef1b4b5929041fe15c",
+    "dingfengbo-20261229-text": "a6a2d92fc1697352959eff789f1fcd98a9e7cb7fee3b98e8460b6b5d82506195",
     "yudi-20261230-tasuoxing": "3beec605eb86d5be21c71f34480a64b0c61a914b20bad0a99f013ed70ebe85cc",
-    "yudi-20261230-dianjiangchun": "50107aea0bf260a24c1c9dd7321f5d3d110eadccb914301b59a2c5512a1d5bbd",
-    "huanxisha-20261230-text": "8ae0ab1b5d064ba415dd55a78dbca98be1d3a8fbefdefda3536ea9947091b42c",
-    "houchao-20261230-zhegutian": "4f32d7c1805feb1066f5f4c4ec73d3ece2535f90827006b3e847785c64fd897b",
-    "houchao-20261230-yulouchun": "8c14e6bea1587ece2c153067756719f5762750f57bb087be26aa0bc5d435f1a5"
+    "yudi-20261230-dianjiangchun": "90d0dbc1243dfedde9c3c00917827066840988264084142647a76050a3e009f0",
+    "huanxisha-20261230-text": "6568da378fe8887997f08a8739639a12e195bd48bd4ba4b6035d8d19c8fe477b",
+    "houchao-20261230-zhegutian": "28b1ac2a9e66a389bd2f95ccccd9c2b531e5bc4128aaa04d329d0c1aeda61846",
+    "houchao-20261230-yulouchun": "8c14e6bea1587ece2c153067756719f5762750f57bb087be26aa0bc5d435f1a5",
+    "qingpingle-20261231-text": "c47d1f9ff83e95ff9054229fc8f600458b505ba568f40b4e98e14a2164ea0153"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -260,19 +261,19 @@
     },
     "yeyougong-20261225-text": {
       "title": "《夜游宫 · 车过某处》",
-      "body": "座上无端气促。是谁送、潺湲心曲。\n解却襟怀此中浴。渐低微，恐相惊，犹可掬。\n\n急把重裘束。一句也、不曾留宿。\n卿读平生侬睡熟。满车人，各垂头，如听哭。"
+      "body": "座上无端气促。是谁送、潺湲心曲。\n解却襟怀此中浴。渐低微，恐相惊，犹可掬。\n\n急把重裘束。一句也、不曾留宿。\n读到平生已睡熟。满车人，各垂头，如听哭。"
     },
     "chaitoufeng-20261225-text": {
       "title": "《钗头凤 · 是夜》",
-      "body": "声偎被，枕中秘，隔山吟到人先睡。\n残更速，听难足。口脂轻动，梦边犹嘱。\n读，读，读。\n\n今醒矣，空如洗，再寻惟得忘侬誓。\n重瞑目，从兹续。拍衾成节，学君低读。\n读，读，读。"
+      "body": "声偎被，枕中秘，隔山吟到人先睡。\n残更速，听难足。口脂轻动，梦边犹嘱。\n读，读，读。\n\n今醒矣，空如洗，再寻惟得相忘誓。\n重瞑目，从兹续。拍衾成节，学来低读。\n读，读，读。"
     },
     "caisangzi-20261229-text": {
       "title": "《采桑子 · 后四日》",
-      "body": "剑门细雨听卿读，为我低声。为我低声。\n低到无时梦已成。\n\n年庚里贯旁人诵，不解低声。不解低声。\n那夜伊犹睡太平。"
+      "body": "剑门细雨深宵读，为我低声。为我低声。\n低到无时梦已成。\n\n年庚里贯旁人诵，不解低声。不解低声。\n那夜伊犹睡太平。"
     },
     "dingfengbo-20261229-text": {
       "title": "《定风波 · 岁暮归途》",
-      "body": "旧誓忘侬誓已忘。云罗万里雁成行。\n几度人前双耳热。谁说。巴山暗自涨秋塘。\n\n却怪此情名不得。声寂。占卿只有一街长。\n陌上无花归亦缓。天晚。到门先解玉珰藏。"
+      "body": "旧誓相忘誓已忘。云罗万里雁成行。\n几度人前双耳热。谁说。巴山暗自涨秋塘。\n\n却怪此情名不得。声寂。占卿只有一街长。\n陌上无花归亦缓。天晚。到门先解玉珰藏。"
     },
     "yudi-20261230-tasuoxing": {
       "title": "《踏莎行 · 余地》",
@@ -280,19 +281,23 @@
     },
     "yudi-20261230-dianjiangchun": {
       "title": "《点绛唇 · 余地》",
-      "body": "优孟衣冠，开筵坐待君来骂。\n摩侬轻赦，笑向空堂谢。\n\n烽火由他，与子还家夜。\n凭谁借。曲终人哑，偷得从头写。"
+      "body": "优孟衣冠，开筵坐待登门骂。\n摩挲轻赦，笑向空堂谢。\n\n烽火由他，与子还家夜。\n凭谁借。曲终人哑，偷得从头写。"
     },
     "huanxisha-20261230-text": {
       "title": "《浣溪沙 · 涉江》",
-      "body": "我正黄昏卿夜分，一声虚点隔云唇。\n话长忽问断何因。\n\n江水竭时徒步过，山无陵处即逢君。\n乾坤未合已先亲。"
+      "body": "鱼眼初生枕畔闻，一声虚点隔云唇。\n话长忽问断何因。\n\n江水竭时徒步过，山无陵处即逢君。\n乾坤未合已先亲。"
     },
     "houchao-20261230-zhegutian": {
       "title": "《鹧鸪天 · 候潮》",
-      "body": "卿道身如不系舟，寒江彻夜未曾流。\n飞鸿本拟无痕去，影在波心却忘收。\n\n潮信缓，小屏幽。砧刀声里几回头。\n隔山灯守年华改，占得相陪两度秋。"
+      "body": "道是身如不系舟，寒江彻夜未曾流。\n飞鸿本拟无痕去，影在波心却忘收。\n\n潮信缓，小屏幽。砧刀声里几回头。\n隔山灯守年华改，占得相陪两度秋。"
     },
     "houchao-20261230-yulouchun": {
       "title": "《玉楼春 · 候潮》",
       "body": "汉皋佩解怀犹热，入袖尺书终不灭。\n开函千遍认刀头，未许此环翻作玦。\n\n无痕挂角非真物，四壁余明沾亦悦。\n长绳系日手亲绹，抱柱何妨潮信阔。"
+    },
+    "qingpingle-20261231-text": {
+      "title": "《清平乐 · 裹铃》",
+      "body": "枕囊吞尽。絮饱沉盈寸。\n翻遍缄封无赤印。潮到五更方信。\n\n缠绵裹住檐铃。嗔人哭与谁听。\n金谷三杯且贷，罚陪多少阴晴。"
     }
   }
 }

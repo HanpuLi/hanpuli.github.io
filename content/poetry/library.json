@@ -69,12 +69,13 @@
         "caisangzi-20261229",
         "dingfengbo-20261229",
         "huanxisha-20261230",
-        "houchao-20261230"
+        "houchao-20261230",
+        "qingpingle-20261231"
       ],
       "another": "caisangzi-20261229",
       "dates": {
         "start": "2026-09-09",
-        "end": "2026-12-30"
+        "end": "2026-12-31"
       }
     }
   ],
@@ -981,6 +982,24 @@
       "versions": [
         "houchao-20261230-zhegutian",
         "houchao-20261230-yulouchun"
+      ],
+      "related": []
+    },
+    {
+      "id": "qingpingle-20261231",
+      "kind": "poem",
+      "form": "ci",
+      "composed": {
+        "start": "2026-12-31",
+        "end": "2026-12-31",
+        "basis": "work-date"
+      },
+      "route": "qingpingle-20261231",
+      "fragment": "",
+      "voice": null,
+      "authorial_label": null,
+      "versions": [
+        "qingpingle-20261231-text"
       ],
       "related": []
     }
@@ -2051,6 +2070,25 @@
         "houchao-20261230-yulouchun"
       ],
       "fragment": "yulouchun"
+    },
+    {
+      "id": "qingpingle-20261231-text",
+      "work": "qingpingle-20261231",
+      "date": "2026-12-31",
+      "kind": "text",
+      "label": {
+        "en": "",
+        "zh": "",
+        "zh-hans": "",
+        "ja": "",
+        "de": "",
+        "fr": "",
+        "ru": ""
+      },
+      "parts": [
+        "qingpingle-20261231-text"
+      ],
+      "fragment": ""
     }
   ],
   "texts": [
@@ -3630,27 +3668,27 @@
       "editions": {
         "zh": {
           "title": "《夜遊宮 · 車過某處》",
-          "body": "座上無端氣促。是誰送、潺湲心曲。\n解卻襟懷此中浴。漸低微，恐相驚，猶可掬。\n\n急把重裘束。一句也、不曾留宿。\n卿讀平生儂睡熟。滿車人，各垂頭，如聽哭。"
+          "body": "座上無端氣促。是誰送、潺湲心曲。\n解卻襟懷此中浴。漸低微，恐相驚，猶可掬。\n\n急把重裘束。一句也、不曾留宿。\n讀到平生已睡熟。滿車人，各垂頭，如聽哭。"
         },
         "en": {
           "title": "To the tune of Yeyougong · Riding past a certain place",
-          "body": "In my seat, for no reason, the breath comes short.\nWho sends it, this slow stream, the tune of the inmost heart?\nI loosen collar and breast, and bathe in it.\nLittle by little lower, fainter, afraid to startle;\nstill it can be cupped in two hands.\n\nIn haste I bind the thick furs close.\nNot one line ever stayed the night.\nYou read a whole life aloud; I was sound asleep.\nEveryone aboard, each head bowed,\nas if listening to weeping."
+          "body": "In my seat, for no reason, the breath comes short.\nWho sends it, this slow stream, the tune of the inmost heart?\nI loosen collar and breast, and bathe in it.\nLittle by little lower, fainter, afraid to startle;\nstill it can be cupped in two hands.\n\nIn haste I bind the thick furs close.\nNot one line ever stayed the night.\nThe reading had got as far as a whole life; by then, sound asleep.\nEveryone aboard, each head bowed,\nas if listening to weeping."
         },
         "ja": {
           "title": "夜遊宮の調べ · 車がとある場所を過ぎる",
-          "body": "席にいて、わけもなく息がせく。\n誰が送ってくるのか、せせらぎ流れる、心の奥の調べを。\n襟を解き、胸をひらいて、このなかに身を浸す。\nしだいに低く、かすかになる。驚かすのを恐れるように。\nまだ両手にすくえる。\n\n急いで、厚い毛皮の衣をきつく締める。\n一句さえ、泊まってはいかなかった。\nあなたは一生を声に出して読み、私はぐっすり眠っていた。\n車いっぱいの人が、それぞれ頭を垂れ、\n泣き声を聴いているかのようだ。"
+          "body": "席にいて、わけもなく息がせく。\n誰が送ってくるのか、せせらぎ流れる、心の奥の調べを。\n襟を解き、胸をひらいて、このなかに身を浸す。\nしだいに低く、かすかになる。驚かすのを恐れるように。\nまだ両手にすくえる。\n\n急いで、厚い毛皮の衣をきつく締める。\n一句さえ、泊まってはいかなかった。\n読んで、一生のところまで来ると、もうぐっすり眠っていた。\n車いっぱいの人が、それぞれ頭を垂れ、\n泣き声を聴いているかのようだ。"
         },
         "de": {
           "title": "Nach der Melodie Yeyougong · Der Wagen fährt an einem bestimmten Ort vorbei",
-          "body": "Auf dem Sitz wird ohne Anlass der Atem kurz.\nWer schickt sie, diese sacht strömende Weise aus dem Innersten?\nGewand und Brust aufgetan, darin baden.\nAllmählich leiser, schwächer, als fürchte sie, jemanden aufzuschrecken;\nnoch mit beiden Händen zu schöpfen.\n\nHastig den dicken Pelz zugeschnürt.\nNicht ein einziger Satz ist über Nacht geblieben.\nDu last ein ganzes Leben vor, ich schlief fest.\nEin Wagen voll Menschen, jeder den Kopf gesenkt,\nals lauschten sie einem Weinen."
+          "body": "Auf dem Sitz wird ohne Anlass der Atem kurz.\nWer schickt sie, diese sacht strömende Weise aus dem Innersten?\nGewand und Brust aufgetan, darin baden.\nAllmählich leiser, schwächer, als fürchte sie, jemanden aufzuschrecken;\nnoch mit beiden Händen zu schöpfen.\n\nHastig den dicken Pelz zugeschnürt.\nNicht ein einziger Satz ist über Nacht geblieben.\nDas Lesen war bei einem ganzen Leben angelangt; da schon fester Schlaf.\nEin Wagen voll Menschen, jeder den Kopf gesenkt,\nals lauschten sie einem Weinen."
         },
         "fr": {
           "title": "Sur l’air de Yeyougong · La voiture passe par un certain lieu",
-          "body": "Sur le siège, sans raison, le souffle court.\nQui envoie, lent ruissellement, cet air du fond du cœur ?\nJ’ouvre le col, la poitrine, et je m’y baigne.\nPeu à peu cela baisse, faiblit, comme de peur d’effaroucher ;\nles deux mains peuvent encore y puiser.\n\nVite, je resserre l’épaisse pelisse.\nPas même une phrase n’est restée passer la nuit.\nTu lisais à voix haute toute une vie ; je dormais profondément.\nUne pleine voiture de gens, chacun la tête baissée,\ncomme écoutant pleurer."
+          "body": "Sur le siège, sans raison, le souffle court.\nQui envoie, lent ruissellement, cet air du fond du cœur ?\nJ’ouvre le col, la poitrine, et je m’y baigne.\nPeu à peu cela baisse, faiblit, comme de peur d’effaroucher ;\nles deux mains peuvent encore y puiser.\n\nVite, je resserre l’épaisse pelisse.\nPas même une phrase n’est restée passer la nuit.\nLa lecture en était à toute une vie ; déjà le profond sommeil.\nUne pleine voiture de gens, chacun la tête baissée,\ncomme écoutant pleurer."
         },
         "ru": {
           "title": "На мелодию Yeyougong · Проезжая мимо некоего места",
-          "body": "На сиденье без причины сбивается дыхание.\nКто это шлёт журчащий напев из глубины сердца?\nРаспахнув ворот и грудь, купаюсь в нём.\nВсё тише, всё слабее, словно боится потревожить;\nещё можно зачерпнуть ладонями.\n\nСпешу наглухо запахнуть толстую шубу.\nНи одна фраза не осталась на ночлег.\nТы читаешь вслух о целой жизни — я крепко сплю.\nПолно попутчиков; каждый опустил голову,\nсловно слушает плач."
+          "body": "На сиденье без причины сбивается дыхание.\nКто это шлёт журчащий напев из глубины сердца?\nРаспахнув ворот и грудь, купаюсь в нём.\nВсё тише, всё слабее, словно боится потревожить;\nещё можно зачерпнуть ладонями.\n\nСпешу наглухо запахнуть толстую шубу.\nНи одна фраза не осталась на ночлег.\nЧтение дошло до целой жизни — а сон уже крепок.\nПолно попутчиков; каждый опустил голову,\nсловно слушает плач."
         }
       }
     },
@@ -3662,27 +3700,27 @@
       "editions": {
         "zh": {
           "title": "《釵頭鳳 · 是夜》",
-          "body": "聲偎被，枕中祕，隔山吟到人先睡。\n殘更速，聽難足。口脂輕動，夢邊猶囑。\n讀，讀，讀。\n\n今醒矣，空如洗，再尋惟得忘儂誓。\n重瞑目，從茲續。拍衾成節，學君低讀。\n讀，讀，讀。"
+          "body": "聲偎被，枕中祕，隔山吟到人先睡。\n殘更速，聽難足。口脂輕動，夢邊猶囑。\n讀，讀，讀。\n\n今醒矣，空如洗，再尋惟得相忘誓。\n重瞑目，從茲續。拍衾成節，學來低讀。\n讀，讀，讀。"
         },
         "en": {
           "title": "To the tune of Chaitoufeng · That night",
-          "body": "The voice nestles against the quilt, a secret kept in the pillow,\nmurmuring verse across the mountains till one falls asleep first.\nThe night’s last watches run fast, and the ear is hard to fill.\nRouged lips lightly stir, at the edge of dream still urging.\nRead, read, read.\n\nAwake now. All empty, as if washed;\nI search again and find only a vow to forget me.\nI close my eyes again, and go on from here.\nPatting the quilt to keep time, I read low, as you read.\nRead, read, read."
+          "body": "The voice nestles against the quilt, a secret kept in the pillow,\nmurmuring verse across the mountains till one falls asleep first.\nThe night’s last watches run fast, and the ear is hard to fill.\nRouged lips lightly stir, at the edge of dream still urging.\nRead, read, read.\n\nAwake now. All empty, as if washed;\nI search once more and find only a vow to forget each other.\nI close my eyes again, and go on from here.\nPatting the quilt to keep time, I read low, the way I learned.\nRead, read, read."
         },
         "ja": {
           "title": "釵頭鳳の調べ · その夜",
-          "body": "声は布団に寄り添う。枕のなかに秘めたもの。\n山を隔てて、人が先に眠るまで吟じる。\n尽きかけた夜は速く過ぎ、いくら聴いても聴き足りない。\n紅をさした唇がかすかに動き、夢のほとりで、なお頼んでいる。\n読んで、読んで、読んで。\n\nいま、醒めた。洗われたように、何もない。\nもう一度探しても、見つかるのは、私を忘れるという誓いだけ。\nふたたび目を閉じ、ここから続ける。\n布団をたたいて拍子をとり、あなたをまねて、低く読む。\n読んで、読んで、読んで。"
+          "body": "声は布団に寄り添う。枕のなかに秘めたもの。\n山を隔てて、人が先に眠るまで吟じる。\n尽きかけた夜は速く過ぎ、いくら聴いても聴き足りない。\n紅をさした唇がかすかに動き、夢のほとりで、なお頼んでいる。\n読んで、読んで、読んで。\n\nいま、醒めた。洗われたように、何もない。\nもう一度探しても、見つかるのは、互いに忘れるという誓いだけ。\nふたたび目を閉じ、ここから続ける。\n布団をたたいて拍子をとり、習いおぼえたままに、低く読む。\n読んで、読んで、読んで。"
         },
         "de": {
           "title": "Nach der Melodie Chaitoufeng · In dieser Nacht",
-          "body": "Die Stimme in die Decke geschmiegt, Geheimes im Kissen;\nüber Berge hinweg Verse gesprochen, bis jemand zuerst einschläft.\nDie letzten Nachtwachen eilen; man hört sich nicht satt.\nLeicht regt sich das Lippenrot; noch am Rand des Traums die Bitte.\nLies, lies, lies.\n\nJetzt erwacht, leer wie ausgewaschen;\nnoch einmal gesucht, gefunden nur der Schwur, mich zu vergessen.\nDie Augen wieder geschlossen, von hier aus weiter.\nAuf der Decke schlage ich den Takt und lese mit leiser Stimme, wie du.\nLies, lies, lies."
+          "body": "Die Stimme in die Decke geschmiegt, Geheimes im Kissen;\nüber Berge hinweg Verse gesprochen, bis jemand zuerst einschläft.\nDie letzten Nachtwachen eilen; man hört sich nicht satt.\nLeicht regt sich das Lippenrot; noch am Rand des Traums die Bitte.\nLies, lies, lies.\n\nJetzt erwacht, leer wie ausgewaschen;\nnoch einmal gesucht, gefunden nur der Schwur, einander zu vergessen.\nDie Augen wieder geschlossen, von hier aus weiter.\nAuf der Decke den Takt klopfen, leise lesen, wie gelernt.\nLies, lies, lies."
         },
         "fr": {
           "title": "Sur l’air de Chaitoufeng · Cette nuit-là",
-          "body": "La voix blottie contre la couverture, le secret dans l’oreiller ;\npar-delà la montagne, dire des vers jusqu’à ce que quelqu’un s’endorme d’abord.\nLes dernières veilles passent vite ; l’oreille a peine à se rassasier.\nLes lèvres fardées remuent doucement et, au bord du rêve, insistent encore.\nLis, lis, lis.\n\nMaintenant, le réveil ; tout est vide, comme lavé ;\nje cherche encore et ne trouve que le serment de m’oublier.\nJe referme les yeux ; d’ici, je reprends.\nJe bats la mesure sur la couverture ; comme toi, à voix basse, je lis.\nLis, lis, lis."
+          "body": "La voix blottie contre la couverture, le secret dans l’oreiller ;\npar-delà la montagne, dire des vers jusqu’à ce que quelqu’un s’endorme d’abord.\nLes dernières veilles passent vite ; l’oreille a peine à se rassasier.\nLes lèvres fardées remuent doucement et, au bord du rêve, insistent encore.\nLis, lis, lis.\n\nMaintenant, le réveil ; tout est vide, comme lavé ;\nje cherche encore et ne trouve que le serment d’un mutuel oubli.\nJe referme les yeux ; d’ici, je reprends.\nJe bats la mesure sur la couverture ; à voix basse, comme je l’ai appris, je lis.\nLis, lis, lis."
         },
         "ru": {
           "title": "На мелодию Chaitoufeng · В эту ночь",
-          "body": "Голос льнёт к одеялу, в подушке — сокровенное;\nчерез горы звучит нараспев, пока кто-то не уснёт первым.\nБыстра последняя ночная стража; слушать — не наслушаться.\nЧуть движется помада на губах; на краю сна — всё ещё наказ.\nЧитай, читай, читай.\n\nТеперь уже явь, пусто, словно вымыто;\nищу опять — нахожу лишь клятву забыть меня.\nСнова закрываю глаза, с этого места продолжаю.\nПохлопываю по одеялу, отбивая такт; подражая тебе, читаю вполголоса.\nЧитай, читай, читай."
+          "body": "Голос льнёт к одеялу, в подушке — сокровенное;\nчерез горы звучит нараспев, пока кто-то не уснёт первым.\nБыстра последняя ночная стража; слушать — не наслушаться.\nЧуть движется помада на губах; на краю сна — всё ещё наказ.\nЧитай, читай, читай.\n\nТеперь уже явь, пусто, словно вымыто;\nищу опять — нахожу лишь клятву забыть друг друга.\nСнова закрываю глаза, с этого места продолжаю.\nПохлопываю по одеялу, отбивая такт; на перенятый лад читаю вполголоса.\nЧитай, читай, читай."
         }
       }
     },
@@ -3694,27 +3732,27 @@
       "editions": {
         "zh": {
           "title": "《采桑子 · 後四日》",
-          "body": "劍門細雨聽卿讀，為我低聲。為我低聲。\n低到無時夢已成。\n\n年庚里貫旁人誦，不解低聲。不解低聲。\n那夜伊猶睡太平。"
+          "body": "劍門細雨深宵讀，為我低聲。為我低聲。\n低到無時夢已成。\n\n年庚里貫旁人誦，不解低聲。不解低聲。\n那夜伊猶睡太平。"
         },
         "en": {
           "title": "To the tune of Caisangzi · Four days later",
-          "body": "Sword Gate, fine rain, listening to you read.\nThe voice lowered, for me.\nThe voice lowered, for me.\nLower, till there is none, the dream already made.\n\nYear and hour of birth, native place, recited by others.\nNot knowing how to lower the voice.\nNot knowing how to lower the voice.\nThat night, that person still slept peacefully."
+          "body": "Sword Gate, fine rain, reading deep in the night.\nThe voice lowered, for me.\nThe voice lowered, for me.\nLower, till there is none, the dream already made.\n\nYear and hour of birth, native place, recited by others.\nNot knowing how to lower the voice.\nNot knowing how to lower the voice.\nThat night, that person still slept peacefully."
         },
         "ja": {
           "title": "采桑子の調べ · 四日後",
-          "body": "剣門、細い雨、あなたが読むのを聴く。\n私のために、声を低くする。\n私のために、声を低くする。\n低くなって消えたとき、夢はもう結ばれていた。\n\n生まれた年と刻、里の名を、ほかの人が読みあげる。\n声を低くすることを知らない。\n声を低くすることを知らない。\nあの夜、あの人の眠りは、まだ太平だった。"
+          "body": "剣門、細い雨、夜ふけに読む。\n私のために、声を低くする。\n私のために、声を低くする。\n低くなって消えたとき、夢はもう結ばれていた。\n\n生まれた年と刻、里の名を、ほかの人が読みあげる。\n声を低くすることを知らない。\n声を低くすることを知らない。\nあの夜、あの人の眠りは、まだ太平だった。"
         },
         "de": {
           "title": "Nach der Melodie Caisangzi · Vier Tage später",
-          "body": "Jianmen, feiner Regen, ich höre dich lesen,\nmir zuliebe leise,\nmir zuliebe leise,\nleiser, bis nichts mehr ist; der Traum ist schon da.\n\nJahr und Stunde der Geburt, Heimatort, von anderen vorgelesen.\nLeise können sie nicht.\nLeise können sie nicht.\nIn jener Nacht schlief jener Mensch noch im tiefsten Frieden."
+          "body": "Jianmen, feiner Regen, tief in der Nacht ein Lesen,\nmir zuliebe leise,\nmir zuliebe leise,\nleiser, bis nichts mehr ist; der Traum ist schon da.\n\nJahr und Stunde der Geburt, Heimatort, von anderen vorgelesen.\nLeise können sie nicht.\nLeise können sie nicht.\nIn jener Nacht schlief jener Mensch noch im tiefsten Frieden."
         },
         "fr": {
           "title": "Sur l’air de Caisangzi · Quatre jours plus tard",
-          "body": "La passe de Jianmen, la pluie fine, t’écouter lire.\nLa voix baissée, pour moi.\nLa voix baissée, pour moi.\nQuand elle a baissé jusqu’à rien, déjà le rêve est fait.\n\nL’année et l’heure de naissance, le pays natal, d’autres les récitent.\nSans savoir baisser la voix.\nSans savoir baisser la voix.\nCette nuit-là, son sommeil était encore paisible."
+          "body": "La passe de Jianmen, la pluie fine, une lecture au profond de la nuit.\nLa voix baissée, pour moi.\nLa voix baissée, pour moi.\nQuand elle a baissé jusqu’à rien, déjà le rêve est fait.\n\nL’année et l’heure de naissance, le pays natal, d’autres les récitent.\nSans savoir baisser la voix.\nSans savoir baisser la voix.\nCette nuit-là, son sommeil était encore paisible."
         },
         "ru": {
           "title": "На мелодию Caisangzi · Четыре дня спустя",
-          "body": "Цзяньмэнь, мелкий дождь, слушаю, как ты читаешь.\nРади меня вполголоса.\nРади меня вполголоса.\nКогда и полголоса сошло на нет, сон уже сложился.\n\nГод и час рождения, откуда родом — другие читают вслух.\nНе умеют вполголоса.\nНе умеют вполголоса.\nВ ту ночь тот человек ещё мирно спал."
+          "body": "Цзяньмэнь, мелкий дождь, чтение глубокой ночью.\nРади меня вполголоса.\nРади меня вполголоса.\nКогда и полголоса сошло на нет, сон уже сложился.\n\nГод и час рождения, откуда родом — другие читают вслух.\nНе умеют вполголоса.\nНе умеют вполголоса.\nВ ту ночь тот человек ещё мирно спал."
         }
       }
     },
@@ -3726,27 +3764,27 @@
       "editions": {
         "zh": {
           "title": "《定風波 · 歲暮歸途》",
-          "body": "舊誓忘儂誓已忘。雲羅萬里雁成行。\n幾度人前雙耳熱。誰説。巴山暗自漲秋塘。\n\n卻怪此情名不得。聲寂。占卿只有一街長。\n陌上無花歸亦緩。天晚。到門先解玉璫藏。"
+          "body": "舊誓相忘誓已忘。雲羅萬里雁成行。\n幾度人前雙耳熱。誰説。巴山暗自漲秋塘。\n\n卻怪此情名不得。聲寂。占卿只有一街長。\n陌上無花歸亦緩。天晚。到門先解玉璫藏。"
         },
         "en": {
           "title": "To the tune of Dingfengbo · Going home at year’s end",
-          "body": "The old vow to forget me, the vow already forgotten.\nA net of cloud across ten thousand li; the wild geese form a line.\nHow often, in front of others, both ears burning.\nWho speaks?\nIn the mountains of Ba, in secret, the autumn pond swells.\n\nStrange, though, that this feeling cannot be named.\nAll goes quiet.\nTo have you to myself is only one street long.\nNo flowers along the field paths; the way home is slow all the same.\nIt grows late.\nAt the door, first, the jade earrings are taken off, and hidden."
+          "body": "The old vow to forget each other, the vow already forgotten.\nA net of cloud across ten thousand li; the wild geese form a line.\nHow often, in front of others, both ears burning.\nWho speaks?\nIn the mountains of Ba, in secret, the autumn pond swells.\n\nStrange, though, that this feeling cannot be named.\nAll goes quiet.\nTo have you to myself is only one street long.\nNo flowers along the field paths; the way home is slow all the same.\nIt grows late.\nAt the door, first, the jade earrings are taken off, and hidden."
         },
         "ja": {
           "title": "定風波の調べ · 年の暮れの帰り道",
-          "body": "私を忘れるという昔の誓い。誓いはもう忘れられている。\n雲が網のように万里をおおい、雁は列をなす。\n幾度も、人前で両の耳が熱くなった。\n誰が言っている。\n巴山では、秋の池がひそかに水かさを増す。\n\nけれど不思議と、この情には名がつけられない。\nしんと静まる。\nあなたをわがものにできるのは、通り一本の長さだけ。\n畦道に花はない。やはり、ゆっくり帰る。\n日が暮れた。\n門に着くと、まず玉の耳飾りを外して、しまいこむ。"
+          "body": "互いに忘れるという昔の誓い。誓いはもう忘れられている。\n雲が網のように万里をおおい、雁は列をなす。\n幾度も、人前で両の耳が熱くなった。\n誰が言っている。\n巴山では、秋の池がひそかに水かさを増す。\n\nけれど不思議と、この情には名がつけられない。\nしんと静まる。\nあなたをわがものにできるのは、通り一本の長さだけ。\n畦道に花はない。やはり、ゆっくり帰る。\n日が暮れた。\n門に着くと、まず玉の耳飾りを外して、しまいこむ。"
         },
         "de": {
           "title": "Nach der Melodie Dingfengbo · Heimweg am Ende des Jahres",
-          "body": "Der alte Schwur, mich zu vergessen, der Schwur ist schon vergessen.\nDas Netz der Wolken zehntausend Li weit, die Wildgänse in einer Reihe.\nWie oft, vor anderen, beide Ohren heiß.\nWer redet?\nIn den Bergen von Ba schwillt im Stillen der herbstliche Teich.\n\nDoch seltsam, dieses Gefühl lässt sich nicht benennen.\nEs wird still.\nDich für mich, nur eine Straße lang.\nAuf dem Feldweg keine Blumen; auch so geht es langsam heim.\nEs wird spät.\nAn der Tür zuerst die Ohrgehänge aus Jade lösen, verbergen."
+          "body": "Der alte Schwur, einander zu vergessen, der Schwur ist schon vergessen.\nDas Netz der Wolken zehntausend Li weit, die Wildgänse in einer Reihe.\nWie oft, vor anderen, beide Ohren heiß.\nWer redet?\nIn den Bergen von Ba schwillt im Stillen der herbstliche Teich.\n\nDoch seltsam, dieses Gefühl lässt sich nicht benennen.\nEs wird still.\nDich für mich, nur eine Straße lang.\nAuf dem Feldweg keine Blumen; auch so geht es langsam heim.\nEs wird spät.\nAn der Tür zuerst die Ohrgehänge aus Jade lösen, verbergen."
         },
         "fr": {
           "title": "Sur l’air de Dingfengbo · Fin d’année, chemin du retour",
-          "body": "Le vieux serment de m’oublier, serment déjà oublié.\nLe filet des nuages sur dix mille li ; les oies sauvages s’alignent.\nCombien de fois, devant les autres, les deux oreilles brûlantes.\nQui parlait ?\nAux monts Ba, un étang d’automne gonfle en secret.\n\nÉtrange, pourtant, qu’on ne puisse nommer ce sentiment.\nLe silence se fait.\nJe ne t’ai à moi que sur la longueur d’une rue.\nSur les sentiers des champs, pas de fleurs ; le retour est tout aussi lent.\nIl se fait tard.\nÀ la porte, d’abord ôter le jade des oreilles, le cacher."
+          "body": "Le vieux serment d’un mutuel oubli, serment déjà oublié.\nLe filet des nuages sur dix mille li ; les oies sauvages s’alignent.\nCombien de fois, devant les autres, les deux oreilles brûlantes.\nQui parlait ?\nAux monts Ba, un étang d’automne gonfle en secret.\n\nÉtrange, pourtant, qu’on ne puisse nommer ce sentiment.\nLe silence se fait.\nJe ne t’ai à moi que sur la longueur d’une rue.\nSur les sentiers des champs, pas de fleurs ; le retour est tout aussi lent.\nIl se fait tard.\nÀ la porte, d’abord ôter le jade des oreilles, le cacher."
         },
         "ru": {
           "title": "На мелодию Dingfengbo · Год на исходе, дорога домой",
-          "body": "Старая клятва забыть меня — клятва уже забыта.\nОблака сетью на десять тысяч ли, дикие гуси вереницей.\nСколько раз при людях горели оба уха.\nЧьи речи?\nВ горах Ба втайне полнится осенний пруд.\n\nНо странно: этого чувства не назвать.\nСтихло.\nЗабрать тебя себе — лишь на длину одной улицы.\nНа меже нет цветов, а домой всё равно не спеша.\nСтемнело.\nУ двери сперва снять нефритовые серьги, спрятать."
+          "body": "Старая клятва забыть друг друга — клятва уже забыта.\nОблака сетью на десять тысяч ли, дикие гуси вереницей.\nСколько раз при людях горели оба уха.\nЧьи речи?\nВ горах Ба втайне полнится осенний пруд.\n\nНо странно: этого чувства не назвать.\nСтихло.\nЗабрать тебя себе — лишь на длину одной улицы.\nНа меже нет цветов, а домой всё равно не спеша.\nСтемнело.\nУ двери сперва снять нефритовые серьги, спрятать."
         }
       }
     },
@@ -3790,27 +3828,27 @@
       "editions": {
         "zh": {
           "title": "《點絳唇 · 餘地》",
-          "body": "優孟衣冠，開筵坐待君來罵。\n摩儂輕赦，笑向空堂謝。\n\n烽火由他，與子還家夜。\n憑誰借。曲終人啞，偷得從頭寫。"
+          "body": "優孟衣冠，開筵坐待登門罵。\n摩挲輕赦，笑向空堂謝。\n\n烽火由他，與子還家夜。\n憑誰借。曲終人啞，偷得從頭寫。"
         },
         "en": {
           "title": "To the tune of Dianjiangchun · Ground to spare",
-          "body": "The player Meng, in another’s robe and cap:\nthe feast is laid, I sit and wait for you to come and curse me.\nYou stroke me, lightly pardon me;\nlaughing, I give thanks to the empty hall.\n\nLet the beacon fires do as they will:\nthe night of going home with you,\nfrom whom can it be borrowed?\nThe song ends, one falls mute;\nI steal it, and write it from the beginning."
+          "body": "The player Meng, in another’s robe and cap:\nthe feast is laid; I sit and wait for the cursing to come to the door.\nA stroking hand, a light pardon;\nlaughing, I give thanks to the empty hall.\n\nLet the beacon fires do as they will:\nthe night of going home with you,\nfrom whom can it be borrowed?\nThe song ends, one falls mute;\nI steal it, and write it from the beginning."
         },
         "ja": {
           "title": "点絳唇の調べ · 余地",
-          "body": "優孟が人の衣冠を着ける。\n宴を張り、あなたが罵りに来るのを坐って待つ。\n私をなで、かるく赦す。\n笑って、がらんとした広間に礼を言う。\n\nのろしの火は、燃えるにまかせる。\nあなたと家へ帰る夜を、\n誰に借りればいいのだろう。\n曲は終わり、人は声をなくした。\n盗みとって、はじめから書く。"
+          "body": "優孟が人の衣冠を着ける。\n宴を張り、門口まで罵りに来るのを坐って待つ。\nなでさすり、かるく赦す。\n笑って、がらんとした広間に礼を言う。\n\nのろしの火は、燃えるにまかせる。\nあなたと家へ帰る夜を、\n誰に借りればいいのだろう。\n曲は終わり、人は声をなくした。\n盗みとって、はじめから書く。"
         },
         "de": {
           "title": "Nach der Melodie Dianjiangchun · Was an Boden bleibt",
-          "body": "Der Schauspieler Meng in fremdem Gewand und Hut:\ndie Tafel ist gedeckt, ich sitze und warte, dass du kommst und schimpfst.\nDu streichelst mich, sprichst mich leichthin frei;\nlachend danke ich dem leeren Saal.\n\nDie Signalfeuer, sollen sie brennen:\ndie Nacht, da es mit dir nach Hause geht,\nbei wem sie leihen?\nDas Lied ist aus, jemand verstummt;\nich stehle sie und schreibe sie von vorn."
+          "body": "Der Schauspieler Meng in fremdem Gewand und Hut:\ndie Tafel ist gedeckt, ich sitze und warte darauf, dass man an die Tür kommt und schimpft.\nEin Streicheln, ein leichtes Vergeben;\nlachend danke ich dem leeren Saal.\n\nDie Signalfeuer, sollen sie brennen:\ndie Nacht, da es mit dir nach Hause geht,\nbei wem sie leihen?\nDas Lied ist aus, jemand verstummt;\nich stehle sie und schreibe sie von vorn."
         },
         "fr": {
           "title": "Sur l’air de Dianjiangchun · Terre de reste",
-          "body": "L’acteur Meng, en robe et bonnet d’un autre :\nle banquet est dressé ; à table, j’attends que tu viennes m’injurier.\nTu me caresses, et doucement m’absous ;\nen riant, je rends grâce à la salle vide.\n\nLes feux d’alarme, qu’ils brûlent :\nla nuit du retour à la maison avec toi,\nà qui l’emprunter ?\nLe chant finit, quelqu’un reste sans voix ;\nje la vole, et l’écris à partir du début."
+          "body": "L’acteur Meng, en robe et bonnet d’un autre :\nle banquet est dressé ; à table, j’attends qu’on vienne à la porte crier des injures.\nUne caresse, une absolution légère ;\nen riant, je rends grâce à la salle vide.\n\nLes feux d’alarme, qu’ils brûlent :\nla nuit du retour à la maison avec toi,\nà qui l’emprunter ?\nLe chant finit, quelqu’un reste sans voix ;\nje la vole, et l’écris à partir du début."
         },
         "ru": {
           "title": "На мелодию Dianjiangchun · Остаток земли",
-          "body": "Лицедей Мэн в чужом платье и шапке:\nстол накрыт, сижу и жду, что придёшь браниться.\nГладишь меня, легко прощаешь;\nсмеясь, благодарю пустой зал.\n\nСигнальные огни — пусть себе горят:\nночь, когда идём с тобой домой,\nкто даст её взаймы?\nНапев окончен, кто-то немеет;\nкраду её — и пишу с самого начала."
+          "body": "Лицедей Мэн в чужом платье и шапке:\nстол накрыт, сижу и жду, когда придут к дверям браниться.\nПогладить, легко простить;\nсмеясь, благодарю пустой зал.\n\nСигнальные огни — пусть себе горят:\nночь, когда идём с тобой домой,\nкто даст её взаймы?\nНапев окончен, кто-то немеет;\nкраду её — и пишу с самого начала."
         }
       }
     },
@@ -3822,27 +3860,27 @@
       "editions": {
         "zh": {
           "title": "《浣溪沙 · 涉江》",
-          "body": "我正黃昏卿夜分，一聲虛點隔雲脣。\n話長忽問斷何因。\n\n江水竭時徒步過，山無陵處即逢君。\n乾坤未合已先親。"
+          "body": "魚眼初生枕畔聞，一聲虛點隔雲脣。\n話長忽問斷何因。\n\n江水竭時徒步過，山無陵處即逢君。\n乾坤未合已先親。"
         },
         "en": {
           "title": "To the tune of Huanxisha · Wading the river",
-          "body": "With me it is dusk, with you the middle of the night;\none sound, an empty touch on lips beyond the clouds.\nThe talk runs long; then, suddenly, the question: what would break this off?\n\nWhen the river runs dry I cross on foot;\nwhere the mountains have no ridges, at once I meet you.\nBefore heaven and earth have joined, already close."
+          "body": "The water just coming to fish-eyes, heard beside the pillow;\none sound, an empty touch on lips beyond the clouds.\nThe talk runs long; then, suddenly, the question: what would break this off?\n\nWhen the river runs dry I cross on foot;\nwhere the mountains have no ridges, at once I meet you.\nBefore heaven and earth have joined, already close."
         },
         "ja": {
           "title": "浣渓沙の調べ · 江を渉る",
-          "body": "私のところはちょうど黄昏、あなたのところは夜半。\nひと声が、雲を隔てた唇に、むなしく触れる。\n話は長くなり、ふと問う。断たれるとすれば、何のゆえに。\n\n江の水が涸れるときは、歩いて渡る。\n山に峰がなくなるところで、すぐにあなたに逢う。\n天地がまだ合わさらぬうちに、もう先にふれあっている。"
+          "body": "湯に魚の眼が生まれたばかり、枕もとに聞こえる。\nひと声が、雲を隔てた唇に、むなしく触れる。\n話は長くなり、ふと問う。断たれるとすれば、何のゆえに。\n\n江の水が涸れるときは、歩いて渡る。\n山に峰がなくなるところで、すぐにあなたに逢う。\n天地がまだ合わさらぬうちに、もう先にふれあっている。"
         },
         "de": {
           "title": "Nach der Melodie Huanxisha · Den Fluss durchwaten",
-          "body": "Bei mir ist es Abenddämmerung, bei dir Mitternacht;\nein Laut, ein leeres Tupfen auf Lippen jenseits der Wolken.\nLang wird das Gespräch; da plötzlich die Frage: Was ließe das abreißen?\n\nWenn der Fluss versiegt, gehe ich zu Fuß hinüber;\nwo die Berge keine Gipfel mehr haben, begegne ich dir sogleich.\nNoch ehe Himmel und Erde sich vereinen, schon einander nah."
+          "body": "Das Wasser wirft eben die ersten Fischaugen, am Kissen zu hören;\nein Laut, ein leeres Tupfen auf Lippen jenseits der Wolken.\nLang wird das Gespräch; da plötzlich die Frage: Was ließe das abreißen?\n\nWenn der Fluss versiegt, gehe ich zu Fuß hinüber;\nwo die Berge keine Gipfel mehr haben, begegne ich dir sogleich.\nNoch ehe Himmel und Erde sich vereinen, schon einander nah."
         },
         "fr": {
           "title": "Sur l’air de Huanxisha · Passer le fleuve à gué",
-          "body": "Chez moi c’est le crépuscule, chez toi le milieu de la nuit ;\nun seul son, qui effleure à vide des lèvres par-delà les nuages.\nLa conversation se prolonge ; soudain la question : qu’est-ce qui romprait cela ?\n\nQuand le fleuve est à sec, je passe à pied ;\nlà où les monts n’ont plus de crêtes, aussitôt je te rencontre.\nAvant que ciel et terre ne se joignent, déjà proches."
+          "body": "L’eau en est à ses premiers yeux de poisson, entendue tout contre l’oreiller ;\nun seul son, qui effleure à vide des lèvres par-delà les nuages.\nLa conversation se prolonge ; soudain la question : qu’est-ce qui romprait cela ?\n\nQuand le fleuve est à sec, je passe à pied ;\nlà où les monts n’ont plus de crêtes, aussitôt je te rencontre.\nAvant que ciel et terre ne se joignent, déjà proches."
         },
         "ru": {
           "title": "На мелодию Huanxisha · Вброд через реку",
-          "body": "У меня сумерки, у тебя полночь;\nодин звук — пустое прикосновение к губам за облаками.\nРазговор всё длится; вдруг вопрос: что могло бы это оборвать?\n\nКогда река иссякнет, перейду её пешком;\nгде у гор не станет вершин, тут же встречу тебя.\nПрежде чем сомкнутся небо и земля — уже близки."
+          "body": "Вода едва пошла рыбьими глазками, слышно у подушки;\nодин звук — пустое прикосновение к губам за облаками.\nРазговор всё длится; вдруг вопрос: что могло бы это оборвать?\n\nКогда река иссякнет, перейду её пешком;\nгде у гор не станет вершин, тут же встречу тебя.\nПрежде чем сомкнутся небо и земля — уже близки."
         }
       }
     },
@@ -3854,27 +3892,27 @@
       "editions": {
         "zh": {
           "title": "《鷓鴣天 · 候潮》",
-          "body": "卿道身如不繫舟，寒江徹夜未曾流。\n飛鴻本擬無痕去，影在波心卻忘收。\n\n潮信緩，小屏幽。砧刀聲裏幾回頭。\n隔山燈守年華改，占得相陪兩度秋。"
+          "body": "道是身如不繫舟，寒江徹夜未曾流。\n飛鴻本擬無痕去，影在波心卻忘收。\n\n潮信緩，小屏幽。砧刀聲裏幾回頭。\n隔山燈守年華改，占得相陪兩度秋。"
         },
         "en": {
           "title": "To the tune of Zhegutian · Waiting for the tide",
-          "body": "You say you are like a boat unmoored;\nall night the cold river has not flowed.\nThe wild goose in flight had meant to go without a trace;\nits shadow, in the heart of the waves, it forgot to gather in.\n\nThe tide is slow with its tidings. The little screen is dim and still.\nAmid the sound of board and knife, how many turns of the head.\nAcross the mountains a lamp stays awake while the year changes,\nand two autumns of keeping company are won."
+          "body": "So it is said: the body like a boat unmoored;\nall night the cold river has not flowed.\nThe wild goose in flight had meant to go without a trace;\nits shadow, in the heart of the waves, it forgot to gather in.\n\nThe tide is slow with its tidings. The little screen is dim and still.\nAmid the sound of board and knife, how many turns of the head.\nAcross the mountains a lamp stays awake while the year changes,\nand two autumns of keeping company are won."
         },
         "ja": {
           "title": "鷓鴣天の調べ · 潮を待つ",
-          "body": "あなたは言う、この身はつながれていない舟のようだと。\n夜どおし、寒い江は一度も流れなかった。\n飛ぶ雁は、跡もなく去るつもりだったのに、\n波のただなかにある影を、収め忘れている。\n\n潮の便りは遅い。小さな屏風はほの暗く静か。\nまな板と包丁の音のなかで、幾たび振り返ったか。\n山を隔てて、灯が年の改まるまで眠らずにいる。\n寄り添う秋をふたつ、手に入れる。"
+          "body": "この身はつながれていない舟のようだ、という。\n夜どおし、寒い江は一度も流れなかった。\n飛ぶ雁は、跡もなく去るつもりだったのに、\n波のただなかにある影を、収め忘れている。\n\n潮の便りは遅い。小さな屏風はほの暗く静か。\nまな板と包丁の音のなかで、幾たび振り返ったか。\n山を隔てて、灯が年の改まるまで眠らずにいる。\n寄り添う秋をふたつ、手に入れる。"
         },
         "de": {
           "title": "Nach der Melodie Zhegutian · Warten auf die Flut",
-          "body": "Du sagst, du seist wie ein Boot, das nichts vertäut;\ndie ganze Nacht hindurch ist der kalte Fluss nicht geflossen.\nDie Wildgans im Flug wollte ohne Spur davon;\nihren Schatten, im Herzen der Wellen, vergaß sie wieder an sich zu nehmen.\n\nDie Flut lässt sich Zeit mit ihrer Nachricht. Der kleine Schirm ist dunkel und still.\nBeim Klang von Brett und Messer, wie viele Male wendet sich der Kopf.\nJenseits der Berge wacht eine Lampe, während das Jahr wechselt,\nund zwei Herbste des Beisammenseins sind gewonnen."
+          "body": "Es heißt, der Leib sei wie ein Boot, das nichts vertäut;\ndie ganze Nacht hindurch ist der kalte Fluss nicht geflossen.\nDie Wildgans im Flug wollte ohne Spur davon;\nihren Schatten, im Herzen der Wellen, vergaß sie wieder an sich zu nehmen.\n\nDie Flut lässt sich Zeit mit ihrer Nachricht. Der kleine Schirm ist dunkel und still.\nBeim Klang von Brett und Messer, wie viele Male wendet sich der Kopf.\nJenseits der Berge wacht eine Lampe, während das Jahr wechselt,\nund zwei Herbste des Beisammenseins sind gewonnen."
         },
         "fr": {
           "title": "Sur l’air de Zhegutian · En attendant la marée",
-          "body": "Tu dis que tu es comme une barque sans amarre ;\ntoute la nuit, le fleuve froid n’a pas coulé.\nL’oie sauvage en vol pensait s’en aller sans trace ;\nson ombre, au cœur des vagues, elle a oublié de la reprendre.\n\nLa marée tarde à donner de ses nouvelles. L’écran, petit, est sombre et calme.\nAu bruit de la planche et du couteau, combien de fois la tête se retourne.\nPar-delà la montagne, une lampe veille tandis que change l’année,\net voilà gagnés deux automnes de compagnie."
+          "body": "À ce qu’on dit, le corps est comme une barque sans amarre ;\ntoute la nuit, le fleuve froid n’a pas coulé.\nL’oie sauvage en vol pensait s’en aller sans trace ;\nson ombre, au cœur des vagues, elle a oublié de la reprendre.\n\nLa marée tarde à donner de ses nouvelles. L’écran, petit, est sombre et calme.\nAu bruit de la planche et du couteau, combien de fois la tête se retourne.\nPar-delà la montagne, une lampe veille tandis que change l’année,\net voilà gagnés deux automnes de compagnie."
         },
         "ru": {
           "title": "На мелодию Zhegutian · В ожидании прилива",
-          "body": "Ты говоришь, что ты как лодка без привязи;\nвсю ночь напролёт холодная река не текла.\nЛетящий дикий гусь думал уйти без следа;\nсвою тень в сердце волн забыл подобрать.\n\nПрилив не спешит с вестями. Маленький экран тёмен и тих.\nПод стук доски и ножа — сколько раз оглянуться.\nЗа горами лампа не спит, пока сменяется год, —\nи выгаданы две осени вдвоём."
+          "body": "Сказано: тело — как лодка без привязи;\nвсю ночь напролёт холодная река не текла.\nЛетящий дикий гусь думал уйти без следа;\nсвою тень в сердце волн забыл подобрать.\n\nПрилив не спешит с вестями. Маленький экран тёмен и тих.\nПод стук доски и ножа — сколько раз оглянуться.\nЗа горами лампа не спит, пока сменяется год, —\nи выгаданы две осени вдвоём."
         }
       }
     },
@@ -3907,6 +3945,38 @@
         "ru": {
           "title": "На мелодию Yulouchun · В ожидании прилива",
           "body": "На высоком берегу Хань отвязали подвеску, а за пазухой ещё горячо;\nписьмо, спрятанное в рукав, так и не стирается.\nТысячу раз открыть конверт, чтобы разглядеть кольцо на ноже,\nне позволяя этому кольцу обернуться разомкнутым.\n\nРог, подвешенный без следа, — не настоящий;\nкоснётся лишний свет с четырёх стен — и то радость.\nСвоими руками свить длинную верёвку, чтобы привязать солнце;\nобнять сваю: что за беда, если вести прилива редки."
+        }
+      }
+    },
+    {
+      "id": "qingpingle-20261231-text",
+      "version": "qingpingle-20261231-text",
+      "part": null,
+      "source_date": "二〇二六年十二月三十一日作",
+      "editions": {
+        "zh": {
+          "title": "《清平樂 · 裹鈴》",
+          "body": "枕囊吞盡。絮飽沉盈寸。\n翻遍緘封無赤印。潮到五更方信。\n\n纏綿裹住簷鈴。嗔人哭與誰聽。\n金谷三杯且貸，罰陪多少陰晴。"
+        },
+        "en": {
+          "title": "To the tune of Qingpingyue · Wrapping the bell",
+          "body": "The pillow-sack has swallowed it all.\nThe wadding, sated, sinks a full inch.\nEvery sealed letter turned over: no red seal.\nThe tide came in at the fifth watch; only then, faith.\n\nTurn upon clinging turn, the bell beneath the eaves is wrapped tight.\nA chiding: this crying, for whose ears?\nThe three cups of Golden Valley are waived, for now;\nthe forfeit is to keep company, through how many days of cloud and sun."
+        },
+        "ja": {
+          "title": "清平楽の調べ · 鈴をくるむ",
+          "body": "枕の袋が、すっかり呑みこんだ。\n綿は飽いて、まる一寸沈む。\n封をした手紙をみな裏返しても、赤い印はない。\n潮は五更に来て、ようやく信じられた。\n\nまつわりついて、軒の鈴をくるみこむ。\nとがめる声。泣くのは、誰に聴かせるためなのかと。\n金谷の三杯は、ひとまずゆるす。\n罰は、寄り添うこと。曇りの日と晴れの日を、どれほど。"
+        },
+        "de": {
+          "title": "Nach der Melodie Qingpingyue · Das Glöckchen einhüllen",
+          "body": "Der Kissensack hat alles verschluckt.\nDie Watte, satt, sinkt einen vollen Zoll.\nJeder versiegelte Brief gewendet: kein rotes Siegel.\nDie Flut kam zur fünften Nachtwache; da erst geglaubt.\n\nUmschlungen, Windung um Windung, ist das Glöckchen unter der Traufe fest eingehüllt.\nEin Schelten: dieses Weinen, für wessen Ohr?\nDie drei Becher des Goldenen Tals seien vorerst erlassen;\ndie Strafe heißt Gesellschaft leisten, wie viele trübe und heitere Tage lang."
+        },
+        "fr": {
+          "title": "Sur l’air de Qingpingyue · Envelopper la clochette",
+          "body": "Le sac de l’oreiller a tout avalé.\nLa bourre, repue, s’enfonce d’un bon pouce.\nTous les plis cachetés retournés : pas de sceau rouge.\nLa marée est venue à la cinquième veille ; alors seulement, on y a cru.\n\nEnlacée tour après tour, la clochette de l’avant-toit est enveloppée serré.\nUn reproche : ces pleurs, pour l’oreille de qui ?\nDes trois coupes de la Vallée d’or, qu’il soit fait grâce pour l’heure ;\nle gage est de tenir compagnie, par combien de jours couverts et de jours clairs."
+        },
+        "ru": {
+          "title": "На мелодию Qingpingyue · Укутать колокольчик",
+          "body": "Мешок подушки проглотил всё.\nВата, насытясь, просела на целый вершок.\nПеревёрнуты все запечатанные письма: красной печати нет.\nПрилив пришёл в пятую стражу; лишь тогда поверилось.\n\nЛьнущими витками плотно укутан колокольчик под стрехой.\nУпрёк: этот плач — для чьих ушей?\nТри чаши Золотой долины пока прощены;\nштраф — быть рядом: сколько дней, пасмурных и ясных."
         }
       }
     }

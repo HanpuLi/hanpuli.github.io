@@ -24171,7 +24171,7 @@
      ]
     },
     "yeyougong-20261225-text": {
-     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "source_body_sha256": "b453b5b534a6c7dbaf0e28bea81177b2804a7006f834ee9d1e481c7176796556",
      "segments": [
       {
        "start": 0,
@@ -24450,16 +24450,16 @@
       },
       {
        "start": 55,
-       "src": "卿讀平生儂睡熟。",
+       "src": "讀到平生已睡熟。",
        "tokens": [
         {
          "i": 55,
-         "gloss": "you",
+         "gloss": "read",
          "order": 1
         },
         {
          "i": 56,
-         "gloss": "read",
+         "gloss": "reach",
          "order": 2
         },
         {
@@ -24474,7 +24474,7 @@
         },
         {
          "i": 59,
-         "gloss": "I",
+         "gloss": "already",
          "order": 5
         },
         {
@@ -24488,7 +24488,7 @@
          "order": 7
         }
        ],
-       "construe": "you read [a] whole life I sleep soundly"
+       "construe": "read[ing] reach[es a] whole life already sleep soundly"
       },
       {
        "start": 63,
@@ -24559,7 +24559,7 @@
      ]
     },
     "chaitoufeng-20261225-text": {
-     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "source_body_sha256": "e0a03203be548349a850b1b23c0cf2f8501dba5ddd3da3109b0a23e6b6b7e0b6",
      "segments": [
       {
        "start": 0,
@@ -24827,7 +24827,7 @@
       },
       {
        "start": 52,
-       "src": "再尋惟得忘儂誓。",
+       "src": "再尋惟得相忘誓。",
        "tokens": [
         {
          "i": 52,
@@ -24851,13 +24851,13 @@
         },
         {
          "i": 56,
-         "gloss": "forget",
-         "order": 6
+         "gloss": "each-other",
+         "order": 7
         },
         {
          "i": 57,
-         "gloss": "me",
-         "order": 7
+         "gloss": "forget",
+         "order": 6
         },
         {
          "i": 58,
@@ -24865,7 +24865,7 @@
          "order": 5
         }
        ],
-       "construe": "again seek [and] only obtain [a] vow [to] forget me"
+       "construe": "again seek [and] only obtain [a] vow [to] forget each-other"
       },
       {
        "start": 61,
@@ -24940,16 +24940,16 @@
       },
       {
        "start": 74,
-       "src": "學君低讀。",
+       "src": "學來低讀。",
        "tokens": [
         {
          "i": 74,
-         "gloss": "imitate",
+         "gloss": "learn",
          "order": 1
         },
         {
          "i": 75,
-         "gloss": "you",
+         "gloss": "come",
          "order": 2
         },
         {
@@ -24963,7 +24963,7 @@
          "order": 4
         }
        ],
-       "construe": "imitate you [in] low read[ing]"
+       "construe": "learn[ed and] come [to] low read[ing]"
       },
       {
        "start": 80,
@@ -25004,11 +25004,11 @@
      ]
     },
     "dingfengbo-20261229-text": {
-     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "source_body_sha256": "1d7872204a166149fc9f5f9ffd8a00472a78a6506e74f9abeaa536e7c8ba0630",
      "segments": [
       {
        "start": 0,
-       "src": "舊誓忘儂誓已忘。",
+       "src": "舊誓相忘誓已忘。",
        "tokens": [
         {
          "i": 0,
@@ -25022,13 +25022,13 @@
         },
         {
          "i": 2,
-         "gloss": "forget",
-         "order": 3
+         "gloss": "each-other",
+         "order": 4
         },
         {
          "i": 3,
-         "gloss": "me",
-         "order": 4
+         "gloss": "forget",
+         "order": 3
         },
         {
          "i": 4,
@@ -25046,7 +25046,7 @@
          "order": 7
         }
        ],
-       "construe": "[the] old vow [to] forget me [the] vow [is] already forgotten"
+       "construe": "[the] old vow [to] forget each-other [the] vow [is] already forgotten"
       },
       {
        "start": 8,
@@ -25396,11 +25396,11 @@
      ]
     },
     "caisangzi-20261229-text": {
-     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "source_body_sha256": "e6f6437231e4e5d362145ffa5d87aba8b2cfeb309079e5ae23714d610f2dd85f",
      "segments": [
       {
        "start": 0,
-       "src": "劍門細雨聽卿讀，",
+       "src": "劍門細雨深宵讀，",
        "tokens": [
         {
          "i": 0,
@@ -25424,21 +25424,21 @@
         },
         {
          "i": 4,
-         "gloss": "listen",
-         "order": 5
+         "gloss": "deep",
+         "order": 6
         },
         {
          "i": 5,
-         "gloss": "you",
-         "order": 6
+         "gloss": "night",
+         "order": 7
         },
         {
          "i": 6,
          "gloss": "read",
-         "order": 7
+         "order": 5
         }
        ],
-       "construe": "Sword Gate fine rain listen[ing to] you read"
+       "construe": "Sword Gate fine rain read[ing in the] deep night"
       },
       {
        "start": 8,
@@ -26042,7 +26042,7 @@
      ]
     },
     "yudi-20261230-dianjiangchun": {
-     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "source_body_sha256": "4d3f6b154269dfe9752be308c8a8479e89168cea1e672495f859ddf356f7a7c2",
      "segments": [
       {
        "start": 0,
@@ -26073,7 +26073,7 @@
       },
       {
        "start": 5,
-       "src": "開筵坐待君來罵。",
+       "src": "開筵坐待登門罵。",
        "tokens": [
         {
          "i": 5,
@@ -26097,12 +26097,12 @@
         },
         {
          "i": 9,
-         "gloss": "you",
+         "gloss": "mount",
          "order": 5
         },
         {
          "i": 10,
-         "gloss": "come",
+         "gloss": "door",
          "order": 6
         },
         {
@@ -26111,20 +26111,20 @@
          "order": 7
         }
        ],
-       "construe": "open [the] feast sit [and] await you come [and] curse"
+       "construe": "open [the] feast sit [and] await [someone] mount[ing to the] door [to] curse"
       },
       {
        "start": 14,
-       "src": "摩儂輕赦，",
+       "src": "摩挲輕赦，",
        "tokens": [
         {
          "i": 14,
-         "gloss": "stroke",
+         "gloss": "rub",
          "order": 1
         },
         {
          "i": 15,
-         "gloss": "me",
+         "gloss": "stroke",
          "order": 2
         },
         {
@@ -26138,7 +26138,7 @@
          "order": 4
         }
        ],
-       "construe": "stroke me lightly pardon"
+       "construe": "rub [and] stroke lightly pardon"
       },
       {
        "start": 19,
@@ -26315,49 +26315,49 @@
      ]
     },
     "huanxisha-20261230-text": {
-     "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
+     "source_body_sha256": "43490aeaa3000ad4b742ada6f3eeeef838a17322cfc5d3a1c9fb6aa6c4995712",
      "segments": [
       {
        "start": 0,
-       "src": "我正黃昏卿夜分，",
+       "src": "魚眼初生枕畔聞，",
        "tokens": [
         {
          "i": 0,
-         "gloss": "I",
+         "gloss": "fish",
          "order": 1
         },
         {
          "i": 1,
-         "gloss": "just",
+         "gloss": "eye",
          "order": 2
         },
         {
          "i": 2,
-         "gloss": "yellow",
+         "gloss": "just",
          "order": 3
         },
         {
          "i": 3,
-         "gloss": "dusk",
+         "gloss": "born",
          "order": 4
         },
         {
          "i": 4,
-         "gloss": "you",
-         "order": 5
-        },
-        {
-         "i": 5,
-         "gloss": "night",
+         "gloss": "pillow",
          "order": 6
         },
         {
+         "i": 5,
+         "gloss": "beside",
+         "order": 5
+        },
+        {
          "i": 6,
-         "gloss": "midpoint",
+         "gloss": "hear",
          "order": 7
         }
        ],
-       "construe": "I [am] just [in the] yellow dusk you [at the] night midpoint"
+       "construe": "fish eye[s] just born beside [the] pillow hear[d]"
       },
       {
        "start": 8,
@@ -26572,20 +26572,20 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
+     "source_body_sha256": "c3858dc3a8aa4a3a6d6dc295fdc8db84f1ea6eb54e9640af6f165ed29b395f29",
      "segments": [
       {
        "start": 0,
-       "src": "卿道身如不繫舟，",
+       "src": "道是身如不繫舟，",
        "tokens": [
         {
          "i": 0,
-         "gloss": "you",
+         "gloss": "say",
          "order": 1
         },
         {
          "i": 1,
-         "gloss": "say",
+         "gloss": "is",
          "order": 2
         },
         {
@@ -26614,7 +26614,7 @@
          "order": 5
         }
        ],
-       "construe": "you say [your] self [is] like [a] boat not moor[ed]"
+       "construe": "say [it] is [that] self [is] like [a] boat not moor[ed]"
       },
       {
        "start": 8,
@@ -27252,6 +27252,297 @@
         }
        ],
        "construe": "clasp [the] pillar what harm [if the] tide['s] tidings [are] far-between"
+      }
+     ]
+    },
+    "qingpingle-20261231-text": {
+     "source_body_sha256": "0351c0d7b24f774ec293d1fa3ddf28683309f52b886ab11aa8e76a995633dc70",
+     "segments": [
+      {
+       "start": 0,
+       "src": "枕囊吞盡。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "pillow",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "sack",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "swallow",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "completely",
+         "order": 4
+        }
+       ],
+       "construe": "[the] pillow sack swallow[ed it] completely"
+      },
+      {
+       "start": 5,
+       "src": "絮飽沉盈寸。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "wadding",
+         "order": 1
+        },
+        {
+         "i": 6,
+         "gloss": "sated",
+         "order": 2
+        },
+        {
+         "i": 7,
+         "gloss": "sink",
+         "order": 3
+        },
+        {
+         "i": 8,
+         "gloss": "full",
+         "order": 4
+        },
+        {
+         "i": 9,
+         "gloss": "inch",
+         "order": 5
+        }
+       ],
+       "construe": "[the] wadding sated sink[s a] full inch"
+      },
+      {
+       "start": 12,
+       "src": "翻遍緘封無赤印。",
+       "tokens": [
+        {
+         "i": 12,
+         "gloss": "turn",
+         "order": 1
+        },
+        {
+         "i": 13,
+         "gloss": "throughout",
+         "order": 2
+        },
+        {
+         "i": 14,
+         "gloss": "sealed",
+         "order": 3
+        },
+        {
+         "i": 15,
+         "gloss": "cover",
+         "order": 4
+        },
+        {
+         "i": 16,
+         "gloss": "without",
+         "order": 5
+        },
+        {
+         "i": 17,
+         "gloss": "red",
+         "order": 6
+        },
+        {
+         "i": 18,
+         "gloss": "seal-mark",
+         "order": 7
+        }
+       ],
+       "construe": "turn throughout [the] sealed cover[s] without red seal-mark"
+      },
+      {
+       "start": 20,
+       "src": "潮到五更方信。",
+       "tokens": [
+        {
+         "i": 20,
+         "gloss": "tide",
+         "order": 1
+        },
+        {
+         "i": 21,
+         "gloss": "arrive",
+         "order": 2
+        },
+        {
+         "i": 22,
+         "gloss": "fifth",
+         "order": 3
+        },
+        {
+         "i": 23,
+         "gloss": "watch",
+         "order": 4
+        },
+        {
+         "i": 24,
+         "gloss": "only-then",
+         "order": 5
+        },
+        {
+         "i": 25,
+         "gloss": "believe",
+         "order": 6
+        }
+       ],
+       "construe": "[the] tide arrive[s at the] fifth watch only-then believe"
+      },
+      {
+       "start": 29,
+       "src": "纏綿裹住簷鈴。",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "winding",
+         "order": 1
+        },
+        {
+         "i": 30,
+         "gloss": "clinging",
+         "order": 2
+        },
+        {
+         "i": 31,
+         "gloss": "wrap",
+         "order": 3
+        },
+        {
+         "i": 32,
+         "gloss": "fast",
+         "order": 4
+        },
+        {
+         "i": 33,
+         "gloss": "eaves",
+         "order": 5
+        },
+        {
+         "i": 34,
+         "gloss": "hand-bell",
+         "order": 6
+        }
+       ],
+       "construe": "winding clinging wrap fast [the] eaves hand-bell"
+      },
+      {
+       "start": 36,
+       "src": "嗔人哭與誰聽。",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "chide",
+         "order": 1
+        },
+        {
+         "i": 37,
+         "gloss": "person",
+         "order": 2
+        },
+        {
+         "i": 38,
+         "gloss": "cry",
+         "order": 3
+        },
+        {
+         "i": 39,
+         "gloss": "for",
+         "order": 4
+        },
+        {
+         "i": 40,
+         "gloss": "whom",
+         "order": 5
+        },
+        {
+         "i": 41,
+         "gloss": "hear",
+         "order": 6
+        }
+       ],
+       "construe": "chide [the] person cry[ing] for whom [to] hear"
+      },
+      {
+       "start": 44,
+       "src": "金谷三杯且貸，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "Golden",
+         "order": 1
+        },
+        {
+         "i": 45,
+         "gloss": "Valley",
+         "order": 2
+        },
+        {
+         "i": 46,
+         "gloss": "three",
+         "order": 3
+        },
+        {
+         "i": 47,
+         "gloss": "cup",
+         "order": 4
+        },
+        {
+         "i": 48,
+         "gloss": "for-now",
+         "order": 5
+        },
+        {
+         "i": 49,
+         "gloss": "remit",
+         "order": 6
+        }
+       ],
+       "construe": "[the] Golden Valley three cup[s] for-now remit"
+      },
+      {
+       "start": 51,
+       "src": "罰陪多少陰晴。",
+       "tokens": [
+        {
+         "i": 51,
+         "gloss": "penalty",
+         "order": 1
+        },
+        {
+         "i": 52,
+         "gloss": "company",
+         "order": 2
+        },
+        {
+         "i": 53,
+         "gloss": "many",
+         "order": 3
+        },
+        {
+         "i": 54,
+         "gloss": "few",
+         "order": 4
+        },
+        {
+         "i": 55,
+         "gloss": "overcast",
+         "order": 5
+        },
+        {
+         "i": 56,
+         "gloss": "clear",
+         "order": 6
+        }
+       ],
+       "construe": "[the] penalty [is] company [how] many few overcast [and] clear [days]"
       }
      ]
     }
@@ -44784,7 +45075,7 @@
      ]
     },
     "yeyougong-20261225-text": {
-     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "source_body_sha256": "b453b5b534a6c7dbaf0e28bea81177b2804a7006f834ee9d1e481c7176796556",
      "segments": [
       {
        "start": 0,
@@ -44970,15 +45261,15 @@
       },
       {
        "start": 55,
-       "src": "卿讀平生儂睡熟。滿車人，各垂頭，如聽哭。",
+       "src": "讀到平生已睡熟。滿車人，各垂頭，如聽哭。",
        "tokens": [
         {
          "i": 55,
-         "gloss": "du"
+         "gloss": "lesen"
         },
         {
          "i": 56,
-         "gloss": "lesen"
+         "gloss": "gelangen"
         },
         {
          "i": 57,
@@ -44990,7 +45281,7 @@
         },
         {
          "i": 59,
-         "gloss": "ich"
+         "gloss": "schon"
         },
         {
          "i": 60,
@@ -45041,7 +45332,7 @@
      ]
     },
     "chaitoufeng-20261225-text": {
-     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "source_body_sha256": "e0a03203be548349a850b1b23c0cf2f8501dba5ddd3da3109b0a23e6b6b7e0b6",
      "segments": [
       {
        "start": 0,
@@ -45183,7 +45474,7 @@
       },
       {
        "start": 44,
-       "src": "今醒矣，空如洗，再尋惟得忘儂誓。",
+       "src": "今醒矣，空如洗，再尋惟得相忘誓。",
        "tokens": [
         {
          "i": 44,
@@ -45227,11 +45518,11 @@
         },
         {
          "i": 56,
-         "gloss": "vergessen"
+         "gloss": "einander"
         },
         {
          "i": 57,
-         "gloss": "ich"
+         "gloss": "vergessen"
         },
         {
          "i": 58,
@@ -45241,7 +45532,7 @@
       },
       {
        "start": 61,
-       "src": "重瞑目，從茲續。拍衾成節，學君低讀。",
+       "src": "重瞑目，從茲續。拍衾成節，學來低讀。",
        "tokens": [
         {
          "i": 61,
@@ -45285,11 +45576,11 @@
         },
         {
          "i": 74,
-         "gloss": "nachahmen"
+         "gloss": "lernen"
         },
         {
          "i": 75,
-         "gloss": "du"
+         "gloss": "(her)kommen"
         },
         {
          "i": 76,
@@ -45322,11 +45613,11 @@
      ]
     },
     "dingfengbo-20261229-text": {
-     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "source_body_sha256": "1d7872204a166149fc9f5f9ffd8a00472a78a6506e74f9abeaa536e7c8ba0630",
      "segments": [
       {
        "start": 0,
-       "src": "舊誓忘儂誓已忘。雲羅萬里雁成行。",
+       "src": "舊誓相忘誓已忘。雲羅萬里雁成行。",
        "tokens": [
         {
          "i": 0,
@@ -45338,11 +45629,11 @@
         },
         {
          "i": 2,
-         "gloss": "vergessen"
+         "gloss": "einander"
         },
         {
          "i": 3,
-         "gloss": "ich"
+         "gloss": "vergessen"
         },
         {
          "i": 4,
@@ -45599,11 +45890,11 @@
      ]
     },
     "caisangzi-20261229-text": {
-     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "source_body_sha256": "e6f6437231e4e5d362145ffa5d87aba8b2cfeb309079e5ae23714d610f2dd85f",
      "segments": [
       {
        "start": 0,
-       "src": "劍門細雨聽卿讀，為我低聲。為我低聲。",
+       "src": "劍門細雨深宵讀，為我低聲。為我低聲。",
        "tokens": [
         {
          "i": 0,
@@ -45623,11 +45914,11 @@
         },
         {
          "i": 4,
-         "gloss": "hören"
+         "gloss": "tief"
         },
         {
          "i": 5,
-         "gloss": "du"
+         "gloss": "Nacht"
         },
         {
          "i": 6,
@@ -46065,11 +46356,11 @@
      ]
     },
     "yudi-20261230-dianjiangchun": {
-     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "source_body_sha256": "4d3f6b154269dfe9752be308c8a8479e89168cea1e672495f859ddf356f7a7c2",
      "segments": [
       {
        "start": 0,
-       "src": "優孟衣冠，開筵坐待君來罵。",
+       "src": "優孟衣冠，開筵坐待登門罵。",
        "tokens": [
         {
          "i": 0,
@@ -46105,11 +46396,11 @@
         },
         {
          "i": 9,
-         "gloss": "du"
+         "gloss": "hinaufsteigen"
         },
         {
          "i": 10,
-         "gloss": "kommen"
+         "gloss": "Tür"
         },
         {
          "i": 11,
@@ -46119,15 +46410,15 @@
       },
       {
        "start": 14,
-       "src": "摩儂輕赦，笑向空堂謝。",
+       "src": "摩挲輕赦，笑向空堂謝。",
        "tokens": [
         {
          "i": 14,
-         "gloss": "streicheln"
+         "gloss": "streichen"
         },
         {
          "i": 15,
-         "gloss": "ich"
+         "gloss": "streicheln"
         },
         {
          "i": 16,
@@ -46258,39 +46549,39 @@
      ]
     },
     "huanxisha-20261230-text": {
-     "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
+     "source_body_sha256": "43490aeaa3000ad4b742ada6f3eeeef838a17322cfc5d3a1c9fb6aa6c4995712",
      "segments": [
       {
        "start": 0,
-       "src": "我正黃昏卿夜分，一聲虛點隔雲脣。",
+       "src": "魚眼初生枕畔聞，一聲虛點隔雲脣。",
        "tokens": [
         {
          "i": 0,
-         "gloss": "ich"
+         "gloss": "Fisch"
         },
         {
          "i": 1,
-         "gloss": "gerade"
+         "gloss": "Auge"
         },
         {
          "i": 2,
-         "gloss": "gelb"
+         "gloss": "eben"
         },
         {
          "i": 3,
-         "gloss": "Dämmerung"
+         "gloss": "entstehen"
         },
         {
          "i": 4,
-         "gloss": "du"
+         "gloss": "Kissen"
         },
         {
          "i": 5,
-         "gloss": "Nacht"
+         "gloss": "neben"
         },
         {
          "i": 6,
-         "gloss": "Mitte"
+         "gloss": "hören"
         },
         {
          "i": 8,
@@ -46455,19 +46746,19 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
+     "source_body_sha256": "c3858dc3a8aa4a3a6d6dc295fdc8db84f1ea6eb54e9640af6f165ed29b395f29",
      "segments": [
       {
        "start": 0,
-       "src": "卿道身如不繫舟，寒江徹夜未曾流。",
+       "src": "道是身如不繫舟，寒江徹夜未曾流。",
        "tokens": [
         {
          "i": 0,
-         "gloss": "du"
+         "gloss": "sagen"
         },
         {
          "i": 1,
-         "gloss": "sagen"
+         "gloss": "sein"
         },
         {
          "i": 2,
@@ -46951,6 +47242,219 @@
         {
          "i": 66,
          "gloss": "weit-auseinander"
+        }
+       ]
+      }
+     ]
+    },
+    "qingpingle-20261231-text": {
+     "source_body_sha256": "0351c0d7b24f774ec293d1fa3ddf28683309f52b886ab11aa8e76a995633dc70",
+     "segments": [
+      {
+       "start": 0,
+       "src": "枕囊吞盡。絮飽沉盈寸。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Kissen"
+        },
+        {
+         "i": 1,
+         "gloss": "Sack"
+        },
+        {
+         "i": 2,
+         "gloss": "verschlucken"
+        },
+        {
+         "i": 3,
+         "gloss": "restlos"
+        },
+        {
+         "i": 5,
+         "gloss": "Watte"
+        },
+        {
+         "i": 6,
+         "gloss": "satt"
+        },
+        {
+         "i": 7,
+         "gloss": "sinken"
+        },
+        {
+         "i": 8,
+         "gloss": "voll"
+        },
+        {
+         "i": 9,
+         "gloss": "Zoll"
+        }
+       ]
+      },
+      {
+       "start": 12,
+       "src": "翻遍緘封無赤印。潮到五更方信。",
+       "tokens": [
+        {
+         "i": 12,
+         "gloss": "wenden"
+        },
+        {
+         "i": 13,
+         "gloss": "überall"
+        },
+        {
+         "i": 14,
+         "gloss": "versiegelt"
+        },
+        {
+         "i": 15,
+         "gloss": "Umschlag"
+        },
+        {
+         "i": 16,
+         "gloss": "nicht-haben"
+        },
+        {
+         "i": 17,
+         "gloss": "rot"
+        },
+        {
+         "i": 18,
+         "gloss": "Siegel"
+        },
+        {
+         "i": 20,
+         "gloss": "Flut"
+        },
+        {
+         "i": 21,
+         "gloss": "ankommen"
+        },
+        {
+         "i": 22,
+         "gloss": "fünf"
+        },
+        {
+         "i": 23,
+         "gloss": "Nachtwache"
+        },
+        {
+         "i": 24,
+         "gloss": "erst"
+        },
+        {
+         "i": 25,
+         "gloss": "glauben"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "纏綿裹住簷鈴。嗔人哭與誰聽。",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "umwickeln"
+        },
+        {
+         "i": 30,
+         "gloss": "anschmiegen"
+        },
+        {
+         "i": 31,
+         "gloss": "einhüllen"
+        },
+        {
+         "i": 32,
+         "gloss": "fest"
+        },
+        {
+         "i": 33,
+         "gloss": "Traufe"
+        },
+        {
+         "i": 34,
+         "gloss": "Schelle"
+        },
+        {
+         "i": 36,
+         "gloss": "zürnen"
+        },
+        {
+         "i": 37,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 38,
+         "gloss": "weinen"
+        },
+        {
+         "i": 39,
+         "gloss": "für"
+        },
+        {
+         "i": 40,
+         "gloss": "wer"
+        },
+        {
+         "i": 41,
+         "gloss": "hören"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "金谷三杯且貸，罰陪多少陰晴。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "Gold"
+        },
+        {
+         "i": 45,
+         "gloss": "Tal"
+        },
+        {
+         "i": 46,
+         "gloss": "drei"
+        },
+        {
+         "i": 47,
+         "gloss": "Becher"
+        },
+        {
+         "i": 48,
+         "gloss": "vorerst"
+        },
+        {
+         "i": 49,
+         "gloss": "erlassen"
+        },
+        {
+         "i": 51,
+         "gloss": "Strafe"
+        },
+        {
+         "i": 52,
+         "gloss": "begleiten"
+        },
+        {
+         "i": 53,
+         "gloss": "viel"
+        },
+        {
+         "i": 54,
+         "gloss": "wenig"
+        },
+        {
+         "i": 55,
+         "gloss": "trüb"
+        },
+        {
+         "i": 56,
+         "gloss": "heiter"
         }
        ]
       }
@@ -85375,7 +85879,7 @@
      ]
     },
     "yeyougong-20261225-text": {
-     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "source_body_sha256": "b453b5b534a6c7dbaf0e28bea81177b2804a7006f834ee9d1e481c7176796556",
      "segments": [
       {
        "start": 0,
@@ -85820,15 +86324,15 @@
       },
       {
        "start": 55,
-       "src": "卿讀平生儂睡熟。",
+       "src": "讀到平生已睡熟。",
        "tokens": [
         {
          "i": 55,
-         "gloss": "toi"
+         "gloss": "lire (à voix haute)"
         },
         {
          "i": 56,
-         "gloss": "lire (à voix haute)"
+         "gloss": "arriver à ; jusqu'à"
         },
         {
          "i": 57,
@@ -85840,7 +86344,7 @@
         },
         {
          "i": 59,
-         "gloss": "je ; moi"
+         "gloss": "déjà"
         },
         {
          "i": 60,
@@ -85856,15 +86360,15 @@
          "i": [
           55
          ],
-         "src": "卿",
-         "fr": "Tu"
+         "src": "讀",
+         "fr": "La lecture"
         },
         {
          "i": [
           56
          ],
-         "src": "讀",
-         "fr": "lis"
+         "src": "到",
+         "fr": "arrive-à"
         },
         {
          "i": [
@@ -85878,8 +86382,8 @@
          "i": [
           59
          ],
-         "src": "儂",
-         "fr": "je"
+         "src": "已",
+         "fr": "déjà"
         },
         {
          "i": [
@@ -85887,7 +86391,7 @@
           61
          ],
          "src": "睡熟",
-         "fr": "dors profondément"
+         "fr": "dormir profondément"
         }
        ]
       },
@@ -86011,7 +86515,7 @@
      ]
     },
     "chaitoufeng-20261225-text": {
-     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "source_body_sha256": "e0a03203be548349a850b1b23c0cf2f8501dba5ddd3da3109b0a23e6b6b7e0b6",
      "segments": [
       {
        "start": 0,
@@ -86441,7 +86945,7 @@
       },
       {
        "start": 52,
-       "src": "再尋惟得忘儂誓。",
+       "src": "再尋惟得相忘誓。",
        "tokens": [
         {
          "i": 52,
@@ -86461,11 +86965,11 @@
         },
         {
          "i": 56,
-         "gloss": "oublier"
+         "gloss": "mutuellement ; l'un l'autre"
         },
         {
          "i": 57,
-         "gloss": "je ; moi"
+         "gloss": "oublier"
         },
         {
          "i": 58,
@@ -86498,11 +87002,11 @@
         },
         {
          "i": [
-          56,
-          57
+          57,
+          56
          ],
-         "src": "忘儂",
-         "fr": "*de* m'oublier"
+         "src": "忘相",
+         "fr": "*de s'*oublier mutuellement"
         }
        ]
       },
@@ -86624,7 +87128,7 @@
       },
       {
        "start": 74,
-       "src": "學君低讀。",
+       "src": "學來低讀。",
        "tokens": [
         {
          "i": 74,
@@ -86632,7 +87136,7 @@
         },
         {
          "i": 75,
-         "gloss": "toi ; vous (terme de respect)"
+         "gloss": "venir ; (après un verbe) résultat acquis"
         },
         {
          "i": 76,
@@ -86649,8 +87153,8 @@
           74,
           75
          ],
-         "src": "學君",
-         "fr": "imitant toi"
+         "src": "學來",
+         "fr": "*comme je l'ai* appris"
         },
         {
          "i": [
@@ -86722,11 +87226,11 @@
      ]
     },
     "dingfengbo-20261229-text": {
-     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "source_body_sha256": "1d7872204a166149fc9f5f9ffd8a00472a78a6506e74f9abeaa536e7c8ba0630",
      "segments": [
       {
        "start": 0,
-       "src": "舊誓忘儂誓已忘。",
+       "src": "舊誓相忘誓已忘。",
        "tokens": [
         {
          "i": 0,
@@ -86738,11 +87242,11 @@
         },
         {
          "i": 2,
-         "gloss": "oublier"
+         "gloss": "mutuellement ; l'un l'autre"
         },
         {
          "i": 3,
-         "gloss": "je ; moi"
+         "gloss": "oublier"
         },
         {
          "i": 4,
@@ -86768,11 +87272,11 @@
         },
         {
          "i": [
-          2,
-          3
+          3,
+          2
          ],
-         "src": "忘儂",
-         "fr": "*de* m'oublier"
+         "src": "忘相",
+         "fr": "*de s'*oublier mutuellement"
         },
         {
          "i": [
@@ -87365,11 +87869,11 @@
      ]
     },
     "caisangzi-20261229-text": {
-     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "source_body_sha256": "e6f6437231e4e5d362145ffa5d87aba8b2cfeb309079e5ae23714d610f2dd85f",
      "segments": [
       {
        "start": 0,
-       "src": "劍門細雨聽卿讀，",
+       "src": "劍門細雨深宵讀，",
        "tokens": [
         {
          "i": 0,
@@ -87389,11 +87893,11 @@
         },
         {
          "i": 4,
-         "gloss": "écouter"
+         "gloss": "profond"
         },
         {
          "i": 5,
-         "gloss": "toi"
+         "gloss": "nuit"
         },
         {
          "i": 6,
@@ -87419,18 +87923,18 @@
         },
         {
          "i": [
-          5,
-          4
-         ],
-         "src": "卿聽",
-         "fr": "t'écouter"
-        },
-        {
-         "i": [
           6
          ],
          "src": "讀",
          "fr": "lire"
+        },
+        {
+         "i": [
+          5,
+          4
+         ],
+         "src": "宵深",
+         "fr": "*dans la* nuit profonde"
         }
        ]
       },
@@ -88401,7 +88905,7 @@
      ]
     },
     "yudi-20261230-dianjiangchun": {
-     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "source_body_sha256": "4d3f6b154269dfe9752be308c8a8479e89168cea1e672495f859ddf356f7a7c2",
      "segments": [
       {
        "start": 0,
@@ -88445,7 +88949,7 @@
       },
       {
        "start": 5,
-       "src": "開筵坐待君來罵。",
+       "src": "開筵坐待登門罵。",
        "tokens": [
         {
          "i": 5,
@@ -88465,11 +88969,11 @@
         },
         {
          "i": 9,
-         "gloss": "vous ; toi (terme de respect)"
+         "gloss": "monter ; (登門) se présenter à la porte"
         },
         {
          "i": 10,
-         "gloss": "venir"
+         "gloss": "porte"
         },
         {
          "i": 11,
@@ -88498,8 +89002,8 @@
           9,
           10
          ],
-         "src": "君來",
-         "fr": "*que* tu viennes"
+         "src": "登門",
+         "fr": "*qu'on* vienne à-la-porte"
         },
         {
          "i": [
@@ -88512,7 +89016,7 @@
       },
       {
        "start": 14,
-       "src": "摩儂輕赦，",
+       "src": "摩挲輕赦，",
        "tokens": [
         {
          "i": 14,
@@ -88520,7 +89024,7 @@
         },
         {
          "i": 15,
-         "gloss": "je ; moi"
+         "gloss": "(dans 摩挲) caresser de la main"
         },
         {
          "i": 16,
@@ -88534,11 +89038,11 @@
        "rows": [
         {
          "i": [
-          15,
-          14
+          14,
+          15
          ],
-         "src": "儂摩",
-         "fr": "Me caresser"
+         "src": "摩挲",
+         "fr": "Caresser *de la* main"
         },
         {
          "i": [
@@ -88833,72 +89337,72 @@
      ]
     },
     "huanxisha-20261230-text": {
-     "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
+     "source_body_sha256": "43490aeaa3000ad4b742ada6f3eeeef838a17322cfc5d3a1c9fb6aa6c4995712",
      "segments": [
       {
        "start": 0,
-       "src": "我正黃昏卿夜分，",
+       "src": "魚眼初生枕畔聞，",
        "tokens": [
         {
          "i": 0,
-         "gloss": "je ; moi"
+         "gloss": "poisson"
         },
         {
          "i": 1,
-         "gloss": "justement"
+         "gloss": "œil (魚眼 : premières bulles de l'eau qui va bouillir)"
         },
         {
          "i": 2,
-         "gloss": "jaune"
+         "gloss": "tout juste ; commencer"
         },
         {
          "i": 3,
-         "gloss": "crépuscule"
+         "gloss": "naître"
         },
         {
          "i": 4,
-         "gloss": "toi (terme affectueux)"
+         "gloss": "oreiller"
         },
         {
          "i": 5,
-         "gloss": "nuit"
+         "gloss": "au bord de"
         },
         {
          "i": 6,
-         "gloss": "(fēn) milieu ; diviser"
+         "gloss": "entendre"
         }
        ],
        "rows": [
         {
          "i": [
-          0,
-          1
+          1,
+          0
          ],
-         "src": "我正",
-         "fr": "*Pour* moi *c'est* justement"
+         "src": "眼魚",
+         "fr": "*Les* yeux de-poisson"
         },
         {
          "i": [
           2,
           3
          ],
-         "src": "黃昏",
-         "fr": "le crépuscule"
+         "src": "初生",
+         "fr": "tout-juste nés"
         },
         {
          "i": [
+          5,
           4
          ],
-         "src": "卿",
-         "fr": "*pour* toi"
+         "src": "畔枕",
+         "fr": "au-bord de-l'oreiller"
         },
         {
          "i": [
-          6,
-          5
+          6
          ],
-         "src": "分夜",
-         "fr": "le-milieu de-la-nuit"
+         "src": "聞",
+         "fr": "*on les* entend"
         }
        ]
       },
@@ -89252,19 +89756,19 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
+     "source_body_sha256": "c3858dc3a8aa4a3a6d6dc295fdc8db84f1ea6eb54e9640af6f165ed29b395f29",
      "segments": [
       {
        "start": 0,
-       "src": "卿道身如不繫舟，",
+       "src": "道是身如不繫舟，",
        "tokens": [
         {
          "i": 0,
-         "gloss": "toi (terme affectueux)"
+         "gloss": "dire"
         },
         {
          "i": 1,
-         "gloss": "dire"
+         "gloss": "être ; (道是) à ce qu'on dit"
         },
         {
          "i": 2,
@@ -89293,15 +89797,15 @@
           0,
           1
          ],
-         "src": "卿道",
-         "fr": "Tu dis"
+         "src": "道是",
+         "fr": "*On* dit que"
         },
         {
          "i": [
           2
          ],
          "src": "身",
-         "fr": "*que* ton corps"
+         "fr": "*le* corps"
         },
         {
          "i": [
@@ -90397,6 +90901,491 @@
          ],
          "src": "闊",
          "fr": "*soient* espacées"
+        }
+       ]
+      }
+     ]
+    },
+    "qingpingle-20261231-text": {
+     "source_body_sha256": "0351c0d7b24f774ec293d1fa3ddf28683309f52b886ab11aa8e76a995633dc70",
+     "segments": [
+      {
+       "start": 0,
+       "src": "枕囊吞盡。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "oreiller"
+        },
+        {
+         "i": 1,
+         "gloss": "sac ; poche"
+        },
+        {
+         "i": 2,
+         "gloss": "avaler"
+        },
+        {
+         "i": 3,
+         "gloss": "entièrement ; épuiser"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          1,
+          0
+         ],
+         "src": "囊枕",
+         "fr": "Le-sac de-l'oreiller"
+        },
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "吞盡",
+         "fr": "a-avalé *jusqu'*au-bout"
+        }
+       ]
+      },
+      {
+       "start": 5,
+       "src": "絮飽沉盈寸。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "bourre ; ouate"
+        },
+        {
+         "i": 6,
+         "gloss": "rassasié ; repu"
+        },
+        {
+         "i": 7,
+         "gloss": "s'enfoncer ; lourd"
+        },
+        {
+         "i": 8,
+         "gloss": "remplir ; plein"
+        },
+        {
+         "i": 9,
+         "gloss": "pouce (mesure de longueur)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          5
+         ],
+         "src": "絮",
+         "fr": "La bourre"
+        },
+        {
+         "i": [
+          6
+         ],
+         "src": "飽",
+         "fr": "repue"
+        },
+        {
+         "i": [
+          7
+         ],
+         "src": "沉",
+         "fr": "s'enfonce"
+        },
+        {
+         "i": [
+          8,
+          9
+         ],
+         "src": "盈寸",
+         "fr": "d'un-plein pouce"
+        }
+       ]
+      },
+      {
+       "start": 12,
+       "src": "翻遍緘封無赤印。",
+       "tokens": [
+        {
+         "i": 12,
+         "gloss": "retourner ; feuilleter"
+        },
+        {
+         "i": 13,
+         "gloss": "partout ; de part en part"
+        },
+        {
+         "i": 14,
+         "gloss": "cacheter ; sceller"
+        },
+        {
+         "i": 15,
+         "gloss": "pli ; sceau"
+        },
+        {
+         "i": 16,
+         "gloss": "ne pas avoir ; sans"
+        },
+        {
+         "i": 17,
+         "gloss": "rouge"
+        },
+        {
+         "i": 18,
+         "gloss": "sceau ; empreinte"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          12
+         ],
+         "src": "翻",
+         "fr": "Retourner"
+        },
+        {
+         "i": [
+          13
+         ],
+         "src": "遍",
+         "fr": "un-à-un"
+        },
+        {
+         "i": [
+          14,
+          15
+         ],
+         "src": "緘封",
+         "fr": "les-plis cachetés"
+        },
+        {
+         "i": [
+          16
+         ],
+         "src": "無",
+         "fr": "pas-de"
+        },
+        {
+         "i": [
+          18,
+          17
+         ],
+         "src": "印赤",
+         "fr": "sceau rouge"
+        }
+       ]
+      },
+      {
+       "start": 20,
+       "src": "潮到五更方信。",
+       "tokens": [
+        {
+         "i": 20,
+         "gloss": "marée"
+        },
+        {
+         "i": 21,
+         "gloss": "arriver"
+        },
+        {
+         "i": 22,
+         "gloss": "cinq"
+        },
+        {
+         "i": 23,
+         "gloss": "(gēng) veille de la nuit"
+        },
+        {
+         "i": 24,
+         "gloss": "alors seulement"
+        },
+        {
+         "i": 25,
+         "gloss": "croire ; fidèle ; nouvelles"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          20,
+          21
+         ],
+         "src": "潮到",
+         "fr": "La-marée arrive"
+        },
+        {
+         "i": [
+          22,
+          23
+         ],
+         "src": "五更",
+         "fr": "*à la* cinquième veille"
+        },
+        {
+         "i": [
+          24
+         ],
+         "src": "方",
+         "fr": "alors-seulement"
+        },
+        {
+         "i": [
+          25
+         ],
+         "src": "信",
+         "fr": "*on* croit"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "纏綿裹住簷鈴。",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "enrouler ; entortiller"
+        },
+        {
+         "i": 30,
+         "gloss": "(dans 纏綿) sans fin, attaché ; (seul) ouate de soie"
+        },
+        {
+         "i": 31,
+         "gloss": "envelopper"
+        },
+        {
+         "i": 32,
+         "gloss": "tenir ferme ; arrêter"
+        },
+        {
+         "i": 33,
+         "gloss": "avant-toit"
+        },
+        {
+         "i": 34,
+         "gloss": "clochette"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          29,
+          30
+         ],
+         "src": "纏綿",
+         "fr": "S'enroulant s'attachant"
+        },
+        {
+         "i": [
+          31,
+          32
+         ],
+         "src": "裹住",
+         "fr": "envelopper ferme"
+        },
+        {
+         "i": [
+          34
+         ],
+         "src": "鈴",
+         "fr": "la clochette"
+        },
+        {
+         "i": [
+          33
+         ],
+         "src": "簷",
+         "fr": "de-l'avant-toit"
+        }
+       ]
+      },
+      {
+       "start": 36,
+       "src": "嗔人哭與誰聽。",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "se fâcher ; reprocher"
+        },
+        {
+         "i": 37,
+         "gloss": "quelqu'un"
+        },
+        {
+         "i": 38,
+         "gloss": "pleurer"
+        },
+        {
+         "i": 39,
+         "gloss": "donner ; pour"
+        },
+        {
+         "i": 40,
+         "gloss": "qui"
+        },
+        {
+         "i": 41,
+         "gloss": "(tīng) écouter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          36,
+          37
+         ],
+         "src": "嗔人",
+         "fr": "Reprocher *à* quelqu'un"
+        },
+        {
+         "i": [
+          38
+         ],
+         "src": "哭",
+         "fr": "*de* pleurer"
+        },
+        {
+         "i": [
+          39,
+          40
+         ],
+         "src": "與誰",
+         "fr": "pour qui"
+        },
+        {
+         "i": [
+          41
+         ],
+         "src": "聽",
+         "fr": "écoute"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "金谷三杯且貸，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "or (métal)"
+        },
+        {
+         "i": 45,
+         "gloss": "vallée (金谷 : la Vallée d'or, nom de lieu)"
+        },
+        {
+         "i": 46,
+         "gloss": "trois"
+        },
+        {
+         "i": 47,
+         "gloss": "coupe"
+        },
+        {
+         "i": 48,
+         "gloss": "pour l'heure ; provisoirement"
+        },
+        {
+         "i": 49,
+         "gloss": "faire grâce de ; prêter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          46,
+          47
+         ],
+         "src": "三杯",
+         "fr": "Les-trois coupes"
+        },
+        {
+         "i": [
+          45,
+          44
+         ],
+         "src": "谷金",
+         "fr": "de-la-Vallée d'or"
+        },
+        {
+         "i": [
+          48
+         ],
+         "src": "且",
+         "fr": "pour-l'heure"
+        },
+        {
+         "i": [
+          49
+         ],
+         "src": "貸",
+         "fr": "*en* faire-grâce"
+        }
+       ]
+      },
+      {
+       "start": 51,
+       "src": "罰陪多少陰晴。",
+       "tokens": [
+        {
+         "i": 51,
+         "gloss": "punir ; gage"
+        },
+        {
+         "i": 52,
+         "gloss": "tenir compagnie"
+        },
+        {
+         "i": 53,
+         "gloss": "beaucoup"
+        },
+        {
+         "i": 54,
+         "gloss": "(shǎo) peu (多少 : combien)"
+        },
+        {
+         "i": 55,
+         "gloss": "couvert ; nuageux"
+        },
+        {
+         "i": 56,
+         "gloss": "clair ; beau temps"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          51
+         ],
+         "src": "罰",
+         "fr": "*Pour* gage"
+        },
+        {
+         "i": [
+          52
+         ],
+         "src": "陪",
+         "fr": "tenir-compagnie"
+        },
+        {
+         "i": [
+          53,
+          54
+         ],
+         "src": "多少",
+         "fr": "combien *de jours*"
+        },
+        {
+         "i": [
+          55,
+          56
+         ],
+         "src": "陰晴",
+         "fr": "couverts *et* clairs"
         }
        ]
       }
@@ -110838,7 +111827,7 @@
      ]
     },
     "yeyougong-20261225-text": {
-     "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+     "source_body_sha256": "b453b5b534a6c7dbaf0e28bea81177b2804a7006f834ee9d1e481c7176796556",
      "segments": [
       {
        "start": 0,
@@ -111076,15 +112065,15 @@
       },
       {
        "start": 55,
-       "src": "卿讀平生儂睡熟。",
+       "src": "讀到平生已睡熟。",
        "tokens": [
         {
          "i": 55,
-         "gloss": "ты (卿)"
+         "gloss": "читать (вслух)"
         },
         {
          "i": 56,
-         "gloss": "читать (вслух)"
+         "gloss": "дойти до"
         },
         {
          "i": 57,
@@ -111096,7 +112085,7 @@
         },
         {
          "i": 59,
-         "gloss": "я"
+         "gloss": "уже"
         },
         {
          "i": 60,
@@ -111107,7 +112096,7 @@
          "gloss": "зрелый; глубоко, крепко (睡熟 — крепко спать)"
         }
        ],
-       "podstrochnik": "ты читаешь [вслух] целую жизнь — я сплю крепко."
+       "podstrochnik": "чтение [вслух] дошло до целой жизни — уже спать крепко."
       },
       {
        "start": 63,
@@ -111169,7 +112158,7 @@
      ]
     },
     "chaitoufeng-20261225-text": {
-     "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+     "source_body_sha256": "e0a03203be548349a850b1b23c0cf2f8501dba5ddd3da3109b0a23e6b6b7e0b6",
      "segments": [
       {
        "start": 0,
@@ -111387,7 +112376,7 @@
       },
       {
        "start": 52,
-       "src": "再尋惟得忘儂誓。",
+       "src": "再尋惟得相忘誓。",
        "tokens": [
         {
          "i": 52,
@@ -111407,18 +112396,18 @@
         },
         {
          "i": 56,
-         "gloss": "забывать"
+         "gloss": "взаимно, друг друга"
         },
         {
          "i": 57,
-         "gloss": "я"
+         "gloss": "забывать"
         },
         {
          "i": 58,
          "gloss": "клятва"
         }
        ],
-       "podstrochnik": "ещё [раз] искать — получить лишь клятву забыть меня."
+       "podstrochnik": "ещё [раз] искать — получить лишь клятву забыть друг друга."
       },
       {
        "start": 61,
@@ -111483,7 +112472,7 @@
       },
       {
        "start": 74,
-       "src": "學君低讀。",
+       "src": "學來低讀。",
        "tokens": [
         {
          "i": 74,
@@ -111491,7 +112480,7 @@
         },
         {
          "i": 75,
-         "gloss": "ты, вы (вежливое)"
+         "gloss": "приходить; (после глагола) итог действия"
         },
         {
          "i": 76,
@@ -111502,7 +112491,7 @@
          "gloss": "читать (вслух)"
         }
        ],
-       "podstrochnik": "подражая тебе, тихо читать [вслух]."
+       "podstrochnik": "[как] выучено, тихо читать [вслух]."
       },
       {
        "start": 80,
@@ -111526,11 +112515,11 @@
      ]
     },
     "dingfengbo-20261229-text": {
-     "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+     "source_body_sha256": "1d7872204a166149fc9f5f9ffd8a00472a78a6506e74f9abeaa536e7c8ba0630",
      "segments": [
       {
        "start": 0,
-       "src": "舊誓忘儂誓已忘。",
+       "src": "舊誓相忘誓已忘。",
        "tokens": [
         {
          "i": 0,
@@ -111542,11 +112531,11 @@
         },
         {
          "i": 2,
-         "gloss": "забывать"
+         "gloss": "взаимно, друг друга"
         },
         {
          "i": 3,
-         "gloss": "я"
+         "gloss": "забывать"
         },
         {
          "i": 4,
@@ -111561,7 +112550,7 @@
          "gloss": "забывать"
         }
        ],
-       "podstrochnik": "старая клятва забыть меня — клятва уже забыта."
+       "podstrochnik": "старая клятва забыть друг друга — клятва уже забыта."
       },
       {
        "start": 8,
@@ -111856,11 +112845,11 @@
      ]
     },
     "caisangzi-20261229-text": {
-     "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+     "source_body_sha256": "e6f6437231e4e5d362145ffa5d87aba8b2cfeb309079e5ae23714d610f2dd85f",
      "segments": [
       {
        "start": 0,
-       "src": "劍門細雨聽卿讀，",
+       "src": "劍門細雨深宵讀，",
        "tokens": [
         {
          "i": 0,
@@ -111880,18 +112869,18 @@
         },
         {
          "i": 4,
-         "gloss": "слушать"
+         "gloss": "глубокий"
         },
         {
          "i": 5,
-         "gloss": "ты (卿)"
+         "gloss": "ночь"
         },
         {
          "i": 6,
          "gloss": "читать (вслух)"
         }
        ],
-       "podstrochnik": "Цзяньмэнь, мелкий дождь, слушать, [как] ты читаешь [вслух],"
+       "podstrochnik": "Цзяньмэнь, мелкий дождь, глубокой ночью читать [вслух],"
       },
       {
        "start": 8,
@@ -112400,7 +113389,7 @@
      ]
     },
     "yudi-20261230-dianjiangchun": {
-     "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+     "source_body_sha256": "4d3f6b154269dfe9752be308c8a8479e89168cea1e672495f859ddf356f7a7c2",
      "segments": [
       {
        "start": 0,
@@ -112427,7 +113416,7 @@
       },
       {
        "start": 5,
-       "src": "開筵坐待君來罵。",
+       "src": "開筵坐待登門罵。",
        "tokens": [
         {
          "i": 5,
@@ -112447,22 +113436,22 @@
         },
         {
          "i": 9,
-         "gloss": "ты, вы (вежливое)"
+         "gloss": "подниматься (登門 — явиться к дверям)"
         },
         {
          "i": 10,
-         "gloss": "приходить"
+         "gloss": "дверь, ворота"
         },
         {
          "i": 11,
          "gloss": "бранить, ругать"
         }
        ],
-       "podstrochnik": "открыть пир, сидеть [и] ждать, [когда] ты придёшь бранить."
+       "podstrochnik": "открыть пир, сидеть [и] ждать, [когда] явятся к дверям бранить."
       },
       {
        "start": 14,
-       "src": "摩儂輕赦，",
+       "src": "摩挲輕赦，",
        "tokens": [
         {
          "i": 14,
@@ -112470,7 +113459,7 @@
         },
         {
          "i": 15,
-         "gloss": "я"
+         "gloss": "(в 摩挲) гладить рукой"
         },
         {
          "i": 16,
@@ -112481,7 +113470,7 @@
          "gloss": "прощать, миловать"
         }
        ],
-       "podstrochnik": "погладить меня, легко простить,"
+       "podstrochnik": "погладить, легко простить,"
       },
       {
        "start": 19,
@@ -112632,42 +113621,42 @@
      ]
     },
     "huanxisha-20261230-text": {
-     "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
+     "source_body_sha256": "43490aeaa3000ad4b742ada6f3eeeef838a17322cfc5d3a1c9fb6aa6c4995712",
      "segments": [
       {
        "start": 0,
-       "src": "我正黃昏卿夜分，",
+       "src": "魚眼初生枕畔聞，",
        "tokens": [
         {
          "i": 0,
-         "gloss": "я"
+         "gloss": "рыба"
         },
         {
          "i": 1,
-         "gloss": "как раз"
+         "gloss": "глаз (魚眼 — первые пузырьки закипающей воды)"
         },
         {
          "i": 2,
-         "gloss": "жёлтый"
+         "gloss": "только что, впервые"
         },
         {
          "i": 3,
-         "gloss": "сумерки"
+         "gloss": "рождаться"
         },
         {
          "i": 4,
-         "gloss": "ты (ласковое)"
+         "gloss": "подушка"
         },
         {
          "i": 5,
-         "gloss": "ночь"
+         "gloss": "у, возле"
         },
         {
          "i": 6,
-         "gloss": "середина, делить (fēn)"
+         "gloss": "слышать"
         }
        ],
-       "podstrochnik": "[у] меня как раз сумерки, [у] тебя полночь,"
+       "podstrochnik": "рыбьи глаза только что родились, у подушки слышно,"
       },
       {
        "start": 8,
@@ -112847,19 +113836,19 @@
      ]
     },
     "houchao-20261230-zhegutian": {
-     "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
+     "source_body_sha256": "c3858dc3a8aa4a3a6d6dc295fdc8db84f1ea6eb54e9640af6f165ed29b395f29",
      "segments": [
       {
        "start": 0,
-       "src": "卿道身如不繫舟，",
+       "src": "道是身如不繫舟，",
        "tokens": [
         {
          "i": 0,
-         "gloss": "ты (ласковое)"
+         "gloss": "говорить"
         },
         {
          "i": 1,
-         "gloss": "говорить"
+         "gloss": "есть, быть (道是 — говорят, что)"
         },
         {
          "i": 2,
@@ -112882,7 +113871,7 @@
          "gloss": "лодка"
         }
        ],
-       "podstrochnik": "ты говоришь: тело как непривязанная лодка,"
+       "podstrochnik": "говорят: тело как непривязанная лодка,"
       },
       {
        "start": 8,
@@ -113416,6 +114405,251 @@
         }
        ],
        "podstrochnik": "обнимать столб — чем мешает, [что] вести прилива редки."
+      }
+     ]
+    },
+    "qingpingle-20261231-text": {
+     "source_body_sha256": "0351c0d7b24f774ec293d1fa3ddf28683309f52b886ab11aa8e76a995633dc70",
+     "segments": [
+      {
+       "start": 0,
+       "src": "枕囊吞盡。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "подушка"
+        },
+        {
+         "i": 1,
+         "gloss": "мешок"
+        },
+        {
+         "i": 2,
+         "gloss": "глотать"
+        },
+        {
+         "i": 3,
+         "gloss": "до конца, без остатка"
+        }
+       ],
+       "podstrochnik": "мешок подушки проглотил [всё] до конца."
+      },
+      {
+       "start": 5,
+       "src": "絮飽沉盈寸。",
+       "tokens": [
+        {
+         "i": 5,
+         "gloss": "вата, набивка"
+        },
+        {
+         "i": 6,
+         "gloss": "сытый, досыта"
+        },
+        {
+         "i": 7,
+         "gloss": "тонуть, тяжёлый"
+        },
+        {
+         "i": 8,
+         "gloss": "полный, наполнять"
+        },
+        {
+         "i": 9,
+         "gloss": "цунь, вершок"
+        }
+       ],
+       "podstrochnik": "вата сыта, проседает [на] полный вершок."
+      },
+      {
+       "start": 12,
+       "src": "翻遍緘封無赤印。",
+       "tokens": [
+        {
+         "i": 12,
+         "gloss": "переворачивать"
+        },
+        {
+         "i": 13,
+         "gloss": "повсюду, сплошь"
+        },
+        {
+         "i": 14,
+         "gloss": "запечатывать"
+        },
+        {
+         "i": 15,
+         "gloss": "конверт, печать"
+        },
+        {
+         "i": 16,
+         "gloss": "не иметь"
+        },
+        {
+         "i": 17,
+         "gloss": "красный"
+        },
+        {
+         "i": 18,
+         "gloss": "печать, оттиск"
+        }
+       ],
+       "podstrochnik": "перевернуть все запечатанные конверты — нет красной печати."
+      },
+      {
+       "start": 20,
+       "src": "潮到五更方信。",
+       "tokens": [
+        {
+         "i": 20,
+         "gloss": "прилив"
+        },
+        {
+         "i": 21,
+         "gloss": "прибывать"
+        },
+        {
+         "i": 22,
+         "gloss": "пять"
+        },
+        {
+         "i": 23,
+         "gloss": "стража (часть ночи; gēng)"
+        },
+        {
+         "i": 24,
+         "gloss": "лишь тогда"
+        },
+        {
+         "i": 25,
+         "gloss": "верить; верность; весть"
+        }
+       ],
+       "podstrochnik": "прилив прибыл [в] пятую стражу — лишь тогда верить."
+      },
+      {
+       "start": 29,
+       "src": "纏綿裹住簷鈴。",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "обвивать"
+        },
+        {
+         "i": 30,
+         "gloss": "(в 纏綿) неотвязный, льнущий; (само) шёлковая вата"
+        },
+        {
+         "i": 31,
+         "gloss": "заворачивать"
+        },
+        {
+         "i": 32,
+         "gloss": "удерживать, накрепко"
+        },
+        {
+         "i": 33,
+         "gloss": "стреха, свес крыши"
+        },
+        {
+         "i": 34,
+         "gloss": "колокольчик"
+        }
+       ],
+       "podstrochnik": "обвивая, льня, завернуть накрепко колокольчик [под] стрехой."
+      },
+      {
+       "start": 36,
+       "src": "嗔人哭與誰聽。",
+       "tokens": [
+        {
+         "i": 36,
+         "gloss": "сердиться, упрекать"
+        },
+        {
+         "i": 37,
+         "gloss": "человек, кто-то"
+        },
+        {
+         "i": 38,
+         "gloss": "плакать"
+        },
+        {
+         "i": 39,
+         "gloss": "давать, для"
+        },
+        {
+         "i": 40,
+         "gloss": "кто"
+        },
+        {
+         "i": 41,
+         "gloss": "слушать"
+        }
+       ],
+       "podstrochnik": "упрекать кого-то: плакать — кому слушать."
+      },
+      {
+       "start": 44,
+       "src": "金谷三杯且貸，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "золото"
+        },
+        {
+         "i": 45,
+         "gloss": "долина (金谷 — Золотая долина)"
+        },
+        {
+         "i": 46,
+         "gloss": "три"
+        },
+        {
+         "i": 47,
+         "gloss": "чаша"
+        },
+        {
+         "i": 48,
+         "gloss": "пока что"
+        },
+        {
+         "i": 49,
+         "gloss": "прощать, отпускать (долг)"
+        }
+       ],
+       "podstrochnik": "три чаши Золотой долины пока простить,"
+      },
+      {
+       "start": 51,
+       "src": "罰陪多少陰晴。",
+       "tokens": [
+        {
+         "i": 51,
+         "gloss": "наказывать, штраф"
+        },
+        {
+         "i": 52,
+         "gloss": "быть рядом, составлять компанию"
+        },
+        {
+         "i": 53,
+         "gloss": "много"
+        },
+        {
+         "i": 54,
+         "gloss": "мало (多少 — сколько)"
+        },
+        {
+         "i": 55,
+         "gloss": "пасмурный"
+        },
+        {
+         "i": 56,
+         "gloss": "ясный (о погоде)"
+        }
+       ],
+       "podstrochnik": "штраф — быть рядом сколько пасмурных [и] ясных [дней]."
       }
      ]
     }

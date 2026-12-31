@@ -15557,7 +15557,7 @@
    "unread": []
   },
   "yeyougong-20261225-text": {
-   "source_body_sha256": "19a48a7497814e1b41c5fc2944ee9be33b146c4a4bab8a4d0182f81331bf8046",
+   "source_body_sha256": "b453b5b534a6c7dbaf0e28bea81177b2804a7006f834ee9d1e481c7176796556",
    "tune": "夜遊宮",
    "author": "毛滂",
    "ti_label": "（調名首體）",
@@ -15833,13 +15833,13 @@
     },
     {
      "i": 55,
-     "char": "卿",
+     "char": "讀",
      "pu": "何",
      "mark": "PZ"
     },
     {
      "i": 56,
-     "char": "讀",
+     "char": "到",
      "pu": "不",
      "mark": "Z"
     },
@@ -15857,7 +15857,7 @@
     },
     {
      "i": 59,
-     "char": "儂",
+     "char": "已",
      "pu": "弄",
      "mark": "ZP"
     },
@@ -15934,7 +15934,7 @@
    ]
   },
   "chaitoufeng-20261225-text": {
-   "source_body_sha256": "2d84994c55ead4763a9fc283bfe61dcbafe4e4bbd29b2529e2ef567a26078ada",
+   "source_body_sha256": "e0a03203be548349a850b1b23c0cf2f8501dba5ddd3da3109b0a23e6b6b7e0b6",
    "tune": "擷芳詞",
    "author": "程垓",
    "ti_label": "又一體（調注云陸游改名釵頭鳳）",
@@ -16213,13 +16213,13 @@
     },
     {
      "i": 56,
-     "char": "忘",
+     "char": "相",
      "pu": "東",
      "mark": "P"
     },
     {
      "i": 57,
-     "char": "儂",
+     "char": "忘",
      "pu": "風",
      "mark": "P"
     },
@@ -16301,7 +16301,7 @@
     },
     {
      "i": 75,
-     "char": "君",
+     "char": "來",
      "pu": "時",
      "mark": "P"
     },
@@ -16342,7 +16342,7 @@
    ]
   },
   "dingfengbo-20261229-text": {
-   "source_body_sha256": "4908d56164ebaaecc47a8e82c8d8f42b14d55442cbb7e8171b5c4cf9f4fa8948",
+   "source_body_sha256": "1d7872204a166149fc9f5f9ffd8a00472a78a6506e74f9abeaa536e7c8ba0630",
    "tune": "定風波",
    "author": "歐陽炯",
    "ti_label": "（調名首體）正體",
@@ -16373,13 +16373,13 @@
     },
     {
      "i": 2,
-     "char": "忘",
+     "char": "相",
      "pu": "閒",
      "mark": "P"
     },
     {
      "i": 3,
-     "char": "儂",
+     "char": "忘",
      "pu": "窓",
      "mark": "P"
     },
@@ -16746,7 +16746,7 @@
    "unread": []
   },
   "caisangzi-20261229-text": {
-   "source_body_sha256": "3546af2b16ed6cce7d06560c7923965855d2078310c6bf4421261b1b7be0fced",
+   "source_body_sha256": "e6f6437231e4e5d362145ffa5d87aba8b2cfeb309079e5ae23714d610f2dd85f",
    "tune": "采桑子",
    "author": "和凝",
    "ti_label": "（調名首體）正體",
@@ -16789,13 +16789,13 @@
     },
     {
      "i": 4,
-     "char": "聽",
+     "char": "深",
      "pu": "訶",
      "mark": "P"
     },
     {
      "i": 5,
-     "char": "卿",
+     "char": "宵",
      "pu": "棃",
      "mark": "P"
     },
@@ -17419,7 +17419,7 @@
    "unread": []
   },
   "yudi-20261230-dianjiangchun": {
-   "source_body_sha256": "42e76e61d312e7b63be6975ee7ce023515a33c23123d337094fd31a7d68eb568",
+   "source_body_sha256": "4d3f6b154269dfe9752be308c8a8479e89168cea1e672495f859ddf356f7a7c2",
    "tune": "點絳脣",
    "author": "馮延巳",
    "ti_label": "（調名首體）正體",
@@ -17487,13 +17487,13 @@
     },
     {
      "i": 9,
-     "char": "君",
+     "char": "登",
      "pu": "桃",
      "mark": "P"
     },
     {
      "i": 10,
-     "char": "來",
+     "char": "門",
      "pu": "源",
      "mark": "P"
     },
@@ -17512,7 +17512,7 @@
     },
     {
      "i": 15,
-     "char": "儂",
+     "char": "挲",
      "pu": "橋",
      "mark": "P"
     },
@@ -17695,7 +17695,7 @@
    "unread": []
   },
   "huanxisha-20261230-text": {
-   "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
+   "source_body_sha256": "43490aeaa3000ad4b742ada6f3eeeef838a17322cfc5d3a1c9fb6aa6c4995712",
    "tune": "浣溪沙",
    "author": "韓偓",
    "ti_label": "（調名首體）",
@@ -17714,43 +17714,43 @@
    "marks": [
     {
      "i": 0,
-     "char": "我",
+     "char": "魚",
      "pu": "宿",
      "mark": "ZP"
     },
     {
      "i": 1,
-     "char": "正",
+     "char": "眼",
      "pu": "醉",
      "mark": "Z"
     },
     {
      "i": 2,
-     "char": "黃",
+     "char": "初",
      "pu": "離",
      "mark": "PZ"
     },
     {
      "i": 3,
-     "char": "昏",
+     "char": "生",
      "pu": "愁",
      "mark": "P"
     },
     {
      "i": 4,
-     "char": "卿",
+     "char": "枕",
      "pu": "慢",
      "mark": "ZP"
     },
     {
      "i": 5,
-     "char": "夜",
+     "char": "畔",
      "pu": "髻",
      "mark": "Z"
     },
     {
      "i": 6,
-     "char": "分",
+     "char": "聞",
      "pu": "鬟",
      "mark": "P",
      "after": "韻"
@@ -17974,7 +17974,7 @@
    "unread": []
   },
   "houchao-20261230-zhegutian": {
-   "source_body_sha256": "b976adb8c91bbfe9416982b61470102da96aa27f7bfc837006770b38e0e57807",
+   "source_body_sha256": "c3858dc3a8aa4a3a6d6dc295fdc8db84f1ea6eb54e9640af6f165ed29b395f29",
    "tune": "鷓鴣天",
    "author": "晏幾道",
    "ti_label": "（調名首體）",
@@ -18001,13 +18001,13 @@
    "marks": [
     {
      "i": 0,
-     "char": "卿",
+     "char": "道",
      "pu": "彩",
      "mark": "ZP"
     },
     {
      "i": 1,
-     "char": "道",
+     "char": "是",
      "pu": "袖",
      "mark": "ZP"
     },
@@ -18702,6 +18702,314 @@
      "char": "闊",
      "pu": "月",
      "mark": "Z",
+     "after": "韻"
+    }
+   ],
+   "unread": []
+  },
+  "qingpingle-20261231-text": {
+   "source_body_sha256": "0351c0d7b24f774ec293d1fa3ddf28683309f52b886ab11aa8e76a995633dc70",
+   "tune": "清平樂",
+   "author": "李白",
+   "ti_label": "（調名首體）正體",
+   "wikisource_url": "https://zh.wikisource.org/wiki/%E5%BE%A1%E5%AE%9A%E8%A9%9E%E8%AD%9C_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B705",
+   "first_line": "禁闈清夜",
+   "juan": "卷五",
+   "ti_desc": "〈雙調四十六字前段四句四仄韻後段四句三平韻〉",
+   "djvu_file": "文淵閣四庫全書_1495冊.djvu",
+   "djvu_pages": [
+    94
+   ],
+   "printed_pages": [
+    "1495-89"
+   ],
+   "qusheng": [],
+   "marks": [
+    {
+     "i": 0,
+     "char": "枕",
+     "pu": "禁",
+     "mark": "ZP"
+    },
+    {
+     "i": 1,
+     "char": "囊",
+     "pu": "闈",
+     "mark": "PZ"
+    },
+    {
+     "i": 2,
+     "char": "吞",
+     "pu": "清",
+     "mark": "PZ"
+    },
+    {
+     "i": 3,
+     "char": "盡",
+     "pu": "夜",
+     "mark": "Z",
+     "after": "仄韻"
+    },
+    {
+     "i": 5,
+     "char": "絮",
+     "pu": "月",
+     "mark": "ZP"
+    },
+    {
+     "i": 6,
+     "char": "飽",
+     "pu": "探",
+     "mark": "Z",
+     "note": "例詞此位「探」，原書作實圈（仄）；《廣韻》探只有平聲。照原書畫。"
+    },
+    {
+     "i": 7,
+     "char": "沉",
+     "pu": "金",
+     "mark": "P"
+    },
+    {
+     "i": 8,
+     "char": "盈",
+     "pu": "牕",
+     "mark": "P"
+    },
+    {
+     "i": 9,
+     "char": "寸",
+     "pu": "罅",
+     "mark": "Z",
+     "after": "韻"
+    },
+    {
+     "i": 12,
+     "char": "翻",
+     "pu": "玉",
+     "mark": "ZP"
+    },
+    {
+     "i": 13,
+     "char": "遍",
+     "pu": "帳",
+     "mark": "Z"
+    },
+    {
+     "i": 14,
+     "char": "緘",
+     "pu": "鴛",
+     "mark": "PZ"
+    },
+    {
+     "i": 15,
+     "char": "封",
+     "pu": "鴦",
+     "mark": "P"
+    },
+    {
+     "i": 16,
+     "char": "無",
+     "pu": "噴",
+     "mark": "Z",
+     "note": "例詞此位「噴」，原書作實圈（仄）。李白詞注引韋莊「門外馬嘶郎欲别」，此位「郎」為平聲；同卷趙長卿「鴻來燕去」詞之圖，此位「嗟」亦作虛圈（平）。"
+    },
+    {
+     "i": 17,
+     "char": "赤",
+     "pu": "蘭",
+     "mark": "PZ"
+    },
+    {
+     "i": 18,
+     "char": "印",
+     "pu": "麝",
+     "mark": "Z",
+     "after": "韻"
+    },
+    {
+     "i": 20,
+     "char": "潮",
+     "pu": "時",
+     "mark": "PZ"
+    },
+    {
+     "i": 21,
+     "char": "到",
+     "pu": "落",
+     "mark": "Z"
+    },
+    {
+     "i": 22,
+     "char": "五",
+     "pu": "銀",
+     "mark": "PZ"
+    },
+    {
+     "i": 23,
+     "char": "更",
+     "pu": "鐙",
+     "mark": "P",
+     "note": "例詞此位「鐙」（銀鐙），原書作虛圈（平）；《廣韻》鐙為去聲。照原書畫。"
+    },
+    {
+     "i": 24,
+     "char": "方",
+     "pu": "香",
+     "mark": "PZ"
+    },
+    {
+     "i": 25,
+     "char": "信",
+     "pu": "灺",
+     "mark": "Z",
+     "after": "韻"
+    },
+    {
+     "i": 29,
+     "char": "纏",
+     "pu": "女",
+     "mark": "ZP"
+    },
+    {
+     "i": 30,
+     "char": "綿",
+     "pu": "伴",
+     "mark": "ZP"
+    },
+    {
+     "i": 31,
+     "char": "裹",
+     "pu": "莫",
+     "mark": "ZP"
+    },
+    {
+     "i": 32,
+     "char": "住",
+     "pu": "話",
+     "mark": "Z"
+    },
+    {
+     "i": 33,
+     "char": "簷",
+     "pu": "孤",
+     "mark": "P"
+    },
+    {
+     "i": 34,
+     "char": "鈴",
+     "pu": "眠",
+     "mark": "P",
+     "after": "平韻"
+    },
+    {
+     "i": 36,
+     "char": "嗔",
+     "pu": "六",
+     "mark": "ZP"
+    },
+    {
+     "i": 37,
+     "char": "人",
+     "pu": "宫",
+     "mark": "PZ"
+    },
+    {
+     "i": 38,
+     "char": "哭",
+     "pu": "羅",
+     "mark": "PZ"
+    },
+    {
+     "i": 39,
+     "char": "與",
+     "pu": "綺",
+     "mark": "Z"
+    },
+    {
+     "i": 40,
+     "char": "誰",
+     "pu": "三",
+     "mark": "PZ"
+    },
+    {
+     "i": 41,
+     "char": "聽",
+     "pu": "千",
+     "mark": "P",
+     "after": "韻"
+    },
+    {
+     "i": 44,
+     "char": "金",
+     "pu": "一",
+     "mark": "ZP"
+    },
+    {
+     "i": 45,
+     "char": "谷",
+     "pu": "笑",
+     "mark": "Z"
+    },
+    {
+     "i": 46,
+     "char": "三",
+     "pu": "皆",
+     "mark": "PZ"
+    },
+    {
+     "i": 47,
+     "char": "杯",
+     "pu": "生",
+     "mark": "P"
+    },
+    {
+     "i": 48,
+     "char": "且",
+     "pu": "百",
+     "mark": "ZP"
+    },
+    {
+     "i": 49,
+     "char": "貸",
+     "pu": "媚",
+     "mark": "Z",
+     "after": "句"
+    },
+    {
+     "i": 51,
+     "char": "罰",
+     "pu": "宸",
+     "mark": "PZ"
+    },
+    {
+     "i": 52,
+     "char": "陪",
+     "pu": "遊",
+     "mark": "PZ"
+    },
+    {
+     "i": 53,
+     "char": "多",
+     "pu": "教",
+     "mark": "PZ"
+    },
+    {
+     "i": 54,
+     "char": "少",
+     "pu": "在",
+     "mark": "Z"
+    },
+    {
+     "i": 55,
+     "char": "陰",
+     "pu": "誰",
+     "mark": "P"
+    },
+    {
+     "i": 56,
+     "char": "晴",
+     "pu": "邊",
+     "mark": "P",
      "after": "韻"
     }
    ],
