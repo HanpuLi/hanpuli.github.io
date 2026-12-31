@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "6d132b327ab25b7de656d1f6ceaf2a3e4290e97b7deab0f4288f133aea244d24",
+  "source_sha256": "297a0d2f377d203cbef76176358fed5331d54987a1e542c60b6eea19cfce9b3d",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -56,7 +56,10 @@
     "caisangzi-20261229-text": "90a71c8237824cbd4c7a47fd52a59da658cb1e6499e1cc4f118acfde2c6318df",
     "dingfengbo-20261229-text": "53b2c79b8e9c2219624f152079486b2d50610660cec16eb9b08f93dfcbc556e4",
     "yudi-20261230-tasuoxing": "3beec605eb86d5be21c71f34480a64b0c61a914b20bad0a99f013ed70ebe85cc",
-    "yudi-20261230-dianjiangchun": "50107aea0bf260a24c1c9dd7321f5d3d110eadccb914301b59a2c5512a1d5bbd"
+    "yudi-20261230-dianjiangchun": "50107aea0bf260a24c1c9dd7321f5d3d110eadccb914301b59a2c5512a1d5bbd",
+    "huanxisha-20261230-text": "1f25b7300d1596fe7dc7a2115dd15e2fd9bf65fcec4f91ae6d7fc08acb987ccb",
+    "houchao-20261230-zhegutian": "e6ce82769f966fb79a11ef8e027d9306b51fb861b3c97a046eab29e584f9ef8b",
+    "houchao-20261230-yulouchun": "ef669cc8323e3955e9d726d112441eba92df16cfac9e21a344c085d2d76539b7"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -278,6 +281,18 @@
     "yudi-20261230-dianjiangchun": {
       "title": "《点绛唇 · 余地》",
       "body": "优孟衣冠，开筵坐待君来骂。\n摩侬轻赦，笑向空堂谢。\n\n烽火由他，与子还家夜。\n凭谁借。曲终人哑，偷得从头写。"
+    },
+    "huanxisha-20261230-text": {
+      "title": "《浣溪沙 · 涉江》",
+      "body": "我正黄昏卿夜分，一声虚点隔云唇。\n话长忽问断何因。\n\n江水竭时徒步过，山无陵处即逢君。\n乾坤未合已先亲。"
+    },
+    "houchao-20261230-zhegutian": {
+      "title": "《鹧鸪天 · 候潮》",
+      "body": "卿道身如不系舟，寒江彻夜未曾流。\n飞鸿本拟无痕去，影在波心却忘收。\n\n潮信缓，小屏幽。砧刀声里几回头。\n远灯且守明宵岁，占得相陪两度秋。"
+    },
+    "houchao-20261230-yulouchun": {
+      "title": "《玉楼春 · 候潮》",
+      "body": "汉皋佩解怀犹热，入袖尺书终不灭。\n开函千遍认刀头，未许此环翻作玦。\n\n无痕挂角非真物，四壁余明沾亦悦。\n絷驹聊以永今朝，抱柱何妨潮信阔。"
     }
   }
 }

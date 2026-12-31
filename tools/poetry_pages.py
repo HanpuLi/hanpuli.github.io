@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 
-from poetry_library import Library, LANGS, SHOP_LANGS, read
+from poetry_library import Library, LANGS, SHOP_LANGS, THEMES, read
 from poetry_kundoku import Kundoku
 from poetry_kunten import Kunten
 from poetry_layers import Layers
@@ -169,7 +169,7 @@ class Pages:
             'POETRY_CANONICAL':esc(canonical), 'POETRY_ALTERNATES':self.alternates(route),
             'SOCIAL_META':social, 'STRUCTURED_DATA':metadata, 'ICON_LINKS':b.icon_links(),
             'FONT_PRELOADS':b.font_preloads(locale,'ci').replace('href="assets/','href="/assets/').replace('href="../assets/','href="/assets/'),
-            'POETRY_EXTRA_HEAD':extra_head, 'POETRY_PAGE_CLASS':page_class,
+            'POETRY_THEME_COLOR':self.theme_colour(work), 'POETRY_EXTRA_HEAD':extra_head, 'POETRY_PAGE_CLASS':page_class,
             'HOME_HREF':b.page_path(locale,'index'), 'PRIMARY_NAME':esc(b.IDENTITY['primary_name']),
             'CHINESE_NAME':esc(b.IDENTITY['chinese_name']),
             'PORTFOLIO_NAV':b.portfolio_nav_html(locale,copy,current='ci',home_page=False),
@@ -181,6 +181,12 @@ class Pages:
             'ABOUT_HREF':b.page_path(locale,'about'), 'ABOUT_LINK_LABEL':esc(b.ABOUT_SITE[locale]['footer_link']),
         }
         return b.render_template(self.template,copy,values)
+
+    def theme_colour(self, work: str | None) -> str:
+        theme = self.lib.works[work].get('theme') if work else None
+        if theme: return f'<meta name="theme-color" content="{THEMES[theme]}">'
+        return ('<meta name="theme-color" content="#ecf0ef" media="(prefers-color-scheme: light)">\n'
+                '<meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">')
 
     @staticmethod
     def page_layers(content: str) -> list[str]:
@@ -476,7 +482,9 @@ class Pages:
         work = lib.works[wid]
         rows=[]
         if len(work['versions'])>1:
-            rows.append('<nav class="poetry-version-nav" aria-label="'+esc(ui['versions'])+'">')
+            # A set can hold several works with versions; each navigation names its own.
+            label=ui['versions']+(' · '+lib.title(wid,locale) if sequence else '')
+            rows.append('<nav class="poetry-version-nav" aria-label="'+esc(label)+'">')
             for vid in work['versions']:
                 v=lib.versions[vid]
                 # Among other works a first version without an anchor is reached by its article, not by the top of the page.
@@ -493,6 +501,9 @@ class Pages:
             if len(version['parts'])>1: rows.append('</section>')
         if work['related']:
             rows.append('<aside class="poetry-related" aria-labelledby="related-'+esc(wid)+'"><h2 id="related-'+esc(wid)+'">'+esc(ui['related'])+'</h2><ul>'+''.join(f'<li><a href="{lib.work_url(r,locale)}">{esc(lib.title(r,locale))}</a></li>' for r in work['related'])+'</ul></aside>')
+        if work.get('theme') and sequence:
+            # Among other works a theme covers this work alone; on its own page it is the body's.
+            rows=[f'<div class="poetry-theme poetry-theme-{esc(work["theme"])}">',*rows,'</div>']
         rows.append(self.sequence_nav(wid,locale,sequence=sequence))
         return '\n'.join(rows)
 
@@ -523,6 +534,7 @@ class Pages:
         intro = self.preface(wid, locale) + '<p>'+esc(self.form_label(work,locale))+'</p>'
         # A work's own overall title is not a repeat of the poem's title, so it stays visible.
         page_class = 'poetry-reader poetry-single' + (' poetry-titled' if 'title' in work else '')
+        if work.get('theme'): page_class += ' poetry-theme poetry-theme-' + work['theme']
         return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),title=title,work=wid,description=self.opening(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
 
     def collection_page(self, cid: str, locale: str, copy: dict[str, Any]) -> str:

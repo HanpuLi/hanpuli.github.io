@@ -30,10 +30,11 @@ def fail(code: int, reason: str) -> int:
     return code
 
 
-def reduced(image: Image.Image) -> Image.Image:
+def reduced(image: Image.Image, theme: str | None = None) -> Image.Image:
     """The card in 256 colours, the site's own among them unchanged, however much a photograph asks for."""
-    own = [int(colour[at:at + 2], 16) for colour in S.COLOURS for at in (0, 2, 4)]
-    taken = image.quantize(256 - len(S.COLOURS), method=Image.Quantize.MEDIANCUT).getpalette()[:3 * (256 - len(S.COLOURS))]
+    colours = S.THEMED[theme] if theme else S.COLOURS
+    own = [int(colour[at:at + 2], 16) for colour in colours for at in (0, 2, 4)]
+    taken = image.quantize(256 - len(colours), method=Image.Quantize.MEDIANCUT).getpalette()[:3 * (256 - len(colours))]
     palette = Image.new("P", (1, 1))
     palette.putpalette(own + taken)
     return image.quantize(palette=palette, dither=Image.Dither.NONE)
@@ -48,7 +49,8 @@ def main(names: list[str]) -> int:
     with tempfile.TemporaryDirectory(prefix="hanpuli-cards-") as folder:
         sheet = Path(folder) / "cards.html"
         sheet.write_text('<!doctype html><html lang="en-GB"><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><style>'
-                         + (S.ROOT / "tools/social-cards.css").read_text(encoding="utf-8") + "</style>"
+                         + (S.ROOT / "tools/social-cards.css").read_text(encoding="utf-8")
+                         + "".join(S.theme_sheet(theme).decode("utf-8") for theme in S.THEMED) + "</style>"
                          + "".join(cards[name].replace('<div class="card', f'<div data-card="{name}" class="card', 1) for name in chosen), encoding="utf-8")
         node = "/usr/local/bin/node" if Path("/usr/local/bin/node").exists() else shutil.which("node")
         drawn = subprocess.run([node, "tools/render_social_cards.mjs", str(sheet), folder], cwd=S.ROOT, stdout=subprocess.PIPE, text=True)
@@ -69,7 +71,7 @@ def main(names: list[str]) -> int:
             if target.suffix == ".jpg":
                 image.save(target, quality=88, subsampling=0, optimize=True, progressive=True)
             else:
-                reduced(image).save(target, optimize=True)
+                reduced(image, S.theme_of(cards[name])).save(target, optimize=True)
             weight += target.stat().st_size
             if target.stat().st_size > LIMIT:
                 return fail(5, f"size {name} {target.stat().st_size // 1024} KB")

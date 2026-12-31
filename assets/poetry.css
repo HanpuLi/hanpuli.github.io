@@ -98,3 +98,76 @@ html[data-reading-layout="simple"] .poetry-catalogue { grid-template-columns:1fr
   html:not([data-reading-simple]) .poetry-page .reader-poem:has(> .poetry-reading-aids) > .poetry-reading-aids { grid-area:2 / 2; max-width:none; margin:0; }
 }
 .literary-page.poetry-page .poetry-sequence-nav { margin-bottom:1.75rem; padding-bottom:1.5rem; border-bottom:0; }
+
+/* Night river: one work's own colours, the same in the light and the dark scheme. Indigo paper lettered in gold and
+   silver, as sutras once were: the poem is gold, its other version and every translation silver, and marks on either are
+   set in the other metal. The page is sky above and water below; the waterline is its only line, and nothing here moves,
+   since the river stands still all night. One far lamp stands over the title, and its reflection falls into it. */
+.poetry-theme-night-river {
+  --ink:#cfd4dc; --muted:#abb1bd; --faint:#959ca8; --paper:#0c1021; --paper-soft:#161d31; --line:#384155; --accent:#f9e0a2;
+  --night-sky:#131a2d; --night-horizon:#1f2a44; --night-water:#12182c; --night-gold:#dac697; --night-silver:#ebedf1; --night-lamp:#f9e0a2;
+  --night-waterline:3.6rem; --night-hang:3.75rem; --night-size:clamp(1.4rem, 1rem + 1vw, 1.75rem);
+  color-scheme:dark; color:var(--ink);
+}
+html:has(> body.poetry-theme-night-river) { color-scheme:dark; }
+body.poetry-theme-night-river { background:var(--paper); }
+/* Among the other poems the night runs from edge to edge of the window; a border image can, without widening the page. */
+div.poetry-theme-night-river { overflow-y:clip; margin-block:2.5rem 2rem; padding-block:3rem 2rem; border-image:linear-gradient(var(--paper), var(--paper)) fill 0 / 0 / 0 100vw; }
+.poetry-theme.poetry-theme-night-river .poetry-intro { margin-bottom:1.25rem; padding-bottom:0; }
+.poetry-theme.poetry-theme-night-river :is(.poetry-version-nav, .poetry-reading-aids, .poetry-reading-aid, .reader-poem) { border:0; }
+.poetry-theme.poetry-theme-night-river .poetry-version-nav { gap:0 1.5rem; margin:0; padding:0; }
+.poetry-theme.poetry-theme-night-river .poetry-version-nav + .reader-poem { margin-top:0; padding-top:0; }
+/* The first version opens the river: its dates stand in the last of the sky, a set height above the waterline. */
+.poetry-theme-night-river .poetry-version-nav + .reader-poem > .poetry-dates { box-sizing:border-box; height:var(--night-waterline); margin:0 0 var(--night-hang); padding-top:.5rem; }
+@supports (overflow:clip) {
+  .poetry-theme-night-river .poetry-version-nav + .reader-poem {
+    border-image:linear-gradient(var(--night-sky) calc(200vh + var(--night-waterline) - 24rem), var(--night-horizon) calc(200vh + var(--night-waterline)),
+      var(--night-water) 0, var(--paper) calc(200vh + var(--night-waterline) + 15rem)) fill 0 / 0 / 200vh 100vw 0;
+  }
+}
+.poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display) { position:relative; }
+.poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::before,
+.poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::after {
+  content:""; position:absolute; left:var(--night-at); translate:-50%; pointer-events:none;
+}
+/* A horizontal title begins at the left; a kunten frame sets its title in the first column from the right. */
+.poetry-theme-night-river { --night-at:50%; }
+html:not([data-poetry-layout="vertical"]) .poetry-theme-night-river .poetry-composition > h2 { --night-at:1.5em; }
+.poetry-theme-night-river .poetry-version-nav + .reader-poem .poetry-kanbun-display { --night-at:calc(100% - 27px - 1.404 * var(--night-size)); width:fit-content; margin-inline:auto; }
+.poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::before {
+  top:calc(var(--night-hang) * -1 - 6px); width:5px; height:5px; border-radius:50%; background:var(--night-lamp);
+}
+.poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::after {
+  top:calc(var(--night-hang) * -1); width:1px; height:calc(var(--night-hang) - .4rem);
+  background:linear-gradient(color-mix(in srgb, var(--night-lamp) 78%, transparent), color-mix(in srgb, var(--night-lamp) 8%, transparent));
+}
+.poetry-theme-night-river .poem-version.source { --accent:var(--night-silver); }
+.poetry-theme-night-river .poem-version.source .body { color:var(--night-gold); }
+.poetry-theme-night-river .poetry-version-label + .reader-poem .poem-version.source { --accent:var(--night-lamp); }
+.poetry-theme-night-river .poetry-version-label + .reader-poem .poem-version.source .body { color:var(--ink); }
+.poetry-theme-night-river .poem-version.source .poetry-end { color:var(--night-lamp); }
+.poetry-theme.poetry-theme-night-river .poetry-version-nav + .reader-poem .poem-version.source .body { font-size:var(--night-size); }
+/* Kunten need room beside each character, and their frame sets the poem at 1.35 times this size. */
+:is(.locale-ja.poetry-theme-night-river, .locale-ja .poetry-theme-night-river) { --night-size:clamp(1.05rem, .85rem + .5vw, 1.25rem); }
+/* Higher contrast keeps the night and gives up its shades; print and forced colours give up the night. */
+html[data-reading-contrast] .poetry-theme-night-river {
+  --ink:#fff; --muted:#e2e2e2; --faint:#c8c8c8; --paper:#000; --paper-soft:#111; --line:#8a8a8a; --accent:#ffe08a;
+  --night-sky:#000; --night-horizon:#1c1c1c; --night-water:#000; --night-gold:#ffe9b8; --night-silver:#fff; --night-lamp:#ffe08a;
+}
+@media (prefers-contrast:more) {
+  .poetry-theme-night-river {
+    --ink:#fff; --muted:#e2e2e2; --faint:#c8c8c8; --paper:#000; --paper-soft:#111; --line:#8a8a8a; --accent:#ffe08a;
+    --night-sky:#000; --night-horizon:#1c1c1c; --night-water:#000; --night-gold:#ffe9b8; --night-silver:#fff; --night-lamp:#ffe08a;
+  }
+}
+@media print {
+  .poetry-theme-night-river {
+    --ink:#000; --muted:#333; --faint:#444; --paper:#fff; --paper-soft:#f3f3f3; --line:#737373; --accent:#701b0d;
+    --night-gold:#000; --night-silver:#701b0d; --night-lamp:#701b0d; color-scheme:light;
+  }
+}
+@media print, (forced-colors:active) {
+  div.poetry-theme-night-river, .poetry-theme-night-river .poetry-version-nav + .reader-poem { border-image:none; }
+  .poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::before,
+  .poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::after { display:none; }
+}

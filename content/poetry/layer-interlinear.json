@@ -26313,6 +26313,947 @@
        "construe": "steal [and have it] obtained write from [the] beginning"
       }
      ]
+    },
+    "huanxisha-20261230-text": {
+     "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+     "segments": [
+      {
+       "start": 0,
+       "src": "我正黃昏卿夜分，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "I",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "just",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "yellow",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "dusk",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "you",
+         "order": 5
+        },
+        {
+         "i": 5,
+         "gloss": "night",
+         "order": 6
+        },
+        {
+         "i": 6,
+         "gloss": "midpoint",
+         "order": 7
+        }
+       ],
+       "construe": "I [am] just [in the] yellow dusk you [at the] night midpoint"
+      },
+      {
+       "start": 8,
+       "src": "一聲虛點隔雲唇。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "one",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "sound",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "emptily",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "touch",
+         "order": 4
+        },
+        {
+         "i": 12,
+         "gloss": "across",
+         "order": 6
+        },
+        {
+         "i": 13,
+         "gloss": "cloud",
+         "order": 7
+        },
+        {
+         "i": 14,
+         "gloss": "lips",
+         "order": 5
+        }
+       ],
+       "construe": "one sound emptily touch[es the] lips across [the] cloud[s]"
+      },
+      {
+       "start": 17,
+       "src": "話長忽問斷何因。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "talk",
+         "order": 1
+        },
+        {
+         "i": 18,
+         "gloss": "long",
+         "order": 2
+        },
+        {
+         "i": 19,
+         "gloss": "suddenly",
+         "order": 3
+        },
+        {
+         "i": 20,
+         "gloss": "ask",
+         "order": 4
+        },
+        {
+         "i": 21,
+         "gloss": "break-off",
+         "order": 5
+        },
+        {
+         "i": 22,
+         "gloss": "what",
+         "order": 6
+        },
+        {
+         "i": 23,
+         "gloss": "cause",
+         "order": 7
+        }
+       ],
+       "construe": "[the] talk [is] long suddenly [there is] ask[ing to] break-off [from] what cause"
+      },
+      {
+       "start": 27,
+       "src": "江水竭時徒步過，",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "river",
+         "order": 2
+        },
+        {
+         "i": 28,
+         "gloss": "water",
+         "order": 3
+        },
+        {
+         "i": 29,
+         "gloss": "run-dry",
+         "order": 4
+        },
+        {
+         "i": 30,
+         "gloss": "when",
+         "order": 1
+        },
+        {
+         "i": 31,
+         "gloss": "on-foot",
+         "order": 5
+        },
+        {
+         "i": 32,
+         "gloss": "step",
+         "order": 6
+        },
+        {
+         "i": 33,
+         "gloss": "cross",
+         "order": 7
+        }
+       ],
+       "construe": "when [the] river water run[s]-dry on-foot step [and] cross"
+      },
+      {
+       "start": 35,
+       "src": "山無陵處即逢君。",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "mountain",
+         "order": 2
+        },
+        {
+         "i": 36,
+         "gloss": "lack",
+         "order": 3
+        },
+        {
+         "i": 37,
+         "gloss": "ridge",
+         "order": 4
+        },
+        {
+         "i": 38,
+         "gloss": "where",
+         "order": 1
+        },
+        {
+         "i": 39,
+         "gloss": "at-once",
+         "order": 5
+        },
+        {
+         "i": 40,
+         "gloss": "meet",
+         "order": 6
+        },
+        {
+         "i": 41,
+         "gloss": "you",
+         "order": 7
+        }
+       ],
+       "construe": "where [the] mountain[s] lack ridge[s] at-once meet you"
+      },
+      {
+       "start": 44,
+       "src": "乾坤未合已先親。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "heaven",
+         "order": 1
+        },
+        {
+         "i": 45,
+         "gloss": "earth",
+         "order": 2
+        },
+        {
+         "i": 46,
+         "gloss": "not-yet",
+         "order": 3
+        },
+        {
+         "i": 47,
+         "gloss": "join",
+         "order": 4
+        },
+        {
+         "i": 48,
+         "gloss": "already",
+         "order": 5
+        },
+        {
+         "i": 49,
+         "gloss": "first",
+         "order": 6
+        },
+        {
+         "i": 50,
+         "gloss": "close",
+         "order": 7
+        }
+       ],
+       "construe": "heaven [and] earth not-yet join[ed] already first close"
+      }
+     ]
+    },
+    "houchao-20261230-zhegutian": {
+     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "segments": [
+      {
+       "start": 0,
+       "src": "卿道身如不繫舟，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "you",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "say",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "self",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "like",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "not",
+         "order": 6
+        },
+        {
+         "i": 5,
+         "gloss": "moor",
+         "order": 7
+        },
+        {
+         "i": 6,
+         "gloss": "boat",
+         "order": 5
+        }
+       ],
+       "construe": "you say [your] self [is] like [a] boat not moor[ed]"
+      },
+      {
+       "start": 8,
+       "src": "寒江徹夜未曾流。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "cold",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "river",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "throughout",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "night",
+         "order": 4
+        },
+        {
+         "i": 12,
+         "gloss": "not-yet",
+         "order": 5
+        },
+        {
+         "i": 13,
+         "gloss": "ever",
+         "order": 6
+        },
+        {
+         "i": 14,
+         "gloss": "flow",
+         "order": 7
+        }
+       ],
+       "construe": "[the] cold river throughout [the] night [has] not-yet ever flow[ed]"
+      },
+      {
+       "start": 17,
+       "src": "飛鴻本擬無痕去，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "flying",
+         "order": 1
+        },
+        {
+         "i": 18,
+         "gloss": "wild-goose",
+         "order": 2
+        },
+        {
+         "i": 19,
+         "gloss": "at-first",
+         "order": 3
+        },
+        {
+         "i": 20,
+         "gloss": "intend",
+         "order": 4
+        },
+        {
+         "i": 21,
+         "gloss": "without",
+         "order": 6
+        },
+        {
+         "i": 22,
+         "gloss": "trace",
+         "order": 7
+        },
+        {
+         "i": 23,
+         "gloss": "leave",
+         "order": 5
+        }
+       ],
+       "construe": "[the] flying wild-goose at-first intend[ed to] leave without trace"
+      },
+      {
+       "start": 25,
+       "src": "影在波心卻忘收。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "shadow",
+         "order": 1
+        },
+        {
+         "i": 26,
+         "gloss": "at",
+         "order": 2
+        },
+        {
+         "i": 27,
+         "gloss": "wave",
+         "order": 4
+        },
+        {
+         "i": 28,
+         "gloss": "heart",
+         "order": 3
+        },
+        {
+         "i": 29,
+         "gloss": "yet",
+         "order": 5
+        },
+        {
+         "i": 30,
+         "gloss": "forget",
+         "order": 6
+        },
+        {
+         "i": 31,
+         "gloss": "take-back",
+         "order": 7
+        }
+       ],
+       "construe": "[the] shadow [is] at [the] heart [of the] wave[s] yet [it] forget[s to] take-back"
+      },
+      {
+       "start": 35,
+       "src": "潮信緩，",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "tide",
+         "order": 1
+        },
+        {
+         "i": 36,
+         "gloss": "tidings",
+         "order": 2
+        },
+        {
+         "i": 37,
+         "gloss": "slow",
+         "order": 3
+        }
+       ],
+       "construe": "[the] tide['s] tidings [are] slow"
+      },
+      {
+       "start": 39,
+       "src": "小屏幽。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "small",
+         "order": 1
+        },
+        {
+         "i": 40,
+         "gloss": "screen",
+         "order": 2
+        },
+        {
+         "i": 41,
+         "gloss": "dim",
+         "order": 3
+        }
+       ],
+       "construe": "[the] small screen [is] dim"
+      },
+      {
+       "start": 43,
+       "src": "砧刀聲裏幾回頭。",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "board",
+         "order": 3
+        },
+        {
+         "i": 44,
+         "gloss": "knife",
+         "order": 4
+        },
+        {
+         "i": 45,
+         "gloss": "sound",
+         "order": 2
+        },
+        {
+         "i": 46,
+         "gloss": "within",
+         "order": 1
+        },
+        {
+         "i": 47,
+         "gloss": "how-many",
+         "order": 5
+        },
+        {
+         "i": 48,
+         "gloss": "turn",
+         "order": 6
+        },
+        {
+         "i": 49,
+         "gloss": "head",
+         "order": 7
+        }
+       ],
+       "construe": "within [the] sound [of] board [and] knife how-many turn[s of the] head"
+      },
+      {
+       "start": 52,
+       "src": "遠燈且守明宵歲，",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "far",
+         "order": 1
+        },
+        {
+         "i": 53,
+         "gloss": "lamp",
+         "order": 2
+        },
+        {
+         "i": 54,
+         "gloss": "for-now",
+         "order": 3
+        },
+        {
+         "i": 55,
+         "gloss": "watch-out",
+         "order": 4
+        },
+        {
+         "i": 56,
+         "gloss": "tomorrow",
+         "order": 6
+        },
+        {
+         "i": 57,
+         "gloss": "night",
+         "order": 7
+        },
+        {
+         "i": 58,
+         "gloss": "year",
+         "order": 5
+        }
+       ],
+       "construe": "far lamp for-now watch-out [the] year tomorrow night"
+      },
+      {
+       "start": 60,
+       "src": "占得相陪兩度秋。",
+       "tokens": [
+        {
+         "i": 60,
+         "gloss": "hold",
+         "order": 1
+        },
+        {
+         "i": 61,
+         "gloss": "gained",
+         "order": 2
+        },
+        {
+         "i": 62,
+         "gloss": "mutual",
+         "order": 6
+        },
+        {
+         "i": 63,
+         "gloss": "company",
+         "order": 7
+        },
+        {
+         "i": 64,
+         "gloss": "two",
+         "order": 3
+        },
+        {
+         "i": 65,
+         "gloss": "times",
+         "order": 4
+        },
+        {
+         "i": 66,
+         "gloss": "autumn",
+         "order": 5
+        }
+       ],
+       "construe": "hold [as] gained two times autumn [of] mutual company"
+      }
+     ]
+    },
+    "houchao-20261230-yulouchun": {
+     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "segments": [
+      {
+       "start": 0,
+       "src": "漢皋佩解懷猶熱，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Han",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "bank",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "pendant",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "untie",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "robe-fold",
+         "order": 5
+        },
+        {
+         "i": 5,
+         "gloss": "still",
+         "order": 6
+        },
+        {
+         "i": 6,
+         "gloss": "hot",
+         "order": 7
+        }
+       ],
+       "construe": "[on the] Han bank [the] pendant [was] untie[d the] robe-fold [is] still hot"
+      },
+      {
+       "start": 8,
+       "src": "入袖尺書終不滅。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "enter",
+         "order": 1
+        },
+        {
+         "i": 9,
+         "gloss": "sleeve",
+         "order": 2
+        },
+        {
+         "i": 10,
+         "gloss": "foot-long",
+         "order": 3
+        },
+        {
+         "i": 11,
+         "gloss": "letter",
+         "order": 4
+        },
+        {
+         "i": 12,
+         "gloss": "finally",
+         "order": 5
+        },
+        {
+         "i": 13,
+         "gloss": "not",
+         "order": 6
+        },
+        {
+         "i": 14,
+         "gloss": "fade",
+         "order": 7
+        }
+       ],
+       "construe": "[having] enter[ed the] sleeve [the] foot-long letter finally [does] not fade"
+      },
+      {
+       "start": 17,
+       "src": "開函千遍認刀頭，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "open",
+         "order": 1
+        },
+        {
+         "i": 18,
+         "gloss": "cover",
+         "order": 2
+        },
+        {
+         "i": 19,
+         "gloss": "thousand",
+         "order": 3
+        },
+        {
+         "i": 20,
+         "gloss": "times",
+         "order": 4
+        },
+        {
+         "i": 21,
+         "gloss": "make-out",
+         "order": 5
+        },
+        {
+         "i": 22,
+         "gloss": "knife",
+         "order": 7
+        },
+        {
+         "i": 23,
+         "gloss": "head",
+         "order": 6
+        }
+       ],
+       "construe": "open [the] cover [a] thousand times [to] make-out [the] head [of the] knife"
+      },
+      {
+       "start": 25,
+       "src": "未許此環翻作玦。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "not-yet",
+         "order": 1
+        },
+        {
+         "i": 26,
+         "gloss": "allow",
+         "order": 2
+        },
+        {
+         "i": 27,
+         "gloss": "this",
+         "order": 3
+        },
+        {
+         "i": 28,
+         "gloss": "ring",
+         "order": 4
+        },
+        {
+         "i": 29,
+         "gloss": "turn",
+         "order": 5
+        },
+        {
+         "i": 30,
+         "gloss": "become",
+         "order": 6
+        },
+        {
+         "i": 31,
+         "gloss": "gapped-ring",
+         "order": 7
+        }
+       ],
+       "construe": "not-yet allow this ring [to] turn [and] become [a] gapped-ring"
+      },
+      {
+       "start": 35,
+       "src": "無痕掛角非真物，",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "without",
+         "order": 3
+        },
+        {
+         "i": 36,
+         "gloss": "trace",
+         "order": 4
+        },
+        {
+         "i": 37,
+         "gloss": "hung",
+         "order": 1
+        },
+        {
+         "i": 38,
+         "gloss": "horn",
+         "order": 2
+        },
+        {
+         "i": 39,
+         "gloss": "is-not",
+         "order": 5
+        },
+        {
+         "i": 40,
+         "gloss": "true",
+         "order": 6
+        },
+        {
+         "i": 41,
+         "gloss": "thing",
+         "order": 7
+        }
+       ],
+       "construe": "[a] hung horn without trace is-not [a] true thing"
+      },
+      {
+       "start": 43,
+       "src": "四壁餘明霑亦悅。",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "four",
+         "order": 3
+        },
+        {
+         "i": 44,
+         "gloss": "wall",
+         "order": 4
+        },
+        {
+         "i": 45,
+         "gloss": "spare",
+         "order": 1
+        },
+        {
+         "i": 46,
+         "gloss": "light",
+         "order": 2
+        },
+        {
+         "i": 47,
+         "gloss": "touched",
+         "order": 5
+        },
+        {
+         "i": 48,
+         "gloss": "also",
+         "order": 6
+        },
+        {
+         "i": 49,
+         "gloss": "joy",
+         "order": 7
+        }
+       ],
+       "construe": "[by the] spare light [on] four wall[s to be] touched [is] also joy"
+      },
+      {
+       "start": 52,
+       "src": "縶駒聊以永今朝，",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "tether",
+         "order": 1
+        },
+        {
+         "i": 53,
+         "gloss": "colt",
+         "order": 2
+        },
+        {
+         "i": 54,
+         "gloss": "just",
+         "order": 3
+        },
+        {
+         "i": 55,
+         "gloss": "thereby",
+         "order": 4
+        },
+        {
+         "i": 56,
+         "gloss": "lengthen",
+         "order": 5
+        },
+        {
+         "i": 57,
+         "gloss": "this",
+         "order": 6
+        },
+        {
+         "i": 58,
+         "gloss": "morning",
+         "order": 7
+        }
+       ],
+       "construe": "tether [the] colt just thereby [to] lengthen this morning"
+      },
+      {
+       "start": 60,
+       "src": "抱柱何妨潮信闊。",
+       "tokens": [
+        {
+         "i": 60,
+         "gloss": "clasp",
+         "order": 1
+        },
+        {
+         "i": 61,
+         "gloss": "pillar",
+         "order": 2
+        },
+        {
+         "i": 62,
+         "gloss": "what",
+         "order": 3
+        },
+        {
+         "i": 63,
+         "gloss": "harm",
+         "order": 4
+        },
+        {
+         "i": 64,
+         "gloss": "tide",
+         "order": 5
+        },
+        {
+         "i": 65,
+         "gloss": "tidings",
+         "order": 6
+        },
+        {
+         "i": 66,
+         "gloss": "far-between",
+         "order": 7
+        }
+       ],
+       "construe": "clasp [the] pillar what harm [if the] tide['s] tidings [are] far-between"
+      }
+     ]
     }
    }
   },
@@ -45311,6 +46252,705 @@
         {
          "i": 52,
          "gloss": "schreiben"
+        }
+       ]
+      }
+     ]
+    },
+    "huanxisha-20261230-text": {
+     "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+     "segments": [
+      {
+       "start": 0,
+       "src": "我正黃昏卿夜分，一聲虛點隔雲唇。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "ich"
+        },
+        {
+         "i": 1,
+         "gloss": "gerade"
+        },
+        {
+         "i": 2,
+         "gloss": "gelb"
+        },
+        {
+         "i": 3,
+         "gloss": "Dämmerung"
+        },
+        {
+         "i": 4,
+         "gloss": "du"
+        },
+        {
+         "i": 5,
+         "gloss": "Nacht"
+        },
+        {
+         "i": 6,
+         "gloss": "Mitte"
+        },
+        {
+         "i": 8,
+         "gloss": "ein"
+        },
+        {
+         "i": 9,
+         "gloss": "Laut"
+        },
+        {
+         "i": 10,
+         "gloss": "leer"
+        },
+        {
+         "i": 11,
+         "gloss": "berühren"
+        },
+        {
+         "i": 12,
+         "gloss": "jenseits"
+        },
+        {
+         "i": 13,
+         "gloss": "Wolke"
+        },
+        {
+         "i": 14,
+         "gloss": "Lippe"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "話長忽問斷何因。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "Gespräch"
+        },
+        {
+         "i": 18,
+         "gloss": "lang"
+        },
+        {
+         "i": 19,
+         "gloss": "plötzlich"
+        },
+        {
+         "i": 20,
+         "gloss": "fragen"
+        },
+        {
+         "i": 21,
+         "gloss": "abreißen"
+        },
+        {
+         "i": 22,
+         "gloss": "welch"
+        },
+        {
+         "i": 23,
+         "gloss": "Ursache"
+        }
+       ]
+      },
+      {
+       "start": 27,
+       "src": "江水竭時徒步過，山無陵處即逢君。",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "Fluss"
+        },
+        {
+         "i": 28,
+         "gloss": "Wasser"
+        },
+        {
+         "i": 29,
+         "gloss": "versiegen"
+        },
+        {
+         "i": 30,
+         "gloss": "Zeit"
+        },
+        {
+         "i": 31,
+         "gloss": "zu-Fuß"
+        },
+        {
+         "i": 32,
+         "gloss": "Schritt"
+        },
+        {
+         "i": 33,
+         "gloss": "hinübergehen"
+        },
+        {
+         "i": 35,
+         "gloss": "Berg"
+        },
+        {
+         "i": 36,
+         "gloss": "nicht-haben"
+        },
+        {
+         "i": 37,
+         "gloss": "Höhe"
+        },
+        {
+         "i": 38,
+         "gloss": "Ort"
+        },
+        {
+         "i": 39,
+         "gloss": "sogleich"
+        },
+        {
+         "i": 40,
+         "gloss": "begegnen"
+        },
+        {
+         "i": 41,
+         "gloss": "du"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "乾坤未合已先親。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "Himmel"
+        },
+        {
+         "i": 45,
+         "gloss": "Erde"
+        },
+        {
+         "i": 46,
+         "gloss": "noch-nicht"
+        },
+        {
+         "i": 47,
+         "gloss": "sich-schließen"
+        },
+        {
+         "i": 48,
+         "gloss": "schon"
+        },
+        {
+         "i": 49,
+         "gloss": "zuvor"
+        },
+        {
+         "i": 50,
+         "gloss": "nahe"
+        }
+       ]
+      }
+     ]
+    },
+    "houchao-20261230-zhegutian": {
+     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "segments": [
+      {
+       "start": 0,
+       "src": "卿道身如不繫舟，寒江徹夜未曾流。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "du"
+        },
+        {
+         "i": 1,
+         "gloss": "sagen"
+        },
+        {
+         "i": 2,
+         "gloss": "Leib"
+        },
+        {
+         "i": 3,
+         "gloss": "wie"
+        },
+        {
+         "i": 4,
+         "gloss": "nicht"
+        },
+        {
+         "i": 5,
+         "gloss": "vertäuen"
+        },
+        {
+         "i": 6,
+         "gloss": "Boot"
+        },
+        {
+         "i": 8,
+         "gloss": "kalt"
+        },
+        {
+         "i": 9,
+         "gloss": "Fluss"
+        },
+        {
+         "i": 10,
+         "gloss": "hindurch"
+        },
+        {
+         "i": 11,
+         "gloss": "Nacht"
+        },
+        {
+         "i": 12,
+         "gloss": "noch-nicht"
+        },
+        {
+         "i": 13,
+         "gloss": "je"
+        },
+        {
+         "i": 14,
+         "gloss": "fließen"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "飛鴻本擬無痕去，影在波心卻忘收。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "fliegen"
+        },
+        {
+         "i": 18,
+         "gloss": "Wildgans"
+        },
+        {
+         "i": 19,
+         "gloss": "ursprünglich"
+        },
+        {
+         "i": 20,
+         "gloss": "vorhaben"
+        },
+        {
+         "i": 21,
+         "gloss": "ohne"
+        },
+        {
+         "i": 22,
+         "gloss": "Spur"
+        },
+        {
+         "i": 23,
+         "gloss": "weggehen"
+        },
+        {
+         "i": 25,
+         "gloss": "Schatten"
+        },
+        {
+         "i": 26,
+         "gloss": "sich-befinden"
+        },
+        {
+         "i": 27,
+         "gloss": "Welle"
+        },
+        {
+         "i": 28,
+         "gloss": "Herz"
+        },
+        {
+         "i": 29,
+         "gloss": "doch"
+        },
+        {
+         "i": 30,
+         "gloss": "vergessen"
+        },
+        {
+         "i": 31,
+         "gloss": "zurücknehmen"
+        }
+       ]
+      },
+      {
+       "start": 35,
+       "src": "潮信緩，小屏幽。砧刀聲裏幾回頭。",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "Flut"
+        },
+        {
+         "i": 36,
+         "gloss": "Nachricht"
+        },
+        {
+         "i": 37,
+         "gloss": "langsam"
+        },
+        {
+         "i": 39,
+         "gloss": "klein"
+        },
+        {
+         "i": 40,
+         "gloss": "Schirm"
+        },
+        {
+         "i": 41,
+         "gloss": "dunkel-still"
+        },
+        {
+         "i": 43,
+         "gloss": "Hackbrett"
+        },
+        {
+         "i": 44,
+         "gloss": "Messer"
+        },
+        {
+         "i": 45,
+         "gloss": "Klang"
+        },
+        {
+         "i": 46,
+         "gloss": "inmitten"
+        },
+        {
+         "i": 47,
+         "gloss": "wie-viele"
+        },
+        {
+         "i": 48,
+         "gloss": "wenden"
+        },
+        {
+         "i": 49,
+         "gloss": "Kopf"
+        }
+       ]
+      },
+      {
+       "start": 52,
+       "src": "遠燈且守明宵歲，占得相陪兩度秋。",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "fern"
+        },
+        {
+         "i": 53,
+         "gloss": "Lampe"
+        },
+        {
+         "i": 54,
+         "gloss": "einstweilen"
+        },
+        {
+         "i": 55,
+         "gloss": "wachen"
+        },
+        {
+         "i": 56,
+         "gloss": "morgig"
+        },
+        {
+         "i": 57,
+         "gloss": "Nacht"
+        },
+        {
+         "i": 58,
+         "gloss": "Jahr"
+        },
+        {
+         "i": 60,
+         "gloss": "einnehmen"
+        },
+        {
+         "i": 61,
+         "gloss": "erlangen"
+        },
+        {
+         "i": 62,
+         "gloss": "einander"
+        },
+        {
+         "i": 63,
+         "gloss": "begleiten"
+        },
+        {
+         "i": 64,
+         "gloss": "zwei"
+        },
+        {
+         "i": 65,
+         "gloss": "Mal"
+        },
+        {
+         "i": 66,
+         "gloss": "Herbst"
+        }
+       ]
+      }
+     ]
+    },
+    "houchao-20261230-yulouchun": {
+     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "segments": [
+      {
+       "start": 0,
+       "src": "漢皋佩解懷猶熱，入袖尺書終不滅。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "Han"
+        },
+        {
+         "i": 1,
+         "gloss": "Hochufer"
+        },
+        {
+         "i": 2,
+         "gloss": "Gürtelanhänger"
+        },
+        {
+         "i": 3,
+         "gloss": "lösen"
+        },
+        {
+         "i": 4,
+         "gloss": "Brust"
+        },
+        {
+         "i": 5,
+         "gloss": "noch"
+        },
+        {
+         "i": 6,
+         "gloss": "heiß"
+        },
+        {
+         "i": 8,
+         "gloss": "eintreten"
+        },
+        {
+         "i": 9,
+         "gloss": "Ärmel"
+        },
+        {
+         "i": 10,
+         "gloss": "Fuß-lang"
+        },
+        {
+         "i": 11,
+         "gloss": "Brief"
+        },
+        {
+         "i": 12,
+         "gloss": "am-Ende"
+        },
+        {
+         "i": 13,
+         "gloss": "nicht"
+        },
+        {
+         "i": 14,
+         "gloss": "erlöschen"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "開函千遍認刀頭，未許此環翻作玦。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "öffnen"
+        },
+        {
+         "i": 18,
+         "gloss": "Umschlag"
+        },
+        {
+         "i": 19,
+         "gloss": "tausend"
+        },
+        {
+         "i": 20,
+         "gloss": "Mal"
+        },
+        {
+         "i": 21,
+         "gloss": "erkennen"
+        },
+        {
+         "i": 22,
+         "gloss": "Messer"
+        },
+        {
+         "i": 23,
+         "gloss": "Kopf"
+        },
+        {
+         "i": 25,
+         "gloss": "noch-nicht"
+        },
+        {
+         "i": 26,
+         "gloss": "erlauben"
+        },
+        {
+         "i": 27,
+         "gloss": "dies"
+        },
+        {
+         "i": 28,
+         "gloss": "Ring"
+        },
+        {
+         "i": 29,
+         "gloss": "sich-wandeln"
+        },
+        {
+         "i": 30,
+         "gloss": "werden"
+        },
+        {
+         "i": 31,
+         "gloss": "Schlitzring"
+        }
+       ]
+      },
+      {
+       "start": 35,
+       "src": "無痕掛角非真物，四壁餘明霑亦悅。",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "ohne"
+        },
+        {
+         "i": 36,
+         "gloss": "Spur"
+        },
+        {
+         "i": 37,
+         "gloss": "aufhängen"
+        },
+        {
+         "i": 38,
+         "gloss": "Horn"
+        },
+        {
+         "i": 39,
+         "gloss": "nicht-sein"
+        },
+        {
+         "i": 40,
+         "gloss": "echt"
+        },
+        {
+         "i": 41,
+         "gloss": "Ding"
+        },
+        {
+         "i": 43,
+         "gloss": "vier"
+        },
+        {
+         "i": 44,
+         "gloss": "Wand"
+        },
+        {
+         "i": 45,
+         "gloss": "übrig"
+        },
+        {
+         "i": 46,
+         "gloss": "Helle"
+        },
+        {
+         "i": 47,
+         "gloss": "benetzt-werden"
+        },
+        {
+         "i": 48,
+         "gloss": "auch"
+        },
+        {
+         "i": 49,
+         "gloss": "sich-freuen"
+        }
+       ]
+      },
+      {
+       "start": 52,
+       "src": "縶駒聊以永今朝，抱柱何妨潮信闊。",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "anbinden"
+        },
+        {
+         "i": 53,
+         "gloss": "Fohlen"
+        },
+        {
+         "i": 54,
+         "gloss": "einstweilen"
+        },
+        {
+         "i": 55,
+         "gloss": "damit"
+        },
+        {
+         "i": 56,
+         "gloss": "verlängern"
+        },
+        {
+         "i": 57,
+         "gloss": "heutig"
+        },
+        {
+         "i": 58,
+         "gloss": "Morgen"
+        },
+        {
+         "i": 60,
+         "gloss": "umarmen"
+        },
+        {
+         "i": 61,
+         "gloss": "Pfeiler"
+        },
+        {
+         "i": 62,
+         "gloss": "was"
+        },
+        {
+         "i": 63,
+         "gloss": "hindern"
+        },
+        {
+         "i": 64,
+         "gloss": "Flut"
+        },
+        {
+         "i": 65,
+         "gloss": "Nachricht"
+        },
+        {
+         "i": 66,
+         "gloss": "weit-auseinander"
         }
        ]
       }
@@ -87191,6 +88831,1564 @@
        ]
       }
      ]
+    },
+    "huanxisha-20261230-text": {
+     "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+     "segments": [
+      {
+       "start": 0,
+       "src": "我正黃昏卿夜分，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "je ; moi"
+        },
+        {
+         "i": 1,
+         "gloss": "justement"
+        },
+        {
+         "i": 2,
+         "gloss": "jaune"
+        },
+        {
+         "i": 3,
+         "gloss": "crépuscule"
+        },
+        {
+         "i": 4,
+         "gloss": "toi (terme affectueux)"
+        },
+        {
+         "i": 5,
+         "gloss": "nuit"
+        },
+        {
+         "i": 6,
+         "gloss": "(fēn) milieu ; diviser"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0,
+          1
+         ],
+         "src": "我正",
+         "fr": "*Pour* moi *c'est* justement"
+        },
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "黃昏",
+         "fr": "le crépuscule"
+        },
+        {
+         "i": [
+          4
+         ],
+         "src": "卿",
+         "fr": "*pour* toi"
+        },
+        {
+         "i": [
+          6,
+          5
+         ],
+         "src": "分夜",
+         "fr": "le-milieu de-la-nuit"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "一聲虛點隔雲唇。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "un ; un seul"
+        },
+        {
+         "i": 9,
+         "gloss": "son ; voix"
+        },
+        {
+         "i": 10,
+         "gloss": "vide ; à vide"
+        },
+        {
+         "i": 11,
+         "gloss": "point ; effleurer"
+        },
+        {
+         "i": 12,
+         "gloss": "séparer ; au-delà de"
+        },
+        {
+         "i": 13,
+         "gloss": "nuage"
+        },
+        {
+         "i": 14,
+         "gloss": "lèvre"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          8,
+          9
+         ],
+         "src": "一聲",
+         "fr": "Un-seul son"
+        },
+        {
+         "i": [
+          11,
+          10
+         ],
+         "src": "點虛",
+         "fr": "effleure à-vide"
+        },
+        {
+         "i": [
+          14
+         ],
+         "src": "唇",
+         "fr": "les lèvres"
+        },
+        {
+         "i": [
+          13,
+          12
+         ],
+         "src": "雲隔",
+         "fr": "*que* les-nuages séparent"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "話長忽問斷何因。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "parole ; conversation"
+        },
+        {
+         "i": 18,
+         "gloss": "(cháng) long"
+        },
+        {
+         "i": 19,
+         "gloss": "soudain"
+        },
+        {
+         "i": 20,
+         "gloss": "demander"
+        },
+        {
+         "i": 21,
+         "gloss": "rompre"
+        },
+        {
+         "i": 22,
+         "gloss": "quel"
+        },
+        {
+         "i": 23,
+         "gloss": "cause"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          17,
+          18
+         ],
+         "src": "話長",
+         "fr": "La conversation *est* longue"
+        },
+        {
+         "i": [
+          19,
+          20
+         ],
+         "src": "忽問",
+         "fr": "soudain *on* demande"
+        },
+        {
+         "i": [
+          21
+         ],
+         "src": "斷",
+         "fr": "*de* rompre"
+        },
+        {
+         "i": [
+          22,
+          23
+         ],
+         "src": "何因",
+         "fr": "*pour* quelle cause"
+        }
+       ]
+      },
+      {
+       "start": 27,
+       "src": "江水竭時徒步過，",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "fleuve"
+        },
+        {
+         "i": 28,
+         "gloss": "eau"
+        },
+        {
+         "i": 29,
+         "gloss": "tarir ; à sec"
+        },
+        {
+         "i": 30,
+         "gloss": "moment ; quand"
+        },
+        {
+         "i": 31,
+         "gloss": "à pied"
+        },
+        {
+         "i": 32,
+         "gloss": "pas ; marcher"
+        },
+        {
+         "i": 33,
+         "gloss": "traverser"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          30
+         ],
+         "src": "時",
+         "fr": "Quand"
+        },
+        {
+         "i": [
+          28,
+          27
+         ],
+         "src": "水江",
+         "fr": "l'eau du-fleuve"
+        },
+        {
+         "i": [
+          29
+         ],
+         "src": "竭",
+         "fr": "*est* tarie"
+        },
+        {
+         "i": [
+          33
+         ],
+         "src": "過",
+         "fr": "traverser"
+        },
+        {
+         "i": [
+          31,
+          32
+         ],
+         "src": "徒步",
+         "fr": "à-pied *en* marchant"
+        }
+       ]
+      },
+      {
+       "start": 35,
+       "src": "山無陵處即逢君。",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "montagne"
+        },
+        {
+         "i": 36,
+         "gloss": "ne pas avoir ; sans"
+        },
+        {
+         "i": 37,
+         "gloss": "haute colline ; crête"
+        },
+        {
+         "i": 38,
+         "gloss": "lieu ; là où"
+        },
+        {
+         "i": 39,
+         "gloss": "aussitôt"
+        },
+        {
+         "i": 40,
+         "gloss": "rencontrer"
+        },
+        {
+         "i": 41,
+         "gloss": "vous ; toi"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          38
+         ],
+         "src": "處",
+         "fr": "Là-où"
+        },
+        {
+         "i": [
+          35
+         ],
+         "src": "山",
+         "fr": "les montagnes"
+        },
+        {
+         "i": [
+          36,
+          37
+         ],
+         "src": "無陵",
+         "fr": "n'ont-pas de-crêtes"
+        },
+        {
+         "i": [
+          39
+         ],
+         "src": "即",
+         "fr": "aussitôt"
+        },
+        {
+         "i": [
+          40,
+          41
+         ],
+         "src": "逢君",
+         "fr": "rencontrer toi"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "乾坤未合已先親。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "ciel (乾)"
+        },
+        {
+         "i": 45,
+         "gloss": "terre (坤)"
+        },
+        {
+         "i": 46,
+         "gloss": "pas encore"
+        },
+        {
+         "i": 47,
+         "gloss": "joindre ; se refermer"
+        },
+        {
+         "i": 48,
+         "gloss": "déjà"
+        },
+        {
+         "i": 49,
+         "gloss": "d'abord ; avant"
+        },
+        {
+         "i": 50,
+         "gloss": "proche ; aimer"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          44,
+          45
+         ],
+         "src": "乾坤",
+         "fr": "Le-ciel *et* la-terre"
+        },
+        {
+         "i": [
+          46,
+          47
+         ],
+         "src": "未合",
+         "fr": "pas-encore joints"
+        },
+        {
+         "i": [
+          48,
+          49
+         ],
+         "src": "已先",
+         "fr": "déjà auparavant"
+        },
+        {
+         "i": [
+          50
+         ],
+         "src": "親",
+         "fr": "proches"
+        }
+       ]
+      }
+     ]
+    },
+    "houchao-20261230-zhegutian": {
+     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "segments": [
+      {
+       "start": 0,
+       "src": "卿道身如不繫舟，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "toi (terme affectueux)"
+        },
+        {
+         "i": 1,
+         "gloss": "dire"
+        },
+        {
+         "i": 2,
+         "gloss": "corps ; soi"
+        },
+        {
+         "i": 3,
+         "gloss": "comme"
+        },
+        {
+         "i": 4,
+         "gloss": "ne pas"
+        },
+        {
+         "i": 5,
+         "gloss": "amarrer"
+        },
+        {
+         "i": 6,
+         "gloss": "barque"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0,
+          1
+         ],
+         "src": "卿道",
+         "fr": "Tu dis"
+        },
+        {
+         "i": [
+          2
+         ],
+         "src": "身",
+         "fr": "*que* ton corps"
+        },
+        {
+         "i": [
+          3
+         ],
+         "src": "如",
+         "fr": "*est* comme"
+        },
+        {
+         "i": [
+          6
+         ],
+         "src": "舟",
+         "fr": "une barque"
+        },
+        {
+         "i": [
+          4,
+          5
+         ],
+         "src": "不繫",
+         "fr": "non amarrée"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "寒江徹夜未曾流。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "froid"
+        },
+        {
+         "i": 9,
+         "gloss": "fleuve"
+        },
+        {
+         "i": 10,
+         "gloss": "d'un bout à l'autre"
+        },
+        {
+         "i": 11,
+         "gloss": "nuit"
+        },
+        {
+         "i": 12,
+         "gloss": "pas encore"
+        },
+        {
+         "i": 13,
+         "gloss": "jamais (passé)"
+        },
+        {
+         "i": 14,
+         "gloss": "couler"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          9,
+          8
+         ],
+         "src": "江寒",
+         "fr": "Le fleuve froid"
+        },
+        {
+         "i": [
+          10,
+          11
+         ],
+         "src": "徹夜",
+         "fr": "toute la-nuit"
+        },
+        {
+         "i": [
+          12,
+          13
+         ],
+         "src": "未曾",
+         "fr": "n'a jamais-encore"
+        },
+        {
+         "i": [
+          14
+         ],
+         "src": "流",
+         "fr": "coulé"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "飛鴻本擬無痕去，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "voler"
+        },
+        {
+         "i": 18,
+         "gloss": "oie sauvage"
+        },
+        {
+         "i": 19,
+         "gloss": "à l'origine"
+        },
+        {
+         "i": 20,
+         "gloss": "avoir l'intention de"
+        },
+        {
+         "i": 21,
+         "gloss": "sans"
+        },
+        {
+         "i": 22,
+         "gloss": "trace"
+        },
+        {
+         "i": 23,
+         "gloss": "partir"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          18,
+          17
+         ],
+         "src": "鴻飛",
+         "fr": "L'oie-sauvage en-vol"
+        },
+        {
+         "i": [
+          19,
+          20
+         ],
+         "src": "本擬",
+         "fr": "d'abord voulait"
+        },
+        {
+         "i": [
+          23
+         ],
+         "src": "去",
+         "fr": "partir"
+        },
+        {
+         "i": [
+          21,
+          22
+         ],
+         "src": "無痕",
+         "fr": "sans trace"
+        }
+       ]
+      },
+      {
+       "start": 25,
+       "src": "影在波心卻忘收。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "ombre ; reflet"
+        },
+        {
+         "i": 26,
+         "gloss": "être à ; dans"
+        },
+        {
+         "i": 27,
+         "gloss": "vague"
+        },
+        {
+         "i": 28,
+         "gloss": "cœur ; milieu"
+        },
+        {
+         "i": 29,
+         "gloss": "cependant"
+        },
+        {
+         "i": 30,
+         "gloss": "oublier"
+        },
+        {
+         "i": 31,
+         "gloss": "reprendre ; ramasser"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          25
+         ],
+         "src": "影",
+         "fr": "L'ombre"
+        },
+        {
+         "i": [
+          26
+         ],
+         "src": "在",
+         "fr": "*est* dans"
+        },
+        {
+         "i": [
+          28,
+          27
+         ],
+         "src": "心波",
+         "fr": "le-cœur des-vagues"
+        },
+        {
+         "i": [
+          29
+         ],
+         "src": "卻",
+         "fr": "mais"
+        },
+        {
+         "i": [
+          30
+         ],
+         "src": "忘",
+         "fr": "*elle* oublie"
+        },
+        {
+         "i": [
+          31
+         ],
+         "src": "收",
+         "fr": "*de la* reprendre"
+        }
+       ]
+      },
+      {
+       "start": 35,
+       "src": "潮信緩，",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "marée"
+        },
+        {
+         "i": 36,
+         "gloss": "nouvelles ; terme fixé"
+        },
+        {
+         "i": 37,
+         "gloss": "lent ; tardif"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          36,
+          35
+         ],
+         "src": "信潮",
+         "fr": "Les nouvelles de-la-marée"
+        },
+        {
+         "i": [
+          37
+         ],
+         "src": "緩",
+         "fr": "*sont* lentes"
+        }
+       ]
+      },
+      {
+       "start": 39,
+       "src": "小屏幽。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "petit"
+        },
+        {
+         "i": 40,
+         "gloss": "écran ; paravent"
+        },
+        {
+         "i": 41,
+         "gloss": "sombre ; retiré ; calme"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          39,
+          40
+         ],
+         "src": "小屏",
+         "fr": "Le petit écran"
+        },
+        {
+         "i": [
+          41
+         ],
+         "src": "幽",
+         "fr": "*est* sombre *et* calme"
+        }
+       ]
+      },
+      {
+       "start": 43,
+       "src": "砧刀聲裏幾回頭。",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "planche à découper ; billot"
+        },
+        {
+         "i": 44,
+         "gloss": "couteau"
+        },
+        {
+         "i": 45,
+         "gloss": "bruit"
+        },
+        {
+         "i": 46,
+         "gloss": "dans ; parmi"
+        },
+        {
+         "i": 47,
+         "gloss": "combien de"
+        },
+        {
+         "i": 48,
+         "gloss": "tourner ; fois"
+        },
+        {
+         "i": 49,
+         "gloss": "tête"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          46,
+          45
+         ],
+         "src": "裏聲",
+         "fr": "Dans le-bruit"
+        },
+        {
+         "i": [
+          43,
+          44
+         ],
+         "src": "砧刀",
+         "fr": "de-la-planche *et* du-couteau"
+        },
+        {
+         "i": [
+          47
+         ],
+         "src": "幾",
+         "fr": "combien-de-fois"
+        },
+        {
+         "i": [
+          48,
+          49
+         ],
+         "src": "回頭",
+         "fr": "tourner la-tête"
+        }
+       ]
+      },
+      {
+       "start": 52,
+       "src": "遠燈且守明宵歲，",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "lointain"
+        },
+        {
+         "i": 53,
+         "gloss": "lampe"
+        },
+        {
+         "i": 54,
+         "gloss": "pour l'instant"
+        },
+        {
+         "i": 55,
+         "gloss": "garder ; veiller"
+        },
+        {
+         "i": 56,
+         "gloss": "prochain (明宵 : demain soir)"
+        },
+        {
+         "i": 57,
+         "gloss": "soir ; nuit"
+        },
+        {
+         "i": 58,
+         "gloss": "année"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          53,
+          52
+         ],
+         "src": "燈遠",
+         "fr": "Lampe lointaine"
+        },
+        {
+         "i": [
+          54,
+          55
+         ],
+         "src": "且守",
+         "fr": "pour-l'instant veille"
+        },
+        {
+         "i": [
+          58
+         ],
+         "src": "歲",
+         "fr": "l'année"
+        },
+        {
+         "i": [
+          56,
+          57
+         ],
+         "src": "明宵",
+         "fr": "demain soir"
+        }
+       ]
+      },
+      {
+       "start": 60,
+       "src": "占得相陪兩度秋。",
+       "tokens": [
+        {
+         "i": 60,
+         "gloss": "(zhàn) occuper ; prendre pour soi"
+        },
+        {
+         "i": 61,
+         "gloss": "obtenir"
+        },
+        {
+         "i": 62,
+         "gloss": "mutuellement"
+        },
+        {
+         "i": 63,
+         "gloss": "tenir compagnie"
+        },
+        {
+         "i": 64,
+         "gloss": "deux"
+        },
+        {
+         "i": 65,
+         "gloss": "fois"
+        },
+        {
+         "i": 66,
+         "gloss": "automne ; année"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          60,
+          61
+         ],
+         "src": "占得",
+         "fr": "Prendre-pour-soi *et* obtenir"
+        },
+        {
+         "i": [
+          64,
+          65
+         ],
+         "src": "兩度",
+         "fr": "deux fois"
+        },
+        {
+         "i": [
+          66
+         ],
+         "src": "秋",
+         "fr": "l'automne"
+        },
+        {
+         "i": [
+          62,
+          63
+         ],
+         "src": "相陪",
+         "fr": "*à se* tenir-compagnie"
+        }
+       ]
+      }
+     ]
+    },
+    "houchao-20261230-yulouchun": {
+     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "segments": [
+      {
+       "start": 0,
+       "src": "漢皋佩解懷猶熱，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "la Han (rivière)"
+        },
+        {
+         "i": 1,
+         "gloss": "haute berge"
+        },
+        {
+         "i": 2,
+         "gloss": "pendentif de jade"
+        },
+        {
+         "i": 3,
+         "gloss": "dénouer"
+        },
+        {
+         "i": 4,
+         "gloss": "poitrine ; pli du vêtement sur la poitrine"
+        },
+        {
+         "i": 5,
+         "gloss": "encore"
+        },
+        {
+         "i": 6,
+         "gloss": "chaud"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          1,
+          0
+         ],
+         "src": "皋漢",
+         "fr": "*Sur* la-haute-berge de-la-Han"
+        },
+        {
+         "i": [
+          2
+         ],
+         "src": "佩",
+         "fr": "le pendentif"
+        },
+        {
+         "i": [
+          3
+         ],
+         "src": "解",
+         "fr": "*fut* dénoué"
+        },
+        {
+         "i": [
+          4
+         ],
+         "src": "懷",
+         "fr": "la poitrine"
+        },
+        {
+         "i": [
+          5,
+          6
+         ],
+         "src": "猶熱",
+         "fr": "*est* encore chaude"
+        }
+       ]
+      },
+      {
+       "start": 8,
+       "src": "入袖尺書終不滅。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "entrer"
+        },
+        {
+         "i": 9,
+         "gloss": "manche"
+        },
+        {
+         "i": 10,
+         "gloss": "pied (mesure)"
+        },
+        {
+         "i": 11,
+         "gloss": "écrit ; lettre"
+        },
+        {
+         "i": 12,
+         "gloss": "à la fin"
+        },
+        {
+         "i": 13,
+         "gloss": "ne pas"
+        },
+        {
+         "i": 14,
+         "gloss": "s'éteindre ; s'effacer"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          11,
+          10
+         ],
+         "src": "書尺",
+         "fr": "La lettre d'un-pied"
+        },
+        {
+         "i": [
+          8
+         ],
+         "src": "入",
+         "fr": "entrée"
+        },
+        {
+         "i": [
+          9
+         ],
+         "src": "袖",
+         "fr": "*dans* la manche"
+        },
+        {
+         "i": [
+          12
+         ],
+         "src": "終",
+         "fr": "à-la-fin"
+        },
+        {
+         "i": [
+          13,
+          14
+         ],
+         "src": "不滅",
+         "fr": "ne s'efface *pas*"
+        }
+       ]
+      },
+      {
+       "start": 17,
+       "src": "開函千遍認刀頭，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "ouvrir"
+        },
+        {
+         "i": 18,
+         "gloss": "étui ; enveloppe"
+        },
+        {
+         "i": 19,
+         "gloss": "mille"
+        },
+        {
+         "i": 20,
+         "gloss": "fois"
+        },
+        {
+         "i": 21,
+         "gloss": "reconnaître"
+        },
+        {
+         "i": 22,
+         "gloss": "couteau ; sabre"
+        },
+        {
+         "i": 23,
+         "gloss": "tête ; pommeau (à anneau)"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          17,
+          18
+         ],
+         "src": "開函",
+         "fr": "Ouvrir l'enveloppe"
+        },
+        {
+         "i": [
+          19,
+          20
+         ],
+         "src": "千遍",
+         "fr": "mille fois"
+        },
+        {
+         "i": [
+          21
+         ],
+         "src": "認",
+         "fr": "*pour* reconnaître"
+        },
+        {
+         "i": [
+          23,
+          22
+         ],
+         "src": "頭刀",
+         "fr": "le-pommeau du-couteau"
+        }
+       ]
+      },
+      {
+       "start": 25,
+       "src": "未許此環翻作玦。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "pas encore ; ne pas"
+        },
+        {
+         "i": 26,
+         "gloss": "permettre"
+        },
+        {
+         "i": 27,
+         "gloss": "ce ; cet"
+        },
+        {
+         "i": 28,
+         "gloss": "anneau (homophone de 還, revenir)"
+        },
+        {
+         "i": 29,
+         "gloss": "se retourner ; se changer"
+        },
+        {
+         "i": 30,
+         "gloss": "devenir"
+        },
+        {
+         "i": 31,
+         "gloss": "anneau ouvert"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          25,
+          26
+         ],
+         "src": "未許",
+         "fr": "Ne-pas permettre"
+        },
+        {
+         "i": [
+          27,
+          28
+         ],
+         "src": "此環",
+         "fr": "*que* cet anneau"
+        },
+        {
+         "i": [
+          29,
+          30
+         ],
+         "src": "翻作",
+         "fr": "se-retourne *et* devienne"
+        },
+        {
+         "i": [
+          31
+         ],
+         "src": "玦",
+         "fr": "un anneau-ouvert"
+        }
+       ]
+      },
+      {
+       "start": 35,
+       "src": "無痕掛角非真物，",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "sans"
+        },
+        {
+         "i": 36,
+         "gloss": "trace"
+        },
+        {
+         "i": 37,
+         "gloss": "suspendre"
+        },
+        {
+         "i": 38,
+         "gloss": "corne"
+        },
+        {
+         "i": 39,
+         "gloss": "n'être pas"
+        },
+        {
+         "i": 40,
+         "gloss": "vrai"
+        },
+        {
+         "i": 41,
+         "gloss": "chose"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          38
+         ],
+         "src": "角",
+         "fr": "La corne"
+        },
+        {
+         "i": [
+          37
+         ],
+         "src": "掛",
+         "fr": "suspendue"
+        },
+        {
+         "i": [
+          35,
+          36
+         ],
+         "src": "無痕",
+         "fr": "sans trace"
+        },
+        {
+         "i": [
+          39
+         ],
+         "src": "非",
+         "fr": "n'est-pas"
+        },
+        {
+         "i": [
+          41,
+          40
+         ],
+         "src": "物真",
+         "fr": "une-chose vraie"
+        }
+       ]
+      },
+      {
+       "start": 43,
+       "src": "四壁餘明霑亦悅。",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "quatre"
+        },
+        {
+         "i": 44,
+         "gloss": "mur"
+        },
+        {
+         "i": 45,
+         "gloss": "en surplus"
+        },
+        {
+         "i": 46,
+         "gloss": "clarté"
+        },
+        {
+         "i": 47,
+         "gloss": "mouiller ; avoir part à"
+        },
+        {
+         "i": 48,
+         "gloss": "aussi"
+        },
+        {
+         "i": 49,
+         "gloss": "joie ; se réjouir"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          47
+         ],
+         "src": "霑",
+         "fr": "Avoir-part à"
+        },
+        {
+         "i": [
+          46,
+          45
+         ],
+         "src": "明餘",
+         "fr": "la clarté en-surplus"
+        },
+        {
+         "i": [
+          43,
+          44
+         ],
+         "src": "四壁",
+         "fr": "*de* quatre murs"
+        },
+        {
+         "i": [
+          48
+         ],
+         "src": "亦",
+         "fr": "*est* aussi"
+        },
+        {
+         "i": [
+          49
+         ],
+         "src": "悅",
+         "fr": "une joie"
+        }
+       ]
+      },
+      {
+       "start": 52,
+       "src": "縶駒聊以永今朝，",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "entraver ; attacher"
+        },
+        {
+         "i": 53,
+         "gloss": "poulain"
+        },
+        {
+         "i": 54,
+         "gloss": "faute de mieux"
+        },
+        {
+         "i": 55,
+         "gloss": "afin de"
+        },
+        {
+         "i": 56,
+         "gloss": "prolonger"
+        },
+        {
+         "i": 57,
+         "gloss": "présent ; ce"
+        },
+        {
+         "i": 58,
+         "gloss": "(zhāo) matin"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          52
+         ],
+         "src": "縶",
+         "fr": "Attacher"
+        },
+        {
+         "i": [
+          53
+         ],
+         "src": "駒",
+         "fr": "le poulain"
+        },
+        {
+         "i": [
+          54,
+          55
+         ],
+         "src": "聊以",
+         "fr": "faute-de-mieux pour"
+        },
+        {
+         "i": [
+          56
+         ],
+         "src": "永",
+         "fr": "prolonger"
+        },
+        {
+         "i": [
+          57,
+          58
+         ],
+         "src": "今朝",
+         "fr": "ce matin"
+        }
+       ]
+      },
+      {
+       "start": 60,
+       "src": "抱柱何妨潮信闊。",
+       "tokens": [
+        {
+         "i": 60,
+         "gloss": "étreindre"
+        },
+        {
+         "i": 61,
+         "gloss": "pilier"
+        },
+        {
+         "i": 62,
+         "gloss": "en quoi"
+        },
+        {
+         "i": 63,
+         "gloss": "gêner ; nuire"
+        },
+        {
+         "i": 64,
+         "gloss": "marée"
+        },
+        {
+         "i": 65,
+         "gloss": "nouvelles"
+        },
+        {
+         "i": 66,
+         "gloss": "vaste ; espacé"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          60
+         ],
+         "src": "抱",
+         "fr": "Étreindre"
+        },
+        {
+         "i": [
+          61
+         ],
+         "src": "柱",
+         "fr": "le pilier"
+        },
+        {
+         "i": [
+          62,
+          63
+         ],
+         "src": "何妨",
+         "fr": "en-quoi nuit-il"
+        },
+        {
+         "i": [
+          65,
+          64
+         ],
+         "src": "信潮",
+         "fr": "*que* les-nouvelles de-la-marée"
+        },
+        {
+         "i": [
+          66
+         ],
+         "src": "闊",
+         "fr": "*soient* espacées"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -109418,6 +112616,794 @@
         }
        ],
        "podstrochnik": "украсть [и] писать с начала."
+      }
+     ]
+    },
+    "huanxisha-20261230-text": {
+     "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+     "segments": [
+      {
+       "start": 0,
+       "src": "我正黃昏卿夜分，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "я"
+        },
+        {
+         "i": 1,
+         "gloss": "как раз"
+        },
+        {
+         "i": 2,
+         "gloss": "жёлтый"
+        },
+        {
+         "i": 3,
+         "gloss": "сумерки"
+        },
+        {
+         "i": 4,
+         "gloss": "ты (ласковое)"
+        },
+        {
+         "i": 5,
+         "gloss": "ночь"
+        },
+        {
+         "i": 6,
+         "gloss": "середина, делить (fēn)"
+        }
+       ],
+       "podstrochnik": "[у] меня как раз сумерки, [у] тебя полночь,"
+      },
+      {
+       "start": 8,
+       "src": "一聲虛點隔雲唇。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "один"
+        },
+        {
+         "i": 9,
+         "gloss": "звук, голос"
+        },
+        {
+         "i": 10,
+         "gloss": "пустой, впустую"
+        },
+        {
+         "i": 11,
+         "gloss": "точка, слегка коснуться"
+        },
+        {
+         "i": 12,
+         "gloss": "через, отделяя"
+        },
+        {
+         "i": 13,
+         "gloss": "облако"
+        },
+        {
+         "i": 14,
+         "gloss": "губы"
+        }
+       ],
+       "podstrochnik": "один звук впустую касается губ за облаками."
+      },
+      {
+       "start": 17,
+       "src": "話長忽問斷何因。",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "речь, разговор"
+        },
+        {
+         "i": 18,
+         "gloss": "долгий (cháng)"
+        },
+        {
+         "i": 19,
+         "gloss": "вдруг"
+        },
+        {
+         "i": 20,
+         "gloss": "спрашивать"
+        },
+        {
+         "i": 21,
+         "gloss": "рваться, прерываться"
+        },
+        {
+         "i": 22,
+         "gloss": "какой"
+        },
+        {
+         "i": 23,
+         "gloss": "причина"
+        }
+       ],
+       "podstrochnik": "разговор долог, вдруг вопрос: прервётся [по] какой причине."
+      },
+      {
+       "start": 27,
+       "src": "江水竭時徒步過，",
+       "tokens": [
+        {
+         "i": 27,
+         "gloss": "река"
+        },
+        {
+         "i": 28,
+         "gloss": "вода"
+        },
+        {
+         "i": 29,
+         "gloss": "иссякать"
+        },
+        {
+         "i": 30,
+         "gloss": "время, когда"
+        },
+        {
+         "i": 31,
+         "gloss": "пешком"
+        },
+        {
+         "i": 32,
+         "gloss": "шаг"
+        },
+        {
+         "i": 33,
+         "gloss": "переходить"
+        }
+       ],
+       "podstrochnik": "[в] пору, [когда] вода [в] реке иссякнет, перейти пешком,"
+      },
+      {
+       "start": 35,
+       "src": "山無陵處即逢君。",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "гора"
+        },
+        {
+         "i": 36,
+         "gloss": "не иметь"
+        },
+        {
+         "i": 37,
+         "gloss": "холм, вершина"
+        },
+        {
+         "i": 38,
+         "gloss": "место, где"
+        },
+        {
+         "i": 39,
+         "gloss": "тотчас"
+        },
+        {
+         "i": 40,
+         "gloss": "встретить"
+        },
+        {
+         "i": 41,
+         "gloss": "ты, вы (вежливое)"
+        }
+       ],
+       "podstrochnik": "[в] месте, [где у] гор нет вершин, тотчас встретить тебя."
+      },
+      {
+       "start": 44,
+       "src": "乾坤未合已先親。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "небо (乾)"
+        },
+        {
+         "i": 45,
+         "gloss": "земля (坤)"
+        },
+        {
+         "i": 46,
+         "gloss": "ещё не"
+        },
+        {
+         "i": 47,
+         "gloss": "сомкнуться"
+        },
+        {
+         "i": 48,
+         "gloss": "уже"
+        },
+        {
+         "i": 49,
+         "gloss": "прежде"
+        },
+        {
+         "i": 50,
+         "gloss": "близкий, любить"
+        }
+       ],
+       "podstrochnik": "небо [и] земля ещё не сомкнулись, [а] уже прежде близки."
+      }
+     ]
+    },
+    "houchao-20261230-zhegutian": {
+     "source_body_sha256": "5896be3d9b03875e8245fd533dd03a9070c14aae4494ee881139c08bb470490b",
+     "segments": [
+      {
+       "start": 0,
+       "src": "卿道身如不繫舟，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "ты (ласковое)"
+        },
+        {
+         "i": 1,
+         "gloss": "говорить"
+        },
+        {
+         "i": 2,
+         "gloss": "тело, сам"
+        },
+        {
+         "i": 3,
+         "gloss": "как, подобно"
+        },
+        {
+         "i": 4,
+         "gloss": "не"
+        },
+        {
+         "i": 5,
+         "gloss": "привязывать"
+        },
+        {
+         "i": 6,
+         "gloss": "лодка"
+        }
+       ],
+       "podstrochnik": "ты говоришь: тело как непривязанная лодка,"
+      },
+      {
+       "start": 8,
+       "src": "寒江徹夜未曾流。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "холодный"
+        },
+        {
+         "i": 9,
+         "gloss": "река"
+        },
+        {
+         "i": 10,
+         "gloss": "насквозь"
+        },
+        {
+         "i": 11,
+         "gloss": "ночь"
+        },
+        {
+         "i": 12,
+         "gloss": "ещё не"
+        },
+        {
+         "i": 13,
+         "gloss": "когда-либо"
+        },
+        {
+         "i": 14,
+         "gloss": "течь"
+        }
+       ],
+       "podstrochnik": "холодная река всю ночь ни разу не текла."
+      },
+      {
+       "start": 17,
+       "src": "飛鴻本擬無痕去，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "лететь"
+        },
+        {
+         "i": 18,
+         "gloss": "дикий гусь"
+        },
+        {
+         "i": 19,
+         "gloss": "изначально"
+        },
+        {
+         "i": 20,
+         "gloss": "намереваться"
+        },
+        {
+         "i": 21,
+         "gloss": "без"
+        },
+        {
+         "i": 22,
+         "gloss": "след"
+        },
+        {
+         "i": 23,
+         "gloss": "уходить"
+        }
+       ],
+       "podstrochnik": "летящий дикий гусь изначально намеревался уйти без следа,"
+      },
+      {
+       "start": 25,
+       "src": "影在波心卻忘收。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "тень, отражение"
+        },
+        {
+         "i": 26,
+         "gloss": "находиться в"
+        },
+        {
+         "i": 27,
+         "gloss": "волна"
+        },
+        {
+         "i": 28,
+         "gloss": "сердце, середина"
+        },
+        {
+         "i": 29,
+         "gloss": "однако"
+        },
+        {
+         "i": 30,
+         "gloss": "забыть (wàng)"
+        },
+        {
+         "i": 31,
+         "gloss": "забрать, собрать"
+        }
+       ],
+       "podstrochnik": "тень — в сердце волн, однако забыл [её] забрать."
+      },
+      {
+       "start": 35,
+       "src": "潮信緩，",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "прилив"
+        },
+        {
+         "i": 36,
+         "gloss": "вести; срок"
+        },
+        {
+         "i": 37,
+         "gloss": "медленный"
+        }
+       ],
+       "podstrochnik": "вести прилива медлят,"
+      },
+      {
+       "start": 39,
+       "src": "小屏幽。",
+       "tokens": [
+        {
+         "i": 39,
+         "gloss": "маленький"
+        },
+        {
+         "i": 40,
+         "gloss": "экран, ширма"
+        },
+        {
+         "i": 41,
+         "gloss": "тёмный, уединённый, тихий"
+        }
+       ],
+       "podstrochnik": "маленький экран тёмен [и] тих."
+      },
+      {
+       "start": 43,
+       "src": "砧刀聲裏幾回頭。",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "разделочная доска"
+        },
+        {
+         "i": 44,
+         "gloss": "нож"
+        },
+        {
+         "i": 45,
+         "gloss": "звук"
+        },
+        {
+         "i": 46,
+         "gloss": "внутри, среди"
+        },
+        {
+         "i": 47,
+         "gloss": "сколько"
+        },
+        {
+         "i": 48,
+         "gloss": "поворачивать; раз"
+        },
+        {
+         "i": 49,
+         "gloss": "голова"
+        }
+       ],
+       "podstrochnik": "среди звука доски [и] ножа сколько [раз] повернуть голову."
+      },
+      {
+       "start": 52,
+       "src": "遠燈且守明宵歲，",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "далёкий"
+        },
+        {
+         "i": 53,
+         "gloss": "лампа, огонь"
+        },
+        {
+         "i": 54,
+         "gloss": "пока"
+        },
+        {
+         "i": 55,
+         "gloss": "сторожить, бодрствовать"
+        },
+        {
+         "i": 56,
+         "gloss": "завтрашний"
+        },
+        {
+         "i": 57,
+         "gloss": "вечер, ночь"
+        },
+        {
+         "i": 58,
+         "gloss": "год"
+        }
+       ],
+       "podstrochnik": "далёкий огонь, пока посторожи год завтрашней ночью,"
+      },
+      {
+       "start": 60,
+       "src": "占得相陪兩度秋。",
+       "tokens": [
+        {
+         "i": 60,
+         "gloss": "завладеть (zhàn)"
+        },
+        {
+         "i": 61,
+         "gloss": "получить"
+        },
+        {
+         "i": 62,
+         "gloss": "взаимно"
+        },
+        {
+         "i": 63,
+         "gloss": "быть рядом, составлять компанию"
+        },
+        {
+         "i": 64,
+         "gloss": "два"
+        },
+        {
+         "i": 65,
+         "gloss": "раз"
+        },
+        {
+         "i": 66,
+         "gloss": "осень; год"
+        }
+       ],
+       "podstrochnik": "завладеть [и] получить две осени взаимного соседства."
+      }
+     ]
+    },
+    "houchao-20261230-yulouchun": {
+     "source_body_sha256": "f272d75908798722af3d83b7928a3b3fc00ce7495d3f25e4cc2c9d3f971f0bbe",
+     "segments": [
+      {
+       "start": 0,
+       "src": "漢皋佩解懷猶熱，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "река Хань"
+        },
+        {
+         "i": 1,
+         "gloss": "высокий берег"
+        },
+        {
+         "i": 2,
+         "gloss": "поясная подвеска"
+        },
+        {
+         "i": 3,
+         "gloss": "развязать"
+        },
+        {
+         "i": 4,
+         "gloss": "грудь, пазуха"
+        },
+        {
+         "i": 5,
+         "gloss": "всё ещё"
+        },
+        {
+         "i": 6,
+         "gloss": "горячий"
+        }
+       ],
+       "podstrochnik": "[на] высоком берегу Хань подвеска развязана, пазуха всё ещё горяча,"
+      },
+      {
+       "start": 8,
+       "src": "入袖尺書終不滅。",
+       "tokens": [
+        {
+         "i": 8,
+         "gloss": "входить"
+        },
+        {
+         "i": 9,
+         "gloss": "рукав"
+        },
+        {
+         "i": 10,
+         "gloss": "чи (фут)"
+        },
+        {
+         "i": 11,
+         "gloss": "письмо"
+        },
+        {
+         "i": 12,
+         "gloss": "в конце концов"
+        },
+        {
+         "i": 13,
+         "gloss": "не"
+        },
+        {
+         "i": 14,
+         "gloss": "гаснуть, стираться"
+        }
+       ],
+       "podstrochnik": "письмо, вошедшее [в] рукав, в конце концов не стирается."
+      },
+      {
+       "start": 17,
+       "src": "開函千遍認刀頭，",
+       "tokens": [
+        {
+         "i": 17,
+         "gloss": "открывать"
+        },
+        {
+         "i": 18,
+         "gloss": "футляр, конверт"
+        },
+        {
+         "i": 19,
+         "gloss": "тысяча"
+        },
+        {
+         "i": 20,
+         "gloss": "раз"
+        },
+        {
+         "i": 21,
+         "gloss": "распознавать"
+        },
+        {
+         "i": 22,
+         "gloss": "нож, меч"
+        },
+        {
+         "i": 23,
+         "gloss": "голова; навершие с кольцом"
+        }
+       ],
+       "podstrochnik": "открывать конверт тысячу раз, распознавать навершие ножа,"
+      },
+      {
+       "start": 25,
+       "src": "未許此環翻作玦。",
+       "tokens": [
+        {
+         "i": 25,
+         "gloss": "ещё не, не"
+        },
+        {
+         "i": 26,
+         "gloss": "позволять"
+        },
+        {
+         "i": 27,
+         "gloss": "этот"
+        },
+        {
+         "i": 28,
+         "gloss": "кольцо (созвучно 還 — вернуться)"
+        },
+        {
+         "i": 29,
+         "gloss": "обернуться"
+        },
+        {
+         "i": 30,
+         "gloss": "стать"
+        },
+        {
+         "i": 31,
+         "gloss": "разомкнутое кольцо"
+        }
+       ],
+       "podstrochnik": "не позволять этому кольцу обернуться [и] стать разомкнутым кольцом."
+      },
+      {
+       "start": 35,
+       "src": "無痕掛角非真物，",
+       "tokens": [
+        {
+         "i": 35,
+         "gloss": "без"
+        },
+        {
+         "i": 36,
+         "gloss": "след"
+        },
+        {
+         "i": 37,
+         "gloss": "вешать"
+        },
+        {
+         "i": 38,
+         "gloss": "рог"
+        },
+        {
+         "i": 39,
+         "gloss": "не есть"
+        },
+        {
+         "i": 40,
+         "gloss": "настоящий"
+        },
+        {
+         "i": 41,
+         "gloss": "вещь"
+        }
+       ],
+       "podstrochnik": "рог, подвешенный без следа, — не настоящая вещь,"
+      },
+      {
+       "start": 43,
+       "src": "四壁餘明霑亦悅。",
+       "tokens": [
+        {
+         "i": 43,
+         "gloss": "четыре"
+        },
+        {
+         "i": 44,
+         "gloss": "стена"
+        },
+        {
+         "i": 45,
+         "gloss": "лишний, оставшийся"
+        },
+        {
+         "i": 46,
+         "gloss": "свет"
+        },
+        {
+         "i": 47,
+         "gloss": "увлажнить; коснуться, перепасть"
+        },
+        {
+         "i": 48,
+         "gloss": "тоже"
+        },
+        {
+         "i": 49,
+         "gloss": "радоваться"
+        }
+       ],
+       "podstrochnik": "лишний свет четырёх стен — [если] перепадёт, тоже радость."
+      },
+      {
+       "start": 52,
+       "src": "縶駒聊以永今朝，",
+       "tokens": [
+        {
+         "i": 52,
+         "gloss": "привязать, стреножить"
+        },
+        {
+         "i": 53,
+         "gloss": "жеребёнок"
+        },
+        {
+         "i": 54,
+         "gloss": "пока хоть"
+        },
+        {
+         "i": 55,
+         "gloss": "чтобы"
+        },
+        {
+         "i": 56,
+         "gloss": "продлить"
+        },
+        {
+         "i": 57,
+         "gloss": "нынешний"
+        },
+        {
+         "i": 58,
+         "gloss": "утро (zhāo)"
+        }
+       ],
+       "podstrochnik": "привязать жеребёнка, хоть чтобы продлить нынешнее утро,"
+      },
+      {
+       "start": 60,
+       "src": "抱柱何妨潮信闊。",
+       "tokens": [
+        {
+         "i": 60,
+         "gloss": "обнимать"
+        },
+        {
+         "i": 61,
+         "gloss": "столб"
+        },
+        {
+         "i": 62,
+         "gloss": "чем, что"
+        },
+        {
+         "i": 63,
+         "gloss": "мешать, вредить"
+        },
+        {
+         "i": 64,
+         "gloss": "прилив"
+        },
+        {
+         "i": 65,
+         "gloss": "вести"
+        },
+        {
+         "i": 66,
+         "gloss": "широкий; редкий"
+        }
+       ],
+       "podstrochnik": "обнимать столб — чем мешает, [что] вести прилива редки."
       }
      ]
     }

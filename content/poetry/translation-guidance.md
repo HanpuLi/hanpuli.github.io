@@ -269,3 +269,41 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 - 由他: let it be. 他 names no person.
 - 與子還家夜 is a noun, a night; it is what 借 asks for and what 偷得 takes. Make sure the pronoun in the last line can only mean the night, and not the song.
 - 曲終人啞: 人 is someone, not named. 啞 is without a voice.
+
+## Three more ci of 30 December 2026
+
+《浣溪沙 · 涉江》 and 《候潮》, which is one work in two versions with the same title: 《鷓鴣天》 and, labelled 又稿, 《玉樓春》. They close 《隔山吟》, in this order. In every foreign edition each stanza has one line for each phrase of seven characters: 《浣溪沙》 three and three, 《鷓鴣天》 four and four, with its two phrases of three characters on one line, and 《玉樓春》 four and four.
+
+- No gender is stated for the speaker or for 卿 and 君, both of them you.
+
+### 《浣溪沙 · 涉江》
+
+- The title 涉江 is to cross a river on foot (《古詩十九首》 涉江采芙蓉).
+- 夜分 is the middle of the night; 分 reads fēn. The two halves of the first line are one moment in two places.
+- 虛點: 點 is to touch lightly, 虛 is without substance: the touch meets nothing. It is the lips that are touched; do not make them the ones it is for. What the sound is, is not said.
+- 忽問: someone asks; who it is stays open. 斷 is to break off, and 何因 is for what cause; what would break off is not named.
+- 江水竭, 山無陵 and 乾坤未合 take up the oath in 《上邪》: 山無陵，江水為竭…天地合，乃敢與君絕. There they are the conditions of parting; here they are ways to meet. Translate each as what it says, and do not explain the reversal.
+- 過 is to cross over, 即 is at once.
+- 親 is to be close. Where a language has a word that is near to touch as well, prefer it. The original gives it no subject.
+
+### 《鷓鴣天 · 候潮》
+
+- 候潮 is to wait for the tide. It is the same in both versions.
+- 卿道 is you say; everything after it in the line is what you say. 身如不繫舟 is 蘇軾 身如不繫之舟.
+- 寒江徹夜未曾流 is a plain statement. Give no reason for it.
+- 忘 reads wàng. What the goose forgot is to take its shadow back; 收 is to gather in, not to carry off.
+- 潮信 is the regular coming of the tide, and 信 is also news. Keep a word that can be both.
+- 小屏幽: 屏 is a screen; keep a word that does not say which kind, and where a language has none, the folding screen. 幽 is dim, secluded and quiet.
+- 砧刀 is a board and a knife in a kitchen. 幾回頭 has no subject.
+- 守歲 is to stay awake on the last night of the year until the new year comes; 明宵 is tomorrow night. The far lamp is spoken to. 且 is only for now: add no word for staying.
+- 占 reads zhàn, to have for oneself. 秋 is an autumn, and so a year: one night touches two of them.
+
+### 《玉樓春 · 候潮》
+
+- 漢皋佩解: two spirits of the river untied their pendants for 鄭交甫; a few steps on, the pendant and they were gone (《列仙傳》). Name neither.
+- 刀頭 is the ringed end of a knife; 環, a ring, sounds like 還, to return. 玦 is a ring made with a gap, not a broken one, given at a parting (《荀子》 絕人以玦，反絕以環). The two rings must be two different things in translation. 未許 is not allowing; who does not allow is not said.
+- 無痕掛角非真物: a horn that hangs without a trace is not a true one. 無痕 is the same word as in 《鷓鴣天》: translate it the same way. The antelope is not named.
+- 餘明 is light left over (《戰國策》). 霑 is to be touched, as by dew, and so to share in it; 悅 is joy.
+- 縶駒 is to tether a colt so that a guest cannot leave (《詩經·白駒》). 永 is to lengthen.
+- 抱柱: 尾生 waited under a bridge, holding its pillar, while the water rose. Say pillar; the story is not told.
+- 闊 is far between.
