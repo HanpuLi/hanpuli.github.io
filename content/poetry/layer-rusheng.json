@@ -1027,7 +1027,7 @@
    "liangdu": []
   },
   "jia-yi-b6-text": {
-   "source_body_sha256": "5e65a9328ee459c4124de64508c78ebfedfd1015e625d1ce22b33ad849f90a7c",
+   "source_body_sha256": "5489aa5fb2303a21431ef7721204eca0df1c2774a5f850fd746e08693daccfff",
    "rusheng": [
     {
      "i": 21,
@@ -1900,7 +1900,7 @@
    "liangdu": []
   },
   "linjiangxianyin-20191028-revised-202610": {
-   "source_body_sha256": "b7f18f5c5f4d5c02f6f1a9f961379b2c5757ce073313a65d106ed79232b400a8",
+   "source_body_sha256": "4baa216ab1bad5cebcebd90d4bd543e7e1b13ec84c29bbfbb0ed055f0cbce095",
    "rusheng": [
     {
      "i": 1,
@@ -1932,7 +1932,7 @@
      "char": "折",
      "trad": "折",
      "guangyun": "旨熱切（薛韻·入聲）",
-     "basis": "《廣韻》旨熱切「拗折」、常列切「斷而猶連也」皆入聲薛韻；唯杜奚切（齊韻平）「禮記云吉事欲其折折爾謂安舒貌」為平聲，是疊字狀貌義。詩中「折處尚溫」之「折」是折斷（雪柳折處尚溫），取旨熱切「拗折」，入聲。"
+     "basis": "《廣韻》旨熱切「拗折」、常列切「斷而猶連也」皆入聲薛韻；唯杜奚切（齊韻平）「禮記云吉事欲其折折爾謂安舒貌」為平聲，是疊字狀貌義。詩中「折處尚温」之「折」是折斷（雪柳折處尚温），取旨熱切「拗折」，入聲。"
     },
     {
      "i": 56,
@@ -2294,7 +2294,7 @@
    "liangdu": []
   },
   "mantingfang-20191219-revised-202610": {
-   "source_body_sha256": "0b778ffd2fd4ef04ae5c1e946622d7f4002f0835c38bacc5298fa8269bf70af4",
+   "source_body_sha256": "c978cea28fbb74dd11ab137e47706e8057b4b93420e025a626082acd4bab6d13",
    "rusheng": [
     {
      "i": 10,
@@ -3003,7 +3003,7 @@
    "liangdu": []
   },
   "queqiaoxian-20181222-revised-202610": {
-   "source_body_sha256": "8c9669a401761101ea689e8bf45422b0826b124fa142ef0ec32fdba4b4c409bc",
+   "source_body_sha256": "fb68b8e2150d19cb0ae29ed531fc1f4ccf2f34f540f22624e7679b39f990b67a",
    "rusheng": [
     {
      "i": 2,
@@ -3026,9 +3026,9 @@
     {
      "i": 63,
      "char": "说",
-     "trad": "說",
-     "guangyun": "失爇切（薛韻·入聲）",
-     "basis": "《廣韻》失爇切「告也釋名曰說者述也宣述人意也」；舒芮切（祭韻去）「說誘」；弋雪切（薛韻入）「姓傅說之後」。詩中「說罷了」是說話，即「告也／宣述人意」，取失爇切入聲。"
+     "trad": "説",
+     "guangyun": "失爇切（薛韻·入聲；《廣韻》作「說」）",
+     "basis": "《廣韻》失爇切「告也釋名曰說者述也宣述人意也」；舒芮切（祭韻去）「說誘」；弋雪切（薛韻入）「姓傅說之後」。詩中「説罷了」是說話，即「告也／宣述人意」，取失爇切入聲。"
     }
    ],
    "pinyin": [
@@ -3054,7 +3054,7 @@
    "liangdu": []
   },
   "yingtianchang-20261008-text": {
-   "source_body_sha256": "abf7f22d1d630368513f83dd2e4dd72b43a1f1602d0372fc201109ffc5aef03d",
+   "source_body_sha256": "9cbdedf13bd0f0cbc3b14823db8cb4c019edee73ad71c73ff39b37e186db1a83",
    "rusheng": [
     {
      "i": 32,
@@ -4796,7 +4796,7 @@
    "liangdu": []
   },
   "huanxisha-20261230-text": {
-   "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+   "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
    "rusheng": [
     {
      "i": 8,

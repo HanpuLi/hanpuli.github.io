@@ -9993,7 +9993,7 @@
    "partial": []
   },
   "jia-yi-b6-text": {
-   "source_body_sha256": "5e65a9328ee459c4124de64508c78ebfedfd1015e625d1ce22b33ad849f90a7c",
+   "source_body_sha256": "5489aa5fb2303a21431ef7721204eca0df1c2774a5f850fd746e08693daccfff",
    "marks": [
     {
      "i": 0,
@@ -10851,12 +10851,12 @@
     },
     {
      "i": 80,
-     "char": "啟",
+     "char": "啓",
      "kan": "ケイ",
      "go": "カイ",
      "common": false,
      "fanqie": null,
-     "kanwa_form": "啓",
+     "kanwa_form": null,
      "frame": 153,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000153/2137,508,112,360/full/0/default.jpg",
      "alt_print": false,
@@ -18275,7 +18275,7 @@
    "partial": []
   },
   "linjiangxianyin-20191028-revised-202610": {
-   "source_body_sha256": "b7f18f5c5f4d5c02f6f1a9f961379b2c5757ce073313a65d106ed79232b400a8",
+   "source_body_sha256": "4baa216ab1bad5cebcebd90d4bd543e7e1b13ec84c29bbfbb0ed055f0cbce095",
    "marks": [
     {
      "i": 0,
@@ -18747,18 +18747,18 @@
     },
     {
      "i": 44,
-     "char": "溫",
+     "char": "温",
      "kan": "ヲン",
      "go": "ヲン",
      "common": true,
      "fanqie": "烏魂切",
-     "kanwa_form": null,
+     "kanwa_form": "溫",
      "frame": 441,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000441/1153,1634,101,360/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "暖也；「折處尚溫」；烏魂切（＝烏渾切）"
+     "basis": "暖也（《廣韻》作溫）；「折處尚温」；烏魂切（＝烏渾切）"
     },
     {
      "i": 46,
@@ -21727,7 +21727,7 @@
    "partial": []
   },
   "mantingfang-20191219-revised-202610": {
-   "source_body_sha256": "0b778ffd2fd4ef04ae5c1e946622d7f4002f0835c38bacc5298fa8269bf70af4",
+   "source_body_sha256": "c978cea28fbb74dd11ab137e47706e8057b4b93420e025a626082acd4bab6d13",
    "marks": [
     {
      "i": 0,
@@ -22296,18 +22296,18 @@
     },
     {
      "i": 52,
-     "char": "溫",
+     "char": "温",
      "kan": "ヲン",
      "go": "ヲン",
      "common": true,
      "fanqie": "烏魂切",
-     "kanwa_form": null,
+     "kanwa_form": "溫",
      "frame": 441,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000441/1153,1634,101,360/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "暖也；「餘溫未定」；烏魂切（＝烏渾切）"
+     "basis": "暖也（《廣韻》作溫）；「餘温未定」；烏魂切（＝烏渾切）"
     },
     {
      "i": 53,
@@ -27040,7 +27040,7 @@
    "partial": []
   },
   "queqiaoxian-20181222-revised-202610": {
-   "source_body_sha256": "8c9669a401761101ea689e8bf45422b0826b124fa142ef0ec32fdba4b4c409bc",
+   "source_body_sha256": "fb68b8e2150d19cb0ae29ed531fc1f4ccf2f34f540f22624e7679b39f990b67a",
    "marks": [
     {
      "i": 0,
@@ -27737,18 +27737,18 @@
     },
     {
      "i": 63,
-     "char": "說",
+     "char": "説",
      "kan": "セツ",
      "go": "セチ",
      "common": false,
      "fanqie": null,
-     "kanwa_form": null,
+     "kanwa_form": "說",
      "frame": 748,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000748/3139,1050,122,360/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "告也；「說罷了」；失爇切；本條無反切，セツ/セチ合書母薛韻"
+     "basis": "告也（《廣韻》作說）；「説罷了」；失爇切；本條無反切，セツ/セチ合書母薛韻"
     },
     {
      "i": 64,
@@ -27763,7 +27763,7 @@
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "止也休也；「說罷了」；薄蟹切（符羈切以「倦」為主訓）"
+     "basis": "止也休也；「説罷了」；薄蟹切（符羈切以「倦」為主訓）"
     },
     {
      "i": 65,
@@ -27843,7 +27843,7 @@
    "partial": []
   },
   "yingtianchang-20261008-text": {
-   "source_body_sha256": "abf7f22d1d630368513f83dd2e4dd72b43a1f1602d0372fc201109ffc5aef03d",
+   "source_body_sha256": "9cbdedf13bd0f0cbc3b14823db8cb4c019edee73ad71c73ff39b37e186db1a83",
    "marks": [
     {
      "i": 0,
@@ -27990,18 +27990,18 @@
     },
     {
      "i": 12,
-     "char": "溫",
+     "char": "温",
      "kan": "ヲン",
      "go": "ヲン",
      "common": true,
      "fanqie": "烏魂切",
-     "kanwa_form": null,
+     "kanwa_form": "溫",
      "frame": 441,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000441/1153,1634,101,360/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "暖也；「袖口餘溫留在指」；烏魂切（＝烏渾切）"
+     "basis": "暖也（《廣韻》作溫）；「袖口餘温留在指」；烏魂切（＝烏渾切）"
     },
     {
      "i": 13,
@@ -28410,8 +28410,8 @@
      "alt_print": false,
      "entry": 1,
      "entries_ok": 4,
-     "basis": "然らざる義を示す打消しの字；「不許指溫」；逋沒切；另條甫負・甫鳩切（フウ/フ）訓疑問に用ふる字、否か",
-     "doubt": "「不許指溫」：打消しの條並列逋沒切（月）ホツ/ホチ、敷勿切（物）フツ/ホチ二切，取首列"
+     "basis": "然らざる義を示す打消しの字；「不許指温」；逋沒切；另條甫負・甫鳩切（フウ/フ）訓疑問に用ふる字、否か",
+     "doubt": "「不許指温」：打消しの條並列逋沒切（月）ホツ/ホチ、敷勿切（物）フツ/ホチ二切，取首列"
     },
     {
      "i": 55,
@@ -28443,18 +28443,18 @@
     },
     {
      "i": 57,
-     "char": "溫",
+     "char": "温",
      "kan": "ヲン",
      "go": "ヲン",
      "common": true,
      "fanqie": "烏魂切",
-     "kanwa_form": null,
+     "kanwa_form": "溫",
      "frame": 441,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000441/1153,1634,101,360/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "暖也；「不許指溫先退」；烏魂切（＝烏渾切）"
+     "basis": "暖也（《廣韻》作溫）；「不許指温先退」；烏魂切（＝烏渾切）"
     },
     {
      "i": 58,
@@ -28483,7 +28483,7 @@
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "卻也；「許指溫先退」；他內切；本書吐?切（タイ/テ合隊韻），另條吐困切屬慁韻"
+     "basis": "卻也；「許指温先退」；他內切；本書吐?切（タイ/テ合隊韻），另條吐困切屬慁韻"
     },
     {
      "i": 62,
@@ -43509,7 +43509,7 @@
    "partial": []
   },
   "huanxisha-20261230-text": {
-   "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+   "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
    "marks": [
     {
      "i": 0,
@@ -43696,18 +43696,17 @@
     },
     {
      "i": 14,
-     "char": "唇",
+     "char": "脣",
      "kan": "シン",
      "go": "ジン",
      "common": false,
      "fanqie": "殊倫切",
-     "kanwa_form": "脣",
+     "kanwa_form": null,
      "frame": 649,
      "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000649/2040,478,150,510/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
-     "entries_ok": 1,
-     "basis": "口の緣、くちびる；「隔雲唇」；本書口部唇條訓おどろく，並注以唇通脣爲非，取脣條殊倫切（眞，平聲）"
+     "entries_ok": 1
     },
     {
      "i": 17,

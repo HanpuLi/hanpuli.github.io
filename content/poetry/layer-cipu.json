@@ -6156,7 +6156,7 @@
    ]
   },
   "linjiangxianyin-20191028-revised-202610": {
-   "source_body_sha256": "b7f18f5c5f4d5c02f6f1a9f961379b2c5757ce073313a65d106ed79232b400a8",
+   "source_body_sha256": "4baa216ab1bad5cebcebd90d4bd543e7e1b13ec84c29bbfbb0ed055f0cbce095",
    "tune": "臨江仙引",
    "author": "柳永",
    "ti_label": "（調名首體）",
@@ -6381,7 +6381,7 @@
     },
     {
      "i": 44,
-     "char": "溫",
+     "char": "温",
      "pu": "天",
      "mark": "PZ",
      "after": "句"
@@ -7757,7 +7757,7 @@
    "unread": []
   },
   "mantingfang-20191219-revised-202610": {
-   "source_body_sha256": "0b778ffd2fd4ef04ae5c1e946622d7f4002f0835c38bacc5298fa8269bf70af4",
+   "source_body_sha256": "c978cea28fbb74dd11ab137e47706e8057b4b93420e025a626082acd4bab6d13",
    "tune": "滿庭芳",
    "author": "周邦彦",
    "ti_label": "又一體（晏詞注：此調以此詞及周詞為正體）",
@@ -8034,7 +8034,7 @@
     },
     {
      "i": 52,
-     "char": "溫",
+     "char": "温",
      "pu": "蘆",
      "mark": "P"
     },
@@ -10189,7 +10189,7 @@
    "unread": []
   },
   "queqiaoxian-20181222-revised-202610": {
-   "source_body_sha256": "8c9669a401761101ea689e8bf45422b0826b124fa142ef0ec32fdba4b4c409bc",
+   "source_body_sha256": "fb68b8e2150d19cb0ae29ed531fc1f4ccf2f34f540f22624e7679b39f990b67a",
    "tune": "鵲橋仙",
    "author": "歐陽修",
    "ti_label": "（調名首體）正體",
@@ -10512,7 +10512,7 @@
     },
     {
      "i": 63,
-     "char": "說",
+     "char": "説",
      "pu": "恁",
      "mark": "ZP"
     },
@@ -10558,7 +10558,7 @@
    "unread": []
   },
   "yingtianchang-20261008-text": {
-   "source_body_sha256": "abf7f22d1d630368513f83dd2e4dd72b43a1f1602d0372fc201109ffc5aef03d",
+   "source_body_sha256": "9cbdedf13bd0f0cbc3b14823db8cb4c019edee73ad71c73ff39b37e186db1a83",
    "tune": "應天長",
    "author": "韋莊",
    "ti_label": "（調名首體）",
@@ -10639,7 +10639,7 @@
     },
     {
      "i": 12,
-     "char": "溫",
+     "char": "温",
      "pu": "人",
      "mark": "P"
     },
@@ -10840,7 +10840,7 @@
     },
     {
      "i": 57,
-     "char": "溫",
+     "char": "温",
      "pu": "窓",
      "mark": "P"
     },
@@ -17695,7 +17695,7 @@
    "unread": []
   },
   "huanxisha-20261230-text": {
-   "source_body_sha256": "88bc96f4d49bd005b9b4ff6cff47a47420c187bd28834d4222460e19d8bb5b3a",
+   "source_body_sha256": "ebad68ae75474b6731dff51ff531ffde865a2e590656375324a9646dfd7cf318",
    "tune": "浣溪沙",
    "author": "韓偓",
    "ti_label": "（調名首體）",
@@ -17793,7 +17793,7 @@
     },
     {
      "i": 14,
-     "char": "唇",
+     "char": "脣",
      "pu": "寒",
      "mark": "P",
      "after": "韻"
