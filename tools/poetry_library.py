@@ -21,7 +21,7 @@ LANGS = ('en', 'zh', 'zh-hans', 'ja', 'de', 'fr', 'ru')
 SHOP_LANGS = {'en':'en', 'zh':'zh-Hant', 'zh-hans':'zh-Hans', 'ja':'ja', 'de':'de', 'fr':'fr', 'ru':'ru'}
 
 
-# A work may carry a colour theme of its own; each one is defined in assets/poetry.css and assets/kanbun-viewer/viewer.css.
+# A work may carry a colour theme for its own page; each one is defined in assets/poetry.css and assets/kanbun-viewer/viewer.css.
 THEMES = {'night-river': '#131a2d'}
 
 

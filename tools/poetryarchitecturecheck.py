@@ -230,6 +230,15 @@ def main() -> None:
                 label=library.versions[library.works[group['another']]['versions'][0]]['label'][locale]
                 if f'<p class="poetry-version-label">{html.escape(label)}</p>' not in page[page.rfind('</article>',0,start):start]:
                     errors.append('Another version stands in its set without its label: '+group['id']+' '+locale)
+            # A work's own colours stay on its own page, in its kanbun frames too.
+            if re.search(r'\bpoetry-theme\b|&amp;theme=',page):
+                errors.append('A set takes the colours of one of its works: '+group['id']+' '+locale)
+        for work in library.works.values():
+            if work.get('theme'):
+                page=(ROOT/library.path(work['route'],locale).strip('/')/'index.html').read_text(encoding='utf-8')
+                if (not re.search(rf'<body class="[^"]*\bpoetry-theme-{work["theme"]}\b',page)
+                        or page.count('data-kanbun-frame ')!=page.count(f'&amp;theme={work["theme"]}')):
+                    errors.append('A work does not wear its own colours on its own page: '+work['id']+' '+locale)
         for work in library.standalone():
             if f'href="{library.work_url(work["id"],locale)}"' not in index:
                 errors.append('Independent/multipart work missing from catalogue: '+work['id'])

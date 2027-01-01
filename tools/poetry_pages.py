@@ -386,7 +386,7 @@ class Pages:
                 'paper': ''.join(self.paper_link(tid, locale) for tid in offers),
                 'layer_head': head, 'layers': (self.layer_controls(layer_ids) + blocks) if layer_ids else ''}
 
-    def text_html(self, tid: str, locale: str, *, single: bool = False) -> str:
+    def text_html(self, tid: str, locale: str, *, single: bool = False, own_page: bool = False) -> str:
         lib, ui = self.lib, self.ui[locale]
         text, work = lib.texts[tid], lib.work_for_text(tid)
         version = lib.versions[text['version']]
@@ -417,7 +417,7 @@ class Pages:
                 '<div class="poetry-kanbun-display" aria-hidden="true">'
                 f'<iframe class="poetry-kanbun-frame" data-kanbun-frame '
                 f'title="漢文訓点（{esc(source_title)}）" tabindex="-1" aria-hidden="true" '
-                f'sandbox="allow-scripts" loading="eager" src="{esc(self.kunten.href(tid))}">'
+                f'sandbox="allow-scripts" loading="eager" src="{esc(self.kunten.href(tid, own_page=own_page))}">'
                 '</iframe></div><div class="poetry-kanbun-tools">'
                 '<button type="button" data-kanbun-copy aria-live="polite">原文をコピー</button>'
                 '</div></div>'
@@ -497,13 +497,10 @@ class Pages:
                 rows.append(f'<section class="poetry-version" id="{esc(version["fragment"])}"><h2>{esc(version["label"][locale])} · {date_span(version["date"])}</h2>')
             elif (len(work['versions'])>1 or lib.is_another(wid)) and version['label'][locale]:
                 rows.append('<p class="poetry-version-label">'+esc(version['label'][locale])+'</p>')
-            rows.extend(self.text_html(t,locale,single=not sequence and len(version['parts'])==1 and len(work['versions'])==1) for t in version['parts'])
+            rows.extend(self.text_html(t,locale,single=not sequence and len(version['parts'])==1 and len(work['versions'])==1,own_page=not sequence) for t in version['parts'])
             if len(version['parts'])>1: rows.append('</section>')
         if work['related']:
             rows.append('<aside class="poetry-related" aria-labelledby="related-'+esc(wid)+'"><h2 id="related-'+esc(wid)+'">'+esc(ui['related'])+'</h2><ul>'+''.join(f'<li><a href="{lib.work_url(r,locale)}">{esc(lib.title(r,locale))}</a></li>' for r in work['related'])+'</ul></aside>')
-        if work.get('theme') and sequence:
-            # Among other works a theme covers this work alone; on its own page it is the body's.
-            rows=[f'<div class="poetry-theme poetry-theme-{esc(work["theme"])}">',*rows,'</div>']
         rows.append(self.sequence_nav(wid,locale,sequence=sequence))
         return '\n'.join(rows)
 
@@ -534,6 +531,7 @@ class Pages:
         intro = self.preface(wid, locale) + '<p>'+esc(self.form_label(work,locale))+'</p>'
         # A work's own overall title is not a repeat of the poem's title, so it stays visible.
         page_class = 'poetry-reader poetry-single' + (' poetry-titled' if 'title' in work else '')
+        # A work's own colours belong to its own page; on the page of its set it is set like the others.
         if work.get('theme'): page_class += ' poetry-theme poetry-theme-' + work['theme']
         return self.shell(route=work['route'],locale=locale,copy=copy,heading=self.lib.title(wid,locale),title=title,work=wid,description=self.opening(wid,locale),content=self.work_contents(wid,locale),intro=intro,breadcrumbs=self.breadcrumbs(locale,wid),page_class=page_class)
 

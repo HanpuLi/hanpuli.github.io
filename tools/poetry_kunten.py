@@ -182,13 +182,23 @@ class Kunten:
         parts = title_parts(self.library.edition(tid, "zh")["title"])
         return [annotate(part, marks) for part, marks in zip(parts, self.texts[tid]["title"])]
 
-    def href(self, tid: str) -> str:
+    def theme(self, tid: str) -> str | None:
+        """The colours of this text's frame on its work's own page; a further version takes the other metal."""
+        work = self.library.work_for_text(tid)
+        theme = work.get("theme")
+        if theme and self.library.texts[tid]["version"] != work["versions"][0]:
+            theme += "-silver"
+        return theme
+
+    def href(self, tid: str, *, own_page: bool = False) -> str:
         if tid not in self.texts:
             raise ValueError("Unreviewed kanbun text: " + tid)
         # Versioned by content: a cached old frame beside a new host page
         # showed neither the old outer title nor the new framed one.
         digest = hashlib.sha256(self.page(tid).encode("utf-8")).hexdigest()[:12]
-        return f"/assets/kanbun-viewer/works/{tid}.html?v={digest}"
+        # One frame serves the work's own page and the page of its set; only the first asks for the work's colours.
+        theme = self.theme(tid) if own_page else None
+        return f"/assets/kanbun-viewer/works/{tid}.html?v={digest}" + (f"&theme={theme}" if theme else "")
 
     def asset(self, name: str) -> str:
         data = (self.library.root / BASE / name).read_bytes()
@@ -228,13 +238,8 @@ class Kunten:
             {"tid": tid, "body": source, "sha256": self.texts[tid]["source_body_sha256"]},
             ensure_ascii=False, separators=(",", ":"),
         ).replace("<", "\\u003c")
-        work = self.library.work_for_text(tid)
-        theme = work.get("theme")
-        if theme and self.library.texts[tid]["version"] != work["versions"][0]:
-            theme += "-silver"
-        attribute = f' data-kanbun-theme="{esc(theme)}"' if theme else ""
         return f"""<!DOCTYPE html>
-<html lang="ja"{attribute}>
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
