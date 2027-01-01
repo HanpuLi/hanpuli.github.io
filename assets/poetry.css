@@ -102,7 +102,7 @@ html[data-reading-layout="simple"] .poetry-catalogue { grid-template-columns:1fr
 /* Night river: one work's own colours, on its own page alone and the same in the light and the dark scheme. Indigo paper
    lettered in gold and silver, as sutras once were: the poem is gold, its other version and every translation silver, and
    marks on either are set in the other metal. The page is sky above and water below; the waterline is its only line, and
-   nothing here moves, since the river stands still all night. One far lamp stands over the title, and its reflection
+   the water never moves, since the river stands still all night. One far lamp stands over the title, and its reflection
    falls into it. */
 .poetry-theme-night-river {
   --ink:#cfd4dc; --muted:#abb1bd; --faint:#959ca8; --paper:#0c1021; --paper-soft:#161d31; --line:#384155; --accent:#f9e0a2;
@@ -139,6 +139,37 @@ html:not([data-poetry-layout="vertical"]) .poetry-theme-night-river .poetry-comp
 .poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::after {
   top:calc(var(--night-hang) * -1); width:1px; height:calc(var(--night-hang) - .4rem);
   background:linear-gradient(color-mix(in srgb, var(--night-lamp) 78%, transparent), color-mix(in srgb, var(--night-lamp) 8%, transparent));
+}
+/* The lamp lights of itself, once, as the page opens: an ember that flares and settles, then its reflection. Its measures
+   run on the poem, which stays through every change of layout, so that no switch lights it again. The colours fade, not
+   the boxes: Safari sets a box that is partly transparent half a pixel aside, and it would jump once lit. Whoever asks
+   for no motion finds the lamp lit, and so does a browser too old for these colours or for registered properties. */
+@property --night-lit { syntax:"<number>"; inherits:true; initial-value:1; }
+@property --night-flare { syntax:"<number>"; inherits:true; initial-value:0; }
+@property --night-flame { syntax:"<color>"; inherits:true; initial-value:#f9e0a2; }
+@property --night-reach { syntax:"<number>"; inherits:true; initial-value:1; }
+@keyframes night-lamp {
+  from { --night-lit:0; --night-flare:0; --night-flame:#c46f2a; }
+  55% { --night-lit:1; --night-flare:1; --night-flame:#f0bd6c; }
+}
+@keyframes night-reflection {
+  from { --night-reach:0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (color:rgb(from red r g b)) {
+    .poetry-theme-night-river .poetry-version-nav + .reader-poem {
+      --night-flame:var(--night-lamp);
+      animation:night-lamp 3.2s 1.2s ease-in-out backwards, night-reflection 3.4s 2.3s cubic-bezier(.25,.1,.2,1) backwards;
+    }
+    .poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::before {
+      background:rgb(from var(--night-flame) r g b / var(--night-lit));
+      box-shadow:0 0 calc(1.9rem * var(--night-flare)) calc(.45rem * var(--night-flare)) rgb(240 189 108 / calc(.4 * var(--night-flare) * var(--night-lit)));
+    }
+    .poetry-theme-night-river .poetry-version-nav + .reader-poem :is(.poetry-composition > h2, .poetry-kanbun-display)::after {
+      height:calc((var(--night-hang) - .4rem) * var(--night-reach));
+      background:linear-gradient(rgb(from var(--night-lamp) r g b / calc(.78 * var(--night-reach))), rgb(from var(--night-lamp) r g b / calc(.08 * var(--night-reach))));
+    }
+  }
 }
 .poetry-theme-night-river .poem-version.source { --accent:var(--night-silver); }
 .poetry-theme-night-river .poem-version.source .body { color:var(--night-gold); }
