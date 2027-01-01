@@ -3,6 +3,9 @@
  */
 (() => {
   'use strict';
+  // The page around the frame names its colours: a work's own theme holds on the work's own page only.
+  const theme = new URLSearchParams(location.search).get('theme');
+  if (theme) document.documentElement.dataset.kanbunTheme = theme;
   const node = document.getElementById('kanbun-display');
   const record = document.getElementById('canonical-kanbun-data');
   if (!node || !record) return;
