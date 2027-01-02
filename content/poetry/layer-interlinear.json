@@ -27545,6 +27545,292 @@
        "construe": "[the] penalty [is] company [how] many few overcast [and] clear [days]"
       }
      ]
+    },
+    "haoshijin-20270101-text": {
+     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "segments": [
+      {
+       "start": 0,
+       "src": "不待大川乾，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "not",
+         "order": 1
+        },
+        {
+         "i": 1,
+         "gloss": "wait",
+         "order": 2
+        },
+        {
+         "i": 2,
+         "gloss": "great",
+         "order": 3
+        },
+        {
+         "i": 3,
+         "gloss": "river",
+         "order": 4
+        },
+        {
+         "i": 4,
+         "gloss": "run-dry",
+         "order": 5
+        }
+       ],
+       "construe": "not wait [for the] great river [to] run-dry"
+      },
+      {
+       "start": 6,
+       "src": "知子停雲相候。",
+       "tokens": [
+        {
+         "i": 6,
+         "gloss": "know",
+         "order": 1
+        },
+        {
+         "i": 7,
+         "gloss": "you",
+         "order": 2
+        },
+        {
+         "i": 8,
+         "gloss": "halted",
+         "order": 3
+        },
+        {
+         "i": 9,
+         "gloss": "cloud",
+         "order": 4
+        },
+        {
+         "i": 10,
+         "gloss": "for-another",
+         "order": 5
+        },
+        {
+         "i": 11,
+         "gloss": "wait",
+         "order": 6
+        }
+       ],
+       "construe": "know you [under the] halted cloud[s] for-another wait"
+      },
+      {
+       "start": 14,
+       "src": "剖卻腰匏成巹，",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "split",
+         "order": 1
+        },
+        {
+         "i": 15,
+         "gloss": "away",
+         "order": 2
+        },
+        {
+         "i": 16,
+         "gloss": "waist",
+         "order": 3
+        },
+        {
+         "i": 17,
+         "gloss": "gourd",
+         "order": 4
+        },
+        {
+         "i": 18,
+         "gloss": "become",
+         "order": 5
+        },
+        {
+         "i": 19,
+         "gloss": "nuptial-cup",
+         "order": 6
+        }
+       ],
+       "construe": "split away [the] waist gourd [to] become nuptial-cup[s]"
+      },
+      {
+       "start": 21,
+       "src": "酌一江春酒。",
+       "tokens": [
+        {
+         "i": 21,
+         "gloss": "ladle",
+         "order": 1
+        },
+        {
+         "i": 22,
+         "gloss": "one",
+         "order": 2
+        },
+        {
+         "i": 23,
+         "gloss": "river",
+         "order": 3
+        },
+        {
+         "i": 24,
+         "gloss": "spring",
+         "order": 4
+        },
+        {
+         "i": 25,
+         "gloss": "wine",
+         "order": 5
+        }
+       ],
+       "construe": "ladle one river [of] spring wine"
+      },
+      {
+       "start": 29,
+       "src": "欲呼歡字作鐘鳴，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "about-to",
+         "order": 1
+        },
+        {
+         "i": 30,
+         "gloss": "call",
+         "order": 2
+        },
+        {
+         "i": 31,
+         "gloss": "Delight",
+         "order": 4
+        },
+        {
+         "i": 32,
+         "gloss": "name",
+         "order": 3
+        },
+        {
+         "i": 33,
+         "gloss": "as",
+         "order": 5
+        },
+        {
+         "i": 34,
+         "gloss": "bell",
+         "order": 6
+        },
+        {
+         "i": 35,
+         "gloss": "ring",
+         "order": 7
+        }
+       ],
+       "construe": "about-to call [the] name Delight as [a] bell ring[ing]"
+      },
+      {
+       "start": 37,
+       "src": "交拜齒先叩。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "mutual",
+         "order": 1
+        },
+        {
+         "i": 38,
+         "gloss": "bow",
+         "order": 2
+        },
+        {
+         "i": 39,
+         "gloss": "teeth",
+         "order": 3
+        },
+        {
+         "i": 40,
+         "gloss": "first",
+         "order": 4
+        },
+        {
+         "i": 41,
+         "gloss": "knock",
+         "order": 5
+        }
+       ],
+       "construe": "[in the] mutual bow [the] teeth first knock"
+      },
+      {
+       "start": 44,
+       "src": "人問女為誰氏，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "person",
+         "order": 1
+        },
+        {
+         "i": 45,
+         "gloss": "ask",
+         "order": 2
+        },
+        {
+         "i": 46,
+         "gloss": "girl",
+         "order": 3
+        },
+        {
+         "i": 47,
+         "gloss": "be",
+         "order": 4
+        },
+        {
+         "i": 48,
+         "gloss": "whose",
+         "order": 5
+        },
+        {
+         "i": 49,
+         "gloss": "clan",
+         "order": 6
+        }
+       ],
+       "construe": "[a] person ask[s:] [the] girl be [of] whose clan"
+      },
+      {
+       "start": 51,
+       "src": "曰卬須我友。",
+       "tokens": [
+        {
+         "i": 51,
+         "gloss": "say",
+         "order": 1
+        },
+        {
+         "i": 52,
+         "gloss": "I",
+         "order": 2
+        },
+        {
+         "i": 53,
+         "gloss": "await",
+         "order": 3
+        },
+        {
+         "i": 54,
+         "gloss": "my",
+         "order": 4
+        },
+        {
+         "i": 55,
+         "gloss": "friend",
+         "order": 5
+        }
+       ],
+       "construe": "say I await my friend"
+      }
+     ]
     }
    }
   },
@@ -47455,6 +47741,215 @@
         {
          "i": 56,
          "gloss": "heiter"
+        }
+       ]
+      }
+     ]
+    },
+    "haoshijin-20270101-text": {
+     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "segments": [
+      {
+       "start": 0,
+       "src": "不待大川乾，知子停雲相候。",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "nicht"
+        },
+        {
+         "i": 1,
+         "gloss": "warten"
+        },
+        {
+         "i": 2,
+         "gloss": "groß"
+        },
+        {
+         "i": 3,
+         "gloss": "Strom"
+        },
+        {
+         "i": 4,
+         "gloss": "versiegen"
+        },
+        {
+         "i": 6,
+         "gloss": "wissen"
+        },
+        {
+         "i": 7,
+         "gloss": "du"
+        },
+        {
+         "i": 8,
+         "gloss": "stillstehen"
+        },
+        {
+         "i": 9,
+         "gloss": "Wolke"
+        },
+        {
+         "i": 10,
+         "gloss": "entgegen"
+        },
+        {
+         "i": 11,
+         "gloss": "warten"
+        }
+       ]
+      },
+      {
+       "start": 14,
+       "src": "剖卻腰匏成巹，酌一江春酒。",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "spalten"
+        },
+        {
+         "i": 15,
+         "gloss": "weg"
+        },
+        {
+         "i": 16,
+         "gloss": "Hüfte"
+        },
+        {
+         "i": 17,
+         "gloss": "Flaschenkürbis"
+        },
+        {
+         "i": 18,
+         "gloss": "werden"
+        },
+        {
+         "i": 19,
+         "gloss": "Hochzeitsschale"
+        },
+        {
+         "i": 21,
+         "gloss": "schöpfen"
+        },
+        {
+         "i": 22,
+         "gloss": "ganz"
+        },
+        {
+         "i": 23,
+         "gloss": "Strom"
+        },
+        {
+         "i": 24,
+         "gloss": "Frühling"
+        },
+        {
+         "i": 25,
+         "gloss": "Wein"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "欲呼歡字作鐘鳴，交拜齒先叩。",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "im-Begriff"
+        },
+        {
+         "i": 30,
+         "gloss": "rufen"
+        },
+        {
+         "i": 31,
+         "gloss": "Freude"
+        },
+        {
+         "i": 32,
+         "gloss": "Name"
+        },
+        {
+         "i": 33,
+         "gloss": "als"
+        },
+        {
+         "i": 34,
+         "gloss": "Glocke"
+        },
+        {
+         "i": 35,
+         "gloss": "tönen"
+        },
+        {
+         "i": 37,
+         "gloss": "wechselseitig"
+        },
+        {
+         "i": 38,
+         "gloss": "sich-verneigen"
+        },
+        {
+         "i": 39,
+         "gloss": "Zahn"
+        },
+        {
+         "i": 40,
+         "gloss": "zuerst"
+        },
+        {
+         "i": 41,
+         "gloss": "anschlagen"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "人問女為誰氏，曰卬須我友。",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "Mensch"
+        },
+        {
+         "i": 45,
+         "gloss": "fragen"
+        },
+        {
+         "i": 46,
+         "gloss": "Mädchen"
+        },
+        {
+         "i": 47,
+         "gloss": "sein"
+        },
+        {
+         "i": 48,
+         "gloss": "wer"
+        },
+        {
+         "i": 49,
+         "gloss": "Sippe"
+        },
+        {
+         "i": 51,
+         "gloss": "sagen"
+        },
+        {
+         "i": 52,
+         "gloss": "ich"
+        },
+        {
+         "i": 53,
+         "gloss": "warten"
+        },
+        {
+         "i": 54,
+         "gloss": "mein"
+        },
+        {
+         "i": 55,
+         "gloss": "Freund"
         }
        ]
       }
@@ -91390,6 +91885,486 @@
        ]
       }
      ]
+    },
+    "haoshijin-20270101-text": {
+     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "segments": [
+      {
+       "start": 0,
+       "src": "不待大川乾，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "ne pas"
+        },
+        {
+         "i": 1,
+         "gloss": "attendre"
+        },
+        {
+         "i": 2,
+         "gloss": "grand"
+        },
+        {
+         "i": 3,
+         "gloss": "rivière"
+        },
+        {
+         "i": 4,
+         "gloss": "(gān) se dessécher ; à sec"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          0,
+          1
+         ],
+         "src": "不待",
+         "fr": "Ne-pas attendre *que*"
+        },
+        {
+         "i": [
+          2,
+          3
+         ],
+         "src": "大川",
+         "fr": "*la* grande rivière"
+        },
+        {
+         "i": [
+          4
+         ],
+         "src": "乾",
+         "fr": "*soit* à-sec"
+        }
+       ]
+      },
+      {
+       "start": 6,
+       "src": "知子停雲相候。",
+       "tokens": [
+        {
+         "i": 6,
+         "gloss": "savoir ; connaître"
+        },
+        {
+         "i": 7,
+         "gloss": "vous ; toi (terme d'adresse)"
+        },
+        {
+         "i": 8,
+         "gloss": "s'arrêter"
+        },
+        {
+         "i": 9,
+         "gloss": "nuage"
+        },
+        {
+         "i": 10,
+         "gloss": "mutuellement ; (devant un verbe) envers quelqu'un"
+        },
+        {
+         "i": 11,
+         "gloss": "attendre ; guetter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          6
+         ],
+         "src": "知",
+         "fr": "*Je* sais"
+        },
+        {
+         "i": [
+          7
+         ],
+         "src": "子",
+         "fr": "*que* toi"
+        },
+        {
+         "i": [
+          9,
+          8
+         ],
+         "src": "雲停",
+         "fr": "*sous les* nuages arrêtés"
+        },
+        {
+         "i": [
+          10,
+          11
+         ],
+         "src": "相候",
+         "fr": "*tu m'*attends"
+        }
+       ]
+      },
+      {
+       "start": 14,
+       "src": "剖卻腰匏成巹，",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "fendre"
+        },
+        {
+         "i": 15,
+         "gloss": "(après un verbe) ôter ; détacher"
+        },
+        {
+         "i": 16,
+         "gloss": "taille ; reins"
+        },
+        {
+         "i": 17,
+         "gloss": "gourde ; calebasse"
+        },
+        {
+         "i": 18,
+         "gloss": "devenir ; former"
+        },
+        {
+         "i": 19,
+         "gloss": "(jǐn) coupe de noces, moitié de calebasse"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          14,
+          15
+         ],
+         "src": "剖卻",
+         "fr": "Fendre *et* ôter"
+        },
+        {
+         "i": [
+          17
+         ],
+         "src": "匏",
+         "fr": "la calebasse"
+        },
+        {
+         "i": [
+          16
+         ],
+         "src": "腰",
+         "fr": "*de* la taille"
+        },
+        {
+         "i": [
+          18
+         ],
+         "src": "成",
+         "fr": "*qui* devient"
+        },
+        {
+         "i": [
+          19
+         ],
+         "src": "巹",
+         "fr": "*les* coupes-de-noces"
+        }
+       ]
+      },
+      {
+       "start": 21,
+       "src": "酌一江春酒。",
+       "tokens": [
+        {
+         "i": 21,
+         "gloss": "verser à boire ; puiser"
+        },
+        {
+         "i": 22,
+         "gloss": "un ; tout un"
+        },
+        {
+         "i": 23,
+         "gloss": "fleuve"
+        },
+        {
+         "i": 24,
+         "gloss": "printemps"
+        },
+        {
+         "i": 25,
+         "gloss": "vin ; alcool de grain"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          21
+         ],
+         "src": "酌",
+         "fr": "Puiser"
+        },
+        {
+         "i": [
+          22,
+          23
+         ],
+         "src": "一江",
+         "fr": "tout-un fleuve"
+        },
+        {
+         "i": [
+          25,
+          24
+         ],
+         "src": "酒春",
+         "fr": "*de* vin *de* printemps"
+        }
+       ]
+      },
+      {
+       "start": 29,
+       "src": "欲呼歡字作鐘鳴，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "vouloir ; être sur le point de"
+        },
+        {
+         "i": 30,
+         "gloss": "appeler ; crier"
+        },
+        {
+         "i": 31,
+         "gloss": "joie ; (poésie ancienne) l'être aimé"
+        },
+        {
+         "i": 32,
+         "gloss": "mot ; nom"
+        },
+        {
+         "i": 33,
+         "gloss": "faire ; servir de"
+        },
+        {
+         "i": 34,
+         "gloss": "cloche"
+        },
+        {
+         "i": 35,
+         "gloss": "résonner ; tinter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          29,
+          30
+         ],
+         "src": "欲呼",
+         "fr": "Sur-le-point de-crier"
+        },
+        {
+         "i": [
+          32
+         ],
+         "src": "字",
+         "fr": "le nom"
+        },
+        {
+         "i": [
+          31
+         ],
+         "src": "歡",
+         "fr": "*de* Joie"
+        },
+        {
+         "i": [
+          33
+         ],
+         "src": "作",
+         "fr": "pour-servir de"
+        },
+        {
+         "i": [
+          35,
+          34
+         ],
+         "src": "鳴鐘",
+         "fr": "tintement *de* cloche"
+        }
+       ]
+      },
+      {
+       "start": 37,
+       "src": "交拜齒先叩。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "mutuellement"
+        },
+        {
+         "i": 38,
+         "gloss": "saluer en s'inclinant"
+        },
+        {
+         "i": 39,
+         "gloss": "dent"
+        },
+        {
+         "i": 40,
+         "gloss": "d'abord ; le premier"
+        },
+        {
+         "i": 41,
+         "gloss": "frapper ; heurter"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          38,
+          37
+         ],
+         "src": "拜交",
+         "fr": "*Au* salut mutuel"
+        },
+        {
+         "i": [
+          39
+         ],
+         "src": "齒",
+         "fr": "les dents"
+        },
+        {
+         "i": [
+          40
+         ],
+         "src": "先",
+         "fr": "d'abord"
+        },
+        {
+         "i": [
+          41
+         ],
+         "src": "叩",
+         "fr": "*se* heurtent"
+        }
+       ]
+      },
+      {
+       "start": 44,
+       "src": "人問女為誰氏，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "personne ; quelqu'un"
+        },
+        {
+         "i": 45,
+         "gloss": "demander ; interroger"
+        },
+        {
+         "i": 46,
+         "gloss": "fille ; jeune fille"
+        },
+        {
+         "i": 47,
+         "gloss": "(wéi) être"
+        },
+        {
+         "i": 48,
+         "gloss": "qui"
+        },
+        {
+         "i": 49,
+         "gloss": "clan ; maison"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          44,
+          45
+         ],
+         "src": "人問",
+         "fr": "Quelqu'un demande"
+        },
+        {
+         "i": [
+          46
+         ],
+         "src": "女",
+         "fr": "*: la* jeune-fille"
+        },
+        {
+         "i": [
+          47
+         ],
+         "src": "為",
+         "fr": "est"
+        },
+        {
+         "i": [
+          49,
+          48
+         ],
+         "src": "氏誰",
+         "fr": "*de la* maison *de* qui"
+        }
+       ]
+      },
+      {
+       "start": 51,
+       "src": "曰卬須我友。",
+       "tokens": [
+        {
+         "i": 51,
+         "gloss": "dire"
+        },
+        {
+         "i": 52,
+         "gloss": "(áng) je ; moi"
+        },
+        {
+         "i": 53,
+         "gloss": "attendre"
+        },
+        {
+         "i": 54,
+         "gloss": "je ; mon"
+        },
+        {
+         "i": 55,
+         "gloss": "ami ; amitié"
+        }
+       ],
+       "rows": [
+        {
+         "i": [
+          51
+         ],
+         "src": "曰",
+         "fr": "*On* dit"
+        },
+        {
+         "i": [
+          52,
+          53
+         ],
+         "src": "卬須",
+         "fr": "*moi* j'attends"
+        },
+        {
+         "i": [
+          54,
+          55
+         ],
+         "src": "我友",
+         "fr": "mon ami(e)"
+        }
+       ]
+      }
+     ]
     }
    }
   },
@@ -114650,6 +115625,247 @@
         }
        ],
        "podstrochnik": "штраф — быть рядом сколько пасмурных [и] ясных [дней]."
+      }
+     ]
+    },
+    "haoshijin-20270101-text": {
+     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "segments": [
+      {
+       "start": 0,
+       "src": "不待大川乾，",
+       "tokens": [
+        {
+         "i": 0,
+         "gloss": "не"
+        },
+        {
+         "i": 1,
+         "gloss": "ждать"
+        },
+        {
+         "i": 2,
+         "gloss": "великий"
+        },
+        {
+         "i": 3,
+         "gloss": "река"
+        },
+        {
+         "i": 4,
+         "gloss": "(gān) высыхать"
+        }
+       ],
+       "podstrochnik": "не ждать, [пока] великая река высохнет,"
+      },
+      {
+       "start": 6,
+       "src": "知子停雲相候。",
+       "tokens": [
+        {
+         "i": 6,
+         "gloss": "знать"
+        },
+        {
+         "i": 7,
+         "gloss": "ты (子 — вежливое обращение)"
+        },
+        {
+         "i": 8,
+         "gloss": "останавливаться"
+        },
+        {
+         "i": 9,
+         "gloss": "облако"
+        },
+        {
+         "i": 10,
+         "gloss": "взаимно; (перед глаголом) по отношению к другому"
+        },
+        {
+         "i": 11,
+         "gloss": "ждать, поджидать"
+        }
+       ],
+       "podstrochnik": "знаю: ты [под] остановившимися облаками ждёшь."
+      },
+      {
+       "start": 14,
+       "src": "剖卻腰匏成巹，",
+       "tokens": [
+        {
+         "i": 14,
+         "gloss": "рассекать, раскалывать"
+        },
+        {
+         "i": 15,
+         "gloss": "прочь (результатив)"
+        },
+        {
+         "i": 16,
+         "gloss": "поясница, пояс"
+        },
+        {
+         "i": 17,
+         "gloss": "тыква-горлянка"
+        },
+        {
+         "i": 18,
+         "gloss": "становиться"
+        },
+        {
+         "i": 19,
+         "gloss": "(jǐn) свадебная чаша из половины тыквы"
+        }
+       ],
+       "podstrochnik": "расколоть прочь поясную тыкву — становится свадебными чашами,"
+      },
+      {
+       "start": 21,
+       "src": "酌一江春酒。",
+       "tokens": [
+        {
+         "i": 21,
+         "gloss": "черпать, наливать (вино)"
+        },
+        {
+         "i": 22,
+         "gloss": "один; целый"
+        },
+        {
+         "i": 23,
+         "gloss": "река"
+        },
+        {
+         "i": 24,
+         "gloss": "весна"
+        },
+        {
+         "i": 25,
+         "gloss": "вино"
+        }
+       ],
+       "podstrochnik": "черпать целую реку весеннего вина."
+      },
+      {
+       "start": 29,
+       "src": "欲呼歡字作鐘鳴，",
+       "tokens": [
+        {
+         "i": 29,
+         "gloss": "вот-вот, собираться"
+        },
+        {
+         "i": 30,
+         "gloss": "звать, выкрикивать"
+        },
+        {
+         "i": 31,
+         "gloss": "радость; (лит.) любимый человек"
+        },
+        {
+         "i": 32,
+         "gloss": "имя; слово, иероглиф"
+        },
+        {
+         "i": 33,
+         "gloss": "делать; служить (чем-либо)"
+        },
+        {
+         "i": 34,
+         "gloss": "колокол"
+        },
+        {
+         "i": 35,
+         "gloss": "звучать, звенеть"
+        }
+       ],
+       "podstrochnik": "вот-вот выкрикнуть имя «Радость» вместо колокольного звона,"
+      },
+      {
+       "start": 37,
+       "src": "交拜齒先叩。",
+       "tokens": [
+        {
+         "i": 37,
+         "gloss": "взаимно"
+        },
+        {
+         "i": 38,
+         "gloss": "кланяться"
+        },
+        {
+         "i": 39,
+         "gloss": "зуб"
+        },
+        {
+         "i": 40,
+         "gloss": "сначала, первым"
+        },
+        {
+         "i": 41,
+         "gloss": "ударять, стучать"
+        }
+       ],
+       "podstrochnik": "[во] взаимном поклоне зубы сначала стукнулись."
+      },
+      {
+       "start": 44,
+       "src": "人問女為誰氏，",
+       "tokens": [
+        {
+         "i": 44,
+         "gloss": "человек, кто-то"
+        },
+        {
+         "i": 45,
+         "gloss": "спрашивать"
+        },
+        {
+         "i": 46,
+         "gloss": "девушка; дочь"
+        },
+        {
+         "i": 47,
+         "gloss": "(wéi) быть, являться"
+        },
+        {
+         "i": 48,
+         "gloss": "кто; чей"
+        },
+        {
+         "i": 49,
+         "gloss": "род, фамилия"
+        }
+       ],
+       "podstrochnik": "кто-то спрашивает: девушка — чьего рода,"
+      },
+      {
+       "start": 51,
+       "src": "曰卬須我友。",
+       "tokens": [
+        {
+         "i": 51,
+         "gloss": "говорить"
+        },
+        {
+         "i": 52,
+         "gloss": "(áng) я"
+        },
+        {
+         "i": 53,
+         "gloss": "ждать"
+        },
+        {
+         "i": 54,
+         "gloss": "я; мой"
+        },
+        {
+         "i": 55,
+         "gloss": "друг"
+        }
+       ],
+       "podstrochnik": "[в ответ] говорят: я жду моего друга."
       }
      ]
     }

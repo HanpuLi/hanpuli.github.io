@@ -18,8 +18,8 @@ from poetry_library import Library, read
 from poetry_kundoku import title_parts
 
 KANA = re.compile(r"^[\u3040-\u309f\u30a0-\u30ffー]+$")
-RETURNS = set("レ一二三四五六七八九十上下甲乙丙丁天地人") | {
-    character + "レ" for character in "一二三四五六七八九十上下甲乙丙丁天地人"
+RETURNS = set("レ一二三四五六七八九十上中下甲乙丙丁天地人") | {
+    character + "レ" for character in "一二三四五六七八九十上中下甲乙丙丁天地人"
 }
 MARKUP_CHARS = set("(){}[]‹›«»⦉⦊⌊⌋‘’“”\u2010")
 BASE = Path("assets/kanbun-viewer")
@@ -93,6 +93,13 @@ def check_marks(tid: str, source: str, marks: list[dict]) -> None:
                 if pairs.get(position + 1) == "上":
                     raise ValueError("Adjacent 下上 return; use レ: " + tid)
                 upper.append(False)
+            elif point in ("中", "中レ"):
+                # 下・中・上: the middle stop of a three-step return
+                # (欲 下 把 二 西湖 一 比 中 西子 上).
+                if not upper:
+                    raise ValueError("Orphan 中 point: " + tid)
+                if not upper[-1]:
+                    raise ValueError("下中上 without an inner 一二 pair; use 三二一: " + tid)
             elif point in ("上", "上レ"):
                 if not upper:
                     raise ValueError("Orphan 上 point: " + tid)
