@@ -46434,7 +46434,7 @@
    "partial": []
   },
   "haoshijin-20270101-text": {
-   "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+   "source_body_sha256": "4080346d6e0831fe66d1fa48b2e476df12e5b7058c7e86659efd282a8420146d",
    "marks": [
     {
      "i": 0,
@@ -46962,33 +46962,33 @@
     },
     {
      "i": 46,
-     "char": "女",
-     "kan": "ヂヨ",
-     "go": "ニヨ",
-     "common": false,
-     "fanqie": null,
+     "char": "兩",
+     "kan": "リヤウ",
+     "go": "リヤウ",
+     "common": true,
+     "fanqie": "里養切",
      "kanwa_form": null,
-     "frame": 191,
-     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000191/2323,2129,118,360/full/0/default.jpg",
+     "frame": 98,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000098/1406,591,112,360/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "をんな、むすめ；「人問女為誰氏」；尼呂切（語，上聲）；另條尼據切（御，去聲，ジヨ/ニヨ）訓めあはす"
+     "basis": "ふたつ（二）；「人問兩姝誰氏」；里養切（養，上聲）；另條力仗切（漾，去聲）爲數車之字，音同"
     },
     {
      "i": 47,
-     "char": "為",
-     "kan": "ヰ",
-     "go": "ヰ",
-     "common": true,
-     "fanqie": "于嬀切",
-     "kanwa_form": "爲",
-     "frame": 474,
-     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000474/2680,2152,72,370/full/0/default.jpg",
+     "char": "姝",
+     "kan": "シユ",
+     "go": "ス",
+     "common": false,
+     "fanqie": "春朱切",
+     "kanwa_form": null,
+     "frame": 195,
+     "iiif_crop_url": "https://dl.ndl.go.jp/api/iiif/862746/R0000195/2334,2112,76,456/full/0/default.jpg",
      "alt_print": false,
      "entry": 0,
-     "entries_ok": 2,
-     "basis": "にて有り、たり；「人問女為誰氏」；于嬀切（支，平聲）；另條于僞切（寘，去聲）訓ため，音同"
+     "entries_ok": 1,
+     "basis": "うるはし、みめよし、又其の者、美人，本條引〔詩〕靜女其姝；「人問兩姝誰氏」；春朱切（虞，平聲）"
     },
     {
      "i": 48,
@@ -47017,7 +47017,7 @@
      "alt_print": false,
      "entry": 0,
      "entries_ok": 2,
-     "basis": "うぢ，姓の中の一支族の稱，後世に至りては姓の義と混同して用ふ；「人問女為誰氏」；上紙切（紙，上聲）；另條章移切（支，平聲，シ）月氏，漢時代の種族の名"
+     "basis": "うぢ，姓の中の一支族の稱，後世に至りては姓の義と混同して用ふ；「人問兩姝誰氏」；上紙切（紙，上聲）；另條章移切（支，平聲，シ）月氏，漢時代の種族の名"
     },
     {
      "i": 51,
