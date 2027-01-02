@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_sha256": "10c49cf587c8bab3a1c86af20b3fbe63a565ad0e5e17aa099c214318b0f8f4d3",
+  "source_sha256": "858fdf7f7869f0ca531254f408a3a234b051927e2e03dfdb8b9e5eac05ac5d7d",
   "originals_sha256": {
     "jia-yi-a1-text": "fe600eea43a72197a2d8c371038d4bfceb5470e76e25bb68b4bf62eee2ca3cd6",
     "jia-yi-b1-text": "81fd9ad09f26c65e47f439d72f1a648fe6710a5a2f1ef5973b1abb8a5d68aefc",
@@ -60,7 +60,8 @@
     "huanxisha-20261230-text": "6568da378fe8887997f08a8739639a12e195bd48bd4ba4b6035d8d19c8fe477b",
     "houchao-20261230-zhegutian": "28b1ac2a9e66a389bd2f95ccccd9c2b531e5bc4128aaa04d329d0c1aeda61846",
     "houchao-20261230-yulouchun": "8c14e6bea1587ece2c153067756719f5762750f57bb087be26aa0bc5d435f1a5",
-    "qingpingle-20261231-text": "c47d1f9ff83e95ff9054229fc8f600458b505ba568f40b4e98e14a2164ea0153"
+    "qingpingle-20261231-text": "c47d1f9ff83e95ff9054229fc8f600458b505ba568f40b4e98e14a2164ea0153",
+    "haoshijin-20270101-text": "1be5e3dc7025f30508ad782c039c6b7fd284b62b20a1d947dd04232211d5d831"
   },
   "texts": {
     "jia-yi-a1-text": {
@@ -298,6 +299,10 @@
     "qingpingle-20261231-text": {
       "title": "《清平乐 · 裹铃》",
       "body": "枕囊吞尽。絮饱沉盈寸。\n翻遍缄封无赤印。潮到五更方信。\n\n缠绵裹住檐铃。嗔人哭与谁听。\n金谷三杯且贷，罚陪多少阴晴。"
+    },
+    "haoshijin-20270101-text": {
+      "title": "《好事近 · 少待》",
+      "body": "不待大川干，知子停云相候。\n剖却腰匏成卺，酌一江春酒。\n\n欲呼欢字作钟鸣，交拜齿先叩。\n人问女为谁氏，曰卬须我友。"
     }
   }
 }

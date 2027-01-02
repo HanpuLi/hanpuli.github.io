@@ -312,7 +312,7 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 
 ## A ci of 31 December 2026
 
-《清平樂 · 裹鈴》 closes 《隔山吟》. In every foreign edition it has two stanzas of four lines, one for each phrase.
+《清平樂 · 裹鈴》 stands in 《隔山吟》 between 《候潮》 and 《好事近》. In every foreign edition it has two stanzas of four lines, one for each phrase.
 
 - The title 裹鈴 is to wrap a bell.
 - No person is named and no gender is stated. 嗔人 is to chide someone, and that someone stays open.
@@ -323,3 +323,18 @@ One work in two versions with the same title, 餘地: 《踏莎行》 and, label
 - 哭與誰聽 is what the chiding says: crying, and for whom to hear? 聽 reads tīng.
 - 金谷三杯: at the feast of 石崇 in 金谷, the Golden Valley, those who could not finish a poem drank three measures as a forfeit (李白《春夜宴桃李園序》 罰依金谷酒數). 貸 is to waive a forfeit, and 且 is for now.
 - 罰陪多少陰晴: the forfeit is to keep company. 多少 is how many; 陰晴 are overcast days and clear ones. Who imposes it, and on whom, is not said.
+
+## A ci of 1 January 2027
+
+《好事近 · 少待》 closes 《隔山吟》. In every foreign edition it has two stanzas of four lines, one for each phrase.
+
+- The title 少待 is to wait a little. 待, 候 and 須 in the poem are three words for waiting. Keep the waiting audible where each of them stands.
+- 不待大川乾: 乾 reads gān, to run dry. 大川 is the great river of 《周易·需》 利涉大川. Who does not wait is not said.
+- 知子停雲相候: 子 is you. 停雲 are clouds that have halted (陶淵明《停雲》). 相 points the waiting at the other person; it does not mean each other.
+- 剖卻腰匏成巹: 匏 is a gourd, tied at the waist to cross water (《詩經·邶風·匏有苦葉》). 巹 reads jǐn: the two halves of one gourd, from which a couple drink at their wedding. Keep it one gourd in two halves.
+- 酌一江春酒: the whole river is ladled as spring wine (李白《襄陽歌》 此江若變作春酒).
+- 歡字: 歡 is joy, and in the 子夜 songs it is what one calls the beloved. 字 is a name. English avoids Joy, a given name that would state a sex.
+- 作鐘鳴: to serve as the ringing of a bell (《關雎》 鐘鼓樂之).
+- 交拜齒先叩: 交拜 is the bow of two people to each other at a wedding. The teeth are two people's teeth, meeting. Avoid any idiom for one person's teeth chattering.
+- 人問女為誰氏: 女為誰氏 is the formula of 問名, the asking of the name, in 《儀禮·士昏禮》. 為 reads wéi. 女 is a girl or young woman. No gender is stated for anyone else in the poem, 友 included; target-language grammar must not supply one.
+- 曰卬須我友: 《匏有苦葉》 word for word. 卬 reads áng and is I; 須 is to wait for. 曰 has no subject: who answers is not said.

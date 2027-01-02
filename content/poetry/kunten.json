@@ -14667,6 +14667,252 @@
         "「罰陪多少陰晴」は「罰として多少の陰晴に陪せしむ」。陪は二字の「陰晴」から二一点で返る。多少は数を問う語。誰が誰を罰するかは補わない。",
         "題「裹鈴」は「鈴を裹む」。裹は包む意。"
       ]
+    },
+    "haoshijin-20270101-text": {
+      "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+      "status": "pilot-reviewed",
+      "marks": [
+        {
+          "position": 0,
+          "char": "不",
+          "okurigana": "ズ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 1,
+          "char": "待",
+          "okurigana": "タ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 3,
+          "char": "川",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 4,
+          "char": "乾",
+          "furigana": "かわ",
+          "okurigana": "クヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 6,
+          "char": "知",
+          "okurigana": "ル",
+          "kaeriten": "二"
+        },
+        {
+          "position": 7,
+          "char": "子",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 9,
+          "char": "雲",
+          "okurigana": "ニ"
+        },
+        {
+          "position": 10,
+          "char": "相",
+          "furigana": "あひ"
+        },
+        {
+          "position": 11,
+          "char": "候",
+          "furigana": "ま",
+          "okurigana": "ツヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 14,
+          "char": "剖",
+          "furigana": "ほう",
+          "kaeriten": "二",
+          "gofu": true
+        },
+        {
+          "position": 15,
+          "char": "卻",
+          "furigana": "きゃく",
+          "okurigana": "シテ"
+        },
+        {
+          "position": 17,
+          "char": "匏",
+          "furigana": "ほう",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 18,
+          "char": "成",
+          "okurigana": "シ",
+          "kaeriten": "レ"
+        },
+        {
+          "position": 19,
+          "char": "巹",
+          "furigana": "きん",
+          "okurigana": "ト"
+        },
+        {
+          "position": 21,
+          "char": "酌",
+          "furigana": "く",
+          "okurigana": "ム",
+          "kaeriten": "二"
+        },
+        {
+          "position": 23,
+          "char": "江",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 25,
+          "char": "酒",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 29,
+          "char": "欲",
+          "okurigana": "シ",
+          "kaeriten": "下"
+        },
+        {
+          "position": 30,
+          "char": "呼",
+          "okurigana": "ビテ",
+          "kaeriten": "二"
+        },
+        {
+          "position": 31,
+          "char": "歡",
+          "okurigana": "ノ"
+        },
+        {
+          "position": 32,
+          "char": "字",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 33,
+          "char": "作",
+          "furigana": "な",
+          "okurigana": "サント",
+          "kaeriten": "中"
+        },
+        {
+          "position": 35,
+          "char": "鳴",
+          "okurigana": "ト",
+          "kaeriten": "上"
+        },
+        {
+          "position": 38,
+          "char": "拜",
+          "okurigana": "シテ"
+        },
+        {
+          "position": 40,
+          "char": "先",
+          "okurigana": "ヅ"
+        },
+        {
+          "position": 41,
+          "char": "叩",
+          "furigana": "たた",
+          "okurigana": "ク"
+        },
+        {
+          "position": 45,
+          "char": "問",
+          "okurigana": "フ"
+        },
+        {
+          "position": 46,
+          "char": "女",
+          "furigana": "むすめ",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 47,
+          "char": "為",
+          "furigana": "た",
+          "okurigana": "ルカト",
+          "kaeriten": "二"
+        },
+        {
+          "position": 48,
+          "char": "誰",
+          "furigana": "た",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 49,
+          "char": "氏",
+          "furigana": "うぢ",
+          "kaeriten": "一"
+        },
+        {
+          "position": 51,
+          "char": "曰",
+          "furigana": "いは",
+          "okurigana": "ク"
+        },
+        {
+          "position": 52,
+          "char": "卬",
+          "furigana": "われ",
+          "okurigana": "ハ"
+        },
+        {
+          "position": 53,
+          "char": "須",
+          "furigana": "ま",
+          "okurigana": "ツト",
+          "kaeriten": "二"
+        },
+        {
+          "position": 54,
+          "char": "我",
+          "okurigana": "ガ"
+        },
+        {
+          "position": 55,
+          "char": "友",
+          "okurigana": "ヲ",
+          "kaeriten": "一"
+        }
+      ],
+      "title": [
+        [],
+        [
+          {
+            "position": 0,
+            "char": "少",
+            "furigana": "しばら",
+            "okurigana": "ク"
+          },
+          {
+            "position": 1,
+            "char": "待",
+            "okurigana": "ツ"
+          }
+        ]
+      ],
+      "notes": [
+        "「不待大川乾」は「大川の乾くを待たず」。「大川乾」から二一点で待に返り、さらにレ点で不に返る。乾は水が涸れる意で、平声の字。",
+        "「知子停雲相候」は「子の停雲に相候つを知る」。候まで読んで二一点で知に返る。相は動作の向かう先を示し、互いにの意ではない。",
+        "「剖卻腰匏」は「腰匏を剖却して」。剖卻は動詞と、離脱を示す補語との二字述語なので合符で結び、二点を剖に付けて「腰匏」から返す（「解卻襟懷」と同じ扱い）。",
+        "「欲呼歡字作鐘鳴」は「歓の字を呼びて鐘鳴と作さんと欲し」。呼と「歡字」とが二一点で返り、その外側を下・中・上点で、「鐘鳴」から作へ、作から欲へ返す（「欲把西湖比西子」と同じ形）。",
+        "「交拜齒先叩」は「交拝して歯先ず叩く」。誰の歯かは補わない。",
+        "「人問女為誰氏」は「人問う、女は誰が氏為るかと」。「問」を先に読み、問いの中身を後に置いて「と」で受ける。『儀礼』士昏礼の問名の言葉による。為は「である」の意で「たり」と訓む。",
+        "「曰卬須我友」は「曰く、卬は我が友を須つと」。『詩経』邶風「匏有苦葉」の句で、卬は我、須は待つ意。誰が答えたかは補わない。",
+        "題「少待」は「少く待つ」。少は、しばらく、の意。"
+      ]
     }
   }
 }
