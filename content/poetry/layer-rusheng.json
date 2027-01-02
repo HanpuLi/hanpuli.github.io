@@ -5107,7 +5107,7 @@
    "liangdu": []
   },
   "haoshijin-20270101-text": {
-   "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+   "source_body_sha256": "4080346d6e0831fe66d1fa48b2e476df12e5b7058c7e86659efd282a8420146d",
    "rusheng": [
     {
      "i": 0,
@@ -5188,6 +5188,12 @@
      "char": "卺",
      "pinyin": "jǐn",
      "source": "kTGHZ2013 176.090:jǐn"
+    },
+    {
+     "i": 47,
+     "char": "姝",
+     "pinyin": "shū",
+     "source": "kTGHZ2013 340.100:shū"
     },
     {
      "i": 52,

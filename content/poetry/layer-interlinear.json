@@ -27547,7 +27547,7 @@
      ]
     },
     "haoshijin-20270101-text": {
-     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "source_body_sha256": "4080346d6e0831fe66d1fa48b2e476df12e5b7058c7e86659efd282a8420146d",
      "segments": [
       {
        "start": 0,
@@ -27763,7 +27763,7 @@
       },
       {
        "start": 44,
-       "src": "人問女為誰氏，",
+       "src": "人問兩姝誰氏，",
        "tokens": [
         {
          "i": 44,
@@ -27777,12 +27777,12 @@
         },
         {
          "i": 46,
-         "gloss": "girl",
+         "gloss": "two",
          "order": 3
         },
         {
          "i": 47,
-         "gloss": "be",
+         "gloss": "fair-maiden",
          "order": 4
         },
         {
@@ -27796,7 +27796,7 @@
          "order": 6
         }
        ],
-       "construe": "[a] person ask[s:] [the] girl be [of] whose clan"
+       "construe": "[a] person ask[s:] [the] two fair-maiden[s of] whose clan"
       },
       {
        "start": 51,
@@ -47747,7 +47747,7 @@
      ]
     },
     "haoshijin-20270101-text": {
-     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "source_body_sha256": "4080346d6e0831fe66d1fa48b2e476df12e5b7058c7e86659efd282a8420146d",
      "segments": [
       {
        "start": 0,
@@ -47905,7 +47905,7 @@
       },
       {
        "start": 44,
-       "src": "人問女為誰氏，曰卬須我友。",
+       "src": "人問兩姝誰氏，曰卬須我友。",
        "tokens": [
         {
          "i": 44,
@@ -47917,11 +47917,11 @@
         },
         {
          "i": 46,
-         "gloss": "Mädchen"
+         "gloss": "zwei"
         },
         {
          "i": 47,
-         "gloss": "sein"
+         "gloss": "Schöne"
         },
         {
          "i": 48,
@@ -47949,7 +47949,7 @@
         },
         {
          "i": 55,
-         "gloss": "Freund"
+         "gloss": "Freund(in)"
         }
        ]
       }
@@ -91887,7 +91887,7 @@
      ]
     },
     "haoshijin-20270101-text": {
-     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "source_body_sha256": "4080346d6e0831fe66d1fa48b2e476df12e5b7058c7e86659efd282a8420146d",
      "segments": [
       {
        "start": 0,
@@ -92253,7 +92253,7 @@
       },
       {
        "start": 44,
-       "src": "人問女為誰氏，",
+       "src": "人問兩姝誰氏，",
        "tokens": [
         {
          "i": 44,
@@ -92265,11 +92265,11 @@
         },
         {
          "i": 46,
-         "gloss": "fille ; jeune fille"
+         "gloss": "deux"
         },
         {
          "i": 47,
-         "gloss": "(wéi) être"
+         "gloss": "belle jeune fille"
         },
         {
          "i": 48,
@@ -92291,17 +92291,11 @@
         },
         {
          "i": [
-          46
-         ],
-         "src": "女",
-         "fr": "*: la* jeune-fille"
-        },
-        {
-         "i": [
+          46,
           47
          ],
-         "src": "為",
-         "fr": "est"
+         "src": "兩姝",
+         "fr": "*: les* deux belles-jeunes-filles"
         },
         {
          "i": [
@@ -92309,7 +92303,7 @@
           48
          ],
          "src": "氏誰",
-         "fr": "*de la* maison *de* qui"
+         "fr": "*sont de la* maison *de* qui"
         }
        ]
       },
@@ -92335,7 +92329,7 @@
         },
         {
          "i": 55,
-         "gloss": "ami ; amitié"
+         "gloss": "ami, amie ; amitié"
         }
        ],
        "rows": [
@@ -92360,7 +92354,7 @@
           55
          ],
          "src": "我友",
-         "fr": "mon ami(e)"
+         "fr": "mon amie"
         }
        ]
       }
@@ -115629,7 +115623,7 @@
      ]
     },
     "haoshijin-20270101-text": {
-     "source_body_sha256": "461ae7b2f766dfe3336994b9cc07c588c69d6e2514fb161cd23f863bbdd70ae8",
+     "source_body_sha256": "4080346d6e0831fe66d1fa48b2e476df12e5b7058c7e86659efd282a8420146d",
      "segments": [
       {
        "start": 0,
@@ -115811,7 +115805,7 @@
       },
       {
        "start": 44,
-       "src": "人問女為誰氏，",
+       "src": "人問兩姝誰氏，",
        "tokens": [
         {
          "i": 44,
@@ -115823,11 +115817,11 @@
         },
         {
          "i": 46,
-         "gloss": "девушка; дочь"
+         "gloss": "два, две"
         },
         {
          "i": 47,
-         "gloss": "(wéi) быть, являться"
+         "gloss": "красавица"
         },
         {
          "i": 48,
@@ -115838,7 +115832,7 @@
          "gloss": "род, фамилия"
         }
        ],
-       "podstrochnik": "кто-то спрашивает: девушка — чьего рода,"
+       "podstrochnik": "кто-то спрашивает: две красавицы — чьего рода,"
       },
       {
        "start": 51,
@@ -115862,10 +115856,10 @@
         },
         {
          "i": 55,
-         "gloss": "друг"
+         "gloss": "друг, подруга"
         }
        ],
-       "podstrochnik": "[в ответ] говорят: я жду моего друга."
+       "podstrochnik": "[в ответ] говорят: я жду мою подругу."
       }
      ]
     }
